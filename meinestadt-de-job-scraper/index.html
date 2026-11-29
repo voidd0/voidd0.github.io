@@ -125,10 +125,10 @@ console.log(items);
 <p>$1.70 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.19 per 1,000. See the <a href="https://apify.com/v0iddo/meinestadt-de-job-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>Each result row requires one list page request and one detail page request; use maxPages and maxItems to control run cost.</li>
+<li>Each job of a list page costs one detail page request, except jobs of other boards and jobs that link out to the employer; use maxPages and maxItems to control run cost.</li>
+<li>Search terms and a city read the site&#x27;s own search, for example Software Engineer in Berlin within 30 km. With no input at all the run reads the site&#x27;s newest jobs in Germany.</li>
+<li>Jobs the site takes from other job boards, and jobs that link out to the employer, have no detail data of their own on the site: their rows come from the result list (title, company, city...</li>
 <li>Salary fields are null when the employer does not publish salary information.</li>
-<li>The site shows about 20 jobs per result page; use narrower city or category pages to collect more targeted results.</li>
-<li>Not affiliated with meinestadt.de or Neustadt Media GmbH.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the meinestadt.de Jobs Scraper return?</h3>

@@ -55,7 +55,8 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/nykaa-scraper</code>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>categoryUrls</code> (required)</td><td>array</td><td>nykaa.com category pages such as https://www.nykaa.com/makeup/eyes/c/14 or https://www.nykaa.com/skin/moisturizers-and-creams/c/42.</td></tr>
+<tr><td><code>categoryUrls</code></td><td>array</td><td>nykaa.com category pages such as https://www.nykaa.com/makeup/eyes/c/14 or https://www.nykaa.com/skin/moisturizers-and-creams/c/42.</td></tr>
+<tr><td><code>categories</code></td><td>array</td><td>Optional names such as lipstick, face wash or kajal, used when no category URL is given.</td></tr>
 <tr><td><code>maxPages</code></td><td>integer</td><td>How many listing pages to read per category URL.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
@@ -138,9 +139,9 @@ console.log(items);
 <h2>Good to know</h2>
 <ul>
 <li>Covers nykaa.com category listing pages in India. Paste any Nykaa category URL, for example https://www.nykaa.com/makeup/eyes/c/14 or https://www.nykaa.com/skin/moisturizers-and-creams/c/42.</li>
+<li>Category names (lipstick, face wash) are matched to the category pages of Nykaa&#x27;s sitemap, because its search is closed to robots: lipstick reads Makeup / Lips / Lipstick first.</li>
 <li>Each page holds about 20 products; use maxPages to control depth. Large categories can have 100 or more pages.</li>
 <li>Prices are in Indian Rupees (INR) as shown to anonymous visitors without an account.</li>
-<li>Not affiliated with Nykaa.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Nykaa Scraper return?</h3>
@@ -159,7 +160,7 @@ console.log(items);
 <h2>Related guides</h2>
 <ul>
 <li><a href="/pricecharting-product-scraper/">PriceCharting Scraper</a>: Scrape PriceCharting prices for video games, Pokemon and other trading cards, comics, coins, Funko Pops and...</li>
-<li><a href="/coles-scraper/">Coles Scraper</a>: Coles scraper for Coles Australia products by department, category or the specials pages: price, was price,...</li>
+<li><a href="/coles-scraper/">Coles Scraper</a>: Coles scraper for Coles Australia products by search word, department, category or the specials pages: pric...</li>
 <li><a href="/amazon-product-scraper/">Amazon Product Details Scraper</a>: Scrape Amazon.com product pages from ASINs or links: title, brand, price, list price, rating, ratings count...</li>
 </ul>
 </main>

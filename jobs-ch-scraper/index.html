@@ -21,39 +21,44 @@
 <p class="lead">Scrape Swiss job postings from jobs.ch and jobup.ch: title, company, address, canton, workload percent, employment type, position, posting dates, weekly hours, industry, category, skills, benefits, the employer&#x27;s website and the description. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/jobs-ch-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/jobs-ch-scraper">Open Jobs.ch &amp; Jobup.ch Scraper on Apify</a></p>
+<h2>More on voiddo.com</h2>
+<ul>
+<li>Measured guide: <a href="https://voiddo.com/blog/jobs-ch-python">jobs.ch jobs in Python: the workload is a range, and the start date is not a start date</a></li>
+</ul>
 <h2>What data you get</h2>
 <p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Business Analyst Vertriebsstammdaten und -Prozesse</td></tr>
-<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Pro Informatik AG</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Senior Business Analyst Digital Banking Security (a) (80-100%)</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Consult &amp; Pepper AG</td></tr>
 <tr><td><code>place</code></td><td>Place</td><td>text</td><td>Zürich</td></tr>
 <tr><td><code>canton</code></td><td>Canton</td><td>text</td><td></td></tr>
-<tr><td><code>workload</code></td><td>Workload</td><td>text</td><td>100%</td></tr>
+<tr><td><code>workload</code></td><td>Workload</td><td>text</td><td>80-100%</td></tr>
 <tr><td><code>employmentType</code></td><td>Employment</td><td>text</td><td>permanent</td></tr>
 <tr><td><code>position</code></td><td>Position</td><td>text</td><td>specialist</td></tr>
-<tr><td><code>postedAt</code></td><td>Posted</td><td>date</td><td>2026-10-26T12:32:27Z</td></tr>
-<tr><td><code>weeklyHours</code></td><td>Hours a week</td><td>text</td><td>42 - 42 hours/week</td></tr>
-<tr><td><code>industry</code></td><td>Industry</td><td>text</td><td>Information technology / Telecom.</td></tr>
+<tr><td><code>postedAt</code></td><td>Posted</td><td>date</td><td>2026-11-23T07:05:11Z</td></tr>
+<tr><td><code>weeklyHours</code></td><td>Hours a week</td><td>text</td><td>33.6 - 42 hours/week</td></tr>
+<tr><td><code>industry</code></td><td>Industry</td><td>text</td><td></td></tr>
 <tr><td><code>site</code></td><td>Board</td><td>text</td><td>jobs.ch</td></tr>
-<tr><td><code>url</code></td><td>Posting</td><td>URL</td><td>https://www.jobs.ch/en/vacancies/detail/5dc95ee0-650b-44ae-aac9-f29...</td></tr>
-<tr><td><code>jobId</code></td><td></td><td>text</td><td>5dc95ee0-650b-44ae-aac9-f296f56a9ba0</td></tr>
-<tr><td><code>companyUrl</code></td><td></td><td>text</td><td>https://www.jobs.ch/en/companies/6114-pro-informatik-ag/</td></tr>
-<tr><td><code>companyWebsite</code></td><td></td><td>text</td><td>https://www.pro-informatik.ch</td></tr>
-<tr><td><code>companyLogo</code></td><td></td><td>text</td><td>https://media.jobs.ch/images/26cbdc01-08af-448d-8ead-0c2881216da4/2...</td></tr>
+<tr><td><code>url</code></td><td>Posting</td><td>URL</td><td>https://www.jobs.ch/en/vacancies/detail/4c74c75c-9283-4909-9cf6-7e9...</td></tr>
+<tr><td><code>jobId</code></td><td></td><td>text</td><td>4c74c75c-9283-4909-9cf6-7e9d8a98d642</td></tr>
+<tr><td><code>companyUrl</code></td><td></td><td>text</td><td>https://www.jobs.ch/en/companies/c4921d3b-8f60-4243-a5f4-4bd4f72e39...</td></tr>
+<tr><td><code>companyWebsite</code></td><td></td><td>text</td><td>https://www.consultandpepper.com</td></tr>
+<tr><td><code>companyLogo</code></td><td></td><td>text</td><td>https://media.jobs.ch/media/9f312975-72a1-49e8-bc45-e24d00879e17</td></tr>
+<tr><td><code>postalCode</code></td><td></td><td>text</td><td>8010</td></tr>
 <tr><td><code>country</code></td><td></td><td>text</td><td>CH</td></tr>
-<tr><td><code>workloadMin</code></td><td></td><td>number</td><td>100</td></tr>
+<tr><td><code>workloadMin</code></td><td></td><td>number</td><td>80</td></tr>
 <tr><td><code>workloadMax</code></td><td></td><td>number</td><td>100</td></tr>
-<tr><td><code>employmentTypes</code></td><td></td><td>list</td><td>[&quot;permanent&quot;, &quot;freelance&quot;]</td></tr>
-<tr><td><code>firstPostedAt</code></td><td></td><td>text</td><td>2026-10-26T12:33:30Z</td></tr>
-<tr><td><code>isNew</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>employmentTypes</code></td><td></td><td>list</td><td>[&quot;permanent&quot;]</td></tr>
+<tr><td><code>firstPostedAt</code></td><td></td><td>text</td><td>2026-11-23T07:05:11Z</td></tr>
+<tr><td><code>isNew</code></td><td></td><td>true/false</td><td>false</td></tr>
 <tr><td><code>easyApply</code></td><td></td><td>true/false</td><td>false</td></tr>
-<tr><td><code>category</code></td><td></td><td>text</td><td>Technical / Information Technology / Telecom. / Project Management ...</td></tr>
+<tr><td><code>category</code></td><td></td><td>text</td><td>Commercial / Banking / Insurance / Financial / Business Analysis</td></tr>
 <tr><td><code>occupation</code></td><td></td><td>text</td><td>Business analyst</td></tr>
-<tr><td><code>companyOpenJobs</code></td><td></td><td>number</td><td>5</td></tr>
-<tr><td><code>descriptionText</code></td><td></td><td>text</td><td>Business analysis - CRM - Siebel - Customer master data - Master Da...</td></tr>
-<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-10-27T10:41:17Z</td></tr>
+<tr><td><code>companyOpenJobs</code></td><td></td><td>number</td><td>23</td></tr>
+<tr><td><code>descriptionText</code></td><td></td><td>text</td><td>The Zürcher Kantonalbank is the second largest universal bank and t...</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-11-27T04:32:12Z</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -83,52 +88,16 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/jobs-ch-scraper</cod
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;jobId&quot;: &quot;5dc95ee0-650b-44ae-aac9-f296f56a9ba0&quot;,
+    &quot;jobId&quot;: &quot;4c74c75c-9283-4909-9cf6-7e9d8a98d642&quot;,
     &quot;site&quot;: &quot;jobs.ch&quot;,
-    &quot;title&quot;: &quot;Business Analyst Vertriebsstammdaten und -Prozesse&quot;,
-    &quot;company&quot;: &quot;Pro Informatik AG&quot;,
-    &quot;companyUrl&quot;: &quot;https://www.jobs.ch/en/companies/6114-pro-informatik-ag/&quot;,
-    &quot;companyWebsite&quot;: &quot;https://www.pro-informatik.ch&quot;,
-    &quot;companyLogo&quot;: &quot;https://media.jobs.ch/images/26cbdc01-08af-448d-8ead-0c2881216da4/248x88.png&quot;,
+    &quot;title&quot;: &quot;Senior Business Analyst Digital Banking Security (a) (80-100%)&quot;,
+    &quot;company&quot;: &quot;Consult &amp; Pepper AG&quot;,
+    &quot;companyUrl&quot;: &quot;https://www.jobs.ch/en/companies/c4921d3b-8f60-4243-a5f4-4bd4f72e393c-consult-and-pepper-ag/&quot;,
+    &quot;companyWebsite&quot;: &quot;https://www.consultandpepper.com&quot;,
+    &quot;companyLogo&quot;: &quot;https://media.jobs.ch/media/9f312975-72a1-49e8-bc45-e24d00879e17&quot;,
     &quot;place&quot;: &quot;Zürich&quot;,
+    &quot;postalCode&quot;: &quot;8010&quot;,
     &quot;country&quot;: &quot;CH&quot;,
-    &quot;workloadMin&quot;: 100,
-    &quot;workloadMax&quot;: 100,
-    &quot;workload&quot;: &quot;100%&quot;,
-    &quot;employmentType&quot;: &quot;permanent&quot;,
-    &quot;employmentTypes&quot;: [
-      &quot;permanent&quot;,
-      &quot;freelance&quot;
-    ],
-    &quot;position&quot;: &quot;specialist&quot;,
-    &quot;postedAt&quot;: &quot;2026-10-26T12:32:27Z&quot;,
-    &quot;firstPostedAt&quot;: &quot;2026-10-26T12:33:30Z&quot;,
-    &quot;isNew&quot;: true,
-    &quot;easyApply&quot;: false,
-    &quot;weeklyHours&quot;: &quot;42 - 42 hours/week&quot;,
-    &quot;industry&quot;: &quot;Information technology / Telecom.&quot;,
-    &quot;category&quot;: &quot;Technical / Information Technology / Telecom. / Project Management / Analysis&quot;,
-    &quot;occupation&quot;: &quot;Business analyst&quot;,
-    &quot;companyOpenJobs&quot;: 5,
-    &quot;descriptionText&quot;: &quot;Business analysis - CRM - Siebel - Customer master data - Master Data - MDM - Banks - Stakeholder Management - Change Management\n\nBusines...&quot;,
-    &quot;url&quot;: &quot;https://www.jobs.ch/en/vacancies/detail/5dc95ee0-650b-44ae-aac9-f296f56a9ba0/&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-10-27T10:41:17Z&quot;
-  },
-  {
-    &quot;jobId&quot;: &quot;6a964e4b-acdc-48cc-b541-1f86754b3564&quot;,
-    &quot;site&quot;: &quot;jobs.ch&quot;,
-    &quot;title&quot;: &quot;Business Analyst Bauprozesse, Daten &amp; KI&quot;,
-    &quot;company&quot;: &quot;HRS Real Estate AG&quot;,
-    &quot;companyUrl&quot;: &quot;https://www.jobs.ch/en/companies/00bca2e6-54ee-44d5-882f-a5f05250ced3-hrs-real-estate-ag/&quot;,
-    &quot;companyWebsite&quot;: &quot;https://www.hrs.ch&quot;,
-    &quot;place&quot;: &quot;Frauenfeld&quot;,
-    &quot;street&quot;: &quot;Walzmühlestrasse 48&quot;,
-    &quot;city&quot;: &quot;Frauenfeld&quot;,
-    &quot;postalCode&quot;: &quot;8500&quot;,
-    &quot;canton&quot;: &quot;TG&quot;,
-    &quot;country&quot;: &quot;CH&quot;,
-    &quot;latitude&quot;: 47.54861,
-    &quot;longitude&quot;: 8.8927,
     &quot;workloadMin&quot;: 80,
     &quot;workloadMax&quot;: 100,
     &quot;workload&quot;: &quot;80-100%&quot;,
@@ -137,17 +106,52 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/jobs-ch-scraper</cod
       &quot;permanent&quot;
     ],
     &quot;position&quot;: &quot;specialist&quot;,
-    &quot;postedAt&quot;: &quot;2026-10-13T15:15:40Z&quot;,
-    &quot;firstPostedAt&quot;: &quot;2026-10-13T15:15:40Z&quot;,
+    &quot;postedAt&quot;: &quot;2026-11-23T07:05:11Z&quot;,
+    &quot;firstPostedAt&quot;: &quot;2026-11-23T07:05:11Z&quot;,
     &quot;isNew&quot;: false,
     &quot;easyApply&quot;: false,
     &quot;weeklyHours&quot;: &quot;33.6 - 42 hours/week&quot;,
     &quot;category&quot;: &quot;Commercial / Banking / Insurance / Financial / Business Analysis&quot;,
-    &quot;occupation&quot;: &quot;Business Applications Analyst&quot;,
-    &quot;companyOpenJobs&quot;: 4,
-    &quot;descriptionText&quot;: &quot;As an owner-managed Swiss real estate service provider, we have been driving Switzerland forward with creative energy for over 60 years....&quot;,
-    &quot;url&quot;: &quot;https://www.jobs.ch/en/vacancies/detail/6a964e4b-acdc-48cc-b541-1f86754b3564/&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-10-27T10:41:18Z&quot;
+    &quot;occupation&quot;: &quot;Business analyst&quot;,
+    &quot;companyOpenJobs&quot;: 23,
+    &quot;descriptionText&quot;: &quot;The Zürcher Kantonalbank is the second largest universal bank and the largest cantonal bank in Switzerland. With a strong regional presen...&quot;,
+    &quot;url&quot;: &quot;https://www.jobs.ch/en/vacancies/detail/4c74c75c-9283-4909-9cf6-7e9d8a98d642/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-11-27T04:32:12Z&quot;
+  },
+  {
+    &quot;jobId&quot;: &quot;39751a55-eee6-4213-bfad-5d270613aa79&quot;,
+    &quot;site&quot;: &quot;jobs.ch&quot;,
+    &quot;title&quot;: &quot;Business analyst&quot;,
+    &quot;company&quot;: &quot;Business Solution Group AG&quot;,
+    &quot;companyUrl&quot;: &quot;https://www.jobs.ch/en/companies/0edc537c-9aad-4594-bf1a-79c7d000d594-business-solution-group-ag/&quot;,
+    &quot;companyWebsite&quot;: &quot;https://www.bsgroup.ch&quot;,
+    &quot;place&quot;: &quot;Zürich&quot;,
+    &quot;street&quot;: &quot;Buckhauserstrasse 34&quot;,
+    &quot;city&quot;: &quot;Zürich&quot;,
+    &quot;postalCode&quot;: &quot;8048&quot;,
+    &quot;canton&quot;: &quot;ZH&quot;,
+    &quot;country&quot;: &quot;CH&quot;,
+    &quot;latitude&quot;: 47.38382,
+    &quot;longitude&quot;: 8.49271,
+    &quot;workloadMin&quot;: 80,
+    &quot;workloadMax&quot;: 100,
+    &quot;workload&quot;: &quot;80-100%&quot;,
+    &quot;employmentType&quot;: &quot;permanent&quot;,
+    &quot;employmentTypes&quot;: [
+      &quot;permanent&quot;
+    ],
+    &quot;position&quot;: &quot;specialist&quot;,
+    &quot;postedAt&quot;: &quot;2026-11-10T09:12:31Z&quot;,
+    &quot;firstPostedAt&quot;: &quot;2026-11-10T09:12:31Z&quot;,
+    &quot;isNew&quot;: false,
+    &quot;easyApply&quot;: true,
+    &quot;weeklyHours&quot;: &quot;33.6 - 42 hours/week&quot;,
+    &quot;category&quot;: &quot;Commercial / Banking / Insurance / Financial / Business Analysis&quot;,
+    &quot;occupation&quot;: &quot;Business analyst&quot;,
+    &quot;companyOpenJobs&quot;: 1,
+    &quot;descriptionText&quot;: &quot;To strengthen our team in Zurich, we are looking for an experienced Business Analyst / Consultant to start immediately or by arrangement....&quot;,
+    &quot;url&quot;: &quot;https://www.jobs.ch/en/vacancies/detail/39751a55-eee6-4213-bfad-5d270613aa79/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-11-27T04:32:13Z&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Google Autocomplete Scraper: JSON/CSV via API and Python | vøiddo</title>
-<meta name="description" content="Collect Google search suggestions for any keyword list, with position and relevance score. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
+<meta name="description" content="Google Autocomplete scraper for search suggestions of any keyword list, with position and relevance score. Python, JavaScript and cURL code, sample output and price per...">
 <link rel="canonical" href="https://voidd0.github.io/google-autocomplete-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Google Autocomplete Scraper: JSON/CSV via API and Python | vøiddo">
-<meta property="og:description" content="Collect Google search suggestions for any keyword list, with position and relevance score. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
+<meta property="og:description" content="Google Autocomplete scraper for search suggestions of any keyword list, with position and relevance score. Python, JavaScript and cURL code, sample output and price per...">
 <meta property="og:url" content="https://voidd0.github.io/google-autocomplete-scraper/">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Google Autocomplete Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include seed, query, suggestion, position, relevance, type, language, country. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Google Autocomplete Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/google-autocomplete-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.77 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.54 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
@@ -18,7 +18,7 @@
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / SEO and website analysis</nav>
 <h1>Google Autocomplete Scraper: how to get Keyword Suggestions as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Collect Google search suggestions for any keyword list, with position and relevance score. This guide shows the output fields, a working input, and
+<p class="lead">Google Autocomplete scraper for search suggestions of any keyword list, with position and relevance score. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/google-autocomplete-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/google-autocomplete-scraper">Open Google Autocomplete Scraper on Apify</a></p>
 <h2>What data you get</h2>
@@ -48,7 +48,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/google-autocomplete-
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>keywords</code> (required)</td><td>array</td><td>Seed keywords or phrases.</td></tr>
+<tr><td><code>keywords</code></td><td>array</td><td>Seed keywords or phrases.</td></tr>
 <tr><td><code>language</code></td><td>string</td><td>Interface language code such as en, de, es, pt-BR.</td></tr>
 <tr><td><code>country</code></td><td>string</td><td>Two-letter country code such as us, gb, de.</td></tr>
 <tr><td><code>expand</code></td><td>string</td><td>Each expansion sends one extra request per variant.</td></tr>
