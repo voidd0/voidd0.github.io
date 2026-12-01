@@ -54,7 +54,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/trustpilot-reviews-d
 <tr><td><code>businesses</code> (required)</td><td>array</td><td>Business slug like &quot;apify.com&quot; or full URL like &quot;https://www.trustpilot.com/review/apify.com&quot;.</td></tr>
 <tr><td><code>maxReviewsPerBusiness</code></td><td>integer</td><td>Hard cap per business. Pages through results until cap reached or exhausted.</td></tr>
 <tr><td><code>useStarFilterPagination</code></td><td>boolean</td><td>Loop the same business with stars=1..5 filter to multiply effective depth.</td></tr>
-<tr><td><code>language</code></td><td>string</td><td>Two-letter language filter, e.g.</td></tr>
+<tr><td><code>language</code></td><td>string</td><td>Two-letter language filter, e.g. &quot;en&quot;, &quot;de&quot;, &quot;fr&quot;.</td></tr>
 <tr><td><code>deltaMode</code></td><td>boolean</td><td>Stores per-business seen reviewIds in this actor&#x27;s KV store.</td></tr>
 </tbody>
 </table>
@@ -140,7 +140,7 @@ console.log(items);
 <li><a href="/sec-8k-material-events-tracker/">SEC 8-K Scraper</a>: Pull recent SEC 8-K filings (Current Reports) by stock ticker.</li>
 </ul>
 </main>
-<footer>Made by <a href="https://voiddo.com">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
 Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
 </body>
 </html>

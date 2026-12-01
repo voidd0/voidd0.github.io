@@ -52,8 +52,8 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/hn-algolia-search</c
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>queries</code></td><td>array</td><td>Full-text queries. Leave empty + use tags for a tag-only feed (e.g.</td></tr>
-<tr><td><code>tags</code></td><td>array</td><td>HN Algolia tags: story, comment, frontpage, showhn, askhn, poll, author, story_.</td></tr>
+<tr><td><code>queries</code></td><td>array</td><td>Full-text queries. Leave empty + use tags for a tag-only feed (e.g. frontpage + sinceDays=1 = last 24h front page).</td></tr>
+<tr><td><code>tags</code></td><td>array</td><td>HN Algolia tags: story, comment, frontpage, showhn, askhn, poll, author{username}, story{id}.</td></tr>
 <tr><td><code>sinceDays</code></td><td>integer</td><td>Server-side date filter via createdati&gt;UNIX.</td></tr>
 <tr><td><code>maxResultsPerQuery</code></td><td>integer</td><td>Hard cap per query. Algolia paginates 100/page.</td></tr>
 <tr><td><code>sortBy</code></td><td>string</td><td>date = newest first (uses /searchbydate).</td></tr>
@@ -152,7 +152,7 @@ console.log(items);
 <li><a href="/all-jobs-scraper/">All Jobs Scraper</a>: All jobs scraper: one run over the job boards we read for a country, or over company career sites on Greenh...</li>
 </ul>
 </main>
-<footer>Made by <a href="https://voiddo.com">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
 Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
 </body>
 </html>

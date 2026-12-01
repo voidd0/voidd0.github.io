@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Computrabajo Scraper: the data as JSON/CSV with Python or API | vøiddo</title>
+<title>Computrabajo Scraper: JSON/CSV via API and Python | vøiddo</title>
 <meta name="description" content="Computrabajo scraper for jobs in 18 Latin American countries: title, company with rating, city, region, sal... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/computrabajo-scraper/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Computrabajo Scraper: the data as JSON/CSV with Python or API | vøiddo">
+<meta property="og:title" content="Computrabajo Scraper: JSON/CSV via API and Python | vøiddo">
 <meta property="og:description" content="Computrabajo scraper for jobs in 18 Latin American countries: title, company with rating, city, region, sal... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/computrabajo-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Computrabajo Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, company, city, country, salaryText, salaryMin, salaryMax, salaryCurrency, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Computrabajo Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/computrabajo-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.39 per 1,000 results. You pay per result row. The Actor also charges $0.000 per actor start. Higher Apify plans pay less per result, down to $0.97 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Computrabajo Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, company, city, country, salaryText, salaryMin, salaryMax, salaryCurrency, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Computrabajo Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/computrabajo-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.39 per 1,000 results. You pay per result row. The Actor also charges $0.0004 per actor start. Higher Apify plans pay less per result, down to $0.973 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
-<h1>Computrabajo Scraper: how to get the data as JSON/CSV (API, Python, no code)</h1>
+<h1>Computrabajo Scraper: how to get LATAM Jobs and Salaries as JSON/CSV (API, Python, no code)</h1>
 <p class="lead">Computrabajo scraper for jobs in 18 Latin American countries: title, company with rating, city, region, salary with currency and period, contract, schedule, remote or hybrid, education, experience, skills, industry and dates. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/computrabajo-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/computrabajo-scraper">Open Computrabajo Scraper on Apify</a></p>
 <h2>More on voiddo.com</h2>
 <ul>
-<li>Step by step: <a href="https://voiddo.com/export/computrabajo-scraper/">https://voiddo.com/export/computrabajo-scraper/</a></li>
-<li>Measured guide: <a href="https://voiddo.com/blog/computrabajo-salaries-python">Computrabajo salaries in Python: half the postings show pay, and A convenir comes out as 0</a></li>
+<li>Step by step: <a href="https://voiddo.com/export/computrabajo-scraper/?src=gh-guides">https://voiddo.com/export/computrabajo-scraper/</a></li>
+<li>Measured guide: <a href="https://voiddo.com/blog/computrabajo-salaries-python?src=gh-guides">Computrabajo salaries in Python: half the postings show pay, and A convenir comes out as 0</a></li>
 </ul>
 <h2>What data you get</h2>
 <p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
@@ -241,7 +241,7 @@ console.log(items);
   -d &#x27;{&quot;countries&quot;: [&quot;mx&quot;], &quot;keywords&quot;: [&quot;contador&quot;], &quot;location&quot;: &quot;Monterrey&quot;, &quot;includeDetails&quot;: true, &quot;maxItems&quot;: 20}&#x27;
 </code></pre><p>Ready-to-run example scripts: <a href="https://github.com/voidd0/computrabajo-scraper">example repository on GitHub</a>.</p>
 <h2>Price</h2>
-<p>$1.39 per 1,000 results. You pay per result row. The Actor also charges $0.000 per actor start. Higher Apify plans pay less per result, down to $0.97 per 1,000. See the <a href="https://apify.com/v0iddo/computrabajo-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<p>$1.39 per 1,000 results. You pay per result row. The Actor also charges $0.0004 per actor start. Higher Apify plans pay less per result, down to $0.973 per 1,000. See the <a href="https://apify.com/v0iddo/computrabajo-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
 <li>One search runs per country and search term, with the city or region you chose. Pasted search URLs are read as they are. Postings are unique by ID across the whole run.</li>
@@ -257,7 +257,7 @@ console.log(items);
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
 <h3>How much does it cost?</h3>
-<p>$1.39 per 1,000 results. You pay per result row. The Actor also charges $0.000 per actor start. Higher Apify plans pay less per result, down to $0.97 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<p>$1.39 per 1,000 results. You pay per result row. The Actor also charges $0.0004 per actor start. Higher Apify plans pay less per result, down to $0.973 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
 <h3>How do I limit the number of results?</h3>
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
@@ -270,7 +270,7 @@ console.log(items);
 <li><a href="/poland-jobs-feed/">Poland Jobs Feed</a>: Poland jobs feed: one scraper run over Pracuj.pl, JustJoin.it, No Fluff Jobs and RocketJobs.pl.</li>
 </ul>
 </main>
-<footer>Made by <a href="https://voiddo.com">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
 Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
 </body>
 </html>

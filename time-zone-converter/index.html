@@ -23,7 +23,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/time-zone-converter<
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/time-zone-converter">Open Time Zone Converter on Apify</a></p>
 <h2>More on voiddo.com</h2>
 <ul>
-<li>Step by step: <a href="https://voiddo.com/export/time-zone-converter/">https://voiddo.com/export/time-zone-converter/</a></li>
+<li>Step by step: <a href="https://voiddo.com/export/time-zone-converter/?src=gh-guides">https://voiddo.com/export/time-zone-converter/</a></li>
 </ul>
 <h2>What data you get</h2>
 <p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
@@ -67,8 +67,8 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/time-zone-converter<
 <tr><td><code>from_tz</code></td><td>string</td><td>convert: source zone, an IANA name such as Europe/Berlin or a fixed offset such as +05:30.</td></tr>
 <tr><td><code>to_tz</code></td><td>string</td><td>convert: target zone, an IANA name or a fixed offset.</td></tr>
 <tr><td><code>tz</code></td><td>string</td><td>info: the zone to describe, an IANA name or a fixed offset (from_tz is accepted as an alias).</td></tr>
-<tr><td><code>country</code></td><td>string</td><td>list: ISO 3166-1 alpha-2 code, e.g.</td></tr>
-<tr><td><code>query</code></td><td>string</td><td>list: only zones whose name contains this text (case-insensitive), e.g.</td></tr>
+<tr><td><code>country</code></td><td>string</td><td>list: ISO 3166-1 alpha-2 code, e.g. US.</td></tr>
+<tr><td><code>query</code></td><td>string</td><td>list: only zones whose name contains this text (case-insensitive), e.g. york or europe/</td></tr>
 <tr><td><code>items</code></td><td>array</td><td>Optional. A list of input objects with the same fields as above; every object is processed in its own right and the top-level fields act as shared defaults.</td></tr>
 </tbody>
 </table>
@@ -151,11 +151,11 @@ console.log(items);
 <h2>Related guides</h2>
 <ul>
 <li><a href="/google-play-scraper/">Google Play App Details Scraper</a>: Google Play scraper for app details: title, developer, rating, ratings count, installs, price, genre, conte...</li>
-<li><a href="/pypi-package-tracker/">PyPI Scraper</a>: Snapshot PyPI package metadata using the public pypi.org/pypi//json endpoint.</li>
+<li><a href="/pypi-package-tracker/">PyPI Scraper</a>: Snapshot PyPI package metadata using the public pypi.org/pypi/{pkg}/json endpoint.</li>
 <li><a href="/jetbrains-marketplace-plugins/">JetBrains Marketplace plugin scraper</a>: Scrape JetBrains Marketplace plugins by numeric ID: name, vendor, rating, downloads, description, link, pre...</li>
 </ul>
 </main>
-<footer>Made by <a href="https://voiddo.com">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
 Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
 </body>
 </html>
