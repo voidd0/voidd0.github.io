@@ -93,7 +93,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/yahoo-finance-scrape
 <tr><td><code>endDate</code></td><td>string</td><td>Last day of the price history as YYYY-MM-DD.</td></tr>
 <tr><td><code>interval</code></td><td>string</td><td>One row per trading day, week or month.</td></tr>
 <tr><td><code>optionType</code></td><td>string</td><td>Which contracts to return.</td></tr>
-<tr><td><code>expirations</code></td><td>integer</td><td>How many expiration dates to read per ticker, starting from the nearest one.</td></tr>
+<tr><td><code>expirationCount</code></td><td>integer</td><td>How many expiration dates to read per ticker, starting from the nearest one.</td></tr>
 <tr><td><code>expirationDates</code></td><td>array</td><td>Read these expiration dates instead of the nearest ones, as YYYY-MM-DD, for example 2026-12-18.</td></tr>
 <tr><td><code>minStrike</code></td><td>integer</td><td>Skip contracts with a lower strike price.</td></tr>
 <tr><td><code>maxStrike</code></td><td>integer</td><td>Skip contracts with a higher strike price.</td></tr>
@@ -265,9 +265,9 @@ console.log(items);
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/yahoo-finance-scraper">Open Yahoo Finance Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/defillama-protocols-snapshot/">DefiLlama Scraper</a>: Snapshot every DefiLlama-tracked protocol filtered by chain, category, and TVL range.</li>
 <li><a href="/trustpilot-reviews-deep/">Trustpilot Reviews Scraper</a>: Scrape Trustpilot reviews by business slug: stars, title, text, language, dates, the owner reply when the b...</li>
-<li><a href="/sec-13d-13g-beneficial-ownership/">SEC 13D/13G filings scraper</a>: Scrape SEC EDGAR 13D and 13G beneficial ownership filings by company CIK.</li>
+<li><a href="/steam-game-reviews/">Steam game reviews scraper</a>: Scrape Steam player reviews by App ID.</li>
+<li><a href="/sec-8k-material-events-tracker/">SEC 8-K Scraper</a>: Pull recent SEC 8-K filings (Current Reports) by stock ticker.</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

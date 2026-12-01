@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pracuj.pl Scraper: JSON/CSV via API and Python | vøiddo</title>
-<meta name="description" content="Scrape Polish job postings from pracuj.pl: title, company, workplaces and address, salary per contract type... Python, JavaScript and cURL code, sample output and price...">
+<meta name="description" content="Pracuj.pl scraper for Polish job postings: title, company, workplaces and address, salary per contract type... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/pracuj-pl-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Pracuj.pl Scraper: JSON/CSV via API and Python | vøiddo">
-<meta property="og:description" content="Scrape Polish job postings from pracuj.pl: title, company, workplaces and address, salary per contract type... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:description" content="Pracuj.pl scraper for Polish job postings: title, company, workplaces and address, salary per contract type... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/pracuj-pl-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Pracuj.pl Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, company, location, salaryText, positionLevels, contractTypes, workModes, postedAt, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Pracuj.pl Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/pracuj-pl-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.95 per 1,000 results. You pay per result row. The Actor also charges $0.004 per actor start. Higher Apify plans pay less per result, down to $0.67 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Pracuj.pl Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, company, location, salaryText, salaryMin, salaryMax, salaryCurrency, salaryInterval, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Pracuj.pl Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/pracuj-pl-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.95 per 1,000 results. You pay per result row. The Actor also charges $0.004 per actor start. Higher Apify plans pay less per result, down to $0.67 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
 <h1>Pracuj.pl Scraper: how to get Poland Jobs, Salaries, Contract Type as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Scrape Polish job postings from pracuj.pl: title, company, workplaces and address, salary per contract type, gross or net, position level, contract, schedule, remote or hybrid, category, technologies, requirements, benefits and dates. This guide shows the output fields, a working input, and
+<p class="lead">Pracuj.pl scraper for Polish job postings: title, company, workplaces and address, salary per contract type, gross or net, position level, contract, schedule, remote or hybrid, category, technologies, requirements, benefits and dates. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/pracuj-pl-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/pracuj-pl-scraper">Open Pracuj.pl Scraper on Apify</a></p>
 <h2>More on voiddo.com</h2>
@@ -30,47 +30,46 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/pracuj-pl-scraper</c
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Młodszy Księgowy / Młodsza Księgowa ds. funduszy</td></tr>
-<tr><td><code>company</code></td><td>Company</td><td>text</td><td>HS Financial Technologies</td></tr>
-<tr><td><code>location</code></td><td>Workplace</td><td>text</td><td>Kraków, Prądnik Czerwony</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Księgowy / Księgowa</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>POLSKI CZERWONY KRZYŻ</td></tr>
+<tr><td><code>location</code></td><td>Workplace</td><td>text</td><td>Warszawa, Śródmieście</td></tr>
 <tr><td><code>salaryText</code></td><td>Salary</td><td>text</td><td></td></tr>
-<tr><td><code>positionLevels</code></td><td>Level</td><td>list</td><td>[&quot;junior&quot;]</td></tr>
+<tr><td><code>salaryMin</code></td><td>Salary Min</td><td>number</td><td></td></tr>
+<tr><td><code>salaryMax</code></td><td>Salary Max</td><td>number</td><td></td></tr>
+<tr><td><code>salaryCurrency</code></td><td>Currency</td><td>text</td><td></td></tr>
+<tr><td><code>salaryInterval</code></td><td>Per</td><td>text</td><td></td></tr>
+<tr><td><code>positionLevels</code></td><td>Level</td><td>list</td><td>[&quot;mid&quot;]</td></tr>
 <tr><td><code>contractTypes</code></td><td>Contract</td><td>list</td><td>[&quot;employment contract&quot;]</td></tr>
-<tr><td><code>workModes</code></td><td>Work mode</td><td>list</td><td>[&quot;hybrid&quot;]</td></tr>
-<tr><td><code>postedAt</code></td><td>Posted</td><td>date</td><td>2026-11-24T23:00:00Z</td></tr>
-<tr><td><code>expiresAt</code></td><td>Expires</td><td>date</td><td>2026-12-24T22:59:59Z</td></tr>
-<tr><td><code>url</code></td><td>Posting</td><td>URL</td><td>https://www.pracuj.pl/praca/mlodszy-ksiegowy-mlodsza-ksiegowa-ds-fu...</td></tr>
-<tr><td><code>jobId</code></td><td></td><td>number</td><td>1005239168</td></tr>
-<tr><td><code>groupId</code></td><td></td><td>text</td><td>603b0000-56be-0050-1969-08df4943538c</td></tr>
-<tr><td><code>companyId</code></td><td></td><td>number</td><td>20208240</td></tr>
-<tr><td><code>companyUrl</code></td><td></td><td>text</td><td>https://pracodawcy.pracuj.pl/company/20208240</td></tr>
-<tr><td><code>companyLogo</code></td><td></td><td>text</td><td>https://logos.gpcdn.pl/loga-firm/20208240/bc340000-56be-0050-5d98-0...</td></tr>
-<tr><td><code>locations</code></td><td></td><td>list</td><td>[&quot;Kraków, Prądnik Czerwony&quot;]</td></tr>
+<tr><td><code>workModes</code></td><td>Work mode</td><td>list</td><td>[&quot;onsite&quot;]</td></tr>
+<tr><td><code>postedAt</code></td><td>Posted</td><td>date</td><td>2026-11-30T20:36:01Z</td></tr>
+<tr><td><code>expiresAt</code></td><td>Expires</td><td>date</td><td>2026-12-25T22:59:59Z</td></tr>
+<tr><td><code>url</code></td><td>Posting</td><td>URL</td><td>https://www.pracuj.pl/praca/ksiegowy-ksiegowa-warszawa-mokotowska-1...</td></tr>
+<tr><td><code>jobId</code></td><td></td><td>number</td><td>1005241570</td></tr>
+<tr><td><code>groupId</code></td><td></td><td>text</td><td>b4370000-56be-0050-e881-08df4b328881</td></tr>
+<tr><td><code>companyId</code></td><td></td><td>number</td><td>1074091797</td></tr>
+<tr><td><code>companyUrl</code></td><td></td><td>text</td><td>https://pracodawcy.pracuj.pl/company/1074091797</td></tr>
+<tr><td><code>companyLogo</code></td><td></td><td>text</td><td>https://logos.gpcdn.pl/loga-firm/1074091797/ee4d0000-5df0-0015-81ba...</td></tr>
+<tr><td><code>locations</code></td><td></td><td>list</td><td>[&quot;Warszawa, Śródmieście&quot;]</td></tr>
 <tr><td><code>wholePoland</code></td><td></td><td>true/false</td><td>false</td></tr>
-<tr><td><code>city</code></td><td></td><td>text</td><td>Kraków</td></tr>
-<tr><td><code>region</code></td><td></td><td>text</td><td>małopolskie</td></tr>
-<tr><td><code>postalCode</code></td><td></td><td>text</td><td>31-478</td></tr>
-<tr><td><code>street</code></td><td></td><td>text</td><td>Opolska 112</td></tr>
-<tr><td><code>latitude</code></td><td></td><td>number</td><td>50.08676</td></tr>
-<tr><td><code>longitude</code></td><td></td><td>number</td><td>19.95316</td></tr>
+<tr><td><code>city</code></td><td></td><td>text</td><td>Warszawa</td></tr>
+<tr><td><code>region</code></td><td></td><td>text</td><td>mazowieckie</td></tr>
+<tr><td><code>postalCode</code></td><td></td><td>text</td><td>00-586</td></tr>
+<tr><td><code>street</code></td><td></td><td>text</td><td>Mokotowska 14</td></tr>
+<tr><td><code>latitude</code></td><td></td><td>number</td><td>52.22047</td></tr>
+<tr><td><code>longitude</code></td><td></td><td>number</td><td>21.01864</td></tr>
 <tr><td><code>workSchedules</code></td><td></td><td>list</td><td>[&quot;full time&quot;]</td></tr>
 <tr><td><code>remote</code></td><td></td><td>true/false</td><td>false</td></tr>
 <tr><td><code>category</code></td><td></td><td>text</td><td>Księgowość</td></tr>
 <tr><td><code>parentCategory</code></td><td></td><td>text</td><td>Finanse / Ekonomia</td></tr>
-<tr><td><code>responsibilities</code></td><td></td><td>list</td><td>[&quot;Obliczanie i raportowanie Wartości Aktywów Netto (NAV) jednostek ...</td></tr>
-<tr><td><code>requirements</code></td><td></td><td>list</td><td>[&quot;Absolwent/ka kierunku w obszarze finansów/ekonomii/biznesu&quot;, &quot;Dos...</td></tr>
-<tr><td><code>benefits</code></td><td></td><td>list</td><td>[&quot;Pakiet LuxMed Premium&quot;, &quot;Ubezpieczenie na życie oraz ubezpieczeni...</td></tr>
-<tr><td><code>immediateStart</code></td><td></td><td>true/false</td><td>false</td></tr>
-<tr><td><code>oneClickApply</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>responsibilities</code></td><td></td><td>list</td><td>[&quot;Twój zakres obowiązków:&quot;, &quot;Dekretowanie i księgowanie operacji go...</td></tr>
+<tr><td><code>requirements</code></td><td></td><td>list</td><td>[&quot;Doświadczenie na podobnym stanowisku - minimum 2 lata&quot;, &quot;Dobra zn...</td></tr>
+<tr><td><code>benefits</code></td><td></td><td>list</td><td>[&quot;Ciekawą, pełną wyzwań pracę w dużej organizacji, będącej częścią ...</td></tr>
+<tr><td><code>immediateStart</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>oneClickApply</code></td><td></td><td>true/false</td><td>true</td></tr>
 <tr><td><code>directEmployer</code></td><td></td><td>true/false</td><td>true</td></tr>
-<tr><td><code>promoted</code></td><td></td><td>true/false</td><td>true</td></tr>
-<tr><td><code>firstPostedAt</code></td><td></td><td>text</td><td>2026-11-24T23:00:00Z</td></tr>
-<tr><td><code>summary</code></td><td></td><td>text</td><td>- Masz wykształcenie w obszarze finansów/ekonomii/biznesu i dostępn...</td></tr>
-<tr><td><code>descriptionText</code></td><td></td><td>text</td><td>Twój zakres obowiązków
-
-- Obliczanie i raportowanie Wartości Aktywó...</td></tr>
-<tr><td><code>language</code></td><td></td><td>text</td><td>pl</td></tr>
-<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-11-25T04:48:45Z</td></tr>
+<tr><td><code>promoted</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>firstPostedAt</code></td><td></td><td>text</td><td>2026-11-25T20:36:01Z</td></tr>
+<tr><td><code>summary</code></td><td></td><td>text</td><td>- Masz min. 2 lata doświadczenia w księgowości i znasz zasady dekre...</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -99,6 +98,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/pracuj-pl-scraper</c
 <tr><td><code>searchUrls</code></td><td>array</td><td>Search result pages copied from your browser, for example https://www.pracuj.pl/praca/kierowca;kw/gdansk;wp?rd=30 .</td></tr>
 <tr><td><code>includeDetails</code></td><td>boolean</td><td>Read each posting&#x27;s page for the salary per contract type, the workplace address, category, technologies, responsibilities, requirements, benefits and the description.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same State key, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
 </tbody>
 </table>
 <h2>Ready-made examples</h2>
@@ -112,26 +112,26 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/pracuj-pl-scraper</c
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;jobId&quot;: 1005239168,
-    &quot;groupId&quot;: &quot;603b0000-56be-0050-1969-08df4943538c&quot;,
-    &quot;title&quot;: &quot;Młodszy Księgowy / Młodsza Księgowa ds. funduszy&quot;,
-    &quot;company&quot;: &quot;HS Financial Technologies&quot;,
-    &quot;companyId&quot;: 20208240,
-    &quot;companyUrl&quot;: &quot;https://pracodawcy.pracuj.pl/company/20208240&quot;,
-    &quot;companyLogo&quot;: &quot;https://logos.gpcdn.pl/loga-firm/20208240/bc340000-56be-0050-5d98-08df3364ef09_280x280.jpg&quot;,
-    &quot;location&quot;: &quot;Kraków, Prądnik Czerwony&quot;,
+    &quot;jobId&quot;: 1005241570,
+    &quot;groupId&quot;: &quot;b4370000-56be-0050-e881-08df4b328881&quot;,
+    &quot;title&quot;: &quot;Księgowy / Księgowa&quot;,
+    &quot;company&quot;: &quot;POLSKI CZERWONY KRZYŻ&quot;,
+    &quot;companyId&quot;: 1074091797,
+    &quot;companyUrl&quot;: &quot;https://pracodawcy.pracuj.pl/company/1074091797&quot;,
+    &quot;companyLogo&quot;: &quot;https://logos.gpcdn.pl/loga-firm/1074091797/ee4d0000-5df0-0015-81ba-08dab3580832_280x280.png&quot;,
+    &quot;location&quot;: &quot;Warszawa, Śródmieście&quot;,
     &quot;locations&quot;: [
-      &quot;Kraków, Prądnik Czerwony&quot;
+      &quot;Warszawa, Śródmieście&quot;
     ],
     &quot;wholePoland&quot;: false,
-    &quot;city&quot;: &quot;Kraków&quot;,
-    &quot;region&quot;: &quot;małopolskie&quot;,
-    &quot;postalCode&quot;: &quot;31-478&quot;,
-    &quot;street&quot;: &quot;Opolska 112&quot;,
-    &quot;latitude&quot;: 50.08676,
-    &quot;longitude&quot;: 19.95316,
+    &quot;city&quot;: &quot;Warszawa&quot;,
+    &quot;region&quot;: &quot;mazowieckie&quot;,
+    &quot;postalCode&quot;: &quot;00-586&quot;,
+    &quot;street&quot;: &quot;Mokotowska 14&quot;,
+    &quot;latitude&quot;: 52.22047,
+    &quot;longitude&quot;: 21.01864,
     &quot;positionLevels&quot;: [
-      &quot;junior&quot;
+      &quot;mid&quot;
     ],
     &quot;contractTypes&quot;: [
       &quot;employment contract&quot;
@@ -140,38 +140,38 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/pracuj-pl-scraper</c
       &quot;full time&quot;
     ],
     &quot;workModes&quot;: [
-      &quot;hybrid&quot;
+      &quot;onsite&quot;
     ],
     &quot;remote&quot;: false,
     &quot;category&quot;: &quot;Księgowość&quot;,
     &quot;parentCategory&quot;: &quot;Finanse / Ekonomia&quot;,
     &quot;responsibilities&quot;: [
-      &quot;Obliczanie i raportowanie Wartości Aktywów Netto (NAV) jednostek funduszy inwestycyjnych&quot;,
-      &quot;Identyfikacja i analiza danych wpływających na ostateczną wartość jednostki funduszu&quot;,
-      &quot;Księgowanie oraz monitorowanie kosztów funduszu&quot;
+      &quot;Twój zakres obowiązków:&quot;,
+      &quot;Dekretowanie i księgowanie operacji gospodarczych (w tym: sprzedaż, zakupy), wyciągów bankowych, kart płatniczych, raportów kasowych, fak...&quot;,
+      &quot;Uzgadnianie sald z kontrahentami i pracownikami, sporządzanie potwierdzeń sald, kompensat, not księgowych, monitorowanie płatności&quot;
     ],
     &quot;requirements&quot;: [
-      &quot;Absolwent/ka kierunku w obszarze finansów/ekonomii/biznesu&quot;,
-      &quot;Dostępność do pracy na pełny pełny etat (mile widziani studenci/tki ostatnich lat studiów zaocznych)&quot;,
-      &quot;Dobra znajomość języka angielskiego (B2)&quot;
+      &quot;Doświadczenie na podobnym stanowisku - minimum 2 lata&quot;,
+      &quot;Dobra znajomość narzędzi MS Office (w szczególności MS Excel, Teams)&quot;,
+      &quot;Znajomość systemu ERP enova365 będzie dodatkowym atutem&quot;
     ],
     &quot;benefits&quot;: [
-      &quot;Pakiet LuxMed Premium&quot;,
-      &quot;Ubezpieczenie na życie oraz ubezpieczenie podróżne&quot;,
-      &quot;Platformę MyBenefit&quot;
+      &quot;Ciekawą, pełną wyzwań pracę w dużej organizacji, będącej częścią międzynarodowej federacji&quot;,
+      &quot;Stabilne zatrudnienie na podstawie umowy o pracę&quot;,
+      &quot;Stałą podstawę wynagrodzenia uzależnioną od doświadczenia zawodowego oraz regulaminową nagrodę roczną&quot;
     ],
-    &quot;immediateStart&quot;: false,
-    &quot;oneClickApply&quot;: false,
+    &quot;immediateStart&quot;: true,
+    &quot;oneClickApply&quot;: true,
     &quot;directEmployer&quot;: true,
-    &quot;promoted&quot;: true,
-    &quot;postedAt&quot;: &quot;2026-11-24T23:00:00Z&quot;,
-    &quot;firstPostedAt&quot;: &quot;2026-11-24T23:00:00Z&quot;,
-    &quot;expiresAt&quot;: &quot;2026-12-24T22:59:59Z&quot;,
-    &quot;summary&quot;: &quot;- Masz wykształcenie w obszarze finansów/ekonomii/biznesu i dostępność do pracy na pełny etat.\n- Posiadasz dobrą znajomość Excel i pakiet...&quot;,
-    &quot;descriptionText&quot;: &quot;Twój zakres obowiązków\n\n- Obliczanie i raportowanie Wartości Aktywów Netto (NAV) jednostek funduszy inwestycyjnych\n- Identyfikacja i anal...&quot;,
+    &quot;promoted&quot;: false,
+    &quot;postedAt&quot;: &quot;2026-11-30T20:36:01Z&quot;,
+    &quot;firstPostedAt&quot;: &quot;2026-11-25T20:36:01Z&quot;,
+    &quot;expiresAt&quot;: &quot;2026-12-25T22:59:59Z&quot;,
+    &quot;summary&quot;: &quot;- Masz min. 2 lata doświadczenia w księgowości i znasz zasady dekretacji oraz księgowania dokumentów.\n- Posiadasz praktyczną znajomość pr...&quot;,
+    &quot;descriptionText&quot;: &quot;Twój zakres obowiązków\n\n- Twój zakres obowiązków:\n- Dekretowanie i księgowanie operacji gospodarczych (w tym: sprzedaż, zakupy), wyciągów...&quot;,
     &quot;language&quot;: &quot;pl&quot;,
-    &quot;url&quot;: &quot;https://www.pracuj.pl/praca/mlodszy-ksiegowy-mlodsza-ksiegowa-ds-funduszy-krakow-opolska-112,oferta,1005239168&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-25T04:48:45Z&quot;
+    &quot;url&quot;: &quot;https://www.pracuj.pl/praca/ksiegowy-ksiegowa-warszawa-mokotowska-14,oferta,1005241570&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-01T00:50:51Z&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -223,7 +223,7 @@ console.log(items);
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Pracuj.pl Scraper return?</h3>
-<p>Each result is one row in an Apify dataset. Fields include title, company, location, salaryText, positionLevels, contractTypes, workModes, postedAt, and more. The table above shows every field with an example value.</p>
+<p>Each result is one row in an Apify dataset. Fields include title, company, location, salaryText, salaryMin, salaryMax, salaryCurrency, salaryInterval, and more. The table above shows every field with an example value.</p>
 <h3>How do I use the Pracuj.pl Scraper from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/pracuj-pl-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>

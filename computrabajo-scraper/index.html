@@ -11,7 +11,7 @@
 <meta property="og:description" content="Computrabajo scraper for jobs in 18 Latin American countries: title, company with rating, city, region, sal... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/computrabajo-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Computrabajo Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, company, city, country, salaryText, contractType, schedule, workMode, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Computrabajo Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/computrabajo-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.39 per 1,000 results. You pay per result row. The Actor also charges $0.000 per actor start. Higher Apify plans pay less per result, down to $0.97 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Computrabajo Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, company, city, country, salaryText, salaryMin, salaryMax, salaryCurrency, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Computrabajo Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/computrabajo-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.39 per 1,000 results. You pay per result row. The Actor also charges $0.000 per actor start. Higher Apify plans pay less per result, down to $0.97 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
@@ -31,44 +31,46 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/computrabajo-scraper
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Ejecutivo de cobranza</td></tr>
-<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Lado Humano Consultoria</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Auxiliar contable y administrativo</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>MF MISCELANEA FISCAL</td></tr>
 <tr><td><code>city</code></td><td>City</td><td>text</td><td>Monterrey</td></tr>
 <tr><td><code>country</code></td><td>Country</td><td>text</td><td>Mexico</td></tr>
-<tr><td><code>salaryText</code></td><td>Salary</td><td>text</td><td>$ 17,000.00 (Mensual) + Comisiones</td></tr>
+<tr><td><code>salaryText</code></td><td>Salary</td><td>text</td><td>A convenir</td></tr>
+<tr><td><code>salaryMin</code></td><td>Salary Min</td><td>number</td><td></td></tr>
+<tr><td><code>salaryMax</code></td><td>Salary Max</td><td>number</td><td></td></tr>
+<tr><td><code>salaryCurrency</code></td><td>Currency</td><td>text</td><td></td></tr>
+<tr><td><code>salaryInterval</code></td><td>Per</td><td>text</td><td></td></tr>
 <tr><td><code>contractType</code></td><td>Contract</td><td>text</td><td>Contrato por tiempo indeterminado</td></tr>
 <tr><td><code>schedule</code></td><td>Schedule</td><td>text</td><td>Tiempo Completo</td></tr>
 <tr><td><code>workMode</code></td><td>Work mode</td><td>text</td><td>onsite</td></tr>
-<tr><td><code>postedDate</code></td><td>Posted</td><td>date</td><td>2026-11-28</td></tr>
+<tr><td><code>education</code></td><td>Education</td><td>text</td><td>Educación media superior - Educación Profesional T</td></tr>
+<tr><td><code>postedDate</code></td><td>Posted</td><td>date</td><td>2026-11-30</td></tr>
 <tr><td><code>url</code></td><td>Posting</td><td>URL</td><td>https://mx.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de...</td></tr>
-<tr><td><code>jobId</code></td><td></td><td>text</td><td>AE9CDE64F8F8E03B61373E686DCF3405</td></tr>
+<tr><td><code>jobId</code></td><td></td><td>text</td><td>138C78EB3AAEF38861373E686DCF3405</td></tr>
 <tr><td><code>countryCode</code></td><td></td><td>text</td><td>mx</td></tr>
-<tr><td><code>companyId</code></td><td></td><td>text</td><td>936D5867F7E4995D</td></tr>
-<tr><td><code>companyUrl</code></td><td></td><td>text</td><td>https://mx.computrabajo.com/empresas/ofertas-de-trabajo-de-lado-hum...</td></tr>
+<tr><td><code>companyId</code></td><td></td><td>text</td><td>AF2DFEC0BC54D0E8</td></tr>
+<tr><td><code>companyUrl</code></td><td></td><td>text</td><td>https://mx.computrabajo.com/empresas/ofertas-de-trabajo-de-mf-misce...</td></tr>
 <tr><td><code>companyVerified</code></td><td></td><td>true/false</td><td>false</td></tr>
 <tr><td><code>confidentialEmployer</code></td><td></td><td>true/false</td><td>false</td></tr>
 <tr><td><code>location</code></td><td></td><td>text</td><td>Monterrey, Nuevo León</td></tr>
 <tr><td><code>region</code></td><td></td><td>text</td><td>Nuevo León</td></tr>
-<tr><td><code>salaryMin</code></td><td></td><td>number</td><td>17000</td></tr>
-<tr><td><code>salaryMax</code></td><td></td><td>number</td><td>17000</td></tr>
-<tr><td><code>salaryCurrency</code></td><td></td><td>text</td><td>MXN</td></tr>
-<tr><td><code>salaryInterval</code></td><td></td><td>text</td><td>month</td></tr>
-<tr><td><code>salaryHidden</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>salaryHidden</code></td><td></td><td>true/false</td><td>true</td></tr>
 <tr><td><code>employmentType</code></td><td></td><td>text</td><td>FULL_TIME</td></tr>
-<tr><td><code>industry</code></td><td></td><td>text</td><td>Finanzas / Banca</td></tr>
-<tr><td><code>education</code></td><td></td><td>text</td><td>Educación media superior - Educación Profesional T</td></tr>
-<tr><td><code>experienceYears</code></td><td></td><td>number</td><td>2</td></tr>
+<tr><td><code>industry</code></td><td></td><td>text</td><td>Legal / Asesoría</td></tr>
+<tr><td><code>experienceYears</code></td><td></td><td>number</td><td>1</td></tr>
 <tr><td><code>languages</code></td><td></td><td>list</td><td>[&quot;Español&quot;]</td></tr>
-<tr><td><code>skills</code></td><td></td><td>list</td><td>[&quot;Cartera de clientes&quot;, &quot;Cobranza&quot;, &quot;Estados financieros&quot;]</td></tr>
-<tr><td><code>keywords</code></td><td></td><td>list</td><td>[&quot;directivo&quot;, &quot;mando&quot;, &quot;gobierno&quot;]</td></tr>
-<tr><td><code>directApply</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>skills</code></td><td></td><td>list</td><td>[&quot;Cálculo de impuestos&quot;, &quot;Contabilidad&quot;, &quot;Contpaqi&quot;]</td></tr>
+<tr><td><code>keywords</code></td><td></td><td>list</td><td>[&quot;ayudante&quot;, &quot;asistente&quot;, &quot;auxiliar&quot;]</td></tr>
+<tr><td><code>directApply</code></td><td></td><td>true/false</td><td>false</td></tr>
 <tr><td><code>promoted</code></td><td></td><td>true/false</td><td>false</td></tr>
 <tr><td><code>urgent</code></td><td></td><td>true/false</td><td>false</td></tr>
-<tr><td><code>postedText</code></td><td></td><td>text</td><td>Hace 4 horas</td></tr>
-<tr><td><code>firstPostedDate</code></td><td></td><td>text</td><td>2026-11-27</td></tr>
-<tr><td><code>validThrough</code></td><td></td><td>text</td><td>2027-01-26</td></tr>
-<tr><td><code>descriptionText</code></td><td></td><td>text</td><td>-Dar seguimiento a la cartera de clientes y realizar gestiones de c...</td></tr>
-<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-11-28T04:29:25Z</td></tr>
+<tr><td><code>postedText</code></td><td></td><td>text</td><td>Hace 5 horas</td></tr>
+<tr><td><code>firstPostedDate</code></td><td></td><td>text</td><td>2026-11-17</td></tr>
+<tr><td><code>validThrough</code></td><td></td><td>text</td><td>2027-01-16</td></tr>
+<tr><td><code>descriptionText</code></td><td></td><td>text</td><td>ACTIVIDADES.
+
+Capturar y procesar la contabilidad de las empresas a...</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-01T00:03:47Z</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -97,7 +99,8 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/computrabajo-scraper
 <tr><td><code>jobUrls</code></td><td>array</td><td>Job posting pages to read as they are, one row each, for example https://mx.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-contador-general-en-benito-juarez-...</td></tr>
 <tr><td><code>includeDetails</code></td><td>boolean</td><td>Read each posting&#x27;s page for the date first posted, contract type, schedule, industry, salary value, education, experience, languages, skills and the description.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
-<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input already returned, so a scheduled run gives each new row once.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same State key, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
+<tr><td><code>stateKey</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
 </tbody>
 </table>
 <h2>Ready-made examples</h2>
@@ -111,60 +114,56 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/computrabajo-scraper
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;jobId&quot;: &quot;AE9CDE64F8F8E03B61373E686DCF3405&quot;,
+    &quot;jobId&quot;: &quot;138C78EB3AAEF38861373E686DCF3405&quot;,
     &quot;country&quot;: &quot;Mexico&quot;,
     &quot;countryCode&quot;: &quot;mx&quot;,
-    &quot;title&quot;: &quot;Ejecutivo de cobranza&quot;,
-    &quot;company&quot;: &quot;Lado Humano Consultoria&quot;,
-    &quot;companyId&quot;: &quot;936D5867F7E4995D&quot;,
-    &quot;companyUrl&quot;: &quot;https://mx.computrabajo.com/empresas/ofertas-de-trabajo-de-lado-humano-consultoria-936D5867F7E4995D&quot;,
+    &quot;title&quot;: &quot;Auxiliar contable y administrativo&quot;,
+    &quot;company&quot;: &quot;MF MISCELANEA FISCAL&quot;,
+    &quot;companyId&quot;: &quot;AF2DFEC0BC54D0E8&quot;,
+    &quot;companyUrl&quot;: &quot;https://mx.computrabajo.com/empresas/ofertas-de-trabajo-de-mf-miscelanea-fiscal-AF2DFEC0BC54D0E8&quot;,
     &quot;companyVerified&quot;: false,
     &quot;confidentialEmployer&quot;: false,
     &quot;location&quot;: &quot;Monterrey, Nuevo León&quot;,
     &quot;city&quot;: &quot;Monterrey&quot;,
     &quot;region&quot;: &quot;Nuevo León&quot;,
     &quot;workMode&quot;: &quot;onsite&quot;,
-    &quot;salaryText&quot;: &quot;$ 17,000.00 (Mensual) + Comisiones&quot;,
-    &quot;salaryMin&quot;: 17000,
-    &quot;salaryMax&quot;: 17000,
-    &quot;salaryCurrency&quot;: &quot;MXN&quot;,
-    &quot;salaryInterval&quot;: &quot;month&quot;,
-    &quot;salaryHidden&quot;: false,
+    &quot;salaryText&quot;: &quot;A convenir&quot;,
+    &quot;salaryHidden&quot;: true,
     &quot;contractType&quot;: &quot;Contrato por tiempo indeterminado&quot;,
     &quot;schedule&quot;: &quot;Tiempo Completo&quot;,
     &quot;employmentType&quot;: &quot;FULL_TIME&quot;,
-    &quot;industry&quot;: &quot;Finanzas / Banca&quot;,
+    &quot;industry&quot;: &quot;Legal / Asesoría&quot;,
     &quot;education&quot;: &quot;Educación media superior - Educación Profesional T&quot;,
-    &quot;experienceYears&quot;: 2,
+    &quot;experienceYears&quot;: 1,
     &quot;languages&quot;: [
       &quot;Español&quot;
     ],
     &quot;skills&quot;: [
-      &quot;Cartera de clientes&quot;,
-      &quot;Cobranza&quot;,
-      &quot;Estados financieros&quot;
+      &quot;Cálculo de impuestos&quot;,
+      &quot;Contabilidad&quot;,
+      &quot;Contpaqi&quot;
     ],
     &quot;keywords&quot;: [
-      &quot;directivo&quot;,
-      &quot;mando&quot;,
-      &quot;gobierno&quot;
+      &quot;ayudante&quot;,
+      &quot;asistente&quot;,
+      &quot;auxiliar&quot;
     ],
-    &quot;directApply&quot;: true,
+    &quot;directApply&quot;: false,
     &quot;promoted&quot;: false,
     &quot;urgent&quot;: false,
-    &quot;postedText&quot;: &quot;Hace 4 horas&quot;,
-    &quot;postedDate&quot;: &quot;2026-11-28&quot;,
-    &quot;firstPostedDate&quot;: &quot;2026-11-27&quot;,
-    &quot;validThrough&quot;: &quot;2027-01-26&quot;,
-    &quot;descriptionText&quot;: &quot;-Dar seguimiento a la cartera de clientes y realizar gestiones de cobranza telefónica.\n-Registrar los pagos en el sistema y verificar que...&quot;,
-    &quot;url&quot;: &quot;https://mx.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-ejecutivo-de-cobranza-experiencia-en-area-contable-en-monterrey-AE9CD...&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-28T04:29:25Z&quot;
+    &quot;postedText&quot;: &quot;Hace 5 horas&quot;,
+    &quot;postedDate&quot;: &quot;2026-11-30&quot;,
+    &quot;firstPostedDate&quot;: &quot;2026-11-17&quot;,
+    &quot;validThrough&quot;: &quot;2027-01-16&quot;,
+    &quot;descriptionText&quot;: &quot;ACTIVIDADES.\n\nCapturar y procesar la contabilidad de las empresas asignadas.\nRealizar el llenado del papel de trabajo y su presentación e...&quot;,
+    &quot;url&quot;: &quot;https://mx.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-auxiliar-contable-y-administrativo-en-monterrey-138C78EB3AAEF38861373...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-01T00:03:47Z&quot;
   },
   {
-    &quot;jobId&quot;: &quot;F7758C53DF8F95C261373E686DCF3405&quot;,
+    &quot;jobId&quot;: &quot;78360A883F7026ED61373E686DCF3405&quot;,
     &quot;country&quot;: &quot;Mexico&quot;,
     &quot;countryCode&quot;: &quot;mx&quot;,
-    &quot;title&quot;: &quot;Contador Jr&quot;,
+    &quot;title&quot;: &quot;Auxiliar Contador Se Acepta Recién Egresado&quot;,
     &quot;company&quot;: &quot;Importante empresa del sector&quot;,
     &quot;companyVerified&quot;: false,
     &quot;confidentialEmployer&quot;: true,
@@ -172,33 +171,31 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/computrabajo-scraper
     &quot;city&quot;: &quot;Monterrey&quot;,
     &quot;region&quot;: &quot;Nuevo León&quot;,
     &quot;workMode&quot;: &quot;onsite&quot;,
-    &quot;salaryText&quot;: &quot;$ 17,000.00 (Mensual)&quot;,
-    &quot;salaryMin&quot;: 17000,
-    &quot;salaryMax&quot;: 17000,
+    &quot;salaryText&quot;: &quot;$ 14,000.00 (Mensual)&quot;,
+    &quot;salaryMin&quot;: 14000,
+    &quot;salaryMax&quot;: 14000,
     &quot;salaryCurrency&quot;: &quot;MXN&quot;,
     &quot;salaryInterval&quot;: &quot;month&quot;,
     &quot;salaryHidden&quot;: false,
     &quot;contractType&quot;: &quot;Contrato por tiempo indeterminado&quot;,
     &quot;schedule&quot;: &quot;Tiempo Completo&quot;,
     &quot;education&quot;: &quot;Educación superior - Licenciatura&quot;,
-    &quot;experienceYears&quot;: 1,
     &quot;skills&quot;: [
-      &quot;Contabilidad de costos&quot;,
-      &quot;Contabilidad general&quot;,
-      &quot;Atención al cliente&quot;
+      &quot;Contabilidad&quot;,
+      &quot;Proveedores&quot;
     ],
     &quot;keywords&quot;: [
-      &quot;pagador&quot;,
-      &quot;contralor&quot;,
-      &quot;accountant&quot;
+      &quot;ayudante&quot;,
+      &quot;asistente&quot;,
+      &quot;auxiliar&quot;
     ],
-    &quot;promoted&quot;: false,
+    &quot;promoted&quot;: true,
     &quot;urgent&quot;: true,
-    &quot;postedText&quot;: &quot;Hace 7 horas&quot;,
-    &quot;postedDate&quot;: &quot;2026-11-27&quot;,
-    &quot;descriptionText&quot;: &quot;Se busca Contador Jr. para incorporarse a nuestro equipo de finanzas.\nBuscamos a un profesional con habilidades en contabilidad de costos...&quot;,
-    &quot;url&quot;: &quot;https://mx.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-contador-jr-en-monterrey-F7758C53DF8F95C261373E686DCF3405&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-28T04:29:25Z&quot;
+    &quot;postedText&quot;: &quot;Hace 8 horas&quot;,
+    &quot;postedDate&quot;: &quot;2026-11-30&quot;,
+    &quot;descriptionText&quot;: &quot;Únete a nuestro equipo como Auxiliar Contador\nFunciones\nCARGO Y ABONO\nIMPUESTOS Y FISCAL (deseable)\nElaborar informes financieros\nRealiza...&quot;,
+    &quot;url&quot;: &quot;https://mx.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-auxiliar-contador-se-acepta-recien-egresado-en-monterrey-78360A883F70...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-01T00:03:47Z&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -254,7 +251,7 @@ console.log(items);
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Computrabajo Scraper return?</h3>
-<p>Each result is one row in an Apify dataset. Fields include title, company, city, country, salaryText, contractType, schedule, workMode, and more. The table above shows every field with an example value.</p>
+<p>Each result is one row in an Apify dataset. Fields include title, company, city, country, salaryText, salaryMin, salaryMax, salaryCurrency, and more. The table above shows every field with an example value.</p>
 <h3>How do I use the Computrabajo Scraper from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/computrabajo-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>

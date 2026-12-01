@@ -65,6 +65,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/snapchat-scraper</co
 <tbody>
 <tr><td><code>handles</code></td><td>array</td><td>Snapchat creator handles (e.g.</td></tr>
 <tr><td><code>includeHighlights</code></td><td>boolean</td><td>Adds one row for each Highlight the creator saved on the profile and one for the Story posted in the last 24 hours, if any: title, number of snaps, newest snap date, c...</td></tr>
+<tr><td><code>includeExtras</code></td><td>boolean</td><td>Adds four lists from the same profile page to every row of the creator: stories (the Story posted in the last 24 hours, with the links to its photos and videos when th...</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
@@ -159,10 +160,10 @@ console.log(items);
 <p>$1.69 per 1,000 results. You pay per result row. The Actor also charges $0.001 per actor start. Higher Apify plans pay less per result, down to $1.18 per 1,000. See the <a href="https://apify.com/v0iddo/snapchat-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>Only public Snapchat creator profiles are scraped; private accounts and unknown handles are skipped with a log message.</li>
+<li>Only public Snapchat creator profiles are scraped: a handle whose page shows no public profile (a private account) or no page at all (an unknown or deleted account) gets no row, and the run&#x27;s last...</li>
 <li>Each output row is one Spotlight video the creator profile page lists. A video the profile shows without its counts is read once more from its own Spotlight page for title, views, likes, comments...</li>
 <li>With Also return Highlights on, each saved Highlight and the current Story is one more row (Row Type highlight or story): its title, number of snaps, newest snap date, cover image and the links to...</li>
-<li>Snapchat no longer states a video&#x27;s duration on its pages, so Duration (durationSecs) stays empty.</li>
+<li>With Profile extras on, every row of a creator also carries four lists read from the same profile page: stories (the current Story: number of snaps, date, cover, and the links to its photos and...</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Snapchat Scraper return?</h3>
@@ -180,9 +181,9 @@ console.log(items);
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/snapchat-scraper">Open Snapchat Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/truth-social-scraper/">Truth Social Scraper</a>: Truth Social scraper for public posts from accounts via the public REST API.</li>
-<li><a href="/creator-leads-scraper/">Substack Newsletter Scraper</a>: Scrape Substack newsletter profiles by creator handle: publication name, URL, description, paid tier status...</li>
 <li><a href="/substack-newsletter-posts/">Substack Scraper</a>: Substack scraper for newsletter posts.</li>
+<li><a href="/substack-scraper/">Substack Posts Scraper</a>: Collect the posts of any Substack publication: title, subtitle, date, link, paywall flag, reactions, commen...</li>
+<li><a href="/truth-social-scraper/">Truth Social Scraper</a>: Truth Social scraper for public posts from accounts via the public REST API.</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

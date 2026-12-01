@@ -58,7 +58,6 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/bulk-file-downloader
   &quot;fileTypes&quot;: [
     &quot;image&quot;
   ],
-  &quot;maxFilesPerPage&quot;: 20,
   &quot;maxItems&quot;: 20
 }</code></pre>
 <table>
@@ -83,8 +82,6 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/bulk-file-downloader
 <p>Saved inputs on Apify: run one as it is, or copy it and change the values.</p>
 <ul>
 <li><a href="https://apify.com/v0iddo/bulk-file-downloader/examples/download-all-pdfs-from-a-page">Download every PDF linked from a web page: IRS forms</a></li>
-<li><a href="https://apify.com/v0iddo/bulk-file-downloader/examples/download-images-from-urls">Download images from a list of image links</a></li>
-<li><a href="https://apify.com/v0iddo/bulk-file-downloader/examples/download-all-images-from-a-web-page">Download all images from a web page: hummingbird article</a></li>
 </ul>
 <h2>Output sample</h2>
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
@@ -133,7 +130,6 @@ client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
 run_input = {&#x27;pageUrls&#x27;: [&#x27;https://en.wikipedia.org/wiki/Hummingbird&#x27;],
  &#x27;fileTypes&#x27;: [&#x27;image&#x27;],
- &#x27;maxFilesPerPage&#x27;: 20,
  &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/bulk-file-downloader&quot;).call(run_input=run_input)
@@ -151,7 +147,6 @@ const input = {
   &quot;fileTypes&quot;: [
     &quot;image&quot;
   ],
-  &quot;maxFilesPerPage&quot;: 20,
   &quot;maxItems&quot;: 20
 };
 
@@ -162,7 +157,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~bulk-file-downloader/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;pageUrls&quot;: [&quot;https://en.wikipedia.org/wiki/Hummingbird&quot;], &quot;fileTypes&quot;: [&quot;image&quot;], &quot;maxFilesPerPage&quot;: 20, &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;pageUrls&quot;: [&quot;https://en.wikipedia.org/wiki/Hummingbird&quot;], &quot;fileTypes&quot;: [&quot;image&quot;], &quot;maxItems&quot;: 20}&#x27;
 </code></pre><p>Ready-to-run example scripts: <a href="https://github.com/voidd0/bulk-file-downloader-and-image-downloader">example repository on GitHub</a>.</p>
 <h2>Price</h2>
 <p>$2.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.40 per 1,000. See the <a href="https://apify.com/v0iddo/bulk-file-downloader/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
