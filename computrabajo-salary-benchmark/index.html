@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Computrabajo Salary Benchmark by Job Title and Country: API guide | vøiddo</title>
+<title>Computrabajo Salary Benchmark: JSON/CSV via API and Python | vøiddo</title>
 <meta name="description" content="Get a salary benchmark for any job title from Computrabajo postings in 18 Latin American countries: monthly... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/computrabajo-salary-benchmark/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Computrabajo Salary Benchmark by Job Title and Country: API guide | vøiddo">
+<meta property="og:title" content="Computrabajo Salary Benchmark: JSON/CSV via API and Python | vøiddo">
 <meta property="og:description" content="Get a salary benchmark for any job title from Computrabajo postings in 18 Latin American countries: monthly... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/computrabajo-salary-benchmark/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Computrabajo Salary Benchmark by Job Title and Country return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include jobTitle, country, location, listingsOnSite, salariesUsed, salaryP25, salaryMedian, salaryP75, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Computrabajo Salary Benchmark by Job Title and Country from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/computrabajo-salary-benchmark with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$490.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $343.00 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Computrabajo Salary Benchmark return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include jobTitle, country, location, listingsOnSite, salariesUsed, salaryP25, salaryMedian, salaryP75, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Computrabajo Salary Benchmark from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/computrabajo-salary-benchmark with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$490.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $343.00 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
-<h1>Computrabajo Salary Benchmark by Job Title and Country: how to get the data as JSON/CSV (API, Python, no code)</h1>
+<h1>Computrabajo Salary Benchmark: how to get LATAM Salaries by Job Title and Country as JSON/CSV (API, Python, no code)</h1>
 <p class="lead">Get a salary benchmark for any job title from Computrabajo postings in 18 Latin American countries: monthly median, quartiles and range in local currency, share of postings showing pay, listings, top employers, cities, work modes and contract types. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/computrabajo-salary-benchmark</code> on Apify.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/computrabajo-salary-benchmark">Open Computrabajo Salary Benchmark by Job Title and Country on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/computrabajo-salary-benchmark">Open Computrabajo Salary Benchmark on Apify</a></p>
 <h2>More on voiddo.com</h2>
 <ul>
 <li>Step by step: <a href="https://voiddo.com/export/computrabajo-salary-benchmark/?src=gh-guides">https://voiddo.com/export/computrabajo-salary-benchmark/</a></li>
@@ -278,9 +278,9 @@ console.log(items);
 <li>By default only postings whose title holds the words of the job title are counted (listingsCounted; titleMatchPercent is their share of the postings read): Computrabajo&#x27;s search lists the closest...</li>
 </ul>
 <h2>FAQ</h2>
-<h3>What data does the Computrabajo Salary Benchmark by Job Title and Country return?</h3>
+<h3>What data does the Computrabajo Salary Benchmark return?</h3>
 <p>Each result is one row in an Apify dataset. Fields include jobTitle, country, location, listingsOnSite, salariesUsed, salaryP25, salaryMedian, salaryP75, and more. The table above shows every field with an example value.</p>
-<h3>How do I use the Computrabajo Salary Benchmark by Job Title and Country from Python?</h3>
+<h3>How do I use the Computrabajo Salary Benchmark from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/computrabajo-salary-benchmark</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
@@ -290,7 +290,7 @@ console.log(items);
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
 <p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/computrabajo-salary-benchmark">Open Computrabajo Salary Benchmark by Job Title and Country on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/computrabajo-salary-benchmark">Open Computrabajo Salary Benchmark on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
 <li><a href="/all-jobs-scraper/">All Jobs Scraper</a>: All jobs scraper: one run over the job boards we read for a country, or over company career sites on Greenh...</li>
