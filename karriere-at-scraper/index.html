@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karriere.at Scraper: Austrian Jobs with Salaries as JSON/CSV | vøiddo</title>
+<meta name="description" content="Karriere.at scraper for Austrian job postings: title, company, salary from and to with its period, place, h... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/karriere-at-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Karriere.at Scraper: Austrian Jobs with Salaries as JSON/CSV | vøiddo">
+<meta property="og:description" content="Karriere.at scraper for Austrian job postings: title, company, salary from and to with its period, place, h... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/karriere-at-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Karriere.at Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, company, location, employmentType, salaryText, salaryMin, salaryMax, salaryPeriod, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Karriere.at Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/karriere-at-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.27 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.889 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
+<h1>Karriere.at Scraper: how to get Austrian Jobs with Salaries as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Karriere.at scraper for Austrian job postings: title, company, salary from and to with its period, place, home office, employment type, company size, the posting summary and the date posted. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/karriere-at-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/karriere-at-scraper">Open Karriere.at Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Disponent für internationale Großkrane (m/w/d)</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Prangl GmbH</td></tr>
+<tr><td><code>location</code></td><td>Place</td><td>text</td><td>Wien 23. Bezirk (Liesing)</td></tr>
+<tr><td><code>employmentType</code></td><td>Employment</td><td>text</td><td>Vollzeit</td></tr>
+<tr><td><code>salaryText</code></td><td>Salary</td><td>text</td><td>ab 49.000 € jährlich</td></tr>
+<tr><td><code>salaryMin</code></td><td>Salary from</td><td>number</td><td>49000</td></tr>
+<tr><td><code>salaryMax</code></td><td>Salary to</td><td>number</td><td></td></tr>
+<tr><td><code>salaryPeriod</code></td><td>Per</td><td>text</td><td>year</td></tr>
+<tr><td><code>homeOffice</code></td><td>Home office</td><td>true/false</td><td>true</td></tr>
+<tr><td><code>companySize</code></td><td>Employees</td><td>text</td><td>501 - 2500</td></tr>
+<tr><td><code>postedDate</code></td><td>Posted</td><td>date</td><td>2026-11-29</td></tr>
+<tr><td><code>url</code></td><td>Posting</td><td>URL</td><td>https://www.karriere.at/jobs/10036713</td></tr>
+<tr><td><code>jobId</code></td><td></td><td>text</td><td>10036713</td></tr>
+<tr><td><code>companyId</code></td><td></td><td>text</td><td>7623</td></tr>
+<tr><td><code>companyUrl</code></td><td></td><td>text</td><td>https://www.karriere.at/f/prangl</td></tr>
+<tr><td><code>companyLogo</code></td><td></td><td>text</td><td>https://kcdn.at/company/7623/4112059/logo-faerbig---gelb.companysqu...</td></tr>
+<tr><td><code>companyLocation</code></td><td></td><td>text</td><td>Wien</td></tr>
+<tr><td><code>confidentialEmployer</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>locations</code></td><td></td><td>list</td><td>[&quot;Wien 23. Bezirk (Liesing)&quot;]</td></tr>
+<tr><td><code>employmentTypes</code></td><td></td><td>list</td><td>[&quot;fullTime&quot;]</td></tr>
+<tr><td><code>salaryCurrency</code></td><td></td><td>text</td><td>EUR</td></tr>
+<tr><td><code>summary</code></td><td></td><td>text</td><td>Fachliche und disziplinarische Führung des Fahr- und Rüstpersonals....</td></tr>
+<tr><td><code>postedText</code></td><td></td><td>text</td><td>vor 3 Tagen veröffentlicht</td></tr>
+<tr><td><code>promoted</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>quickApply</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>searchKeyword</code></td><td></td><td>text</td><td>Disponent</td></tr>
+<tr><td><code>searchLocation</code></td><td></td><td>text</td><td>Wien</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-01T23:25:06Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;keywords&quot;: [
+    &quot;Disponent&quot;,
+    &quot;Buchhalter&quot;
+  ],
+  &quot;locations&quot;: [
+    &quot;Wien&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>keywords</code></td><td>array</td><td>Job titles or words such as Disponent, Buchhalter or Software Entwickler.</td></tr>
+<tr><td><code>locations</code></td><td>array</td><td>Optional cities, districts, states or postcodes such as Wien, Graz, Linz, Tirol or 1010.</td></tr>
+<tr><td><code>radius</code></td><td>integer</td><td>Around each place: 0 (the place only), 10, 20, 30 or 50 km, the choices of karriere.at; another number is read as the next one up.</td></tr>
+<tr><td><code>jobFields</code></td><td>array</td><td>Optional karriere.at job fields (Berufsfelder).</td></tr>
+<tr><td><code>employmentTypes</code></td><td>array</td><td>Optional. Several: postings of any of them.</td></tr>
+<tr><td><code>jobLevels</code></td><td>array</td><td>Optional. Several: postings of any of them.</td></tr>
+<tr><td><code>homeOfficeOnly</code></td><td>boolean</td><td>Only postings where karriere.at marks home office as possible.</td></tr>
+<tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional. Only postings published in the last N days.</td></tr>
+<tr><td><code>searchUrls</code></td><td>array</td><td>karriere.at search pages copied from your browser, for example https://www.karriere.at/jobs?keywords=Disponent&amp;locations=Klosterneuburg or https://www.karriere.at/jobs...</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same State key, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
+<tr><td><code>stateKey</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;jobId&quot;: &quot;10036713&quot;,
+    &quot;title&quot;: &quot;Disponent für internationale Großkrane (m/w/d)&quot;,
+    &quot;company&quot;: &quot;Prangl GmbH&quot;,
+    &quot;companyId&quot;: &quot;7623&quot;,
+    &quot;companyUrl&quot;: &quot;https://www.karriere.at/f/prangl&quot;,
+    &quot;companyLogo&quot;: &quot;https://kcdn.at/company/7623/4112059/logo-faerbig---gelb.companysquare.jpg&quot;,
+    &quot;companySize&quot;: &quot;501 - 2500&quot;,
+    &quot;companyLocation&quot;: &quot;Wien&quot;,
+    &quot;confidentialEmployer&quot;: false,
+    &quot;location&quot;: &quot;Wien 23. Bezirk (Liesing)&quot;,
+    &quot;locations&quot;: [
+      &quot;Wien 23. Bezirk (Liesing)&quot;
+    ],
+    &quot;homeOffice&quot;: true,
+    &quot;employmentType&quot;: &quot;Vollzeit&quot;,
+    &quot;employmentTypes&quot;: [
+      &quot;fullTime&quot;
+    ],
+    &quot;salaryText&quot;: &quot;ab 49.000 € jährlich&quot;,
+    &quot;salaryMin&quot;: 49000,
+    &quot;salaryCurrency&quot;: &quot;EUR&quot;,
+    &quot;salaryPeriod&quot;: &quot;year&quot;,
+    &quot;summary&quot;: &quot;Fachliche und disziplinarische Führung des Fahr- und Rüstpersonals. Planung und Koordination von Geräteeinsätzen für internationale Großp...&quot;,
+    &quot;postedText&quot;: &quot;vor 3 Tagen veröffentlicht&quot;,
+    &quot;postedDate&quot;: &quot;2026-11-29&quot;,
+    &quot;promoted&quot;: false,
+    &quot;quickApply&quot;: false,
+    &quot;url&quot;: &quot;https://www.karriere.at/jobs/10036713&quot;,
+    &quot;searchKeyword&quot;: &quot;Disponent&quot;,
+    &quot;searchLocation&quot;: &quot;Wien&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-01T23:25:06Z&quot;
+  },
+  {
+    &quot;jobId&quot;: &quot;10040605&quot;,
+    &quot;title&quot;: &quot;DisponentInnen in der Silobranche&quot;,
+    &quot;company&quot;: &quot;EGO Spedition GmbH&quot;,
+    &quot;companyId&quot;: &quot;129023&quot;,
+    &quot;companyUrl&quot;: &quot;https://www.karriere.at/f/ego-spedition-wien&quot;,
+    &quot;companySize&quot;: &quot;11 - 30&quot;,
+    &quot;companyLocation&quot;: &quot;Wien&quot;,
+    &quot;confidentialEmployer&quot;: false,
+    &quot;location&quot;: &quot;Wien 10. Bezirk (Favoriten)&quot;,
+    &quot;locations&quot;: [
+      &quot;Wien 10. Bezirk (Favoriten)&quot;
+    ],
+    &quot;homeOffice&quot;: false,
+    &quot;employmentType&quot;: &quot;Vollzeit&quot;,
+    &quot;employmentTypes&quot;: [
+      &quot;fullTime&quot;
+    ],
+    &quot;salaryText&quot;: &quot;3.250 € monatlich&quot;,
+    &quot;salaryMin&quot;: 3250,
+    &quot;salaryMax&quot;: 3250,
+    &quot;salaryCurrency&quot;: &quot;EUR&quot;,
+    &quot;salaryPeriod&quot;: &quot;month&quot;,
+    &quot;summary&quot;: &quot;Eigenständige Disposition von LKWs und Planung von Fahrzeugeinsätzen. Betreuung von Transportaufträgen von Übernahme bis Abschluss. Beruf...&quot;,
+    &quot;postedText&quot;: &quot;vor 4 Tagen veröffentlicht&quot;,
+    &quot;postedDate&quot;: &quot;2026-11-28&quot;,
+    &quot;promoted&quot;: false,
+    &quot;quickApply&quot;: true,
+    &quot;url&quot;: &quot;https://www.karriere.at/jobs/10040605&quot;,
+    &quot;searchKeyword&quot;: &quot;Disponent&quot;,
+    &quot;searchLocation&quot;: &quot;Wien&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-01T23:25:06Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/karriere-at-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;keywords&#x27;: [&#x27;Disponent&#x27;, &#x27;Buchhalter&#x27;], &#x27;locations&#x27;: [&#x27;Wien&#x27;], &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/karriere-at-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;keywords&quot;: [
+    &quot;Disponent&quot;,
+    &quot;Buchhalter&quot;
+  ],
+  &quot;locations&quot;: [
+    &quot;Wien&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/karriere-at-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~karriere-at-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;keywords&quot;: [&quot;Disponent&quot;, &quot;Buchhalter&quot;], &quot;locations&quot;: [&quot;Wien&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Price</h2>
+<p>$1.27 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.889 per 1,000. See the <a href="https://apify.com/v0iddo/karriere-at-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One search runs per search term and place, with the radius and filters you chose; pasted search URLs are read as they are, filters included. Several searches share Maximum results: each gives its...</li>
+<li>salaryText is the salary as the posting shows it. Austrian employers must state the minimum pay, so most postings have one: salaryMin is that amount, salaryMax the top of a range (empty for &quot;ab&quot;...</li>
+<li>postedDate is the date of publication in Vienna, from &quot;Heute&quot;, &quot;vor 5 Tagen&quot; or the date the list shows. A list without search term is newest first; a keyword search comes in the order of...</li>
+<li>employmentType is the list&#x27;s own German text (Vollzeit, Teilzeit, Lehre ...); employmentTypes gives the same as values of the Employment types filter (fullTime, partTime, apprenticeship ...)....</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Karriere.at Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include title, company, location, employmentType, salaryText, salaryMin, salaryMax, salaryPeriod, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Karriere.at Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/karriere-at-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$1.27 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.889 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/karriere-at-scraper">Open Karriere.at Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/all-jobs-scraper/">All Jobs Scraper</a>: All jobs scraper: one run over the job boards we read for a country, or over company career sites on Greenh...</li>
+<li><a href="/india-jobs-feed/">India Jobs Feed</a>: India jobs feed: one scraper run over Instahyre, Apna.co, Hirist, IIMJobs and Internshala.</li>
+<li><a href="/poland-jobs-feed/">Poland Jobs Feed</a>: Poland jobs feed: one scraper run over Pracuj.pl, JustJoin.it, No Fluff Jobs and RocketJobs.pl.</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

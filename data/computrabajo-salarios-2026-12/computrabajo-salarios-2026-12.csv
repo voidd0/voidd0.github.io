@@ -1,0 +1,37 @@
+jobTitle,country,countryCode,currency,salaryPeriod,listingsOnSite,listingsCounted,salariesUsed,salaryP25,salaryMedian,salaryP75,salaryMin,salaryMax,benchmarkReady,readAt
+contador,Mexico,mx,MXN,month,8121,100,67,15000,20000,24000,11000,50000,True,2026-12-02T01:10:32Z
+contador,Colombia,co,COP,month,4033,60,36,3000000,3500000,4000000,1900000,6000000,True,2026-12-02T01:11:42Z
+contador,Peru,pe,PEN,month,2689,37,9,2600,3500,4000,2000,4500,True,2026-12-02T01:13:03Z
+contador,Argentina,ar,ARS,month,818,81,9,1000000,1500000,2000000,700000,2500000,True,2026-12-02T01:14:23Z
+contador,Chile,cl,CLP,month,1485,71,35,650000,1000000,1500000,200000,2500000,True,2026-12-02T01:15:22Z
+contador,Ecuador,ec,USD,month,89,10,5,700,850,900,600,1500,True,2026-12-02T01:16:13Z
+vendedor,Mexico,mx,MXN,month,34921,100,81,9583,10000,12000,4141,20000,True,2026-12-02T01:10:41Z
+vendedor,Colombia,co,COP,month,18451,48,41,1750905,1900000,2027000,1750000,3500000,True,2026-12-02T01:12:02Z
+vendedor,Peru,pe,PEN,month,15901,100,23,1190,1230,1870,1000,3500,True,2026-12-02T01:13:16Z
+vendedor,Argentina,ar,ARS,month,4148,100,18,1000000,1175000,1237500,500000,4000000,True,2026-12-02T01:14:34Z
+vendedor,Chile,cl,CLP,month,16468,100,17,550000,650000,724000,200000,900000,True,2026-12-02T01:15:31Z
+vendedor,Ecuador,ec,USD,month,402,63,42,482,482,500,394,1500,True,2026-12-02T01:16:32Z
+desarrollador,Mexico,mx,MXN,month,1759,100,59,23330,30000,40000,13000,100000,True,2026-12-02T01:10:52Z
+desarrollador,Colombia,co,COP,month,732,100,60,2500000,3000000,5318500,600000,10000000,True,2026-12-02T01:12:10Z
+desarrollador,Peru,pe,PEN,month,791,61,17,1500,2500,4000,1000,10000,True,2026-12-02T01:13:29Z
+desarrollador,Argentina,ar,ARS,month,352,56,2,,,,,,False,2026-12-02T01:14:43Z
+desarrollador,Chile,cl,CLP,month,555,100,18,1800000,2000000,2150000,1000000,2800000,True,2026-12-02T01:15:41Z
+desarrollador,Ecuador,ec,USD,month,25,5,1,,,,,,False,2026-12-02T01:16:34Z
+auxiliar administrativo,Mexico,mx,MXN,month,4204,100,76,10000,11000,12270,5000,20000,True,2026-12-02T01:11:00Z
+auxiliar administrativo,Colombia,co,COP,month,3740,100,73,1750905,1800000,2000000,1750000,2300000,True,2026-12-02T01:12:21Z
+auxiliar administrativo,Peru,pe,PEN,month,2213,75,27,1200,1300,1500,615,2500,True,2026-12-02T01:13:48Z
+auxiliar administrativo,Argentina,ar,ARS,month,278,29,5,1300000,1320000,1700000,600000,1800000,True,2026-12-02T01:14:52Z
+auxiliar administrativo,Chile,cl,CLP,month,1273,1,0,,,,,,False,2026-12-02T01:15:48Z
+auxiliar administrativo,Ecuador,ec,USD,month,42,4,2,,,,,,False,2026-12-02T01:16:38Z
+ingeniero industrial,Mexico,mx,MXN,month,1183,71,41,13000,15000,20000,7487,39500,True,2026-12-02T01:11:15Z
+ingeniero industrial,Colombia,co,COP,month,987,58,35,2100000,2600000,4052000,1000000,7000000,True,2026-12-02T01:12:32Z
+ingeniero industrial,Peru,pe,PEN,month,866,29,9,1800,2500,3400,1230,4000,True,2026-12-02T01:13:57Z
+ingeniero industrial,Argentina,ar,ARS,month,255,17,1,,,,,,False,2026-12-02T01:14:59Z
+ingeniero industrial,Chile,cl,CLP,month,1217,40,9,1400000,1700000,1700000,539000,3000000,True,2026-12-02T01:15:59Z
+ingeniero industrial,Ecuador,ec,USD,month,10,1,1,,,,,,False,2026-12-02T01:16:40Z
+analista de datos,Mexico,mx,MXN,month,1947,100,68,13000,15000,18000,11000,45000,True,2026-12-02T01:11:23Z
+analista de datos,Colombia,co,COP,month,1356,81,53,2300000,3000000,3696000,1750095,8800000,True,2026-12-02T01:12:43Z
+analista de datos,Peru,pe,PEN,month,1144,39,10,1975,3000,3000,1330,3800,True,2026-12-02T01:14:05Z
+analista de datos,Argentina,ar,ARS,month,316,16,1,,,,,,False,2026-12-02T01:15:04Z
+analista de datos,Chile,cl,CLP,month,786,40,19,950000,1000000,1600000,800000,2500000,True,2026-12-02T01:16:06Z
+analista de datos,Ecuador,ec,USD,month,22,0,0,,,,,,False,2026-12-02T01:16:43Z

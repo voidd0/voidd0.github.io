@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reclame Aqui Scraper: Complaints and Company Reputation | vøiddo</title>
+<meta name="description" content="Reclame Aqui scraper for Brazilian companies: every complaint with its title, full text, status, category,... Python, JavaScript and cURL code, sample output and price per...">
+<link rel="canonical" href="https://voidd0.github.io/reclame-aqui-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reclame Aqui Scraper: Complaints and Company Reputation | vøiddo">
+<meta property="og:description" content="Reclame Aqui scraper for Brazilian companies: every complaint with its title, full text, status, category,... Python, JavaScript and cURL code, sample output and price per...">
+<meta property="og:url" content="https://voidd0.github.io/reclame-aqui-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Reclame Aqui Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, companyName, status, createdAt, category, problem, product, city, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Reclame Aqui Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/reclame-aqui-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$8.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $5.95 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Marketing and ads</nav>
+<h1>Reclame Aqui Scraper: how to get Complaints and Company Reputation as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Reclame Aqui scraper for Brazilian companies: every complaint with its title, full text, status, category, problem, product, city and date, newest first, plus each company&#x27;s RA reputation, score and answer rates over 6 and 12 months. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/reclame-aqui-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/reclame-aqui-scraper">Open Reclame Aqui Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>title</code></td><td>Complaint</td><td>text</td><td>FATURA PAGA, CONSTA QUE AINDA NÃO FOI PAGA. &quot;FATURA ATUAL&quot; App Nubank.</td></tr>
+<tr><td><code>companyName</code></td><td>Company</td><td>text</td><td>Nubank</td></tr>
+<tr><td><code>status</code></td><td>Status</td><td>text</td><td>Not answered</td></tr>
+<tr><td><code>createdAt</code></td><td>Filed</td><td>date</td><td>2026-12-01T19:23:00-03:00</td></tr>
+<tr><td><code>category</code></td><td>Category</td><td>text</td><td></td></tr>
+<tr><td><code>problem</code></td><td>Problem</td><td>text</td><td>Outro problema</td></tr>
+<tr><td><code>product</code></td><td>Product</td><td>text</td><td>Outro Tipo de produto/Serviço</td></tr>
+<tr><td><code>city</code></td><td>City</td><td>text</td><td>Aracaju</td></tr>
+<tr><td><code>state</code></td><td>State</td><td>text</td><td>SE</td></tr>
+<tr><td><code>score</code></td><td>Consumer score</td><td>number</td><td></td></tr>
+<tr><td><code>text</code></td><td>Complaint text</td><td>text</td><td>Realizei o pagamento da minha fatura de dezembro, no valor de R$ 43...</td></tr>
+<tr><td><code>url</code></td><td>Complaint link</td><td>URL</td><td>https://www.reclameaqui.com.br/nubank/fatura-paga-consta-que-ainda-...</td></tr>
+<tr><td><code>complaintId</code></td><td></td><td>text</td><td>7R4HBvzA5nUwzNW_</td></tr>
+<tr><td><code>statusCode</code></td><td></td><td>text</td><td>PENDING</td></tr>
+<tr><td><code>solved</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>evaluated</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>companyReplied</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>companySlug</code></td><td></td><td>text</td><td>nubank</td></tr>
+<tr><td><code>companyReputation</code></td><td></td><td>text</td><td>RA1000</td></tr>
+<tr><td><code>companyScore</code></td><td></td><td>number</td><td>8.7</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-01T23:23:05Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;companyUrls&quot;: [
+    &quot;nubank&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>companyUrls</code></td><td>array</td><td>Reclame AQUI company pages, such as https://www.reclameaqui.com.br/empresa/nubank/, or just the short name from that link (nubank).</td></tr>
+<tr><td><code>mode</code></td><td>string</td><td>Complaints: one row per complaint, newest first.</td></tr>
+<tr><td><code>maxComplaintsPerCompany</code></td><td>integer</td><td>The most complaints a run takes from each company.</td></tr>
+<tr><td><code>since</code></td><td>string</td><td>Only complaints filed on or after this date: a date such as 2026-11-01, or a window such as 24 hours, 7 days or 3 months.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input already returned, so a scheduled run gives each new row once.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;complaintId&quot;: &quot;7R4HBvzA5nUwzNW_&quot;,
+    &quot;title&quot;: &quot;FATURA PAGA, CONSTA QUE AINDA NÃO FOI PAGA. \&quot;FATURA ATUAL\&quot; App Nubank.&quot;,
+    &quot;text&quot;: &quot;Realizei o pagamento da minha fatura de dezembro, no valor de R$ 433,55, utilizando o saldo disponível diretamente na minha conta Nubank....&quot;,
+    &quot;status&quot;: &quot;Not answered&quot;,
+    &quot;statusCode&quot;: &quot;PENDING&quot;,
+    &quot;solved&quot;: false,
+    &quot;evaluated&quot;: false,
+    &quot;companyReplied&quot;: false,
+    &quot;problem&quot;: &quot;Outro problema&quot;,
+    &quot;product&quot;: &quot;Outro Tipo de produto/Serviço&quot;,
+    &quot;city&quot;: &quot;Aracaju&quot;,
+    &quot;state&quot;: &quot;SE&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-01T19:23:00-03:00&quot;,
+    &quot;url&quot;: &quot;https://www.reclameaqui.com.br/nubank/fatura-paga-consta-que-ainda-nao-foi-paga-fatura-atual-app-nubank_7R4HBvzA5nUwzNW_/&quot;,
+    &quot;companyName&quot;: &quot;Nubank&quot;,
+    &quot;companySlug&quot;: &quot;nubank&quot;,
+    &quot;companyReputation&quot;: &quot;RA1000&quot;,
+    &quot;companyScore&quot;: 8.7,
+    &quot;scrapedAt&quot;: &quot;2026-12-01T23:23:05Z&quot;
+  },
+  {
+    &quot;complaintId&quot;: &quot;4IQ3fImEj97AzkmU&quot;,
+    &quot;title&quot;: &quot;negociação&quot;,
+    &quot;text&quot;: &quot;Quero fazer uma negociação para quitação da minha dívida.&quot;,
+    &quot;status&quot;: &quot;Not answered&quot;,
+    &quot;statusCode&quot;: &quot;PENDING&quot;,
+    &quot;solved&quot;: false,
+    &quot;evaluated&quot;: false,
+    &quot;companyReplied&quot;: false,
+    &quot;problem&quot;: &quot;Outro problema&quot;,
+    &quot;product&quot;: &quot;Outro Tipo de produto/Serviço&quot;,
+    &quot;city&quot;: &quot;Indiara&quot;,
+    &quot;state&quot;: &quot;GO&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-01T19:19:54-03:00&quot;,
+    &quot;url&quot;: &quot;https://www.reclameaqui.com.br/nubank/negociacao_4IQ3fImEj97AzkmU/&quot;,
+    &quot;companyName&quot;: &quot;Nubank&quot;,
+    &quot;companySlug&quot;: &quot;nubank&quot;,
+    &quot;companyReputation&quot;: &quot;RA1000&quot;,
+    &quot;companyScore&quot;: 8.7,
+    &quot;scrapedAt&quot;: &quot;2026-12-01T23:23:05Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/reclame-aqui-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;companyUrls&#x27;: [&#x27;nubank&#x27;], &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/reclame-aqui-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;companyUrls&quot;: [
+    &quot;nubank&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/reclame-aqui-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~reclame-aqui-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;companyUrls&quot;: [&quot;nubank&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Price</h2>
+<p>$8.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $5.95 per 1,000. See the <a href="https://apify.com/v0iddo/reclame-aqui-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One row per complaint, read from the company&#x27;s public complaint list on reclameaqui.com.br, newest first. Several companies in one run take turns page by page, so each gets its fair share of...</li>
+<li>text is the complaint&#x27;s full text as the site shows it. The site masks the consumer&#x27;s name, e-mail and address; this actor never reads them, and it replaces e-mail addresses, phone and document...</li>
+<li>status is Not answered, Answered or Resolved (statusCode keeps the site&#x27;s code). evaluated is true once the consumer rated the outcome; solved, score (0 to 10) and wouldDealAgain come with that...</li>
+<li>category, problem and product are the site&#x27;s own Portuguese names for the complaint. createdAt and firstReplyAt are Brasilia time with their -03:00 offset.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Reclame Aqui Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include title, companyName, status, createdAt, category, problem, product, city, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Reclame Aqui Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/reclame-aqui-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$8.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $5.95 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/reclame-aqui-scraper">Open Reclame Aqui Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/facebook-ads-library-scraper/">Facebook Ad Library scraper</a>: Facebook ads library scraper for public ads from the Meta Ad Library by keyword, advertiser Page ID or link...</li>
+<li><a href="/eventbrite-scraper/">Eventbrite Event Data Scraper</a>: Collect public Eventbrite events for any city or online: name, start and end, venue and city, online flag,...</li>
+<li><a href="/eventbrite-events-search/">Eventbrite Scraper</a>: Search Eventbrite events by keyword and location.</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

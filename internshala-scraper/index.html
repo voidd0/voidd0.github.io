@@ -26,15 +26,15 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/internshala-scraper<
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Backend Web Development - Night Shift (US Live Projects)</td></tr>
-<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Kweesha</td></tr>
-<tr><td><code>location</code></td><td>Location</td><td>text</td><td>Lucknow</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Internet Of Things (IoT)</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Chota Kissan Robotics</td></tr>
+<tr><td><code>location</code></td><td>Location</td><td>text</td><td>Bangalore</td></tr>
 <tr><td><code>workFromHome</code></td><td>Work From Home</td><td>true/false</td><td>false</td></tr>
-<tr><td><code>stipend</code></td><td>Stipend</td><td>text</td><td>₹ 7,500 - 18,000 /month</td></tr>
-<tr><td><code>duration</code></td><td>Duration</td><td>text</td><td>6 Months</td></tr>
+<tr><td><code>stipend</code></td><td>Stipend</td><td>text</td><td>₹ 7,500 - 21,500 /month</td></tr>
+<tr><td><code>duration</code></td><td>Duration</td><td>text</td><td>3 Months</td></tr>
 <tr><td><code>listingType</code></td><td>Listing Type</td><td>text</td><td>internship</td></tr>
-<tr><td><code>postedOn</code></td><td>Posted On</td><td>text</td><td>3 weeks ago</td></tr>
-<tr><td><code>url</code></td><td>URL</td><td>URL</td><td>https://internshala.com/internship/detail/backend-web-development--...</td></tr>
+<tr><td><code>postedOn</code></td><td>Posted On</td><td>text</td><td>2 days ago</td></tr>
+<tr><td><code>url</code></td><td>URL</td><td>URL</td><td>https://internshala.com/internship/detail/internet-of-things-iot-in...</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -58,26 +58,26 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/internshala-scraper<
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;title&quot;: &quot;Backend Web Development - Night Shift (US Live Projects)&quot;,
-    &quot;company&quot;: &quot;Kweesha&quot;,
-    &quot;location&quot;: &quot;Lucknow&quot;,
+    &quot;title&quot;: &quot;Internet Of Things (IoT)&quot;,
+    &quot;company&quot;: &quot;Chota Kissan Robotics&quot;,
+    &quot;location&quot;: &quot;Bangalore&quot;,
     &quot;workFromHome&quot;: false,
-    &quot;stipend&quot;: &quot;₹ 7,500 - 18,000 /month&quot;,
-    &quot;duration&quot;: &quot;6 Months&quot;,
+    &quot;stipend&quot;: &quot;₹ 7,500 - 21,500 /month&quot;,
+    &quot;duration&quot;: &quot;3 Months&quot;,
     &quot;listingType&quot;: &quot;internship&quot;,
-    &quot;postedOn&quot;: &quot;3 weeks ago&quot;,
-    &quot;url&quot;: &quot;https://internshala.com/internship/detail/backend-web-development--night-shift-us-live-projects-internship-in-lucknow-at-kweesha1791433435&quot;
+    &quot;postedOn&quot;: &quot;2 days ago&quot;,
+    &quot;url&quot;: &quot;https://internshala.com/internship/detail/internet-of-things-iot-internship-in-bangalore-at-chota-kissan-robotics1795509779&quot;
   },
   {
-    &quot;title&quot;: &quot;Web Development&quot;,
-    &quot;company&quot;: &quot;Savitra Creation&quot;,
-    &quot;location&quot;: &quot;Vapi&quot;,
+    &quot;title&quot;: &quot;Web Designing&quot;,
+    &quot;company&quot;: &quot;ViralChilly&quot;,
+    &quot;location&quot;: &quot;Jaipur&quot;,
     &quot;workFromHome&quot;: false,
-    &quot;stipend&quot;: &quot;₹ 6,000 - 10,000 /month&quot;,
-    &quot;duration&quot;: &quot;6 Months&quot;,
+    &quot;stipend&quot;: &quot;₹ 5,000 - 7,000 /month&quot;,
+    &quot;duration&quot;: &quot;4 Months&quot;,
     &quot;listingType&quot;: &quot;internship&quot;,
-    &quot;postedOn&quot;: &quot;2 weeks ago&quot;,
-    &quot;url&quot;: &quot;https://internshala.com/internship/detail/web-development-internship-in-vapi-at-savitra-creation1791964659&quot;
+    &quot;postedOn&quot;: &quot;1 week ago&quot;,
+    &quot;url&quot;: &quot;https://internshala.com/internship/detail/web-designing-internship-in-jaipur-at-viralchilly1795003741&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -140,9 +140,9 @@ console.log(items);
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/internshala-scraper">Open Internshala Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
+<li><a href="/karriere-at-scraper/">Karriere.at Scraper</a>: Karriere.at scraper for Austrian job postings: title, company, salary from and to with its period, place, h...</li>
 <li><a href="/all-jobs-scraper/">All Jobs Scraper</a>: All jobs scraper: one run over the job boards we read for a country, or over company career sites on Greenh...</li>
 <li><a href="/india-jobs-feed/">India Jobs Feed</a>: India jobs feed: one scraper run over Instahyre, Apna.co, Hirist, IIMJobs and Internshala.</li>
-<li><a href="/poland-jobs-feed/">Poland Jobs Feed</a>: Poland jobs feed: one scraper run over Pracuj.pl, JustJoin.it, No Fluff Jobs and RocketJobs.pl.</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
