@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeWork Scraper: French IT Missions and Day Rates | vøiddo</title>
+<meta name="description" content="FreeWork scraper for French IT job postings and contractor missions: title, company, place, contract types,... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/freework-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FreeWork Scraper: French IT Missions and Day Rates | vøiddo">
+<meta property="og:description" content="FreeWork scraper for French IT job postings and contractor missions: title, company, place, contract types,... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/freework-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the FreeWork Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, company, location, contracts, remoteMode, dailyRateMin, dailyRateMax, salaryMin, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the FreeWork Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/freework-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$2.12 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.484 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
+<h1>FreeWork Scraper: how to get French IT Missions and Day Rates as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">FreeWork scraper for French IT job postings and contractor missions: title, company, place, contract types, remote mode, day rate and salary ranges, mission length, skills, the full description and date posted. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/freework-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/freework-scraper">Open FreeWork Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Un développeur Python Angular sur Paris</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Almatek</td></tr>
+<tr><td><code>location</code></td><td>Place</td><td>text</td><td>Paris, Île-de-France</td></tr>
+<tr><td><code>contracts</code></td><td>Contracts</td><td>list</td><td>[&quot;contractor&quot;, &quot;permanent&quot;]</td></tr>
+<tr><td><code>remoteMode</code></td><td>Remote</td><td>text</td><td>partial</td></tr>
+<tr><td><code>dailyRateMin</code></td><td>Day rate from</td><td>number</td><td></td></tr>
+<tr><td><code>dailyRateMax</code></td><td>Day rate to</td><td>number</td><td></td></tr>
+<tr><td><code>salaryMin</code></td><td>Salary from</td><td>number</td><td></td></tr>
+<tr><td><code>salaryMax</code></td><td>Salary to</td><td>number</td><td></td></tr>
+<tr><td><code>durationText</code></td><td>Length</td><td>text</td><td>6 months</td></tr>
+<tr><td><code>postedDate</code></td><td>Posted</td><td>date</td><td>2026-11-27</td></tr>
+<tr><td><code>url</code></td><td>Posting</td><td>URL</td><td></td></tr>
+<tr><td><code>jobId</code></td><td></td><td>text</td><td>699402</td></tr>
+<tr><td><code>postingType</code></td><td></td><td>text</td><td>worker</td></tr>
+<tr><td><code>durationValue</code></td><td></td><td>number</td><td>6</td></tr>
+<tr><td><code>durationUnit</code></td><td></td><td>text</td><td>month</td></tr>
+<tr><td><code>skills</code></td><td></td><td>list</td><td>[&quot;Angular&quot;, &quot;Python&quot;]</td></tr>
+<tr><td><code>description</code></td><td></td><td>text</td><td>Almatek recherche pour l&#x27;un de ses clients Un développeur Python An...</td></tr>
+<tr><td><code>postedAt</code></td><td></td><td>text</td><td>2026-11-27T17:29:54+01:00</td></tr>
+<tr><td><code>external</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>promoted</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>searchKeyword</code></td><td></td><td>text</td><td>Python</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-02T05:21:10Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;keywords&quot;: [
+    &quot;Python&quot;,
+    &quot;DevOps&quot;
+  ],
+  &quot;contracts&quot;: [
+    &quot;contractor&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>keywords</code></td><td>array</td><td>Job titles, skills or words such as Python, DevOps, SAP or chef de projet.</td></tr>
+<tr><td><code>locations</code></td><td>array</td><td>Optional French regions or cities such as Ile de France, Occitanie, Paris, Lyon, Toulouse or Nantes (the 12 mainland regions and the 30 cities FreeWork lists), or a pl...</td></tr>
+<tr><td><code>contracts</code></td><td>array</td><td>Optional. Several: one search per type, each posting returned once.</td></tr>
+<tr><td><code>remoteModes</code></td><td>array</td><td>Optional. Postings with any of the chosen modes; a posting that states no mode is left out while this is set.</td></tr>
+<tr><td><code>minDailyRate</code></td><td>integer</td><td>Optional. Only postings whose day rate reaches this amount (the top of its range); postings without a day rate are left out while this is set.</td></tr>
+<tr><td><code>minAnnualSalary</code></td><td>integer</td><td>Optional. Only postings whose yearly salary reaches this amount (the top of its range); postings without a salary are left out while this is set.</td></tr>
+<tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional. Only postings published in the last N days.</td></tr>
+<tr><td><code>includeDescriptions</code></td><td>boolean</td><td>The posting&#x27;s full text, with e-mail addresses and phone numbers removed.</td></tr>
+<tr><td><code>searchUrls</code></td><td>array</td><td>FreeWork job searches copied from your browser: the jobs list with your filters, a URL whose path ends in /tech-it/jobs, such as /fr/tech-it/jobs?query=java&amp;contracts=...</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same State key, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
+<tr><td><code>stateKey</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;jobId&quot;: &quot;699402&quot;,
+    &quot;title&quot;: &quot;Un développeur Python Angular sur Paris&quot;,
+    &quot;company&quot;: &quot;Almatek&quot;,
+    &quot;location&quot;: &quot;Paris, Île-de-France&quot;,
+    &quot;contracts&quot;: [
+      &quot;contractor&quot;,
+      &quot;permanent&quot;
+    ],
+    &quot;postingType&quot;: &quot;worker&quot;,
+    &quot;remoteMode&quot;: &quot;partial&quot;,
+    &quot;durationValue&quot;: 6,
+    &quot;durationUnit&quot;: &quot;month&quot;,
+    &quot;durationText&quot;: &quot;6 months&quot;,
+    &quot;skills&quot;: [
+      &quot;Angular&quot;,
+      &quot;Python&quot;
+    ],
+    &quot;description&quot;: &quot;Almatek recherche pour l&#x27;un de ses clients Un développeur Python Angular sur Paris.\n\nVous développerez une application comportant un back...&quot;,
+    &quot;postedAt&quot;: &quot;2026-11-27T17:29:54+01:00&quot;,
+    &quot;postedDate&quot;: &quot;2026-11-27&quot;,
+    &quot;external&quot;: false,
+    &quot;promoted&quot;: false,
+    &quot;searchKeyword&quot;: &quot;Python&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-02T05:21:10Z&quot;
+  },
+  {
+    &quot;jobId&quot;: &quot;699064&quot;,
+    &quot;title&quot;: &quot;Commando Python /FX Option&quot;,
+    &quot;company&quot;: &quot;Digistrat consulting&quot;,
+    &quot;location&quot;: &quot;Paris, France&quot;,
+    &quot;contracts&quot;: [
+      &quot;permanent&quot;,
+      &quot;contractor&quot;
+    ],
+    &quot;postingType&quot;: &quot;worker&quot;,
+    &quot;dailyRateText&quot;: &quot;400-520 €&quot;,
+    &quot;dailyRateMin&quot;: 400,
+    &quot;dailyRateMax&quot;: 520,
+    &quot;salaryText&quot;: &quot;40k-55k €&quot;,
+    &quot;salaryMin&quot;: 40000,
+    &quot;salaryMax&quot;: 55000,
+    &quot;currency&quot;: &quot;EUR&quot;,
+    &quot;durationValue&quot;: 3,
+    &quot;durationUnit&quot;: &quot;year&quot;,
+    &quot;durationText&quot;: &quot;3 years&quot;,
+    &quot;skills&quot;: [
+      &quot;Finance&quot;,
+      &quot;Python&quot;
+    ],
+    &quot;postedAt&quot;: &quot;2026-11-27T11:25:26+01:00&quot;,
+    &quot;postedDate&quot;: &quot;2026-11-27&quot;,
+    &quot;external&quot;: false,
+    &quot;promoted&quot;: false,
+    &quot;searchKeyword&quot;: &quot;Python&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-02T05:21:10Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/freework-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;keywords&#x27;: [&#x27;Python&#x27;, &#x27;DevOps&#x27;], &#x27;contracts&#x27;: [&#x27;contractor&#x27;], &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/freework-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;keywords&quot;: [
+    &quot;Python&quot;,
+    &quot;DevOps&quot;
+  ],
+  &quot;contracts&quot;: [
+    &quot;contractor&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/freework-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~freework-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;keywords&quot;: [&quot;Python&quot;, &quot;DevOps&quot;], &quot;contracts&quot;: [&quot;contractor&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Price</h2>
+<p>$2.12 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.484 per 1,000. See the <a href="https://apify.com/v0iddo/freework-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One search runs per search term, place and contract type; pasted search URLs are read as they are, filters included. Several searches share Maximum results: each gives its share first, then the...</li>
+<li>dailyRateText and salaryText are the amounts as the posting shows them; dailyRateMin and dailyRateMax are the day rate range, salaryMin and salaryMax the yearly salary range (45k reads as 45000)...</li>
+<li>contracts holds the posting&#x27;s contract types as the Contract types filter names them (contractor, permanent, fixed-term, internship, apprenticeship); postingType is how FreeWork filed the posting...</li>
+<li>remoteMode is full, partial (hybrid) or none (on site), or empty when the posting states none. external marks a posting FreeWork took in from a partner board: it has no company name and no...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the FreeWork Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include title, company, location, contracts, remoteMode, dailyRateMin, dailyRateMax, salaryMin, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the FreeWork Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/freework-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$2.12 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.484 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/freework-scraper">Open FreeWork Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/karriere-at-scraper/">Karriere.at Scraper</a>: Karriere.at scraper for Austrian job postings: title, company, salary from and to with its period, place, h...</li>
+<li><a href="/all-jobs-scraper/">All Jobs Scraper</a>: All jobs scraper: one run over the job boards we read for a country, or over company career sites on Greenh...</li>
+<li><a href="/india-jobs-feed/">India Jobs Feed</a>: India jobs feed: one scraper run over Instahyre, Apna.co, Hirist, IIMJobs and Internshala.</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

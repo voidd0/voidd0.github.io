@@ -88,6 +88,8 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/yahoo-finance-scrape
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><code>tickers</code></td><td>array</td><td>Yahoo Finance symbols, one per entry: stocks such as AAPL or BRK-B, ETFs such as SPY, indexes such as ^GSPC, crypto such as BTC-USD, currency pairs such as EURUSD=X an...</td></tr>
+<tr><td><code>screenerList</code></td><td>string</td><td>Also read the tickers of one of Yahoo Finance&#x27;s own lists, as its page shows them when the run starts: the day&#x27;s gainers, losers or most active stocks, the trending ti...</td></tr>
+<tr><td><code>screenerCount</code></td><td>integer</td><td>How many tickers to take from the top of the Ticker list, 1 to 250.</td></tr>
 <tr><td><code>dataType</code></td><td>string</td><td>quotes: one row per ticker with price, change, volume and key statistics.</td></tr>
 <tr><td><code>startDate</code></td><td>string</td><td>First day of the price history as YYYY-MM-DD, for example 2020-01-01.</td></tr>
 <tr><td><code>endDate</code></td><td>string</td><td>Last day of the price history as YYYY-MM-DD.</td></tr>
@@ -99,8 +101,6 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/yahoo-finance-scrape
 <tr><td><code>maxStrike</code></td><td>integer</td><td>Skip contracts with a higher strike price.</td></tr>
 <tr><td><code>minOpenInterest</code></td><td>integer</td><td>Skip contracts with less open interest.</td></tr>
 <tr><td><code>minVolume</code></td><td>integer</td><td>Skip contracts that traded fewer contracts today.</td></tr>
-<tr><td><code>riskFreeRate</code></td><td>number</td><td>Yearly interest rate in percent, such as a Treasury bill yield, used for the greeks, for example 4.25.</td></tr>
-<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
 <h2>Ready-made examples</h2>
