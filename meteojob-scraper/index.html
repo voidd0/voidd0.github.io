@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meteojob Scraper: French Jobs with Salaries as JSON/CSV | vøiddo</title>
+<meta name="description" content="Meteojob scraper for French job offers: title, company, salary from and to with its period, town, postcode,... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/meteojob-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Meteojob Scraper: French Jobs with Salaries as JSON/CSV | vøiddo">
+<meta property="og:description" content="Meteojob scraper for French job offers: title, company, salary from and to with its period, town, postcode,... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/meteojob-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Meteojob Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, company, location, contractType, salaryText, salaryMin, salaryMax, salaryPeriod, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Meteojob Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/meteojob-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
+<h1>Meteojob Scraper: how to get French Jobs with Salaries as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Meteojob scraper for French job offers: title, company, salary from and to with its period, town, postcode, department, contract type, working time, experience, telework, description and date posted. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/meteojob-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/meteojob-scraper">Open Meteojob Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Comptable H/F</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Linking Talents</td></tr>
+<tr><td><code>location</code></td><td>Place</td><td>text</td><td>Lyon 07 (69) - Auvergne-Rhône-Alpes</td></tr>
+<tr><td><code>contractType</code></td><td>Contract</td><td>text</td><td>CDI</td></tr>
+<tr><td><code>salaryText</code></td><td>Salary</td><td>text</td><td>30 000 € - 35 000 € par an</td></tr>
+<tr><td><code>salaryMin</code></td><td>Salary from</td><td>number</td><td>30000</td></tr>
+<tr><td><code>salaryMax</code></td><td>Salary to</td><td>number</td><td>35000</td></tr>
+<tr><td><code>salaryPeriod</code></td><td>Per</td><td>text</td><td>year</td></tr>
+<tr><td><code>telework</code></td><td>Remote</td><td>text</td><td>partial</td></tr>
+<tr><td><code>experienceLevels</code></td><td>Experience</td><td>list</td><td>[&quot;THREE_FIVE&quot;]</td></tr>
+<tr><td><code>postedDate</code></td><td>Posted</td><td>date</td><td>2026-11-19</td></tr>
+<tr><td><code>url</code></td><td>Offer</td><td>URL</td><td>https://www.meteojob.com/jobs/58185274</td></tr>
+<tr><td><code>jobId</code></td><td></td><td>text</td><td>58185274</td></tr>
+<tr><td><code>occupation</code></td><td></td><td>text</td><td>Comptable (H/F)</td></tr>
+<tr><td><code>companyId</code></td><td></td><td>text</td><td>29743</td></tr>
+<tr><td><code>companyLogo</code></td><td></td><td>text</td><td>https://www.meteojob.com/images/3/4/7/29743_27268_IMAGE_SMALL.png?1...</td></tr>
+<tr><td><code>companyIndustry</code></td><td></td><td>text</td><td>Recrutement et placement</td></tr>
+<tr><td><code>confidentialEmployer</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>city</code></td><td></td><td>text</td><td>Lyon</td></tr>
+<tr><td><code>postalCode</code></td><td></td><td>text</td><td>69003</td></tr>
+<tr><td><code>department</code></td><td></td><td>text</td><td>Rhône</td></tr>
+<tr><td><code>region</code></td><td></td><td>text</td><td>Auvergne-Rhône-Alpes</td></tr>
+<tr><td><code>country</code></td><td></td><td>text</td><td>France</td></tr>
+<tr><td><code>latitude</code></td><td></td><td>number</td><td>45.74525</td></tr>
+<tr><td><code>longitude</code></td><td></td><td>number</td><td>4.84197</td></tr>
+<tr><td><code>locations</code></td><td></td><td>list</td><td>[&quot;Lyon 07 (69)&quot;]</td></tr>
+<tr><td><code>contractTypes</code></td><td></td><td>list</td><td>[&quot;CDI&quot;]</td></tr>
+<tr><td><code>jobTypes</code></td><td></td><td>list</td><td>[&quot;FULL_TIME&quot;]</td></tr>
+<tr><td><code>educationLevels</code></td><td></td><td>list</td><td>[&quot;Bac+2&quot;, &quot;Bac+2, type DEUG, DUES&quot;]</td></tr>
+<tr><td><code>salaryCurrency</code></td><td></td><td>text</td><td>EUR</td></tr>
+<tr><td><code>jobCategory</code></td><td></td><td>text</td><td>Achats et Comptabilité</td></tr>
+<tr><td><code>description</code></td><td></td><td>text</td><td>Nous recherchons pour notre client, situé à Lyon 7e (69), un Compta...</td></tr>
+<tr><td><code>profile</code></td><td></td><td>text</td><td>Profil recherché :
+
+Titulaire d&#x27;une formation Bac+2 minimum en comp...</td></tr>
+<tr><td><code>companyDescription</code></td><td></td><td>text</td><td>Comptalents, cabinet de recrutement spécialisé en Comptabilité et F...</td></tr>
+<tr><td><code>reference</code></td><td></td><td>text</td><td>AE5016CL</td></tr>
+<tr><td><code>publishedAt</code></td><td></td><td>text</td><td>2026-11-19T20:53:08.000Z</td></tr>
+<tr><td><code>updatedAt</code></td><td></td><td>text</td><td>2026-11-23T12:44:30.743Z</td></tr>
+<tr><td><code>promoted</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>searchKeyword</code></td><td></td><td>text</td><td>comptable</td></tr>
+<tr><td><code>searchLocation</code></td><td></td><td>text</td><td>Lyon</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;keywords&quot;: [
+    &quot;comptable&quot;,
+    &quot;infirmier&quot;
+  ],
+  &quot;locations&quot;: [
+    &quot;Lyon&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>keywords</code></td><td>array</td><td>Job titles, companies or words such as comptable, infirmier or developpeur.</td></tr>
+<tr><td><code>locations</code></td><td>array</td><td>Optional towns, departments, regions or postcodes such as Paris, Lyon, Gironde, Bretagne or 33000.</td></tr>
+<tr><td><code>contractTypes</code></td><td>array</td><td>Optional. Several: offers of any of them.</td></tr>
+<tr><td><code>experienceLevels</code></td><td>array</td><td>Optional years of experience asked.</td></tr>
+<tr><td><code>jobTypes</code></td><td>array</td><td>Optional: full time, part time or both.</td></tr>
+<tr><td><code>telework</code></td><td>array</td><td>Optional. Only offers whose telework is one of these; offers that do not say are left out while this is set.</td></tr>
+<tr><td><code>salaryMin</code></td><td>integer</td><td>Optional. Only offers whose salary reaches this amount a year (the top of the range; a monthly salary counts 12 times, an hourly one 1,607 hours).</td></tr>
+<tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional. Only offers published in the last N days.</td></tr>
+<tr><td><code>sortBy</code></td><td>string</td><td>Optional. Empty: relevance with a search term, newest first without one.</td></tr>
+<tr><td><code>includeDescriptions</code></td><td>boolean</td><td>The offer&#x27;s description, the profile asked and the company text, as plain text.</td></tr>
+<tr><td><code>searchUrls</code></td><td>array</td><td>Meteojob search pages copied from your browser, for example https://www.meteojob.com/jobs?what=comptable&amp;where=Lyon .</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same State key, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
+<tr><td><code>stateKey</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;jobId&quot;: &quot;58185274&quot;,
+    &quot;title&quot;: &quot;Comptable H/F&quot;,
+    &quot;occupation&quot;: &quot;Comptable (H/F)&quot;,
+    &quot;company&quot;: &quot;Linking Talents&quot;,
+    &quot;companyId&quot;: &quot;29743&quot;,
+    &quot;companyLogo&quot;: &quot;https://www.meteojob.com/images/3/4/7/29743_27268_IMAGE_SMALL.png?1750323524000&quot;,
+    &quot;companyIndustry&quot;: &quot;Recrutement et placement&quot;,
+    &quot;confidentialEmployer&quot;: false,
+    &quot;location&quot;: &quot;Lyon 07 (69) - Auvergne-Rhône-Alpes&quot;,
+    &quot;city&quot;: &quot;Lyon&quot;,
+    &quot;postalCode&quot;: &quot;69003&quot;,
+    &quot;department&quot;: &quot;Rhône&quot;,
+    &quot;region&quot;: &quot;Auvergne-Rhône-Alpes&quot;,
+    &quot;country&quot;: &quot;France&quot;,
+    &quot;latitude&quot;: 45.74525,
+    &quot;longitude&quot;: 4.84197,
+    &quot;locations&quot;: [
+      &quot;Lyon 07 (69)&quot;
+    ],
+    &quot;contractTypes&quot;: [
+      &quot;CDI&quot;
+    ],
+    &quot;contractType&quot;: &quot;CDI&quot;,
+    &quot;jobTypes&quot;: [
+      &quot;FULL_TIME&quot;
+    ],
+    &quot;telework&quot;: &quot;partial&quot;,
+    &quot;experienceLevels&quot;: [
+      &quot;THREE_FIVE&quot;
+    ],
+    &quot;educationLevels&quot;: [
+      &quot;Bac+2&quot;,
+      &quot;Bac+2, type DEUG, DUES&quot;
+    ],
+    &quot;salaryText&quot;: &quot;30 000 € - 35 000 € par an&quot;,
+    &quot;salaryMin&quot;: 30000,
+    &quot;salaryMax&quot;: 35000,
+    &quot;salaryCurrency&quot;: &quot;EUR&quot;,
+    &quot;salaryPeriod&quot;: &quot;year&quot;,
+    &quot;jobCategory&quot;: &quot;Achats et Comptabilité&quot;,
+    &quot;description&quot;: &quot;Nous recherchons pour notre client, situé à Lyon 7e (69), un Comptable Junior H/F en CDI, dans le cadre d&#x27;une création de poste.\n\nIntégré...&quot;,
+    &quot;profile&quot;: &quot;Profil recherché :\n\nTitulaire d&#x27;une formation Bac+2 minimum en comptabilité/gestion.\nVous justifiez d&#x27;une première expérience de 2 à 3 an...&quot;,
+    &quot;companyDescription&quot;: &quot;Comptalents, cabinet de recrutement spécialisé en Comptabilité et Finance, vous propose chaque jour de nouvelles offres d&#x27;emploi ciblées....&quot;,
+    &quot;reference&quot;: &quot;AE5016CL&quot;,
+    &quot;publishedAt&quot;: &quot;2026-11-19T20:53:08.000Z&quot;,
+    &quot;postedDate&quot;: &quot;2026-11-19&quot;,
+    &quot;updatedAt&quot;: &quot;2026-11-23T12:44:30.743Z&quot;,
+    &quot;promoted&quot;: false,
+    &quot;url&quot;: &quot;https://www.meteojob.com/jobs/58185274&quot;,
+    &quot;searchKeyword&quot;: &quot;comptable&quot;,
+    &quot;searchLocation&quot;: &quot;Lyon&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-03T04:29:44Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/meteojob-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;keywords&#x27;: [&#x27;comptable&#x27;, &#x27;infirmier&#x27;], &#x27;locations&#x27;: [&#x27;Lyon&#x27;], &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/meteojob-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;keywords&quot;: [
+    &quot;comptable&quot;,
+    &quot;infirmier&quot;
+  ],
+  &quot;locations&quot;: [
+    &quot;Lyon&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/meteojob-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~meteojob-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;keywords&quot;: [&quot;comptable&quot;, &quot;infirmier&quot;], &quot;locations&quot;: [&quot;Lyon&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Price</h2>
+<p>$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. See the <a href="https://apify.com/v0iddo/meteojob-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One search runs per search term and place, with the filters you chose; pasted search URLs are read as they are, filters included. Several searches share Maximum results: each gives its share...</li>
+<li>salaryMin and salaryMax are the range the offer gives as data, salaryCurrency its currency and salaryPeriod year, month, week, day or hour (empty when the offer gives none); salaryText is the...</li>
+<li>location is the place as the list writes it; city, postalCode, department, region, latitude and longitude are those of its first place, locations every place of the offer.</li>
+<li>contractTypes, jobTypes and experienceLevels use the values of the filters above (CDI, CDD, FULLTIME, THREEFIVE ...); contractType is the same in the words of the site. telework is full, partial...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Meteojob Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include title, company, location, contractType, salaryText, salaryMin, salaryMax, salaryPeriod, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Meteojob Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/meteojob-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/meteojob-scraper">Open Meteojob Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/jobserve-scraper/">JobServe Scraper</a>: JobServe scraper for UK IT, engineering and finance jobs: title, agency or employer, location, day rate or...</li>
+<li><a href="/freework-scraper/">FreeWork Scraper</a>: FreeWork scraper for French IT job postings and contractor missions: title, company, place, contract types,...</li>
+<li><a href="/karriere-at-scraper/">Karriere.at Scraper</a>: Karriere.at scraper for Austrian job postings: title, company, salary from and to with its period, place, h...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

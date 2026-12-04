@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rbauction Scraper: Ritchie Bros Heavy Equipment Auction Lots | vøiddo</title>
+<meta name="description" content="rbauction scraper for Ritchie Bros heavy equipment and truck auctions: make, model, year, hours or mileage,... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/rbauction-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rbauction Scraper: Ritchie Bros Heavy Equipment Auction Lots | vøiddo">
+<meta property="og:description" content="rbauction scraper for Ritchie Bros heavy equipment and truck auctions: make, model, year, hours or mileage,... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/rbauction-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Rbauction Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, make, model, year, usageHours, currentBid, currency, auctionEnd, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Rbauction Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/rbauction-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.80 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.26 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / E-commerce, prices and app stores</nav>
+<h1>Rbauction Scraper: how to get Ritchie Bros Heavy Equipment Auction Lots as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">rbauction scraper for Ritchie Bros heavy equipment and truck auctions: make, model, year, hours or mileage, serial number, start price, current bid, currency, auction and end time, place and lot link. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/rbauction-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/rbauction-scraper">Open Rbauction Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>title</code></td><td>Lot</td><td>text</td><td>2016 Cat 390FL Tracked Excavator</td></tr>
+<tr><td><code>make</code></td><td>Make</td><td>text</td><td>Cat</td></tr>
+<tr><td><code>model</code></td><td>Model</td><td>text</td><td>390FL</td></tr>
+<tr><td><code>year</code></td><td>Year</td><td>number</td><td>2016</td></tr>
+<tr><td><code>usageHours</code></td><td>Hours</td><td>number</td><td>8673</td></tr>
+<tr><td><code>currentBid</code></td><td>Current bid</td><td>number</td><td>100</td></tr>
+<tr><td><code>currency</code></td><td>Currency</td><td>text</td><td>USD</td></tr>
+<tr><td><code>auctionEnd</code></td><td>Auction ends</td><td>date</td><td>2026-12-11T03:00:00Z</td></tr>
+<tr><td><code>city</code></td><td>City</td><td>text</td><td>Dunnigan</td></tr>
+<tr><td><code>country</code></td><td>Country</td><td>text</td><td>United States</td></tr>
+<tr><td><code>url</code></td><td>Lot page</td><td>URL</td><td>https://www.rbauction.com/pdp/2016-cat-390fl-tracked-excavator/1619...</td></tr>
+<tr><td><code>itemId</code></td><td></td><td>text</td><td>16191857</td></tr>
+<tr><td><code>listingId</code></td><td></td><td>text</td><td>841CA8FC-A6CD-4F8C-8C25-64E14478BEB3</td></tr>
+<tr><td><code>equipmentType</code></td><td></td><td>text</td><td>Tracked Excavator</td></tr>
+<tr><td><code>category</code></td><td></td><td>text</td><td>Excavators</td></tr>
+<tr><td><code>industry</code></td><td></td><td>text</td><td>Construction</td></tr>
+<tr><td><code>serialNumber</code></td><td></td><td>text</td><td>CAT0390FAMGF00326</td></tr>
+<tr><td><code>features</code></td><td></td><td>text</td><td>Located in Lane 14 Spot 46, Air Conditioner, Straight Travel Pedal,...</td></tr>
+<tr><td><code>unused</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>inoperable</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>listingStatus</code></td><td></td><td>text</td><td>New</td></tr>
+<tr><td><code>buyingFormat</code></td><td></td><td>text</td><td>Timed Auction</td></tr>
+<tr><td><code>platform</code></td><td></td><td>text</td><td>Ritchie Bros. Auctioneers</td></tr>
+<tr><td><code>startPrice</code></td><td></td><td>number</td><td>100</td></tr>
+<tr><td><code>currentBidUsd</code></td><td></td><td>number</td><td>100</td></tr>
+<tr><td><code>makeOffer</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>auctionName</code></td><td></td><td>text</td><td>California Regional Auction, USA - Dec 09, 2026</td></tr>
+<tr><td><code>auctionId</code></td><td></td><td>text</td><td>27334035-F643-4C9D-949B-B4088ECCDC76</td></tr>
+<tr><td><code>lotNumber</code></td><td></td><td>text</td><td>393</td></tr>
+<tr><td><code>auctionStart</code></td><td></td><td>text</td><td>2026-12-09T16:00:00Z</td></tr>
+<tr><td><code>biddingEnds</code></td><td></td><td>text</td><td>2026-12-09T17:38:00Z</td></tr>
+<tr><td><code>state</code></td><td></td><td>text</td><td>CA</td></tr>
+<tr><td><code>countryCode</code></td><td></td><td>text</td><td>USA</td></tr>
+<tr><td><code>region</code></td><td></td><td>text</td><td>Western US</td></tr>
+<tr><td><code>yard</code></td><td></td><td>text</td><td>Sacramento</td></tr>
+<tr><td><code>inYard</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>inspectionStatus</code></td><td></td><td>text</td><td>INSPECTION_COMPLETED</td></tr>
+<tr><td><code>ironCladAssurance</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>imageUrl</code></td><td></td><td>text</td><td>https://cdn.ironpla.net/i/23416/801/6b2a1df8-ef33-43b3-9a14-168fae2...</td></tr>
+<tr><td><code>firstListedAt</code></td><td></td><td>text</td><td>2026-11-03T19:35:03Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;categories&quot;: [
+    &quot;Excavators&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>industries</code></td><td>array</td><td>Ritchie Bros industries to list, such as Construction or Trucks &amp; Trailers.</td></tr>
+<tr><td><code>categories</code></td><td>array</td><td>Optional categories as Ritchie Bros names them, such as Excavators, Wheel Loaders, Truck Tractors or Agricultural Tractors, or the last part of a Ritchie Bros category...</td></tr>
+<tr><td><code>startUrls</code></td><td>array</td><td>Ritchie Bros category pages copied from your browser, for example https://www.rbauction.com/cp/excavators or https://www.rbauction.com/cp/truck-tractors .</td></tr>
+<tr><td><code>makes</code></td><td>array</td><td>Optional. Only lots of these manufacturers, such as Cat, John Deere or Komatsu.</td></tr>
+<tr><td><code>models</code></td><td>array</td><td>Optional. Only lots whose model starts with one of these, such as 320 (320, 320GC, 320D) or D6.</td></tr>
+<tr><td><code>keywords</code></td><td>array</td><td>Optional. Only lots whose title, make, model or features hold one of these words, such as GPS or Enclosed Cab.</td></tr>
+<tr><td><code>minYear</code></td><td>integer</td><td>Optional. Only lots made in this year or later.</td></tr>
+<tr><td><code>maxYear</code></td><td>integer</td><td>Optional. Only lots made in this year or earlier.</td></tr>
+<tr><td><code>minHours</code></td><td>integer</td><td>Optional. Only lots with at least these usage hours.</td></tr>
+<tr><td><code>maxHours</code></td><td>integer</td><td>Optional. Only lots with at most these usage hours (a lot without hours is left out).</td></tr>
+<tr><td><code>countries</code></td><td>array</td><td>Optional. Only lots located there: a country (United States, Canada, Netherlands, USA, NLD), a region (Europe, Western US, Prairies) or a state code (US-TX, CA-ON).</td></tr>
+<tr><td><code>listingStatuses</code></td><td>array</td><td>Optional. New, Preview (not open for bids yet) or Open.</td></tr>
+<tr><td><code>buyingFormats</code></td><td>array</td><td>Optional. Only lots sold this way, such as Timed Auction or Make Offer.</td></tr>
+<tr><td><code>platforms</code></td><td>array</td><td>Optional. Only lots of these Ritchie Bros marketplaces.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;itemId&quot;: &quot;16191857&quot;,
+    &quot;listingId&quot;: &quot;841CA8FC-A6CD-4F8C-8C25-64E14478BEB3&quot;,
+    &quot;title&quot;: &quot;2016 Cat 390FL Tracked Excavator&quot;,
+    &quot;url&quot;: &quot;https://www.rbauction.com/pdp/2016-cat-390fl-tracked-excavator/16191857&quot;,
+    &quot;make&quot;: &quot;Cat&quot;,
+    &quot;model&quot;: &quot;390FL&quot;,
+    &quot;year&quot;: 2016,
+    &quot;equipmentType&quot;: &quot;Tracked Excavator&quot;,
+    &quot;category&quot;: &quot;Excavators&quot;,
+    &quot;industry&quot;: &quot;Construction&quot;,
+    &quot;serialNumber&quot;: &quot;CAT0390FAMGF00326&quot;,
+    &quot;usageHours&quot;: 8673,
+    &quot;features&quot;: &quot;Located in Lane 14 Spot 46, Air Conditioner, Straight Travel Pedal, Rear View Camera, 2015 US EPA Label, Requires Diesel Exhaust Fluid, 1...&quot;,
+    &quot;unused&quot;: false,
+    &quot;inoperable&quot;: false,
+    &quot;listingStatus&quot;: &quot;New&quot;,
+    &quot;buyingFormat&quot;: &quot;Timed Auction&quot;,
+    &quot;platform&quot;: &quot;Ritchie Bros. Auctioneers&quot;,
+    &quot;startPrice&quot;: 100,
+    &quot;currentBid&quot;: 100,
+    &quot;currentBidUsd&quot;: 100,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;makeOffer&quot;: false,
+    &quot;auctionName&quot;: &quot;California Regional Auction, USA - Dec 09, 2026&quot;,
+    &quot;auctionId&quot;: &quot;27334035-F643-4C9D-949B-B4088ECCDC76&quot;,
+    &quot;lotNumber&quot;: &quot;393&quot;,
+    &quot;auctionStart&quot;: &quot;2026-12-09T16:00:00Z&quot;,
+    &quot;auctionEnd&quot;: &quot;2026-12-11T03:00:00Z&quot;,
+    &quot;biddingEnds&quot;: &quot;2026-12-09T17:38:00Z&quot;,
+    &quot;city&quot;: &quot;Dunnigan&quot;,
+    &quot;state&quot;: &quot;CA&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;countryCode&quot;: &quot;USA&quot;,
+    &quot;region&quot;: &quot;Western US&quot;,
+    &quot;yard&quot;: &quot;Sacramento&quot;,
+    &quot;inYard&quot;: true,
+    &quot;inspectionStatus&quot;: &quot;INSPECTION_COMPLETED&quot;,
+    &quot;ironCladAssurance&quot;: false,
+    &quot;imageUrl&quot;: &quot;https://cdn.ironpla.net/i/23416/801/6b2a1df8-ef33-43b3-9a14-168fae28c672.jpg&quot;,
+    &quot;firstListedAt&quot;: &quot;2026-11-03T19:35:03Z&quot;,
+    &quot;searchUrl&quot;: &quot;https://www.rbauction.com/cp/excavators&quot;,
+    &quot;searchCategory&quot;: &quot;Excavators&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-02T22:54:53Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/rbauction-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;categories&#x27;: [&#x27;Excavators&#x27;], &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/rbauction-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;categories&quot;: [
+    &quot;Excavators&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/rbauction-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~rbauction-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;categories&quot;: [&quot;Excavators&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Price</h2>
+<p>$1.80 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.26 per 1,000. See the <a href="https://apify.com/v0iddo/rbauction-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One list runs per industry, category and pasted category URL, as Ritchie Bros builds its own category pages; with none of them, every industry is listed. Several lists share Maximum results: each...</li>
+<li>Every lot for sale is listed: New, Preview and Open. currentBid, startPrice and buyNowPrice are numbers in the lot&#x27;s currency (currency); currentBidUsd is the site&#x27;s own conversion. Sold lots and...</li>
+<li>make, model, year, usageHours, usageMiles and usageKilometers are the site&#x27;s own fields. The filters on make, model, keywords, years, hours, country, status, buying format and platform are applied...</li>
+<li>Times are UTC: auctionStart and auctionEnd are the auction event&#x27;s, biddingEnds the lot&#x27;s own close. city, state and country are where the lot stands; region is the part of the United States or...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Rbauction Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include title, make, model, year, usageHours, currentBid, currency, auctionEnd, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Rbauction Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/rbauction-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$1.80 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.26 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/rbauction-scraper">Open Rbauction Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/nykaa-scraper/">Nykaa Scraper</a>: Nykaa scraper for beauty products on nykaa.com.</li>
+<li><a href="/amazon-product-scraper/">Amazon Product Details Scraper</a>: Scrape Amazon.com product pages from ASINs or links: title, brand, price, list price, rating, ratings count...</li>
+<li><a href="/aliexpress-scraper/">AliExpress Scraper</a>: AliExpress scraper for search results as product rows: product ID, title, sale price, discount, original pr...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

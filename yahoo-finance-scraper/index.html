@@ -97,8 +97,8 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/yahoo-finance-scrape
 <tr><td><code>optionType</code></td><td>string</td><td>Which contracts to return.</td></tr>
 <tr><td><code>expirationCount</code></td><td>integer</td><td>How many expiration dates to read per ticker, starting from the nearest one.</td></tr>
 <tr><td><code>expirationDates</code></td><td>array</td><td>Read these expiration dates instead of the nearest ones, as YYYY-MM-DD, for example 2026-12-18.</td></tr>
-<tr><td><code>minStrike</code></td><td>integer</td><td>Skip contracts with a lower strike price.</td></tr>
-<tr><td><code>maxStrike</code></td><td>integer</td><td>Skip contracts with a higher strike price.</td></tr>
+<tr><td><code>minStrike</code></td><td>number</td><td>Skip contracts with a lower strike price.</td></tr>
+<tr><td><code>maxStrike</code></td><td>number</td><td>Skip contracts with a higher strike price.</td></tr>
 <tr><td><code>minOpenInterest</code></td><td>integer</td><td>Skip contracts with less open interest.</td></tr>
 <tr><td><code>minVolume</code></td><td>integer</td><td>Skip contracts that traded fewer contracts today.</td></tr>
 </tbody>
@@ -265,9 +265,9 @@ console.log(items);
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/yahoo-finance-scraper">Open Yahoo Finance Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
+<li><a href="/businessesforsale-scraper/">BusinessesForSale Scraper</a>: BusinessesForSale scraper for businesses and franchises for sale in 27 countries and worldwide: asking pric...</li>
 <li><a href="/steam-game-reviews/">Steam game reviews scraper</a>: Scrape Steam player reviews by App ID.</li>
 <li><a href="/sec-8k-material-events-tracker/">SEC 8-K Scraper</a>: Pull recent SEC 8-K filings (Current Reports) by stock ticker.</li>
-<li><a href="/openfda-drug-recalls/">openFDA Drug Recalls Scraper</a>: Pull recent FDA drug recall actions.</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

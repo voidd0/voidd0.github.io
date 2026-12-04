@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BusinessesForSale Scraper: Businesses and Franchises for Sale | vøiddo</title>
+<meta name="description" content="BusinessesForSale scraper for businesses and franchises for sale in 27 countries and worldwide: asking pric... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/businessesforsale-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BusinessesForSale Scraper: Businesses and Franchises for Sale | vøiddo">
+<meta property="og:description" content="BusinessesForSale scraper for businesses and franchises for sale in 27 countries and worldwide: asking pric... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/businessesforsale-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the BusinessesForSale Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, listingType, location, askingPrice, revenue, profit, currency, listedBy, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the BusinessesForSale Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/businessesforsale-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.72 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.504 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Business, finance and public records</nav>
+<h1>BusinessesForSale Scraper: how to get Businesses and Franchises for Sale as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">BusinessesForSale scraper for businesses and franchises for sale in 27 countries and worldwide: asking price, revenue and profit as numbers, currency, place, tags, New or Updated and the link. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/businessesforsale-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/businessesforsale-scraper">Open BusinessesForSale Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Cardiff Bay Cafe</td></tr>
+<tr><td><code>listingType</code></td><td>Type</td><td>text</td><td>business</td></tr>
+<tr><td><code>location</code></td><td>Place</td><td>text</td><td>Cardiff, South Glamorgan, UK</td></tr>
+<tr><td><code>askingPrice</code></td><td>Asking price</td><td>text</td><td>£35,000</td></tr>
+<tr><td><code>revenue</code></td><td>Revenue</td><td>text</td><td>£109,200</td></tr>
+<tr><td><code>profit</code></td><td>Profit</td><td>text</td><td>Under £50K</td></tr>
+<tr><td><code>currency</code></td><td>Currency</td><td>text</td><td>GBP</td></tr>
+<tr><td><code>listedBy</code></td><td>Listed by</td><td>text</td><td>seller</td></tr>
+<tr><td><code>listingStatus</code></td><td>New or updated</td><td>text</td><td></td></tr>
+<tr><td><code>url</code></td><td>Listing</td><td>URL</td><td>https://uk.businessesforsale.com/uk/cardiff-bay-cafe-for-sale.aspx</td></tr>
+<tr><td><code>listingId</code></td><td></td><td>text</td><td>a4023757</td></tr>
+<tr><td><code>country</code></td><td></td><td>text</td><td>United Kingdom</td></tr>
+<tr><td><code>askingPriceMin</code></td><td></td><td>number</td><td>35000</td></tr>
+<tr><td><code>askingPriceMax</code></td><td></td><td>number</td><td>35000</td></tr>
+<tr><td><code>revenueMin</code></td><td></td><td>number</td><td>109200</td></tr>
+<tr><td><code>revenueMax</code></td><td></td><td>number</td><td>109200</td></tr>
+<tr><td><code>profitType</code></td><td></td><td>text</td><td>Net Profit</td></tr>
+<tr><td><code>profitMax</code></td><td></td><td>number</td><td>50000</td></tr>
+<tr><td><code>financials</code></td><td></td><td>object</td><td>{&quot;Asking Price&quot;: &quot;£35,000&quot;, &quot;Turnover&quot;: &quot;£109,200&quot;, &quot;Net Profit&quot;: &quot;...</td></tr>
+<tr><td><code>highValue</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>tags</code></td><td></td><td>list</td><td>[&quot;Leasehold&quot;, &quot;Quick Sale&quot;]</td></tr>
+<tr><td><code>description</code></td><td></td><td>text</td><td>Cafe for sale in Cardiff. Looking to sell my cafe in Cardiff Bay du...</td></tr>
+<tr><td><code>imageUrl</code></td><td></td><td>text</td><td>https://uk.businessesforsale.com/uploadsstatic/a4023757mediumthumbn...</td></tr>
+<tr><td><code>searchUrl</code></td><td></td><td>text</td><td>https://uk.businessesforsale.com/uk/search/coffee-shops-for-sale</td></tr>
+<tr><td><code>searchCountry</code></td><td></td><td>text</td><td>uk</td></tr>
+<tr><td><code>searchCategory</code></td><td></td><td>text</td><td>Coffee Shops</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-03T04:50:35Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;countries&quot;: [
+    &quot;uk&quot;
+  ],
+  &quot;categories&quot;: [
+    &quot;Coffee Shops&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>countries</code></td><td>array</td><td>BusinessesForSale country sites to search.</td></tr>
+<tr><td><code>sectors</code></td><td>array</td><td>Optional BusinessesForSale sectors.</td></tr>
+<tr><td><code>categories</code></td><td>array</td><td>Optional narrower categories as BusinessesForSale names them, such as Coffee Shops, Pubs, Dental Practices, Car Washes or Amazon Stores, or their slug from a Businesse...</td></tr>
+<tr><td><code>features</code></td><td>array</td><td>Optional. Only listings the site files under the feature, such as Freehold, Relocatable or Owner Financed, in each sector and category.</td></tr>
+<tr><td><code>locations</code></td><td>array</td><td>Optional regions, states or cities as BusinessesForSale names them, such as London, Scotland, Florida, Ontario or Dubai.</td></tr>
+<tr><td><code>minAskingPrice</code></td><td>integer</td><td>Optional, in the listing&#x27;s own currency.</td></tr>
+<tr><td><code>maxAskingPrice</code></td><td>integer</td><td>Optional, in the listing&#x27;s own currency.</td></tr>
+<tr><td><code>minRevenue</code></td><td>integer</td><td>Optional: turnover or revenue as the listing gives it.</td></tr>
+<tr><td><code>maxRevenue</code></td><td>integer</td><td>Optional. 0 or empty: no limit.</td></tr>
+<tr><td><code>minProfit</code></td><td>integer</td><td>Optional: net profit (UK and most sites) or cash flow (US and All countries).</td></tr>
+<tr><td><code>maxProfit</code></td><td>integer</td><td>Optional. 0 or empty: no limit.</td></tr>
+<tr><td><code>requireAmounts</code></td><td>array</td><td>Optional. Leave out listings whose amount says On request, Undisclosed or Not applicable.</td></tr>
+<tr><td><code>includeFranchises</code></td><td>boolean</td><td>The search lists franchisors&#x27; offers for a place between the businesses (franchise fee, investment).</td></tr>
+<tr><td><code>includeVaultTeasers</code></td><td>boolean</td><td>Anonymised larger deals the site lists among the results, with a revenue band and no asking price.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;listingId&quot;: &quot;a4023757&quot;,
+    &quot;listingType&quot;: &quot;business&quot;,
+    &quot;title&quot;: &quot;Cardiff Bay Cafe&quot;,
+    &quot;url&quot;: &quot;https://uk.businessesforsale.com/uk/cardiff-bay-cafe-for-sale.aspx&quot;,
+    &quot;location&quot;: &quot;Cardiff, South Glamorgan, UK&quot;,
+    &quot;country&quot;: &quot;United Kingdom&quot;,
+    &quot;askingPrice&quot;: &quot;£35,000&quot;,
+    &quot;askingPriceMin&quot;: 35000,
+    &quot;askingPriceMax&quot;: 35000,
+    &quot;revenue&quot;: &quot;£109,200&quot;,
+    &quot;revenueMin&quot;: 109200,
+    &quot;revenueMax&quot;: 109200,
+    &quot;profit&quot;: &quot;Under £50K&quot;,
+    &quot;profitType&quot;: &quot;Net Profit&quot;,
+    &quot;profitMax&quot;: 50000,
+    &quot;currency&quot;: &quot;GBP&quot;,
+    &quot;financials&quot;: {
+      &quot;Asking Price&quot;: &quot;£35,000&quot;,
+      &quot;Turnover&quot;: &quot;£109,200&quot;,
+      &quot;Net Profit&quot;: &quot;Under £50K&quot;
+    },
+    &quot;highValue&quot;: false,
+    &quot;tags&quot;: [
+      &quot;Leasehold&quot;,
+      &quot;Quick Sale&quot;
+    ],
+    &quot;listedBy&quot;: &quot;seller&quot;,
+    &quot;description&quot;: &quot;Cafe for sale in Cardiff. Looking to sell my cafe in Cardiff Bay due to personal circumstances. It is pretty young so offering a fair pri...&quot;,
+    &quot;imageUrl&quot;: &quot;https://uk.businessesforsale.com/uploadsstatic/a4023757mediumthumbnail.jpg?ENQFCyefCpUn1dlrFB8jkA==&quot;,
+    &quot;searchUrl&quot;: &quot;https://uk.businessesforsale.com/uk/search/coffee-shops-for-sale&quot;,
+    &quot;searchCountry&quot;: &quot;uk&quot;,
+    &quot;searchCategory&quot;: &quot;Coffee Shops&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-03T04:50:35Z&quot;
+  },
+  {
+    &quot;listingId&quot;: &quot;fst33246&quot;,
+    &quot;listingType&quot;: &quot;franchise&quot;,
+    &quot;title&quot;: &quot;EIS Cafe Franchise in Bournemouth&quot;,
+    &quot;url&quot;: &quot;https://uk.businessesforsale.com/uk/franchises/opportunities/eis-cafe-franchise?location=Bournemouth&quot;,
+    &quot;location&quot;: &quot;Bournemouth, Dorset&quot;,
+    &quot;country&quot;: &quot;United Kingdom&quot;,
+    &quot;currency&quot;: &quot;GBP&quot;,
+    &quot;franchiseFee&quot;: &quot;£18,000&quot;,
+    &quot;totalInvestment&quot;: &quot;On request&quot;,
+    &quot;minimumInvestment&quot;: &quot;£150,000&quot;,
+    &quot;financials&quot;: {
+      &quot;Franchise Fee&quot;: &quot;£18,000&quot;,
+      &quot;Total Investment&quot;: &quot;On request&quot;,
+      &quot;Minimum Investment&quot;: &quot;£150,000&quot;,
+      &quot;Lifestyle&quot;: &quot;Full time&quot;,
+      &quot;Management&quot;: &quot;Hands On, Investor, Owner Managed&quot;
+    },
+    &quot;highValue&quot;: false,
+    &quot;tags&quot;: [
+      &quot;New Franchise&quot;
+    ],
+    &quot;listedBy&quot;: &quot;franchise&quot;,
+    &quot;description&quot;: &quot;EIS Café offers a distinctive, scalable franchise combining speciality coffee, desserts, brunch, multiple revenue streams, strong support...&quot;,
+    &quot;imageUrl&quot;: &quot;https://uk.businessesforsale.com/uk/franchises/images/franchise9997/browselogobig.jpg&quot;,
+    &quot;searchUrl&quot;: &quot;https://uk.businessesforsale.com/uk/search/coffee-shops-for-sale&quot;,
+    &quot;searchCountry&quot;: &quot;uk&quot;,
+    &quot;searchCategory&quot;: &quot;Coffee Shops&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-03T04:50:35Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/businessesforsale-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;countries&#x27;: [&#x27;uk&#x27;], &#x27;categories&#x27;: [&#x27;Coffee Shops&#x27;], &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/businessesforsale-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;countries&quot;: [
+    &quot;uk&quot;
+  ],
+  &quot;categories&quot;: [
+    &quot;Coffee Shops&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/businessesforsale-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~businessesforsale-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;countries&quot;: [&quot;uk&quot;], &quot;categories&quot;: [&quot;Coffee Shops&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Price</h2>
+<p>$0.72 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.504 per 1,000. See the <a href="https://apify.com/v0iddo/businessesforsale-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One search runs per country, sector or category, feature and place, as BusinessesForSale builds its own search pages; pasted search URLs are read from their page 1. Several searches share Maximum...</li>
+<li>askingPrice, revenue and profit are the amounts as the listing shows them (On request, Undisclosed, ranges such as 100K to 200K, Under 50K, Over 5M); their Min and Max fields hold the numbers...</li>
+<li>currency is the code the listing names, from its symbol or a code such as (CAD): GBP for the pound sign, EUR for the euro sign, ZAR for R, AED, INR. A bare $ on a business listing is the dollar of...</li>
+<li>listingType is business, franchise, opportunity or vault. Franchise and opportunity tiles carry franchiseFee (or a license fee), totalInvestment and minimumInvestment (or liquid capital); vault...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the BusinessesForSale Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include title, listingType, location, askingPrice, revenue, profit, currency, listedBy, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the BusinessesForSale Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/businessesforsale-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$0.72 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.504 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/businessesforsale-scraper">Open BusinessesForSale Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/yahoo-finance-scraper/">Yahoo Finance Scraper</a>: Yahoo Finance scraper for stocks, ETFs, indexes, crypto and currencies: quotes and key statistics (price, m...</li>
+<li><a href="/steam-game-reviews/">Steam game reviews scraper</a>: Scrape Steam player reviews by App ID.</li>
+<li><a href="/sec-8k-material-events-tracker/">SEC 8-K Scraper</a>: Pull recent SEC 8-K filings (Current Reports) by stock ticker.</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>
