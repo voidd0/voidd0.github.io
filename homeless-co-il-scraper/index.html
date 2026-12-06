@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homeless.co.il Scraper: Israel Homes for Sale and Rent | vøiddo</title>
+<meta name="description" content="Homeless.co.il scraper for Israeli property ads: homes to buy or rent and commercial property, from owners... Python, JavaScript and cURL code, sample output and price per...">
+<link rel="canonical" href="https://voidd0.github.io/homeless-co-il-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Homeless.co.il Scraper: Israel Homes for Sale and Rent | vøiddo">
+<meta property="og:description" content="Homeless.co.il scraper for Israeli property ads: homes to buy or rent and commercial property, from owners... Python, JavaScript and cURL code, sample output and price per...">
+<meta property="og:url" content="https://voidd0.github.io/homeless-co-il-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Homeless.co.il Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include propertyType, price, rooms, city, neighborhood, street, areaM2, listedBy, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Homeless.co.il Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/homeless-co-il-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$3.82 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $2.674 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Real estate listings</nav>
+<h1>Homeless.co.il Scraper: how to get Israel Homes for Sale and Rent as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Homeless.co.il scraper for Israeli property ads: homes to buy or rent and commercial property, from owners and agencies, with price, rooms, floor, area, city, neighborhood, street, features, entry date, photos and agency descriptions. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/homeless-co-il-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/homeless-co-il-scraper">Open Homeless.co.il Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>propertyType</code></td><td>Type</td><td>text</td><td>דירה</td></tr>
+<tr><td><code>price</code></td><td>Price (ILS)</td><td>number</td><td>12500</td></tr>
+<tr><td><code>rooms</code></td><td>Rooms</td><td>number</td><td>3</td></tr>
+<tr><td><code>city</code></td><td>City</td><td>text</td><td>תל אביב יפו</td></tr>
+<tr><td><code>neighborhood</code></td><td>Neighborhood</td><td>text</td><td>צפון הישן</td></tr>
+<tr><td><code>street</code></td><td>Street</td><td>text</td><td>בן יהודה</td></tr>
+<tr><td><code>areaM2</code></td><td>Area (m2)</td><td>number</td><td>75</td></tr>
+<tr><td><code>listedBy</code></td><td>Listed by</td><td>text</td><td>private</td></tr>
+<tr><td><code>updatedAt</code></td><td>Updated</td><td>date</td><td>2026-12-06</td></tr>
+<tr><td><code>description</code></td><td>Description (agency ads only)</td><td>text</td><td></td></tr>
+<tr><td><code>url</code></td><td>Ad link</td><td>URL</td><td>https://www.homeless.co.il/rent/viewad,750563.aspx</td></tr>
+<tr><td><code>listingId</code></td><td></td><td>text</td><td>rent-750563</td></tr>
+<tr><td><code>dealType</code></td><td></td><td>text</td><td>rent</td></tr>
+<tr><td><code>category</code></td><td></td><td>text</td><td>residential</td></tr>
+<tr><td><code>propertyTypeEn</code></td><td></td><td>text</td><td>apartment</td></tr>
+<tr><td><code>floor</code></td><td></td><td>number</td><td>1</td></tr>
+<tr><td><code>floorsInBuilding</code></td><td></td><td>number</td><td>5</td></tr>
+<tr><td><code>currency</code></td><td></td><td>text</td><td>ILS</td></tr>
+<tr><td><code>entry</code></td><td></td><td>text</td><td>immediate</td></tr>
+<tr><td><code>features</code></td><td></td><td>list</td><td>[&quot;ריהוט&quot;, &quot;מעלית&quot;, &quot;מזגן: מיני מרכזי&quot;]</td></tr>
+<tr><td><code>hasElevator</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>hasBalcony</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>hasParking</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>hasSecureRoom</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>hasAC</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>isFurnished</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>isRenovated</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>hasStorage</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>paymentsPerYear</code></td><td></td><td>number</td><td>12</td></tr>
+<tr><td><code>propertyTaxBimonthly</code></td><td></td><td>number</td><td>750</td></tr>
+<tr><td><code>imageUrl</code></td><td></td><td>text</td><td>https://uploads.homeless.co.il/rent/202611/nvFile5468921.jpeg</td></tr>
+<tr><td><code>images</code></td><td></td><td>list</td><td>[&quot;https://uploads.homeless.co.il/rent/202611/nvFile5468921.jpeg&quot;, &quot;...</td></tr>
+<tr><td><code>hasDetails</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>foundOn</code></td><td></td><td>text</td><td>https://www.homeless.co.il/rent/city=%D7%AA%D7%9C%20%D7%90%D7%91%D7...</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-05T22:20:39Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;cities&quot;: [
+    &quot;Tel Aviv&quot;
+  ],
+  &quot;dealType&quot;: &quot;rent&quot;,
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>cities</code></td><td>array</td><td>Where to look: Israeli cities in English (Tel Aviv, Haifa, Beersheba) or in Hebrew as Homeless writes them, or Israel for the whole country.</td></tr>
+<tr><td><code>dealType</code></td><td>string</td><td>Homes to rent, homes to buy, or commercial property (offices, shops, halls and more, to rent and for sale).</td></tr>
+<tr><td><code>listedBy</code></td><td>string</td><td>Private owners, agencies or both: Homeless keeps them on separate lists, read one after the other page by page.</td></tr>
+<tr><td><code>minPrice</code></td><td>integer</td><td>Skip ads asking less (monthly rent for rentals).</td></tr>
+<tr><td><code>maxPrice</code></td><td>integer</td><td>Skip ads asking more (monthly rent for rentals).</td></tr>
+<tr><td><code>minRooms</code></td><td>number</td><td>Homes with at least this many rooms (3.5 works).</td></tr>
+<tr><td><code>maxRooms</code></td><td>number</td><td>Homes with at most this many rooms.</td></tr>
+<tr><td><code>neighborhood</code></td><td>string</td><td>Only ads whose neighborhood or street holds one of these words, in Hebrew as the ads write them (separate several with commas).</td></tr>
+<tr><td><code>includeDetails</code></td><td>boolean</td><td>On: each ad&#x27;s own page is read for the area, floor of floors, features (elevator, balcony, parking, safe room, air conditioning and more), payments, municipal tax, all...</td></tr>
+<tr><td><code>maxListingsPerCity</code></td><td>integer</td><td>The most ads a run takes from each city or link (owners and agencies together).</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input already returned, so a scheduled run gives each new row once.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;listingId&quot;: &quot;rent-750563&quot;,
+    &quot;url&quot;: &quot;https://www.homeless.co.il/rent/viewad,750563.aspx&quot;,
+    &quot;dealType&quot;: &quot;rent&quot;,
+    &quot;category&quot;: &quot;residential&quot;,
+    &quot;listedBy&quot;: &quot;private&quot;,
+    &quot;propertyType&quot;: &quot;דירה&quot;,
+    &quot;propertyTypeEn&quot;: &quot;apartment&quot;,
+    &quot;city&quot;: &quot;תל אביב יפו&quot;,
+    &quot;neighborhood&quot;: &quot;צפון הישן&quot;,
+    &quot;street&quot;: &quot;בן יהודה&quot;,
+    &quot;rooms&quot;: 3,
+    &quot;floor&quot;: 1,
+    &quot;floorsInBuilding&quot;: 5,
+    &quot;areaM2&quot;: 75,
+    &quot;price&quot;: 12500,
+    &quot;currency&quot;: &quot;ILS&quot;,
+    &quot;entry&quot;: &quot;immediate&quot;,
+    &quot;updatedAt&quot;: &quot;2026-12-06&quot;,
+    &quot;features&quot;: [
+      &quot;ריהוט&quot;,
+      &quot;מעלית&quot;,
+      &quot;מזגן: מיני מרכזי&quot;
+    ],
+    &quot;hasElevator&quot;: true,
+    &quot;hasBalcony&quot;: true,
+    &quot;hasParking&quot;: false,
+    &quot;hasSecureRoom&quot;: true,
+    &quot;hasAC&quot;: true,
+    &quot;isFurnished&quot;: true,
+    &quot;isRenovated&quot;: true,
+    &quot;hasStorage&quot;: false,
+    &quot;paymentsPerYear&quot;: 12,
+    &quot;propertyTaxBimonthly&quot;: 750,
+    &quot;imageUrl&quot;: &quot;https://uploads.homeless.co.il/rent/202611/nvFile5468921.jpeg&quot;,
+    &quot;images&quot;: [
+      &quot;https://uploads.homeless.co.il/rent/202611/nvFile5468921.jpeg&quot;,
+      &quot;https://uploads.homeless.co.il/rent/202611/nvFile5468922.jpeg&quot;,
+      &quot;https://uploads.homeless.co.il/rent/202611/nvFile5468923.jpeg&quot;
+    ],
+    &quot;hasDetails&quot;: true,
+    &quot;foundOn&quot;: &quot;https://www.homeless.co.il/rent/city=%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-05T22:20:39Z&quot;
+  },
+  {
+    &quot;listingId&quot;: &quot;rent-749036&quot;,
+    &quot;url&quot;: &quot;https://www.homeless.co.il/rent/viewad,749036.aspx&quot;,
+    &quot;dealType&quot;: &quot;rent&quot;,
+    &quot;category&quot;: &quot;residential&quot;,
+    &quot;listedBy&quot;: &quot;private&quot;,
+    &quot;propertyType&quot;: &quot;דירה&quot;,
+    &quot;propertyTypeEn&quot;: &quot;apartment&quot;,
+    &quot;city&quot;: &quot;תל אביב יפו&quot;,
+    &quot;neighborhood&quot;: &quot;שפירא&quot;,
+    &quot;street&quot;: &quot;בר יוחאי&quot;,
+    &quot;rooms&quot;: 2.5,
+    &quot;floor&quot;: 0,
+    &quot;floorsInBuilding&quot;: 3,
+    &quot;areaM2&quot;: 50,
+    &quot;price&quot;: 5500,
+    &quot;currency&quot;: &quot;ILS&quot;,
+    &quot;entry&quot;: &quot;immediate&quot;,
+    &quot;updatedAt&quot;: &quot;2026-12-06&quot;,
+    &quot;features&quot;: [
+      &quot;לשותפים&quot;,
+      &quot;מזגן: בסלון&quot;,
+      &quot;חניה: ברחוב&quot;
+    ],
+    &quot;hasElevator&quot;: false,
+    &quot;hasBalcony&quot;: true,
+    &quot;hasParking&quot;: true,
+    &quot;hasSecureRoom&quot;: false,
+    &quot;hasAC&quot;: true,
+    &quot;isFurnished&quot;: false,
+    &quot;isRenovated&quot;: true,
+    &quot;hasStorage&quot;: true,
+    &quot;paymentsPerYear&quot;: 12,
+    &quot;propertyTaxBimonthly&quot;: 500,
+    &quot;imageUrl&quot;: &quot;https://uploads.homeless.co.il/rent/202611/nvFile5449270.jpeg&quot;,
+    &quot;images&quot;: [
+      &quot;https://uploads.homeless.co.il/rent/202611/nvFile5449270.jpeg&quot;,
+      &quot;https://uploads.homeless.co.il/rent/202611/nvFile5449272.jpeg&quot;,
+      &quot;https://uploads.homeless.co.il/rent/202611/nvFile5449271.jpeg&quot;
+    ],
+    &quot;hasDetails&quot;: true,
+    &quot;foundOn&quot;: &quot;https://www.homeless.co.il/rent/city=%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-05T22:20:40Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/homeless-co-il-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;cities&#x27;: [&#x27;Tel Aviv&#x27;], &#x27;dealType&#x27;: &#x27;rent&#x27;, &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/homeless-co-il-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;cities&quot;: [
+    &quot;Tel Aviv&quot;
+  ],
+  &quot;dealType&quot;: &quot;rent&quot;,
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/homeless-co-il-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~homeless-co-il-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;cities&quot;: [&quot;Tel Aviv&quot;], &quot;dealType&quot;: &quot;rent&quot;, &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Price</h2>
+<p>$3.82 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $2.674 per 1,000. See the <a href="https://apify.com/v0iddo/homeless-co-il-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One row per ad, read from the public lists of homeless.co.il, newest update first. Several cities take turns page by page, so each gets its fair share of Maximum results; owners&#x27; and agencies&#x27;...</li>
+<li>Cities take English names of about 90 Israeli cities or any Hebrew name as Homeless writes it (the site matches part of the name, so תל אביב also finds תל אביב יפו). Homeless list links keep their...</li>
+<li>price is in shekels (ILS): the asking price, or the monthly rent for rentals. Ads that show 1 shekel have no price on the site and carry null. Rooms, floor, entry (a date, immediate or flexible)...</li>
+<li>With Ad pages on (the default) each row adds the area in square meters, floor of floors, the features the advertiser ticked (as the site words them in Hebrew, plus flags for elevator, balcony...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Homeless.co.il Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include propertyType, price, rooms, city, neighborhood, street, areaM2, listedBy, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Homeless.co.il Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/homeless-co-il-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$3.82 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $2.674 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/homeless-co-il-scraper">Open Homeless.co.il Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/zillow-scraper/">Zillow Search Scraper</a>: Zillow scraper for homes for sale, rentals and recently sold properties from search results: price, address...</li>
+<li><a href="/fotocasa-scraper/">Fotocasa Scraper</a>: Fotocasa scraper for property listings for sale or to rent across Spain: price, price drop, rooms, bathroom...</li>
+<li><a href="/rightmove-scraper/">Rightmove Scraper</a>: Rightmove scraper for property listings for sale or to rent across the UK: price, address, bedrooms, bathro...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

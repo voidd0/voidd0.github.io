@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transentreprise Scraper: Businesses for Sale in France | vøiddo</title>
+<meta name="description" content="Transentreprise scraper for businesses for sale in France: every offer of the CCI and CMA marketplace with... Python, JavaScript and cURL code, sample output and price per...">
+<link rel="canonical" href="https://voidd0.github.io/transentreprise-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Transentreprise Scraper: Businesses for Sale in France | vøiddo">
+<meta property="og:description" content="Transentreprise scraper for businesses for sale in France: every offer of the CCI and CMA marketplace with... Python, JavaScript and cURL code, sample output and price per...">
+<meta property="og:url" content="https://voidd0.github.io/transentreprise-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Transentreprise Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, price, revenueText, employeesText, sectors, location, department, region, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Transentreprise Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/transentreprise-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$2.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.40 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Business, finance and public records</nav>
+<h1>Transentreprise Scraper: how to get Businesses for Sale in France as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Transentreprise scraper for businesses for sale in France: every offer of the CCI and CMA marketplace with asking price, revenue and staff bands, sector, town, department, region, advertiser, labels and full description. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/transentreprise-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/transentreprise-scraper">Open Transentreprise Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>title</code></td><td>Offer</td><td>text</td><td>SALON DE COIFFURE GERSTHEIM</td></tr>
+<tr><td><code>price</code></td><td>Price (EUR)</td><td>number</td><td>65000</td></tr>
+<tr><td><code>revenueText</code></td><td>Revenue</td><td>text</td><td>&lt; 100 k€</td></tr>
+<tr><td><code>employeesText</code></td><td>Staff</td><td>text</td><td>1</td></tr>
+<tr><td><code>sectors</code></td><td>Sector</td><td>list</td><td>[&quot;Coiffure, esthétique&quot;]</td></tr>
+<tr><td><code>location</code></td><td>Place</td><td>text</td><td>Arrond. Sélestat-Erstein (67)</td></tr>
+<tr><td><code>department</code></td><td>Department</td><td>text</td><td>Bas-Rhin</td></tr>
+<tr><td><code>region</code></td><td>Region</td><td>text</td><td>Grand Est</td></tr>
+<tr><td><code>advertiser</code></td><td>Advertiser</td><td>text</td><td>CMA</td></tr>
+<tr><td><code>url</code></td><td>Offer link</td><td>URL</td><td>https://www.transentreprise.com/offres/fiche/GDE267555A/salon-de-co...</td></tr>
+<tr><td><code>listingId</code></td><td></td><td>text</td><td>GDE267555A</td></tr>
+<tr><td><code>offerType</code></td><td></td><td>text</td><td>business</td></tr>
+<tr><td><code>priceText</code></td><td></td><td>text</td><td>65 000 €</td></tr>
+<tr><td><code>revenueMin</code></td><td></td><td>number</td><td>0</td></tr>
+<tr><td><code>revenueMax</code></td><td></td><td>number</td><td>100000</td></tr>
+<tr><td><code>employeesMin</code></td><td></td><td>number</td><td>1</td></tr>
+<tr><td><code>employeesMax</code></td><td></td><td>number</td><td>1</td></tr>
+<tr><td><code>departmentCode</code></td><td></td><td>text</td><td>67</td></tr>
+<tr><td><code>territory</code></td><td></td><td>text</td><td>Alsace</td></tr>
+<tr><td><code>description</code></td><td></td><td>text</td><td>À reprendre : salon de coiffure mixte bénéficiant d’une solide noto...</td></tr>
+<tr><td><code>hasDetails</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>foundOn</code></td><td></td><td>text</td><td>https://www.transentreprise.com/offres/liste/1/Grand-Est-44/Bas-Rhi...</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-05T04:31:54Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;locations&quot;: [
+    &quot;Bas-Rhin&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>locations</code></td><td>array</td><td>Where to look: French regions (Grand Est), departments (Bas-Rhin or 67), former regions (Alsace) or France.</td></tr>
+<tr><td><code>keyword</code></td><td>string</td><td>Only offers that mention one of these words, such as boulangerie, restaurant, garage (separate several with commas).</td></tr>
+<tr><td><code>minPrice</code></td><td>integer</td><td>Skip offers asking less. Offers that do not state a price (NC) are kept.</td></tr>
+<tr><td><code>maxPrice</code></td><td>integer</td><td>Skip offers asking more. Offers that do not state a price (NC) are kept.</td></tr>
+<tr><td><code>minRevenue</code></td><td>integer</td><td>Skip offers whose revenue band lies wholly below this.</td></tr>
+<tr><td><code>maxRevenue</code></td><td>integer</td><td>Skip offers whose revenue band lies wholly above this.</td></tr>
+<tr><td><code>includePremises</code></td><td>boolean</td><td>Off: businesses to take over only.</td></tr>
+<tr><td><code>includeDetails</code></td><td>boolean</td><td>On: each offer&#x27;s own page is read for the sector, advertiser (CCI, CMA, owner, partner), former region, surfaces and the full description.</td></tr>
+<tr><td><code>maxListingsPerLocation</code></td><td>integer</td><td>The most offers a run takes from each location.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input already returned, so a scheduled run gives each new row once.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;listingId&quot;: &quot;GDE267555A&quot;,
+    &quot;url&quot;: &quot;https://www.transentreprise.com/offres/fiche/GDE267555A/salon-de-coiffure-gerstheim/grand-est/bas-rhin/arrond-selestat-erstein&quot;,
+    &quot;title&quot;: &quot;SALON DE COIFFURE GERSTHEIM&quot;,
+    &quot;offerType&quot;: &quot;business&quot;,
+    &quot;sectors&quot;: [
+      &quot;Coiffure, esthétique&quot;
+    ],
+    &quot;price&quot;: 65000,
+    &quot;priceText&quot;: &quot;65 000 €&quot;,
+    &quot;revenueMin&quot;: 0,
+    &quot;revenueMax&quot;: 100000,
+    &quot;revenueText&quot;: &quot;&lt; 100 k€&quot;,
+    &quot;employeesMin&quot;: 1,
+    &quot;employeesMax&quot;: 1,
+    &quot;employeesText&quot;: &quot;1&quot;,
+    &quot;location&quot;: &quot;Arrond. Sélestat-Erstein (67)&quot;,
+    &quot;departmentCode&quot;: &quot;67&quot;,
+    &quot;department&quot;: &quot;Bas-Rhin&quot;,
+    &quot;territory&quot;: &quot;Alsace&quot;,
+    &quot;region&quot;: &quot;Grand Est&quot;,
+    &quot;advertiser&quot;: &quot;CMA&quot;,
+    &quot;description&quot;: &quot;À reprendre : salon de coiffure mixte bénéficiant d’une solide notoriété locale, d’une clientèle fidèle et récurrente, implanté depuis de...&quot;,
+    &quot;hasDetails&quot;: true,
+    &quot;foundOn&quot;: &quot;https://www.transentreprise.com/offres/liste/1/Grand-Est-44/Bas-Rhin-67&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-05T04:31:54Z&quot;
+  },
+  {
+    &quot;listingId&quot;: &quot;GDE256581C&quot;,
+    &quot;url&quot;: &quot;https://www.transentreprise.com/offres/fiche/GDE256581C/importation-distribution-de-produits-alimentaires/grand-est/bas-rhin&quot;,
+    &quot;title&quot;: &quot;IMPORTATION-DISTRIBUTION DE PRODUITS ALIMENTAIRES&quot;,
+    &quot;offerType&quot;: &quot;business&quot;,
+    &quot;sectors&quot;: [
+      &quot;Commerce de gros produits alimentaires&quot;
+    ],
+    &quot;price&quot;: 100000,
+    &quot;priceText&quot;: &quot;100 000 €&quot;,
+    &quot;revenueText&quot;: &quot;NC&quot;,
+    &quot;employeesMin&quot;: 2,
+    &quot;employeesMax&quot;: 2,
+    &quot;employeesText&quot;: &quot;2&quot;,
+    &quot;location&quot;: &quot;Bas-Rhin&quot;,
+    &quot;departmentCode&quot;: &quot;67&quot;,
+    &quot;department&quot;: &quot;Bas-Rhin&quot;,
+    &quot;territory&quot;: &quot;Alsace&quot;,
+    &quot;region&quot;: &quot;Grand Est&quot;,
+    &quot;advertiser&quot;: &quot;owner&quot;,
+    &quot;description&quot;: &quot;À céder, fonds de commerce spécialisé dans la distribution de produits alimentaires hongrois, bénéficiant d&#x27;une excellente notoriété et i...&quot;,
+    &quot;hasDetails&quot;: true,
+    &quot;foundOn&quot;: &quot;https://www.transentreprise.com/offres/liste/1/Grand-Est-44/Bas-Rhin-67&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-05T04:31:54Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/transentreprise-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;locations&#x27;: [&#x27;Bas-Rhin&#x27;], &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/transentreprise-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;locations&quot;: [
+    &quot;Bas-Rhin&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/transentreprise-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~transentreprise-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;locations&quot;: [&quot;Bas-Rhin&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Price</h2>
+<p>$2.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.40 per 1,000. See the <a href="https://apify.com/v0iddo/transentreprise-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One row per offer, read from the public lists of transentreprise.com, newest first. Several locations take turns page by page, so each gets its fair share of Maximum results. An offer found in two...</li>
+<li>Locations take regions, departments by name or number, former regions (Alsace is Bas-Rhin and Haut-Rhin), France, or Transentreprise list and offer links; a list link can narrow to an arrondissement.</li>
+<li>price is the asking price in euros; priceText shows NC when the seller does not state it. Revenue and staff are bands: revenueMin and revenueMax, employeesMin and employeesMax, with the text as...</li>
+<li>With Offer pages on (the default) each row adds the sector, advertiser (CCI, CMA, owner or partner), former region, labels and the full description in French. Off, a row comes from the list alone...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Transentreprise Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include title, price, revenueText, employeesText, sectors, location, department, region, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Transentreprise Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/transentreprise-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$2.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.40 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/transentreprise-scraper">Open Transentreprise Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/gebiz-scraper/">GeBIZ Scraper</a>: GeBIZ scraper for Singapore government procurement: open tenders and quotations with agency, category, publ...</li>
+<li><a href="/businessesforsale-scraper/">BusinessesForSale Scraper</a>: BusinessesForSale scraper for businesses and franchises for sale in 27 countries and worldwide: asking pric...</li>
+<li><a href="/yahoo-finance-scraper/">Yahoo Finance Scraper</a>: Yahoo Finance scraper for stocks, ETFs, indexes, crypto and currencies: quotes and key statistics (price, m...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

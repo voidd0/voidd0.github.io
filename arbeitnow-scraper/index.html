@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbeitnow Scraper: Germany Jobs with Salaries and Visa Lists | vøiddo</title>
+<meta name="description" content="Arbeitnow scraper for jobs in Germany: title, company, city, salary from and to, job type, tags, remote and... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/arbeitnow-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Arbeitnow Scraper: Germany Jobs with Salaries and Visa Lists | vøiddo">
+<meta property="og:description" content="Arbeitnow scraper for jobs in Germany: title, company, city, salary from and to, job type, tags, remote and... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/arbeitnow-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Arbeitnow Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, company, location, salaryText, salaryMin, salaryMax, salaryPeriod, remote, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Arbeitnow Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/arbeitnow-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.70 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
+<h1>Arbeitnow Scraper: how to get Germany Jobs with Salaries and Visa Lists as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Arbeitnow scraper for jobs in Germany: title, company, city, salary from and to, job type, tags, remote and time posted; on request the full text, postcode and visa sponsorship, English speaking and relocation marks. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/arbeitnow-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/arbeitnow-scraper">Open Arbeitnow Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Senior Security GRC Engineer</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>mozilla</td></tr>
+<tr><td><code>location</code></td><td>Place</td><td>text</td><td></td></tr>
+<tr><td><code>salaryText</code></td><td>Salary</td><td>text</td><td></td></tr>
+<tr><td><code>salaryMin</code></td><td>Salary from</td><td>number</td><td></td></tr>
+<tr><td><code>salaryMax</code></td><td>Salary to</td><td>number</td><td></td></tr>
+<tr><td><code>salaryPeriod</code></td><td>Per</td><td>text</td><td></td></tr>
+<tr><td><code>remote</code></td><td>Remote</td><td>true/false</td><td>false</td></tr>
+<tr><td><code>postedAt</code></td><td>Posted</td><td>date</td><td>2026-12-05T03:55:19Z</td></tr>
+<tr><td><code>url</code></td><td>Posting</td><td>URL</td><td>https://www.arbeitnow.com/jobs/companies/mozilla/senior-security-gr...</td></tr>
+<tr><td><code>jobId</code></td><td></td><td>text</td><td>senior-security-grc-engineer-76249</td></tr>
+<tr><td><code>companyUrl</code></td><td></td><td>text</td><td>https://www.arbeitnow.com/jobs/companies/mozilla</td></tr>
+<tr><td><code>companyLogo</code></td><td></td><td>text</td><td>https://www.arbeitnow.com/storage/company_logo/9b573a1b61a1e8164e87...</td></tr>
+<tr><td><code>featured</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>tags</code></td><td></td><td>list</td><td>[&quot;Core Services&quot;]</td></tr>
+<tr><td><code>postedText</code></td><td></td><td>text</td><td>32 minutes ago</td></tr>
+<tr><td><code>searchKeyword</code></td><td></td><td>text</td><td>python</td></tr>
+<tr><td><code>searchList</code></td><td></td><td>text</td><td>All jobs</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-05T04:27:43Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;keywords&quot;: [
+    &quot;python&quot;
+  ],
+  &quot;postedWithinDays&quot;: 7,
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>keywords</code></td><td>array</td><td>Job titles, skills or words such as python, data analyst or Werkstudent.</td></tr>
+<tr><td><code>locations</code></td><td>array</td><td>Optional cities or states with a page on Arbeitnow, such as Berlin, Munich, Hamburg, Cologne, Frankfurt, Bavaria or Remote (German names work too).</td></tr>
+<tr><td><code>lists</code></td><td>array</td><td>Optional lists of Arbeitnow: jobs with visa sponsorship, English speaking jobs, jobs with a salary, with a relocation package or a 4 day work week.</td></tr>
+<tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional. Only postings the list shows as posted in the last N days (1, 3 and 7 are sent to Arbeitnow as its own filter).</td></tr>
+<tr><td><code>sortBy</code></td><td>string</td><td>Order of a search with terms.</td></tr>
+<tr><td><code>includeDetails</code></td><td>boolean</td><td>Also read each posting&#x27;s page: the full description, first publication date, valid through, employment type, postcode, region, the salary period as stated and the visa...</td></tr>
+<tr><td><code>searchUrls</code></td><td>array</td><td>Arbeitnow list pages copied from your browser, for example https://www.arbeitnow.com/?search=python&amp;sort_by=newest or https://www.arbeitnow.com/visa-sponsorship-jobs .</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same State key, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
+<tr><td><code>stateKey</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;jobId&quot;: &quot;senior-security-grc-engineer-76249&quot;,
+    &quot;title&quot;: &quot;Senior Security GRC Engineer&quot;,
+    &quot;company&quot;: &quot;mozilla&quot;,
+    &quot;companyUrl&quot;: &quot;https://www.arbeitnow.com/jobs/companies/mozilla&quot;,
+    &quot;companyLogo&quot;: &quot;https://www.arbeitnow.com/storage/company_logo/9b573a1b61a1e8164e879391ff44372e.jpg&quot;,
+    &quot;remote&quot;: false,
+    &quot;featured&quot;: false,
+    &quot;tags&quot;: [
+      &quot;Core Services&quot;
+    ],
+    &quot;postedAt&quot;: &quot;2026-12-05T03:55:19Z&quot;,
+    &quot;postedText&quot;: &quot;32 minutes ago&quot;,
+    &quot;url&quot;: &quot;https://www.arbeitnow.com/jobs/companies/mozilla/senior-security-grc-engineer-76249&quot;,
+    &quot;searchKeyword&quot;: &quot;python&quot;,
+    &quot;searchList&quot;: &quot;All jobs&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-05T04:27:43Z&quot;
+  },
+  {
+    &quot;jobId&quot;: &quot;cloud-native-senior-architect-portworx-emea-munich-127978&quot;,
+    &quot;title&quot;: &quot;Cloud Native Senior Architect, Portworx (EMEA)&quot;,
+    &quot;company&quot;: &quot;purestorage&quot;,
+    &quot;companyUrl&quot;: &quot;https://www.arbeitnow.com/jobs/companies/purestorage&quot;,
+    &quot;companyLogo&quot;: &quot;https://www.arbeitnow.com/storage/company_logo/189c08d5b617309ed5876e1acb3a244d.png&quot;,
+    &quot;location&quot;: &quot;Munich&quot;,
+    &quot;remote&quot;: false,
+    &quot;featured&quot;: false,
+    &quot;tags&quot;: [
+      &quot;Services &amp; Support&quot;
+    ],
+    &quot;postedAt&quot;: &quot;2026-12-05T03:55:18Z&quot;,
+    &quot;postedText&quot;: &quot;32 minutes ago&quot;,
+    &quot;url&quot;: &quot;https://www.arbeitnow.com/jobs/companies/purestorage/cloud-native-senior-architect-portworx-emea-munich-127978&quot;,
+    &quot;searchKeyword&quot;: &quot;python&quot;,
+    &quot;searchList&quot;: &quot;All jobs&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-05T04:27:43Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/arbeitnow-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;keywords&#x27;: [&#x27;python&#x27;], &#x27;postedWithinDays&#x27;: 7, &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/arbeitnow-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;keywords&quot;: [
+    &quot;python&quot;
+  ],
+  &quot;postedWithinDays&quot;: 7,
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/arbeitnow-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~arbeitnow-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;keywords&quot;: [&quot;python&quot;], &quot;postedWithinDays&quot;: 7, &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Price</h2>
+<p>$1.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.70 per 1,000. See the <a href="https://apify.com/v0iddo/arbeitnow-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One search runs per search term and place or list; pasted search URLs are read as they are. Several searches share Maximum results: each gives its share first, then the rest follow in order....</li>
+<li>salaryText is the salary as the posting shows it, when the employer gave one. salaryMin and salaryMax are its amounts in salaryCurrency (EUR), one amount is both. The list does not name the...</li>
+<li>postedAt is the time the list shows as posted, in UTC: Arbeitnow moves a refreshed posting up with a new time, so datePosted (posting pages) can be older. featured marks a posting the employer...</li>
+<li>tags are the posting&#x27;s blue tags (its field, and Remote), jobTypes its purple tags as the employer wrote them (Full Time, Unbefristeter arbeitsvertrag, berufserfahren ...), employmentTypes the...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Arbeitnow Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include title, company, location, salaryText, salaryMin, salaryMax, salaryPeriod, remote, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Arbeitnow Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/arbeitnow-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$1.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.70 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/arbeitnow-scraper">Open Arbeitnow Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/catho-jobs-scraper/">Catho Jobs Scraper</a>: Catho jobs scraper for Brazilian job postings on catho.com.br: title, company, city, salary in BRL, benefit...</li>
+<li><a href="/jobserve-scraper/">JobServe Scraper</a>: JobServe scraper for UK IT, engineering and finance jobs: title, agency or employer, location, day rate or...</li>
+<li><a href="/meteojob-scraper/">Meteojob Scraper</a>: Meteojob scraper for French job offers: title, company, salary from and to with its period, town, postcode,...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

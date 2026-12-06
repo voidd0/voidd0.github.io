@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeBIZ Scraper: Singapore Government Tenders and Awards | vøiddo</title>
+<meta name="description" content="GeBIZ scraper for Singapore government procurement: open tenders and quotations with agency, category, publ... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/gebiz-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GeBIZ Scraper: Singapore Government Tenders and Awards | vøiddo">
+<meta property="og:description" content="GeBIZ scraper for Singapore government procurement: open tenders and quotations with agency, category, publ... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/gebiz-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the GeBIZ Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include documentNo, noticeType, status, title, agency, category, publishedAt, closingAt, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the GeBIZ Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/gebiz-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$2.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.40 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Business, finance and public records</nav>
+<h1>GeBIZ Scraper: how to get Singapore Government Tenders and Awards as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">GeBIZ scraper for Singapore government procurement: open tenders and quotations with agency, category, published and closing time, plus awarded notices with the supplier company, award value and date. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/gebiz-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/gebiz-scraper">Open GeBIZ Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>documentNo</code></td><td>Document no.</td><td>text</td><td>MOESCHETQ26006808</td></tr>
+<tr><td><code>noticeType</code></td><td>Type</td><td>text</td><td>Quotation</td></tr>
+<tr><td><code>status</code></td><td>Status</td><td>text</td><td>Open</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Supply of Instructor for Table Tennis CCA Programme - Girls’ School...</td></tr>
+<tr><td><code>agency</code></td><td>Agency</td><td>text</td><td>Ministry of Education - Schools</td></tr>
+<tr><td><code>category</code></td><td>Category</td><td>text</td><td>Services</td></tr>
+<tr><td><code>publishedAt</code></td><td>Published</td><td>date</td><td>2026-12-04T19:05:00+08:00</td></tr>
+<tr><td><code>closingAt</code></td><td>Closing</td><td>date</td><td>2026-12-14T13:00:00+08:00</td></tr>
+<tr><td><code>awardedTo</code></td><td>Awarded to</td><td>text</td><td></td></tr>
+<tr><td><code>awardValue</code></td><td>Award value</td><td>number</td><td></td></tr>
+<tr><td><code>awardedAt</code></td><td>Awarded</td><td>date</td><td></td></tr>
+<tr><td><code>url</code></td><td>Notice link</td><td>URL</td><td>https://www.gebiz.gov.sg/ptn/opportunity/directlink.xhtml?docCode=M...</td></tr>
+<tr><td><code>subCategory</code></td><td></td><td>text</td><td>Data Entry, Supply of Manpower Services</td></tr>
+<tr><td><code>closingDateChanged</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>submission</code></td><td></td><td>text</td><td>Electronic Submission</td></tr>
+<tr><td><code>detailsRead</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-05T04:28:35Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;status&quot;: &quot;open&quot;,
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>keywords</code></td><td>array</td><td>Words to search GeBIZ for, such as cleaning or IT services; each is searched on its own, newest published first.</td></tr>
+<tr><td><code>status</code></td><td>string</td><td>Open for bids: notices you can still bid on.</td></tr>
+<tr><td><code>includeDetails</code></td><td>boolean</td><td>On: each notice&#x27;s own page is read for the procurement type, nature and method, offer validity, WTO-GPA cover, site briefing, the awarding agency and the items to resp...</td></tr>
+<tr><td><code>maxResultsPerKeyword</code></td><td>integer</td><td>The most notices a run takes for each keyword (or for the whole list when no keyword is given).</td></tr>
+<tr><td><code>since</code></td><td>string</td><td>Only notices published on or after this date (awarded notices: awarded on or after it): a date such as 2026-11-01, or a window such as 24 hours, 7 days or 1 month.</td></tr>
+<tr><td><code>agencies</code></td><td>array</td><td>Only notices of agencies whose name holds one of these words, such as Land Transport Authority or Ministry of Education.</td></tr>
+<tr><td><code>categories</code></td><td>array</td><td>Only notices whose procurement category holds one of these words, such as Construction, IT Services or Professional Services.</td></tr>
+<tr><td><code>notices</code></td><td>array</td><td>GeBIZ notice links (https://www.gebiz.gov.sg/ptn/opportunity/directlink.xhtml?docCode=CDVHQ0ETT26000038) or document numbers: each is read from its own page with its d...</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input already returned, so a scheduled run gives each new row once.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;documentNo&quot;: &quot;MOESCHETQ26006808&quot;,
+    &quot;noticeType&quot;: &quot;Quotation&quot;,
+    &quot;status&quot;: &quot;Open&quot;,
+    &quot;title&quot;: &quot;Supply of Instructor for Table Tennis CCA Programme - Girls’ School Team in Nan Hua Primary School&quot;,
+    &quot;agency&quot;: &quot;Ministry of Education - Schools&quot;,
+    &quot;category&quot;: &quot;Services&quot;,
+    &quot;subCategory&quot;: &quot;Data Entry, Supply of Manpower Services&quot;,
+    &quot;publishedAt&quot;: &quot;2026-12-04T19:05:00+08:00&quot;,
+    &quot;closingAt&quot;: &quot;2026-12-14T13:00:00+08:00&quot;,
+    &quot;closingDateChanged&quot;: false,
+    &quot;submission&quot;: &quot;Electronic Submission&quot;,
+    &quot;detailsRead&quot;: false,
+    &quot;url&quot;: &quot;https://www.gebiz.gov.sg/ptn/opportunity/directlink.xhtml?docCode=MOESCHETQ26006808&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-05T04:28:35Z&quot;
+  },
+  {
+    &quot;documentNo&quot;: &quot;MHA00003000028534&quot;,
+    &quot;referenceNo&quot;: &quot;HTXCPOSE011&quot;,
+    &quot;noticeType&quot;: &quot;Tender&quot;,
+    &quot;status&quot;: &quot;Open&quot;,
+    &quot;title&quot;: &quot;SUPPLY, DELIVERY AND MAINTENANCE OF REMOTE FIRING DEVICES (OPEN TENDER NO. MHA0000 3000028534)&quot;,
+    &quot;agency&quot;: &quot;Ministry of Home Affairs - Ministry Headquarter 1&quot;,
+    &quot;category&quot;: &quot;Miscellaneous&quot;,
+    &quot;subCategory&quot;: &quot;Others&quot;,
+    &quot;publishedAt&quot;: &quot;2026-12-04T17:35:00+08:00&quot;,
+    &quot;closingAt&quot;: &quot;2027-01-29T16:00:00+08:00&quot;,
+    &quot;closingDateChanged&quot;: false,
+    &quot;submission&quot;: &quot;Electronic Submission&quot;,
+    &quot;detailsRead&quot;: false,
+    &quot;url&quot;: &quot;https://www.gebiz.gov.sg/ptn/opportunity/directlink.xhtml?docCode=MHA00003000028534&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-05T04:28:35Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/gebiz-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;status&#x27;: &#x27;open&#x27;, &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/gebiz-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;status&quot;: &quot;open&quot;,
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/gebiz-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~gebiz-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;status&quot;: &quot;open&quot;, &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Price</h2>
+<p>$2.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.40 per 1,000. See the <a href="https://apify.com/v0iddo/gebiz-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One row per notice, read from the public GeBIZ listing: open notices newest published first, awarded notices newest awarded first. Several keywords run one after another; a notice found by two...</li>
+<li>status is the site&#x27;s own word: Open, Pending Award, Awarded, Closed, Cancelled or No Award. The closed lists hold what GeBIZ shows: notices closed in the past 6 months, awards of the past month.</li>
+<li>publishedAt, closingAt and siteBriefingAt are Singapore time with their +08:00 offset; awardedAt and corrigendumAt are dates. closingDateChanged is true when the site marks the closing time as...</li>
+<li>awardedTo is the supplier company of an awarded notice, awardValue its value and awardCurrency the currency (SGD as a rule). A supplier name without a company or business word may be a person: it...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the GeBIZ Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include documentNo, noticeType, status, title, agency, category, publishedAt, closingAt, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the GeBIZ Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/gebiz-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$2.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.40 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/gebiz-scraper">Open GeBIZ Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/transentreprise-scraper/">Transentreprise Scraper</a>: Transentreprise scraper for businesses for sale in France: every offer of the CCI and CMA marketplace with...</li>
+<li><a href="/businessesforsale-scraper/">BusinessesForSale Scraper</a>: BusinessesForSale scraper for businesses and franchises for sale in 27 countries and worldwide: asking pric...</li>
+<li><a href="/yahoo-finance-scraper/">Yahoo Finance Scraper</a>: Yahoo Finance scraper for stocks, ETFs, indexes, crypto and currencies: quotes and key statistics (price, m...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

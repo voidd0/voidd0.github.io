@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amazon Product Details Scraper: ASIN, Price, Sales Rank | vøiddo</title>
+<title>Amazon Product Scraper: Details, ASIN, Price, Sales Rank | vøiddo</title>
 <meta name="description" content="Scrape Amazon.com product pages from ASINs or links: title, brand, price, list price, rating, ratings count... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/amazon-product-scraper/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Amazon Product Details Scraper: ASIN, Price, Sales Rank | vøiddo">
+<meta property="og:title" content="Amazon Product Scraper: Details, ASIN, Price, Sales Rank | vøiddo">
 <meta property="og:description" content="Scrape Amazon.com product pages from ASINs or links: title, brand, price, list price, rating, ratings count... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/amazon-product-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Amazon Product Details Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include asin, title, brand, price, listPrice, rating, ratingsCount, inStock, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Amazon Product Details Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/amazon-product-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$4.99 per 1,000 results. You pay per result row. The Actor also charges $0.003 per actor start. Higher Apify plans pay less per result, down to $3.493 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Amazon Product Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include asin, title, brand, price, listPrice, rating, ratingsCount, inStock, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Amazon Product Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/amazon-product-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$4.99 per 1,000 results. You pay per result row. The Actor also charges $0.003 per actor start. Higher Apify plans pay less per result, down to $3.493 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / E-commerce, prices and app stores</nav>
-<h1>Amazon Product Details Scraper: how to get ASIN, Price, Sales Rank as JSON/CSV (API, Python, no code)</h1>
+<h1>Amazon Product Scraper: how to get Details, ASIN, Price, Sales Rank as JSON/CSV (API, Python, no code)</h1>
 <p class="lead">Scrape Amazon.com product pages from ASINs or links: title, brand, price, list price, rating, ratings count, stock status, features, description, images, categories, best sellers rank, variations and product details. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/amazon-product-scraper</code> on Apify.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/amazon-product-scraper">Open Amazon Product Details Scraper on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/amazon-product-scraper">Open Amazon Product Scraper on Apify</a></p>
 <h2>More on voiddo.com</h2>
 <ul>
 <li>Step by step: <a href="https://voiddo.com/export/amazon-product-scraper/?src=gh-guides">https://voiddo.com/export/amazon-product-scraper/</a></li>
@@ -191,9 +191,9 @@ console.log(items);
 <li>What a run costs: each product is one row. From 3 December 2026, at $4.99 per 1,000 rows plus $0.003 per run start (an Apify account without a discount; paid plans pay less per row), 100 products...</li>
 </ul>
 <h2>FAQ</h2>
-<h3>What data does the Amazon Product Details Scraper return?</h3>
+<h3>What data does the Amazon Product Scraper return?</h3>
 <p>Each result is one row in an Apify dataset. Fields include asin, title, brand, price, listPrice, rating, ratingsCount, inStock, and more. The table above shows every field with an example value.</p>
-<h3>How do I use the Amazon Product Details Scraper from Python?</h3>
+<h3>How do I use the Amazon Product Scraper from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/amazon-product-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
@@ -203,7 +203,7 @@ console.log(items);
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
 <p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/amazon-product-scraper">Open Amazon Product Details Scraper on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/amazon-product-scraper">Open Amazon Product Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
 <li><a href="/rbauction-scraper/">Rbauction Scraper</a>: rbauction scraper for Ritchie Bros heavy equipment and truck auctions: make, model, year, hours or mileage,...</li>
