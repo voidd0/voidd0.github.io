@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>meinestadt.de Jobs Scraper: German Jobs by City and Salary Ranges | vøiddo</title>
-<meta name="description" content="Meinestadt.de job scraper for listings from jobs.meinestadt.de: title, company, city, industry, employment... Python, JavaScript and cURL code, sample output and price per...">
+<meta name="description" content="Meinestadt.de job scraper for listings from jobs.meinestadt.de: search by job title and city or paste list... Python, JavaScript and cURL code, sample output and price per...">
 <link rel="canonical" href="https://voidd0.github.io/meinestadt-de-job-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="meinestadt.de Jobs Scraper: German Jobs by City and Salary Ranges | vøiddo">
-<meta property="og:description" content="Meinestadt.de job scraper for listings from jobs.meinestadt.de: title, company, city, industry, employment... Python, JavaScript and cURL code, sample output and price per...">
+<meta property="og:description" content="Meinestadt.de job scraper for listings from jobs.meinestadt.de: search by job title and city or paste list... Python, JavaScript and cURL code, sample output and price per...">
 <meta property="og:url" content="https://voidd0.github.io/meinestadt-de-job-scraper/">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the meinestadt.de Jobs Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include jobId, title, company, city, industry, employmentType, datePosted, validThrough, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the meinestadt.de Jobs Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/meinestadt-de-job-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$2.54 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.778 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
@@ -18,7 +18,7 @@
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
 <h1>meinestadt.de Jobs Scraper: how to get German Jobs by City and Salary Ranges as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Meinestadt.de job scraper for listings from jobs.meinestadt.de: title, company, city, industry, employment type, salary range, posting date and expiry date. This guide shows the output fields, a working input, and
+<p class="lead">Meinestadt.de job scraper for listings from jobs.meinestadt.de: search by job title and city or paste list pages. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/meinestadt-de-job-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/meinestadt-de-job-scraper">Open meinestadt.de Jobs Scraper on Apify</a></p>
 <h2>What data you get</h2>
@@ -52,7 +52,10 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/meinestadt-de-job-sc
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>startUrls</code> (required)</td><td>array</td><td>jobs.meinestadt.de result list pages to scrape.</td></tr>
+<tr><td><code>searchTerms</code></td><td>array</td><td>Job titles or words to search for, such as Software Engineer or Koch.</td></tr>
+<tr><td><code>location</code></td><td>string</td><td>City to search in, such as Berlin, Hamburg or Muenchen.</td></tr>
+<tr><td><code>radius</code></td><td>integer</td><td>Distance around the city for search terms.</td></tr>
+<tr><td><code>startUrls</code></td><td>array</td><td>Optional jobs.meinestadt.de result list pages to read, such as a city page (https://jobs.meinestadt.de/muenchen), a search page copied from the site (https://jobs.mein...</td></tr>
 <tr><td><code>maxPages</code></td><td>integer</td><td>How many result pages to read per start URL (about 20 jobs per page).</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
@@ -146,9 +149,9 @@ console.log(items);
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/meinestadt-de-job-scraper">Open meinestadt.de Jobs Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
+<li><a href="/mercor-jobs-scraper/">Mercor Jobs Scraper</a>: Mercor jobs scraper for the open listings of work.mercor.com: title, field, commitment, hourly rate from an...</li>
 <li><a href="/arbeitnow-scraper/">Arbeitnow Scraper</a>: Arbeitnow scraper for jobs in Germany: title, company, city, salary from and to, job type, tags, remote and...</li>
 <li><a href="/catho-jobs-scraper/">Catho Jobs Scraper</a>: Catho jobs scraper for Brazilian job postings on catho.com.br: title, company, city, salary in BRL, benefit...</li>
-<li><a href="/jobserve-scraper/">JobServe Scraper</a>: JobServe scraper for UK IT, engineering and finance jobs: title, agency or employer, location, day rate or...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

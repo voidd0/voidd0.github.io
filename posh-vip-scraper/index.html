@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posh.vip Scraper: Events, Ticket Prices and Organizers | vøiddo</title>
+<meta name="description" content="Posh.vip scraper for party, nightlife and social events in 15 US cities: title, local and UTC start, venue,... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/posh-vip-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Posh.vip Scraper: Events, Ticket Prices and Organizers | vøiddo">
+<meta property="og:description" content="Posh.vip scraper for party, nightlife and social events in 15 US cities: title, local and UTC start, venue,... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/posh-vip-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Posh.vip Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, startLocal, venueName, city, price, soldOut, organizerName, category, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Posh.vip Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/posh-vip-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$2.55 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.785 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Events and travel</nav>
+<h1>Posh.vip Scraper: how to get Events, Ticket Prices and Organizers as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Posh.vip scraper for party, nightlife and social events in 15 US cities: title, local and UTC start, venue, city, lowest ticket price with fees, sold out flag, status, organizer, category and description. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/posh-vip-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/posh-vip-scraper">Open Posh.vip Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>title</code></td><td>Event</td><td>text</td><td>COFFEEANDBEATS x BIGFACE x HOSEKI X VALE (ART BASEL CLOSING PARTY)</td></tr>
+<tr><td><code>startLocal</code></td><td>Starts</td><td>text</td><td>2026-12-06T13:00:00-05:00</td></tr>
+<tr><td><code>venueName</code></td><td>Venue</td><td>text</td><td>BIGFACE</td></tr>
+<tr><td><code>city</code></td><td>City</td><td>text</td><td>Miami</td></tr>
+<tr><td><code>price</code></td><td>Lowest price</td><td>number</td><td>0</td></tr>
+<tr><td><code>soldOut</code></td><td>Sold out</td><td>true/false</td><td>false</td></tr>
+<tr><td><code>organizerName</code></td><td>Organizer</td><td>text</td><td></td></tr>
+<tr><td><code>category</code></td><td>Category</td><td>text</td><td>Party</td></tr>
+<tr><td><code>url</code></td><td>Event link</td><td>URL</td><td>https://posh.vip/e/coffeeandbeats-x-bigface-x-hoseki-x-vale-art-bas...</td></tr>
+<tr><td><code>eventId</code></td><td></td><td>text</td><td>6b0db4cad00603b59a8ffbbb</td></tr>
+<tr><td><code>startUtc</code></td><td></td><td>text</td><td>2026-12-06T18:00:00Z</td></tr>
+<tr><td><code>endUtc</code></td><td></td><td>text</td><td>2026-12-06T22:00:00Z</td></tr>
+<tr><td><code>endLocal</code></td><td></td><td>text</td><td>2026-12-06T17:00:00-05:00</td></tr>
+<tr><td><code>timezone</code></td><td></td><td>text</td><td>America/New_York</td></tr>
+<tr><td><code>region</code></td><td></td><td>text</td><td>FL</td></tr>
+<tr><td><code>postalCode</code></td><td></td><td>text</td><td>33137</td></tr>
+<tr><td><code>country</code></td><td></td><td>text</td><td>USA</td></tr>
+<tr><td><code>latitude</code></td><td></td><td>number</td><td>25.81</td></tr>
+<tr><td><code>longitude</code></td><td></td><td>number</td><td>-80.19</td></tr>
+<tr><td><code>currency</code></td><td></td><td>text</td><td>USD</td></tr>
+<tr><td><code>isFree</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>status</code></td><td></td><td>text</td><td>scheduled</td></tr>
+<tr><td><code>attendanceMode</code></td><td></td><td>text</td><td>in person</td></tr>
+<tr><td><code>isRsvp</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>market</code></td><td></td><td>text</td><td>Miami</td></tr>
+<tr><td><code>shortDescription</code></td><td></td><td>text</td><td>Sunset Art Basel Closing Party</td></tr>
+<tr><td><code>description</code></td><td></td><td>text</td><td>Four crews, one Sunday. To close out Art Week, BIGFACE opens its De...</td></tr>
+<tr><td><code>imageUrl</code></td><td></td><td>text</td><td>https://images.posh.vip/originals/6b10d235b4e0e72eb7695ccb</td></tr>
+<tr><td><code>multiSession</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>hasDetails</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>foundOn</code></td><td></td><td>text</td><td>https://posh.vip/discover/party/miami</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-06T04:20:49Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;locations&quot;: [
+    &quot;miami&quot;
+  ],
+  &quot;categories&quot;: [
+    &quot;party&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>locations</code></td><td>array</td><td>Posh&#x27;s discover cities to read.</td></tr>
+<tr><td><code>categories</code></td><td>array</td><td>Posh&#x27;s event categories in each city.</td></tr>
+<tr><td><code>when</code></td><td>string</td><td>The window of Posh&#x27;s city pages.</td></tr>
+<tr><td><code>startUrls</code></td><td>array</td><td>Optional. Event pages (posh.vip/e/...), flyer links (posh.vip/f/...), organizer pages (posh.vip/g/...), discover pages (posh.vip/discover/party/miami) or explore links...</td></tr>
+<tr><td><code>keyword</code></td><td>string</td><td>Only events that mention one of these words, such as rooftop, brunch, techno (separate several with commas).</td></tr>
+<tr><td><code>startsAfter</code></td><td>string</td><td>Optional date such as 2026-12-01 (UTC, as Posh&#x27;s own data).</td></tr>
+<tr><td><code>startsBefore</code></td><td>string</td><td>Optional date such as 2026-12-31 (UTC, the whole day).</td></tr>
+<tr><td><code>pricing</code></td><td>string</td><td>No charge keeps events whose lowest ticket is 0 (RSVP events); Paid only keeps the others.</td></tr>
+<tr><td><code>maxPrice</code></td><td>integer</td><td>Skip events whose lowest ticket, fees included, costs more.</td></tr>
+<tr><td><code>eventTime</code></td><td>string</td><td>Which events of an organizer page to take.</td></tr>
+<tr><td><code>includeDetails</code></td><td>boolean</td><td>On: each event&#x27;s own page is read for local times, the lowest price with fees, sold out, status, city, organizer and description.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input already returned, so a scheduled run gives each new row once.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;eventId&quot;: &quot;6b0db4cad00603b59a8ffbbb&quot;,
+    &quot;url&quot;: &quot;https://posh.vip/e/coffeeandbeats-x-bigface-x-hoseki-x-vale-art-basel-closing-party&quot;,
+    &quot;title&quot;: &quot;COFFEEANDBEATS x BIGFACE x HOSEKI X VALE (ART BASEL CLOSING PARTY)&quot;,
+    &quot;startUtc&quot;: &quot;2026-12-06T18:00:00Z&quot;,
+    &quot;endUtc&quot;: &quot;2026-12-06T22:00:00Z&quot;,
+    &quot;startLocal&quot;: &quot;2026-12-06T13:00:00-05:00&quot;,
+    &quot;endLocal&quot;: &quot;2026-12-06T17:00:00-05:00&quot;,
+    &quot;timezone&quot;: &quot;America/New_York&quot;,
+    &quot;venueName&quot;: &quot;BIGFACE&quot;,
+    &quot;city&quot;: &quot;Miami&quot;,
+    &quot;region&quot;: &quot;FL&quot;,
+    &quot;postalCode&quot;: &quot;33137&quot;,
+    &quot;country&quot;: &quot;USA&quot;,
+    &quot;latitude&quot;: 25.81,
+    &quot;longitude&quot;: -80.19,
+    &quot;price&quot;: 0,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;isFree&quot;: true,
+    &quot;soldOut&quot;: false,
+    &quot;status&quot;: &quot;scheduled&quot;,
+    &quot;attendanceMode&quot;: &quot;in person&quot;,
+    &quot;isRsvp&quot;: false,
+    &quot;category&quot;: &quot;Party&quot;,
+    &quot;market&quot;: &quot;Miami&quot;,
+    &quot;shortDescription&quot;: &quot;Sunset Art Basel Closing Party&quot;,
+    &quot;description&quot;: &quot;Four crews, one Sunday. To close out Art Week, BIGFACE opens its Design District courtyard to COFFEEANDBEATS, Hoseki and Vale for an afte...&quot;,
+    &quot;imageUrl&quot;: &quot;https://images.posh.vip/originals/6b10d235b4e0e72eb7695ccb&quot;,
+    &quot;multiSession&quot;: false,
+    &quot;hasDetails&quot;: true,
+    &quot;foundOn&quot;: &quot;https://posh.vip/discover/party/miami&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-06T04:20:49Z&quot;
+  },
+  {
+    &quot;eventId&quot;: &quot;6b0d1c8e0db1abac06b340f2&quot;,
+    &quot;url&quot;: &quot;https://posh.vip/e/art-basel-gospel-nyc-x-the-beatrice-1&quot;,
+    &quot;title&quot;: &quot;Art Basel | Gospel Nyc X The Beatrice&quot;,
+    &quot;startUtc&quot;: &quot;2026-12-06T04:30:00Z&quot;,
+    &quot;endUtc&quot;: &quot;2026-12-06T10:30:00Z&quot;,
+    &quot;startLocal&quot;: &quot;2026-12-05T23:30:00-05:00&quot;,
+    &quot;endLocal&quot;: &quot;2026-12-06T05:30:00-05:00&quot;,
+    &quot;timezone&quot;: &quot;America/New_York&quot;,
+    &quot;venueName&quot;: &quot;The Beatrice&quot;,
+    &quot;city&quot;: &quot;Miami Beach&quot;,
+    &quot;region&quot;: &quot;FL&quot;,
+    &quot;postalCode&quot;: &quot;33139&quot;,
+    &quot;country&quot;: &quot;USA&quot;,
+    &quot;latitude&quot;: 25.8,
+    &quot;longitude&quot;: -80.13,
+    &quot;price&quot;: 0,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;isFree&quot;: true,
+    &quot;soldOut&quot;: false,
+    &quot;status&quot;: &quot;scheduled&quot;,
+    &quot;attendanceMode&quot;: &quot;in person&quot;,
+    &quot;isRsvp&quot;: false,
+    &quot;category&quot;: &quot;Party&quot;,
+    &quot;market&quot;: &quot;Miami&quot;,
+    &quot;description&quot;: &quot;Art Basel | Gospel nyc x The Beatrice\nTables Reservations | [removed] [removed] Boiler Room | 11:30 p.m. - 5 a.m.\n+21 | The door reserves...&quot;,
+    &quot;imageUrl&quot;: &quot;https://images.posh.vip/originals/6b0d1c990db1abac06b34121&quot;,
+    &quot;multiSession&quot;: false,
+    &quot;hasDetails&quot;: true,
+    &quot;foundOn&quot;: &quot;https://posh.vip/discover/party/miami&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-06T04:20:50Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/posh-vip-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;locations&#x27;: [&#x27;miami&#x27;], &#x27;categories&#x27;: [&#x27;party&#x27;], &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/posh-vip-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;locations&quot;: [
+    &quot;miami&quot;
+  ],
+  &quot;categories&quot;: [
+    &quot;party&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/posh-vip-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~posh-vip-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;locations&quot;: [&quot;miami&quot;], &quot;categories&quot;: [&quot;party&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Price</h2>
+<p>$2.55 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.785 per 1,000. See the <a href="https://apify.com/v0iddo/posh-vip-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One row per event. City pages are Posh&#x27;s discover pages: each shows up to 24 events of one category in one city for this month, this week or today, and When Any reads all three. Several cities and...</li>
+<li>Posh links: an event or flyer link gives that event as given; an organizer page gives its upcoming (or past) events with the organizer&#x27;s name and verified mark; discover and explore links read...</li>
+<li>With Event pages on (the default) a row adds the local start and end with their UTC offset, the lowest ticket price with fees and its currency, sold out, status (scheduled, cancelled, postponed)...</li>
+<li>Rows never hold a street address: the venue&#x27;s name and city are given, its coordinates rounded to about 1 km. No attendees, performers or contact data: e-mail addresses, links, phone numbers...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Posh.vip Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include title, startLocal, venueName, city, price, soldOut, organizerName, category, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Posh.vip Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/posh-vip-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$2.55 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.785 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/posh-vip-scraper">Open Posh.vip Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/google-maps-scraper/">Google Maps Scraper</a>: Google Maps scraper for business listings by keyword and city, Maps links or Place IDs: category, address,...</li>
+<li><a href="/stubhub/">StubHub Event and Ticket Scraper</a>: Scrape StubHub events by search term (performer, team, venue) or from performer, category and event page li...</li>
+<li><a href="/thefork-restaurant-reviews-scraper/">TheFork Restaurant Reviews Scraper</a>: Scrape TheFork city listing pages into restaurant rows: name, cuisine, address, TheFork rating, review coun...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

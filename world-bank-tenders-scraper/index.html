@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Bank Tenders Scraper: Bids, Awards and Winning Bidders | vøiddo</title>
+<meta name="description" content="World Bank tenders scraper for procurement notices of World Bank projects in 150 countries: open invitation... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/world-bank-tenders-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="World Bank Tenders Scraper: Bids, Awards and Winning Bidders | vøiddo">
+<meta property="og:description" content="World Bank tenders scraper for procurement notices of World Bank projects in 150 countries: open invitation... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/world-bank-tenders-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the World Bank Tenders Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include noticeId, noticeType, title, country, buyer, procurementGroup, procurementMethod, publishedAt, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the World Bank Tenders Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/world-bank-tenders-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$2.40 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.68 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Business, finance and public records</nav>
+<h1>World Bank Tenders Scraper: how to get Bids, Awards and Winning Bidders as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">World Bank tenders scraper for procurement notices of World Bank projects in 150 countries: open invitations for bids and expressions of interest with deadline and buyer, plus contract awards read into rows: winner, contract price, every bidder with bid price, scores and rank. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/world-bank-tenders-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/world-bank-tenders-scraper">Open World Bank Tenders Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>noticeId</code></td><td>Notice</td><td>text</td><td>OP00475335</td></tr>
+<tr><td><code>noticeType</code></td><td>Type</td><td>text</td><td>Invitation for Bids</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Supply of Equipment for BdREN Upgradation (Supply, Installation, Te...</td></tr>
+<tr><td><code>country</code></td><td>Country</td><td>text</td><td>Bangladesh</td></tr>
+<tr><td><code>buyer</code></td><td>Buyer</td><td>text</td><td>University Grants Commission</td></tr>
+<tr><td><code>procurementGroup</code></td><td>Group</td><td>text</td><td>Goods</td></tr>
+<tr><td><code>procurementMethod</code></td><td>Method</td><td>text</td><td>Request for Bids</td></tr>
+<tr><td><code>publishedAt</code></td><td>Published</td><td>date</td><td>2026-12-05</td></tr>
+<tr><td><code>deadlineDate</code></td><td>Deadline</td><td>date</td><td>2026-12-21</td></tr>
+<tr><td><code>awardedTo</code></td><td>Awarded to</td><td>text</td><td></td></tr>
+<tr><td><code>contractValue</code></td><td>Contract value</td><td>number</td><td></td></tr>
+<tr><td><code>contractCurrency</code></td><td>Currency</td><td>text</td><td></td></tr>
+<tr><td><code>bidderCount</code></td><td>Bidders</td><td>number</td><td></td></tr>
+<tr><td><code>url</code></td><td>Notice link</td><td>URL</td><td>https://projects.worldbank.org/en/projects-operations/procurement-d...</td></tr>
+<tr><td><code>bidReference</code></td><td></td><td>text</td><td>HEAT/G-12-LOT-2</td></tr>
+<tr><td><code>deadlineTime</code></td><td></td><td>text</td><td>15:00</td></tr>
+<tr><td><code>isOpen</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>projectId</code></td><td></td><td>text</td><td>P168961</td></tr>
+<tr><td><code>projectName</code></td><td></td><td>text</td><td>Higher Education Acceleration and Transformation Project</td></tr>
+<tr><td><code>buyerCountry</code></td><td></td><td>text</td><td>Bangladesh</td></tr>
+<tr><td><code>buyerWebsite</code></td><td></td><td>text</td><td>http://www.ugc.gov.bd/</td></tr>
+<tr><td><code>procurementGroupCode</code></td><td></td><td>text</td><td>GO</td></tr>
+<tr><td><code>procurementMethodCode</code></td><td></td><td>text</td><td>RFB</td></tr>
+<tr><td><code>language</code></td><td></td><td>text</td><td>English</td></tr>
+<tr><td><code>projectUrl</code></td><td></td><td>text</td><td>https://projects.worldbank.org/en/projects-operations/project-detai...</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-06T22:33:55Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;status&quot;: &quot;open&quot;,
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>keywords</code></td><td>array</td><td>Words to search the notices for, such as solar, road rehabilitation or consulting; each is searched on its own, newest published first.</td></tr>
+<tr><td><code>status</code></td><td>string</td><td>Open: invitations for bids, requests for expression of interest, prequalification and general procurement notices whose deadline has not passed.</td></tr>
+<tr><td><code>countries</code></td><td>array</td><td>Project countries or regions as the World Bank names them, such as Kenya, India, Viet Nam or Western and Central Africa; case and accents do not matter and Egypt reads...</td></tr>
+<tr><td><code>maxResultsPerKeyword</code></td><td>integer</td><td>The most notices a run takes for each keyword (or for the whole list when no keyword is given).</td></tr>
+<tr><td><code>since</code></td><td>string</td><td>Only notices published on or after this day: a date such as 2026-11-01, or a window such as 7 days or 3 months; all for no limit.</td></tr>
+<tr><td><code>procurementGroups</code></td><td>array</td><td>Only notices of these groups.</td></tr>
+<tr><td><code>noticeTypes</code></td><td>array</td><td>The exact World Bank notice types to read, in place of the Notices choice above.</td></tr>
+<tr><td><code>includeExpired</code></td><td>boolean</td><td>On: open notices whose deadline day has passed are returned too, with isOpen false.</td></tr>
+<tr><td><code>includeNoticeText</code></td><td>boolean</td><td>On: the full text of each invitation, request or general notice (eligibility, documents, bid security, how to submit) as plain text, without contact names, e-mails and...</td></tr>
+<tr><td><code>projectIds</code></td><td>array</td><td>Only notices of these World Bank projects: ids such as P166415 or project links.</td></tr>
+<tr><td><code>notices</code></td><td>array</td><td>World Bank notice links (https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00484655) or ids such as OP00484655, read whatever their kind or de...</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input already returned, so a scheduled run gives each new row once.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;noticeId&quot;: &quot;OP00475335&quot;,
+    &quot;noticeType&quot;: &quot;Invitation for Bids&quot;,
+    &quot;title&quot;: &quot;Supply of Equipment for BdREN Upgradation (Supply, Installation, Testing and Commissioning of Campus Network Equipment for JU, RU and BOU)&quot;,
+    &quot;bidReference&quot;: &quot;HEAT/G-12-LOT-2&quot;,
+    &quot;publishedAt&quot;: &quot;2026-12-05&quot;,
+    &quot;deadlineDate&quot;: &quot;2026-12-21&quot;,
+    &quot;deadlineTime&quot;: &quot;15:00&quot;,
+    &quot;isOpen&quot;: true,
+    &quot;country&quot;: &quot;Bangladesh&quot;,
+    &quot;projectId&quot;: &quot;P168961&quot;,
+    &quot;projectName&quot;: &quot;Higher Education Acceleration and Transformation Project&quot;,
+    &quot;buyer&quot;: &quot;University Grants Commission&quot;,
+    &quot;buyerCountry&quot;: &quot;Bangladesh&quot;,
+    &quot;buyerWebsite&quot;: &quot;http://www.ugc.gov.bd/&quot;,
+    &quot;procurementGroup&quot;: &quot;Goods&quot;,
+    &quot;procurementGroupCode&quot;: &quot;GO&quot;,
+    &quot;procurementMethod&quot;: &quot;Request for Bids&quot;,
+    &quot;procurementMethodCode&quot;: &quot;RFB&quot;,
+    &quot;language&quot;: &quot;English&quot;,
+    &quot;url&quot;: &quot;https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00475335&quot;,
+    &quot;projectUrl&quot;: &quot;https://projects.worldbank.org/en/projects-operations/project-detail/P168961&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-06T22:33:55Z&quot;
+  },
+  {
+    &quot;noticeId&quot;: &quot;OP00485685&quot;,
+    &quot;noticeType&quot;: &quot;Invitation for Bids&quot;,
+    &quot;title&quot;: &quot;Travaux de d&#x27;aménagement de 3 670 ha de périmètre irrigué dans la vallée de Samendéni y compris infrastructures sociale connexe&quot;,
+    &quot;bidReference&quot;: &quot;BF-PATA-577238-CW-RFB&quot;,
+    &quot;publishedAt&quot;: &quot;2026-12-05&quot;,
+    &quot;deadlineDate&quot;: &quot;2027-01-25&quot;,
+    &quot;deadlineTime&quot;: &quot;09:00&quot;,
+    &quot;isOpen&quot;: true,
+    &quot;country&quot;: &quot;Burkina Faso&quot;,
+    &quot;projectId&quot;: &quot;P507256&quot;,
+    &quot;projectName&quot;: &quot;Burkina Faso Agricultural Transformation Project&quot;,
+    &quot;buyer&quot;: &quot;Livestock Sector Resilience and Competitiveness Support Project&quot;,
+    &quot;buyerCountry&quot;: &quot;Burkina Faso&quot;,
+    &quot;procurementGroup&quot;: &quot;Works&quot;,
+    &quot;procurementGroupCode&quot;: &quot;CW&quot;,
+    &quot;procurementMethod&quot;: &quot;Request for Bids&quot;,
+    &quot;procurementMethodCode&quot;: &quot;RFB&quot;,
+    &quot;language&quot;: &quot;French&quot;,
+    &quot;url&quot;: &quot;https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00485685&quot;,
+    &quot;projectUrl&quot;: &quot;https://projects.worldbank.org/en/projects-operations/project-detail/P507256&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-06T22:33:55Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/world-bank-tenders-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;status&#x27;: &#x27;open&#x27;, &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/world-bank-tenders-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;status&quot;: &quot;open&quot;,
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/world-bank-tenders-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~world-bank-tenders-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;status&quot;: &quot;open&quot;, &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Price</h2>
+<p>$2.40 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.68 per 1,000. See the <a href="https://apify.com/v0iddo/world-bank-tenders-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One row per notice, read from the World Bank&#x27;s official procurement notices API, newest published first. Several keywords run one after another; a notice found by two keywords is returned once...</li>
+<li>noticeType is the Bank&#x27;s own: Invitation for Bids, Request for Expression of Interest, General Procurement Notice, Invitation for Prequalification, Contract Award (and the rare Goods and Works...</li>
+<li>On an award, awardedTo is the winning firm (a joint venture as its names joined with /, several awarded lots with ;), contractValue and contractCurrency the signed contract price (summed when...</li>
+<li>bidders lists every bidder of an award: result (awarded, evaluated or rejected), names, countries, bidPriceAtOpening, evaluatedBidPrice, finalEvaluationPrice and signedContractPrice (each an...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the World Bank Tenders Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include noticeId, noticeType, title, country, buyer, procurementGroup, procurementMethod, publishedAt, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the World Bank Tenders Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/world-bank-tenders-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$2.40 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.68 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/world-bank-tenders-scraper">Open World Bank Tenders Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/gebiz-scraper/">GeBIZ Scraper</a>: GeBIZ scraper for Singapore government procurement: open tenders and quotations with agency, category, publ...</li>
+<li><a href="/transentreprise-scraper/">Transentreprise Scraper</a>: Transentreprise scraper for businesses for sale in France: every offer of the CCI and CMA marketplace with...</li>
+<li><a href="/businessesforsale-scraper/">BusinessesForSale Scraper</a>: BusinessesForSale scraper for businesses and franchises for sale in 27 countries and worldwide: asking pric...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

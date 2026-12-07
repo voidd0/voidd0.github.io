@@ -50,19 +50,19 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/arbeitnow-scraper</c
 <h2>Input example</h2>
 <p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
 <pre><code>{
-  &quot;keywords&quot;: [
+  &quot;searchTerms&quot;: [
     &quot;python&quot;
   ],
-  &quot;postedWithinDays&quot;: 7,
+  &quot;postedInLastDays&quot;: 7,
   &quot;maxItems&quot;: 20
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>keywords</code></td><td>array</td><td>Job titles, skills or words such as python, data analyst or Werkstudent.</td></tr>
+<tr><td><code>searchTerms</code></td><td>array</td><td>Job titles, skills or words such as python, data analyst or Werkstudent.</td></tr>
 <tr><td><code>locations</code></td><td>array</td><td>Optional cities or states with a page on Arbeitnow, such as Berlin, Munich, Hamburg, Cologne, Frankfurt, Bavaria or Remote (German names work too).</td></tr>
 <tr><td><code>lists</code></td><td>array</td><td>Optional lists of Arbeitnow: jobs with visa sponsorship, English speaking jobs, jobs with a salary, with a relocation package or a 4 day work week.</td></tr>
-<tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional. Only postings the list shows as posted in the last N days (1, 3 and 7 are sent to Arbeitnow as its own filter).</td></tr>
+<tr><td><code>postedInLastDays</code></td><td>integer</td><td>Optional. Only postings the list shows as posted in the last N days (1, 3 and 7 are sent to Arbeitnow as its own filter).</td></tr>
 <tr><td><code>sortBy</code></td><td>string</td><td>Order of a search with terms.</td></tr>
 <tr><td><code>includeDetails</code></td><td>boolean</td><td>Also read each posting&#x27;s page: the full description, first publication date, valid through, employment type, postcode, region, the salary period as stated and the visa...</td></tr>
 <tr><td><code>searchUrls</code></td><td>array</td><td>Arbeitnow list pages copied from your browser, for example https://www.arbeitnow.com/?search=python&amp;sort_by=newest or https://www.arbeitnow.com/visa-sponsorship-jobs .</td></tr>
@@ -119,7 +119,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/arbeitnow-scraper</c
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;keywords&#x27;: [&#x27;python&#x27;], &#x27;postedWithinDays&#x27;: 7, &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;searchTerms&#x27;: [&#x27;python&#x27;], &#x27;postedInLastDays&#x27;: 7, &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/arbeitnow-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -130,10 +130,10 @@ for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
 const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
 
 const input = {
-  &quot;keywords&quot;: [
+  &quot;searchTerms&quot;: [
     &quot;python&quot;
   ],
-  &quot;postedWithinDays&quot;: 7,
+  &quot;postedInLastDays&quot;: 7,
   &quot;maxItems&quot;: 20
 };
 
@@ -144,7 +144,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~arbeitnow-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;keywords&quot;: [&quot;python&quot;], &quot;postedWithinDays&quot;: 7, &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;searchTerms&quot;: [&quot;python&quot;], &quot;postedInLastDays&quot;: 7, &quot;maxItems&quot;: 20}&#x27;
 </code></pre><h2>Price</h2>
 <p>$1.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.70 per 1,000. See the <a href="https://apify.com/v0iddo/arbeitnow-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
@@ -170,9 +170,9 @@ console.log(items);
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/arbeitnow-scraper">Open Arbeitnow Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
+<li><a href="/mercor-jobs-scraper/">Mercor Jobs Scraper</a>: Mercor jobs scraper for the open listings of work.mercor.com: title, field, commitment, hourly rate from an...</li>
 <li><a href="/catho-jobs-scraper/">Catho Jobs Scraper</a>: Catho jobs scraper for Brazilian job postings on catho.com.br: title, company, city, salary in BRL, benefit...</li>
 <li><a href="/jobserve-scraper/">JobServe Scraper</a>: JobServe scraper for UK IT, engineering and finance jobs: title, agency or employer, location, day rate or...</li>
-<li><a href="/meteojob-scraper/">Meteojob Scraper</a>: Meteojob scraper for French job offers: title, company, salary from and to with its period, town, postcode,...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

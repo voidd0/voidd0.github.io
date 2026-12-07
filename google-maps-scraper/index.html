@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Google Maps Scraper: Places, Phones, Hours as JSON/CSV | vøiddo</title>
-<meta name="description" content="Google Maps scraper for business listings by search and place: name, category, address, coordinates, rating... Python, JavaScript and cURL code, sample output and price...">
+<meta name="description" content="Google Maps scraper for business listings by keyword and city, Maps links or Place IDs: category, address,... Python, JavaScript and cURL code, sample output and price per...">
 <link rel="canonical" href="https://voidd0.github.io/google-maps-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Google Maps Scraper: Places, Phones, Hours as JSON/CSV | vøiddo">
-<meta property="og:description" content="Google Maps scraper for business listings by search and place: name, category, address, coordinates, rating... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:description" content="Google Maps scraper for business listings by keyword and city, Maps links or Place IDs: category, address,... Python, JavaScript and cURL code, sample output and price per...">
 <meta property="og:url" content="https://voidd0.github.io/google-maps-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Google Maps Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include name, category, address, city, rating, reviewsCount, phone, website, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Google Maps Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/google-maps-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.05 per 1,000. From December 6, 2026 the price is $2.50 per 1,000 results. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Google Maps Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include name, category, address, city, rating, reviewsCount, phone, website, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Google Maps Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/google-maps-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$2.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.75 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Events and travel</nav>
 <h1>Google Maps Scraper: how to get Places, Phones, Hours as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Google Maps scraper for business listings by search and place: name, category, address, coordinates, rating, review count, phone, website, opening hours, closed status, place ID and Maps link. This guide shows the output fields, a working input, and
+<p class="lead">Google Maps scraper for business listings by keyword and city, Maps links or Place IDs: category, address, phone, website, opening hours, rating, review count, coordinates and place ID. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/google-maps-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/google-maps-scraper">Open Google Maps Scraper on Apify</a></p>
 <h2>More on voiddo.com</h2>
@@ -74,13 +74,16 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/google-maps-scraper<
 <tr><td><code>location</code></td><td>string</td><td>Optional city, area or address added to every query as &#x27;query in location&#x27;, for example Berlin or Austin, TX.</td></tr>
 <tr><td><code>startUrls</code></td><td>array</td><td>Optional Google Maps search links, for example https://www.google.com/maps/search/coffee+in+berlin.</td></tr>
 <tr><td><code>placeIds</code></td><td>array</td><td>Optional Google Place IDs, one per line, for example ChIJ9UK3L8JRqEcRidYSi6cycYo (the placeId column of any row).</td></tr>
+<tr><td><code>latitude</code></td><td>number</td><td>Optional search area: with Area center longitude and Area radius, every search query is searched cell by cell over that circle, for more places than the 100 to 200 one...</td></tr>
+<tr><td><code>longitude</code></td><td>number</td><td>Decimal degrees, for example 13.405 for Berlin; west of Greenwich is negative.</td></tr>
+<tr><td><code>radiusKm</code></td><td>number</td><td>Radius of the search area around its center, up to 100 km.</td></tr>
+<tr><td><code>boundingBox</code></td><td>string</td><td>Optional, instead of a center and radius: two opposite corners of the area, each as latitude, longitude the way Google Maps shows a point, for example 52.45, 13.30, 52...</td></tr>
+<tr><td><code>gridCellKm</code></td><td>number</td><td>With a search area: the side of one grid cell, 1 to 20 km, 2 when empty.</td></tr>
 <tr><td><code>language</code></td><td>string</td><td>Language of the Google Maps page: category names, days and hours.</td></tr>
 <tr><td><code>maxPlacesPerSearch</code></td><td>integer</td><td>Stop each search after this many places (0 = as many as Google Maps lists, usually 100 to 200).</td></tr>
 <tr><td><code>skipClosedPlaces</code></td><td>boolean</td><td>Leave out the places Google Maps marks as permanently closed.</td></tr>
 <tr><td><code>categoryFilterWords</code></td><td>array</td><td>Optional. Keep only places with one of these Google Maps categories, one per line, for example dentist or coffee shop.</td></tr>
 <tr><td><code>placeMinimumStars</code></td><td>string</td><td>Optional. Keep only places rated at least this on Google Maps.</td></tr>
-<tr><td><code>website</code></td><td>string</td><td>Optional. Keep only places whose Google Maps listing shows a website, or only places whose listing shows none.</td></tr>
-<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
 <h2>Output sample</h2>
@@ -206,11 +209,11 @@ console.log(items);
   -d &#x27;{&quot;searchQueries&quot;: [&quot;coffee shop&quot;], &quot;location&quot;: &quot;Berlin&quot;, &quot;language&quot;: &quot;en&quot;, &quot;maxItems&quot;: 20}&#x27;
 </code></pre><p>Ready-to-run example scripts: <a href="https://github.com/voidd0/google-maps-scraper">example repository on GitHub</a>.</p>
 <h2>Price</h2>
-<p>$1.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.05 per 1,000. From December 6, 2026 the price is $2.50 per 1,000 results. See the <a href="https://apify.com/v0iddo/google-maps-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<p>$2.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.75 per 1,000. See the <a href="https://apify.com/v0iddo/google-maps-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
 <li>Reads the public Google Maps search pages the way a visitor&#x27;s browser does, with no login and no Google account. robots.txt of www.google.com allows these pages and the actor obeys it.</li>
-<li>Google lists about 100 to 200 places for one search; for more, add queries or split by area (&#x27;dentist in Camden&#x27;, &#x27;dentist in Soho&#x27;).</li>
+<li>Google lists about 100 to 200 places for one search; for more, give a search area (a center and radius, or a bounding box): each query is then searched cell by cell over it, and each row says...</li>
 <li>Phone and website are what the listing shows publicly for the business; many listings show no phone or website and have null there. No reviews or reviewer names are collected.</li>
 <li>If Google shows a consent page, a CAPTCHA or an &#x27;unusual traffic&#x27; page, the run stops and says so; the actor does not try to get around it. Run it again later.</li>
 </ul>
@@ -222,7 +225,7 @@ console.log(items);
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
 <h3>How much does it cost?</h3>
-<p>$1.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.05 per 1,000. From December 6, 2026 the price is $2.50 per 1,000 results. A new Apify account gets $5 of platform credit every month.</p>
+<p>$2.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.75 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
 <h3>How do I limit the number of results?</h3>
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
@@ -230,9 +233,9 @@ console.log(items);
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/google-maps-scraper">Open Google Maps Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
+<li><a href="/posh-vip-scraper/">Posh.vip Scraper</a>: Posh.vip scraper for party, nightlife and social events in 15 US cities: title, local and UTC start, venue,...</li>
 <li><a href="/stubhub/">StubHub Event and Ticket Scraper</a>: Scrape StubHub events by search term (performer, team, venue) or from performer, category and event page li...</li>
 <li><a href="/thefork-restaurant-reviews-scraper/">TheFork Restaurant Reviews Scraper</a>: Scrape TheFork city listing pages into restaurant rows: name, cuisine, address, TheFork rating, review coun...</li>
-<li><a href="/homeless-co-il-scraper/">Homeless.co.il Scraper</a>: Homeless.co.il scraper for Israeli property ads: homes to buy or rent and commercial property, from owners...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

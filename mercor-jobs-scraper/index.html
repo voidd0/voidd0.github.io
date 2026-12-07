@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercor Jobs Scraper: Expert Work with Hourly Rates and Hours | vøiddo</title>
+<meta name="description" content="Mercor jobs scraper for the open listings of work.mercor.com: title, field, commitment, hourly rate from an... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/mercor-jobs-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mercor Jobs Scraper: Expert Work with Hourly Rates and Hours | vøiddo">
+<meta property="og:description" content="Mercor jobs scraper for the open listings of work.mercor.com: title, field, commitment, hourly rate from an... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/mercor-jobs-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Mercor Jobs Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, domain, commitment, rateMin, rateMax, ratePer, hoursPerWeek, location, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Mercor Jobs Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/mercor-jobs-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.99 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.393 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
+<h1>Mercor Jobs Scraper: how to get Expert Work with Hourly Rates and Hours as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Mercor jobs scraper for the open listings of work.mercor.com: title, field, commitment, hourly rate from and to, hours a week, place, countries it is open to, openings, referral bonus, full text and time posted. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/mercor-jobs-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/mercor-jobs-scraper">Open Mercor Jobs Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Palliative Care Physician - Canada</td></tr>
+<tr><td><code>domain</code></td><td>Field</td><td>text</td><td>Medicine</td></tr>
+<tr><td><code>commitment</code></td><td>Commitment</td><td>text</td><td>hourly</td></tr>
+<tr><td><code>rateMin</code></td><td>Rate from</td><td>number</td><td>175</td></tr>
+<tr><td><code>rateMax</code></td><td>Rate to</td><td>number</td><td>175</td></tr>
+<tr><td><code>ratePer</code></td><td>Per</td><td>text</td><td>hour</td></tr>
+<tr><td><code>hoursPerWeek</code></td><td>Hours a week</td><td>number</td><td>6</td></tr>
+<tr><td><code>location</code></td><td>Place</td><td>text</td><td>Remote</td></tr>
+<tr><td><code>postedAt</code></td><td>Posted</td><td>date</td><td>2026-11-24T08:44:26Z</td></tr>
+<tr><td><code>url</code></td><td>Listing</td><td>URL</td><td>https://work.mercor.com/jobs/list_AAABogy6TN30omdL54pBvZGn/palliati...</td></tr>
+<tr><td><code>jobId</code></td><td></td><td>text</td><td>list_AAABogy6TN30omdL54pBvZGn</td></tr>
+<tr><td><code>companyShown</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>rateCurrency</code></td><td></td><td>text</td><td>USD</td></tr>
+<tr><td><code>workArrangement</code></td><td></td><td>text</td><td>remote</td></tr>
+<tr><td><code>remote</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>eligibleCountries</code></td><td></td><td>list</td><td>[&quot;CAN&quot;]</td></tr>
+<tr><td><code>residenceCountries</code></td><td></td><td>list</td><td>[&quot;CAN&quot;]</td></tr>
+<tr><td><code>openings</code></td><td></td><td>number</td><td>5</td></tr>
+<tr><td><code>referralBonus</code></td><td></td><td>number</td><td>700</td></tr>
+<tr><td><code>listingType</code></td><td></td><td>text</td><td>standard</td></tr>
+<tr><td><code>description</code></td><td></td><td>text</td><td>Are you a physician working in palliative care? Our client is build...</td></tr>
+<tr><td><code>searchKeyword</code></td><td></td><td>text</td><td>physician</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-06T04:30:19Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;keywords&quot;: [
+    &quot;physician&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>keywords</code></td><td>array</td><td>Words such as python, physician, Spanish or contract law, found in the title, field or text of a listing (every word of a term).</td></tr>
+<tr><td><code>excludeKeywords</code></td><td>array</td><td>Optional. Listings whose title, field or text has one of these words are left out, such as survey or MacBook.</td></tr>
+<tr><td><code>domains</code></td><td>array</td><td>Optional fields as Mercor names them, such as Software Engineering, Medicine, Law or Finance.</td></tr>
+<tr><td><code>commitments</code></td><td>array</td><td>Optional: hourly, part time, full time or task based work.</td></tr>
+<tr><td><code>locations</code></td><td>array</td><td>Optional countries (names or ISO codes such as Germany, DE or DEU), Remote, Anywhere, or words of the place a listing names (Bay Area).</td></tr>
+<tr><td><code>minHourlyRate</code></td><td>integer</td><td>Optional. Only hourly listings whose rate reaches this many US dollars an hour (the top of their range).</td></tr>
+<tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional. Only listings posted in the last N days.</td></tr>
+<tr><td><code>sortBy</code></td><td>string</td><td>Newest first (the order of Mercor&#x27;s Explore page), the highest hourly rate first, or oldest first.</td></tr>
+<tr><td><code>searchUrls</code></td><td>array</td><td>Optional Mercor listing links such as https://work.mercor.com/jobs/list_.../retail-trader, read from the Explore page; the Explore link https://work.mercor.com/explore...</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same State key, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
+<tr><td><code>stateKey</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;jobId&quot;: &quot;list_AAABogy6TN30omdL54pBvZGn&quot;,
+    &quot;title&quot;: &quot;Palliative Care Physician - Canada&quot;,
+    &quot;companyShown&quot;: false,
+    &quot;domain&quot;: &quot;Medicine&quot;,
+    &quot;commitment&quot;: &quot;hourly&quot;,
+    &quot;rateMin&quot;: 175,
+    &quot;rateMax&quot;: 175,
+    &quot;rateCurrency&quot;: &quot;USD&quot;,
+    &quot;ratePer&quot;: &quot;hour&quot;,
+    &quot;hoursPerWeek&quot;: 6,
+    &quot;location&quot;: &quot;Remote&quot;,
+    &quot;workArrangement&quot;: &quot;remote&quot;,
+    &quot;remote&quot;: true,
+    &quot;eligibleCountries&quot;: [
+      &quot;CAN&quot;
+    ],
+    &quot;residenceCountries&quot;: [
+      &quot;CAN&quot;
+    ],
+    &quot;openings&quot;: 5,
+    &quot;referralBonus&quot;: 700,
+    &quot;listingType&quot;: &quot;standard&quot;,
+    &quot;description&quot;: &quot;Are you a physician working in palliative care? Our client is building clinical care pathways for patients with serious illness, and need...&quot;,
+    &quot;postedAt&quot;: &quot;2026-11-24T08:44:26Z&quot;,
+    &quot;url&quot;: &quot;https://work.mercor.com/jobs/list_AAABogy6TN30omdL54pBvZGn/palliative-care-physician-canada&quot;,
+    &quot;searchKeyword&quot;: &quot;physician&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-06T04:30:19Z&quot;
+  },
+  {
+    &quot;jobId&quot;: &quot;list_AAABoeqoekvqG0PyJuJPwKEv&quot;,
+    &quot;title&quot;: &quot;Clinical Documentation &amp; Medical Necessity Reviewer (RN/LPN)&quot;,
+    &quot;companyShown&quot;: false,
+    &quot;domain&quot;: &quot;Medicine&quot;,
+    &quot;commitment&quot;: &quot;part-time&quot;,
+    &quot;rateMin&quot;: 68,
+    &quot;rateMax&quot;: 68,
+    &quot;rateCurrency&quot;: &quot;USD&quot;,
+    &quot;ratePer&quot;: &quot;hour&quot;,
+    &quot;hoursPerWeek&quot;: 20,
+    &quot;location&quot;: &quot;United States (Remote)&quot;,
+    &quot;workArrangement&quot;: &quot;remote&quot;,
+    &quot;remote&quot;: true,
+    &quot;eligibleCountries&quot;: [
+      &quot;USA&quot;
+    ],
+    &quot;openings&quot;: 10,
+    &quot;referralBonus&quot;: 280,
+    &quot;listingType&quot;: &quot;evergreen&quot;,
+    &quot;postedAt&quot;: &quot;2026-11-17T17:57:52Z&quot;,
+    &quot;url&quot;: &quot;https://work.mercor.com/jobs/list_AAABoeqoekvqG0PyJuJPwKEv/clinical-documentation-medical-necessity-reviewer-rn-lpn&quot;,
+    &quot;searchKeyword&quot;: &quot;physician&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-06T04:30:19Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/mercor-jobs-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;keywords&#x27;: [&#x27;physician&#x27;], &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/mercor-jobs-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;keywords&quot;: [
+    &quot;physician&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/mercor-jobs-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~mercor-jobs-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;keywords&quot;: [&quot;physician&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Price</h2>
+<p>$1.99 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.393 per 1,000. See the <a href="https://apify.com/v0iddo/mercor-jobs-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One run reads Mercor&#x27;s Explore page once: it holds every open listing, so every filter is applied to its rows and the run takes a few seconds. Several search terms share Maximum results: each...</li>
+<li>rateMin and rateMax are the rate range in rateCurrency (USD); ratePer says what one rate pays for: hour, task or once. hoursPerWeek is the weekly hours the listing asks for, when it names them.</li>
+<li>eligibleCountries and excludedCountries are the ISO 3166 alpha-3 codes of the countries the listing is open to or closed to (empty: no such limit); residenceCountries and...</li>
+<li>company is the company Mercor names for the listing; most listings name none (companyShown false). openings is the number of places left when the listing says, referralBonus the bonus in USD...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Mercor Jobs Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include title, domain, commitment, rateMin, rateMax, ratePer, hoursPerWeek, location, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Mercor Jobs Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/mercor-jobs-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$1.99 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.393 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/mercor-jobs-scraper">Open Mercor Jobs Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/arbeitnow-scraper/">Arbeitnow Scraper</a>: Arbeitnow scraper for jobs in Germany: title, company, city, salary from and to, job type, tags, remote and...</li>
+<li><a href="/catho-jobs-scraper/">Catho Jobs Scraper</a>: Catho jobs scraper for Brazilian job postings on catho.com.br: title, company, city, salary in BRL, benefit...</li>
+<li><a href="/jobserve-scraper/">JobServe Scraper</a>: JobServe scraper for UK IT, engineering and finance jobs: title, agency or employer, location, day rate or...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

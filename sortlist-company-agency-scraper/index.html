@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sortlist Agency Scraper: Agencies, Ratings, Budgets and Services | vøiddo</title>
-<meta name="description" content="Scrape agency listings from sortlist.com service-category pages. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
+<meta name="description" content="Sortlist company agency scraper for agency listings on sortlist.com service category pages. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
 <link rel="canonical" href="https://voidd0.github.io/sortlist-company-agency-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Sortlist Agency Scraper: Agencies, Ratings, Budgets and Services | vøiddo">
-<meta property="og:description" content="Scrape agency listings from sortlist.com service-category pages. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
+<meta property="og:description" content="Sortlist company agency scraper for agency listings on sortlist.com service category pages. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
 <meta property="og:url" content="https://voidd0.github.io/sortlist-company-agency-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Sortlist Agency Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include name, url, country, city, foundingYear, teamSize, avgRating, reviewCount, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Sortlist Agency Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/sortlist-company-agency-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.27 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.889 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Sortlist Agency Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include name, url, country, city, teamSize, avgRating, reviewCount, budgetMinEur, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Sortlist Agency Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/sortlist-company-agency-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.27 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.889 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Files, media and automation</nav>
 <h1>Sortlist Agency Scraper: how to get Agencies, Ratings, Budgets and Services as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Scrape agency listings from sortlist.com service-category pages. This guide shows the output fields, a working input, and
+<p class="lead">Sortlist company agency scraper for agency listings on sortlist.com service category pages. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/sortlist-company-agency-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/sortlist-company-agency-scraper">Open Sortlist Agency Scraper on Apify</a></p>
 <h2>What data you get</h2>
@@ -29,19 +29,18 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/sortlist-company-age
 <tr><td><code>name</code></td><td>Agency Name</td><td>text</td><td>Addicta</td></tr>
 <tr><td><code>url</code></td><td>Profile URL</td><td>URL</td><td>https://www.sortlist.com/agency/addicta</td></tr>
 <tr><td><code>country</code></td><td>Country</td><td>text</td><td>EG</td></tr>
-<tr><td><code>city</code></td><td>City</td><td>text</td><td>First New Cairo, Egypt</td></tr>
-<tr><td><code>foundingYear</code></td><td>Founded</td><td>number</td><td>2015</td></tr>
+<tr><td><code>city</code></td><td>City</td><td>text</td><td>Cairo, Egypt</td></tr>
 <tr><td><code>teamSize</code></td><td>Team Size</td><td>number</td><td>330</td></tr>
-<tr><td><code>avgRating</code></td><td>Avg Rating</td><td>number</td><td>4.98</td></tr>
-<tr><td><code>reviewCount</code></td><td>Reviews</td><td>number</td><td>311</td></tr>
-<tr><td><code>budgetMinEur</code></td><td>Budget Min EUR</td><td>number</td><td>500</td></tr>
+<tr><td><code>avgRating</code></td><td>Avg Rating</td><td>number</td><td>4.99</td></tr>
+<tr><td><code>reviewCount</code></td><td>Reviews</td><td>number</td><td>454</td></tr>
+<tr><td><code>budgetMinEur</code></td><td>Budget Min EUR</td><td>number</td><td>900</td></tr>
+<tr><td><code>budgetMaxEur</code></td><td>Budget Max EUR</td><td>number</td><td>1000000</td></tr>
 <tr><td><code>services</code></td><td>Services</td><td>list</td><td>[&quot;Software Development&quot;, &quot;Web Application&quot;, &quot;Mobile App&quot;]</td></tr>
 <tr><td><code>languages</code></td><td>Languages</td><td>list</td><td>[&quot;ar&quot;, &quot;en&quot;]</td></tr>
 <tr><td><code>verified</code></td><td>Verified</td><td>true/false</td><td>true</td></tr>
 <tr><td><code>category</code></td><td></td><td>text</td><td>software-development</td></tr>
 <tr><td><code>agencyId</code></td><td></td><td>text</td><td>f773ceda-6d3d-41f2-b115-1675096015d1</td></tr>
 <tr><td><code>slug</code></td><td></td><td>text</td><td>addicta</td></tr>
-<tr><td><code>budgetMaxEur</code></td><td></td><td>number</td><td>1000000</td></tr>
 <tr><td><code>website</code></td><td></td><td>text</td><td>https://www.addictaco.com</td></tr>
 <tr><td><code>tagline</code></td><td></td><td>text</td><td>12 Years of Software Experience &amp; Development! 12 Years of Trust &amp; ...</td></tr>
 <tr><td><code>trustedPartner</code></td><td></td><td>true/false</td><td>true</td></tr>
@@ -60,7 +59,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/sortlist-company-age
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>categorySlugs</code> (required)</td><td>array</td><td>sortlist.com service-category slugs (e.g. software-development, web-design) or full URLs such as https://www.sortlist.com/digital-marketing.</td></tr>
+<tr><td><code>categorySlugs</code></td><td>array</td><td>sortlist.com service-category slugs (e.g. software-development, web-design) or full URLs such as https://www.sortlist.com/digital-marketing.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
@@ -74,12 +73,11 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/sortlist-company-age
     &quot;slug&quot;: &quot;addicta&quot;,
     &quot;url&quot;: &quot;https://www.sortlist.com/agency/addicta&quot;,
     &quot;country&quot;: &quot;EG&quot;,
-    &quot;city&quot;: &quot;First New Cairo, Egypt&quot;,
-    &quot;foundingYear&quot;: 2015,
+    &quot;city&quot;: &quot;Cairo, Egypt&quot;,
     &quot;teamSize&quot;: 330,
-    &quot;avgRating&quot;: 4.98,
-    &quot;reviewCount&quot;: 311,
-    &quot;budgetMinEur&quot;: 500,
+    &quot;avgRating&quot;: 4.99,
+    &quot;reviewCount&quot;: 454,
+    &quot;budgetMinEur&quot;: 900,
     &quot;budgetMaxEur&quot;: 1000000,
     &quot;services&quot;: [
       &quot;Software Development&quot;,
@@ -103,12 +101,11 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/sortlist-company-age
     &quot;slug&quot;: &quot;mirrorful&quot;,
     &quot;url&quot;: &quot;https://www.sortlist.com/agency/mirrorful&quot;,
     &quot;country&quot;: &quot;EG&quot;,
-    &quot;city&quot;: &quot;First New Cairo, Egypt&quot;,
-    &quot;foundingYear&quot;: 2017,
+    &quot;city&quot;: &quot;Cairo, Egypt&quot;,
     &quot;teamSize&quot;: 210,
     &quot;avgRating&quot;: 4.99,
     &quot;reviewCount&quot;: 344,
-    &quot;budgetMinEur&quot;: 400,
+    &quot;budgetMinEur&quot;: 690,
     &quot;budgetMaxEur&quot;: 1000000,
     &quot;services&quot;: [
       &quot;Software Development&quot;,
@@ -116,8 +113,8 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/sortlist-company-age
       &quot;Mobile App&quot;
     ],
     &quot;languages&quot;: [
-      &quot;en&quot;,
-      &quot;ar&quot;
+      &quot;ar&quot;,
+      &quot;en&quot;
     ],
     &quot;website&quot;: &quot;https://www.themirrorful.com/&quot;,
     &quot;tagline&quot;: &quot;Trusted software development for startups and enterprises across Egypt, Saudi Arabia &amp; GCC!&quot;,
@@ -170,7 +167,7 @@ console.log(items);
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Sortlist Agency Scraper return?</h3>
-<p>Each result is one row in an Apify dataset. Fields include name, url, country, city, foundingYear, teamSize, avgRating, reviewCount, and more. The table above shows every field with an example value.</p>
+<p>Each result is one row in an Apify dataset. Fields include name, url, country, city, teamSize, avgRating, reviewCount, budgetMinEur, and more. The table above shows every field with an example value.</p>
 <h3>How do I use the Sortlist Agency Scraper from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/sortlist-company-agency-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>
