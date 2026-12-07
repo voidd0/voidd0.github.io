@@ -173,6 +173,49 @@ console.log(items);
   -H &quot;Content-Type: application/json&quot; \
   -d &#x27;{&quot;domains&quot;: [&quot;google.com&quot;, &quot;github.com&quot;, &quot;wikipedia.org&quot;, &quot;python.org&quot;, &quot;mozilla.org&quot;, &quot;voiddo.com&quot;, &quot;bbc.com&quot;, &quot;example.net&quot;, &quot;voiddo-availability-sample-7q3.com&quot;, &quot;voiddo-availability-sample-7q3.org&quot;, &quot;shop.github.com&quot;], &quot;maxItems&quot;: 20}&#x27;
 </code></pre><p>Ready-to-run example scripts: <a href="https://github.com/voidd0/domain-availability-checker">example repository on GitHub</a>.</p>
+<h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
+<p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
+client's MCP configuration, then ask for the data in plain words:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=v0iddo/domain-availability-checker&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre><h3>LangChain (langchain-apify)</h3>
+<pre><code>from langchain_apify import ApifyActorsTool
+
+# pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(&quot;v0iddo/domain-availability-checker&quot;)
+
+run_input = {&#x27;domains&#x27;: [&#x27;google.com&#x27;,
+             &#x27;github.com&#x27;,
+             &#x27;wikipedia.org&#x27;,
+             &#x27;python.org&#x27;,
+             &#x27;mozilla.org&#x27;,
+             &#x27;voiddo.com&#x27;,
+             &#x27;bbc.com&#x27;,
+             &#x27;example.net&#x27;,
+             &#x27;voiddo-availability-sample-7q3.com&#x27;,
+             &#x27;voiddo-availability-sample-7q3.org&#x27;,
+             &#x27;shop.github.com&#x27;],
+ &#x27;maxItems&#x27;: 20}
+
+rows = tool.invoke({&quot;run_input&quot;: run_input})
+print(rows)
+</code></pre><h3>CrewAI (crewai-tools)</h3>
+<pre><code>from crewai_tools import ApifyActorsTool
+
+# set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(actor_name=&quot;v0iddo/domain-availability-checker&quot;)
+
+# then give it to an agent: Agent(role=..., goal=..., backstory=..., tools=[tool])
+</code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
+<code>v0iddo/domain-availability-checker</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
 <h2>Price</h2>
 <p>$1.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.70 per 1,000. See the <a href="https://apify.com/v0iddo/domain-availability-checker/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
