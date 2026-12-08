@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Momo Scraper: Taiwan Prices, Stock, Sales, Ratings and Shops | vøiddo</title>
+<meta name="description" content="momo scraper for momoshop.com.tw in Taiwan: name, brand, price, list price, discount, member price, stock,... Python, JavaScript and cURL code, sample output and price per...">
+<link rel="canonical" href="https://voidd0.github.io/momo-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Momo Scraper: Taiwan Prices, Stock, Sales, Ratings and Shops | vøiddo">
+<meta property="og:description" content="momo scraper for momoshop.com.tw in Taiwan: name, brand, price, list price, discount, member price, stock,... Python, JavaScript and cURL code, sample output and price per...">
+<meta property="og:url" content="https://voidd0.github.io/momo-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Momo Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include imageUrl, name, brand, price, originalPrice, discountPercent, stock, salesVolume, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Momo Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/momo-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.45 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.015 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / E-commerce, prices and app stores</nav>
+<h1>Momo Scraper: how to get Taiwan Prices, Stock, Sales, Ratings and Shops as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">momo scraper for momoshop.com.tw in Taiwan: name, brand, price, list price, discount, member price, stock, total sales, rating, reviews, marketplace shop, sponsored flag, badges and link. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/momo-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/momo-scraper">Open Momo Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>imageUrl</code></td><td>Image</td><td>image URL</td><td>https://img2.momoshop.com.tw/goodsimg/0015/684/486/15684486_OL.jpg?...</td></tr>
+<tr><td><code>name</code></td><td>Product</td><td>text</td><td>【Apple】iPhone 18 Pro(256G/6.3吋)(45W雙孔閃充組)</td></tr>
+<tr><td><code>brand</code></td><td>Brand</td><td>text</td><td>Apple</td></tr>
+<tr><td><code>price</code></td><td>Price</td><td>number</td><td>43900</td></tr>
+<tr><td><code>originalPrice</code></td><td>List price</td><td>number</td><td>46089</td></tr>
+<tr><td><code>discountPercent</code></td><td>Discount %</td><td>number</td><td>5</td></tr>
+<tr><td><code>stock</code></td><td>Stock</td><td>number</td><td>2981</td></tr>
+<tr><td><code>salesVolume</code></td><td>Sold (at least)</td><td>number</td><td>50000</td></tr>
+<tr><td><code>rating</code></td><td>Rating</td><td>number</td><td></td></tr>
+<tr><td><code>reviewsCount</code></td><td>Ratings</td><td>number</td><td></td></tr>
+<tr><td><code>sellerName</code></td><td>Seller</td><td>text</td><td></td></tr>
+<tr><td><code>url</code></td><td>Product page</td><td>URL</td><td>https://www.momoshop.com.tw/product/15684486</td></tr>
+<tr><td><code>productId</code></td><td></td><td>text</td><td>15684486</td></tr>
+<tr><td><code>subtitle</code></td><td></td><td>text</td><td>滿1件折1800</td></tr>
+<tr><td><code>priceFrom</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>extraDiscountAtCheckout</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>moProPrice</code></td><td></td><td>number</td><td>43400</td></tr>
+<tr><td><code>moProNote</code></td><td></td><td>text</td><td>滿1件折2300元</td></tr>
+<tr><td><code>currency</code></td><td></td><td>text</td><td>TWD</td></tr>
+<tr><td><code>inStock</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>availability</code></td><td></td><td>text</td><td>inStock</td></tr>
+<tr><td><code>salesText</code></td><td></td><td>text</td><td>總銷量&gt;5萬</td></tr>
+<tr><td><code>soldByMomo</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>marketplaceShop</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>officialStore</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>crossBorder</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>preorder</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>sponsored</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>fastDelivery</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>hasGift</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>hasCoupon</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>badges</code></td><td></td><td>list</td><td>[&quot;1212最強檔&quot;, &quot;速&quot;, &quot;折價券&quot;]</td></tr>
+<tr><td><code>position</code></td><td></td><td>number</td><td>1</td></tr>
+<tr><td><code>page</code></td><td></td><td>number</td><td>1</td></tr>
+<tr><td><code>listType</code></td><td></td><td>text</td><td>search</td></tr>
+<tr><td><code>listName</code></td><td></td><td>text</td><td>iphone</td></tr>
+<tr><td><code>searchUrl</code></td><td></td><td>text</td><td>https://www.momoshop.com.tw/search/iphone</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-07T22:37:01Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;keywords&quot;: [
+    &quot;iphone&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>keywords</code></td><td>array</td><td>Words to search on momo, in Chinese or English, such as 咖啡機, iphone or dyson.</td></tr>
+<tr><td><code>startUrls</code></td><td>array</td><td>momo pages copied from your browser: search pages with their filters, such as https://www.momoshop.com.tw/search/dyson?searchType=6 , or product pages, such as https:/...</td></tr>
+<tr><td><code>sortBy</code></td><td>string</td><td>The order momo lists the products in.</td></tr>
+<tr><td><code>minPrice</code></td><td>integer</td><td>Optional. Only products at this price in New Taiwan dollars or more.</td></tr>
+<tr><td><code>maxPrice</code></td><td>integer</td><td>Optional. Only products at this price in New Taiwan dollars or less.</td></tr>
+<tr><td><code>brands</code></td><td>array</td><td>Optional. Only products of these brands, as momo writes them in brackets at the start of the name, such as Apple, dyson or 飛利浦.</td></tr>
+<tr><td><code>soldBy</code></td><td>string</td><td>momo itself, the marketplace shops (店⁺ and cross border shops), or both.</td></tr>
+<tr><td><code>inStockOnly</code></td><td>boolean</td><td>Leave out products that are sold out, waiting for stock or not on sale yet.</td></tr>
+<tr><td><code>onSaleOnly</code></td><td>boolean</td><td>Only products priced below their list price.</td></tr>
+<tr><td><code>minDiscount</code></td><td>integer</td><td>Optional. Only products at least this many percent below their list price.</td></tr>
+<tr><td><code>minRating</code></td><td>number</td><td>Optional. Only products rated at least this many stars (0 to 5), such as 4.5.</td></tr>
+<tr><td><code>minReviews</code></td><td>integer</td><td>Optional. Only products with at least this many ratings.</td></tr>
+<tr><td><code>excludeSponsored</code></td><td>boolean</td><td>Leave out the sponsored products momo places at the top of each page.</td></tr>
+<tr><td><code>scrapeProductDetails</code></td><td>boolean</td><td>Also open each product&#x27;s page for its categories, specifications, barcode, model, variants, description and images (and the shop&#x27;s rating for a marketplace product).</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;productId&quot;: &quot;15684486&quot;,
+    &quot;name&quot;: &quot;【Apple】iPhone 18 Pro(256G/6.3吋)(45W雙孔閃充組)&quot;,
+    &quot;subtitle&quot;: &quot;滿1件折1800&quot;,
+    &quot;brand&quot;: &quot;Apple&quot;,
+    &quot;url&quot;: &quot;https://www.momoshop.com.tw/product/15684486&quot;,
+    &quot;imageUrl&quot;: &quot;https://img2.momoshop.com.tw/goodsimg/0015/684/486/15684486_OL.jpg?t=1796118517&quot;,
+    &quot;price&quot;: 43900,
+    &quot;priceFrom&quot;: false,
+    &quot;originalPrice&quot;: 46089,
+    &quot;discountPercent&quot;: 5,
+    &quot;extraDiscountAtCheckout&quot;: false,
+    &quot;moProPrice&quot;: 43400,
+    &quot;moProNote&quot;: &quot;滿1件折2300元&quot;,
+    &quot;currency&quot;: &quot;TWD&quot;,
+    &quot;stock&quot;: 2981,
+    &quot;inStock&quot;: true,
+    &quot;availability&quot;: &quot;inStock&quot;,
+    &quot;salesVolume&quot;: 50000,
+    &quot;salesText&quot;: &quot;總銷量&gt;5萬&quot;,
+    &quot;soldByMomo&quot;: true,
+    &quot;marketplaceShop&quot;: false,
+    &quot;officialStore&quot;: false,
+    &quot;crossBorder&quot;: false,
+    &quot;preorder&quot;: false,
+    &quot;sponsored&quot;: false,
+    &quot;fastDelivery&quot;: true,
+    &quot;hasGift&quot;: true,
+    &quot;hasCoupon&quot;: true,
+    &quot;badges&quot;: [
+      &quot;1212最強檔&quot;,
+      &quot;速&quot;,
+      &quot;折價券&quot;
+    ],
+    &quot;position&quot;: 1,
+    &quot;page&quot;: 1,
+    &quot;listType&quot;: &quot;search&quot;,
+    &quot;listName&quot;: &quot;iphone&quot;,
+    &quot;searchUrl&quot;: &quot;https://www.momoshop.com.tw/search/iphone&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-07T22:37:01Z&quot;
+  },
+  {
+    &quot;productId&quot;: &quot;15687513&quot;,
+    &quot;name&quot;: &quot;【Apple】iPhone 18 Pro Max(256G/6.9吋)(45W雙孔閃充組)&quot;,
+    &quot;subtitle&quot;: &quot;滿1件折1800&quot;,
+    &quot;brand&quot;: &quot;Apple&quot;,
+    &quot;url&quot;: &quot;https://www.momoshop.com.tw/product/15687513&quot;,
+    &quot;imageUrl&quot;: &quot;https://img2.momoshop.com.tw/goodsimg/0015/687/513/15687513_OL.jpg?t=1796118950&quot;,
+    &quot;price&quot;: 48900,
+    &quot;priceFrom&quot;: false,
+    &quot;originalPrice&quot;: 51089,
+    &quot;discountPercent&quot;: 4,
+    &quot;extraDiscountAtCheckout&quot;: false,
+    &quot;currency&quot;: &quot;TWD&quot;,
+    &quot;stock&quot;: 2981,
+    &quot;inStock&quot;: true,
+    &quot;availability&quot;: &quot;inStock&quot;,
+    &quot;salesVolume&quot;: 50000,
+    &quot;salesText&quot;: &quot;總銷量&gt;5萬&quot;,
+    &quot;soldByMomo&quot;: true,
+    &quot;marketplaceShop&quot;: false,
+    &quot;officialStore&quot;: false,
+    &quot;crossBorder&quot;: false,
+    &quot;preorder&quot;: false,
+    &quot;sponsored&quot;: false,
+    &quot;fastDelivery&quot;: true,
+    &quot;hasGift&quot;: true,
+    &quot;hasCoupon&quot;: true,
+    &quot;badges&quot;: [
+      &quot;1212最強檔&quot;,
+      &quot;速&quot;,
+      &quot;折價券&quot;
+    ],
+    &quot;position&quot;: 2,
+    &quot;page&quot;: 1,
+    &quot;listType&quot;: &quot;search&quot;,
+    &quot;listName&quot;: &quot;iphone&quot;,
+    &quot;searchUrl&quot;: &quot;https://www.momoshop.com.tw/search/iphone&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-07T22:37:01Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/momo-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;keywords&#x27;: [&#x27;iphone&#x27;], &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/momo-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;keywords&quot;: [
+    &quot;iphone&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/momo-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~momo-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;keywords&quot;: [&quot;iphone&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
+<p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
+client's MCP configuration, then ask for the data in plain words:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=v0iddo/momo-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre><h3>LangChain (langchain-apify)</h3>
+<pre><code>from langchain_apify import ApifyActorsTool
+
+# pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(&quot;v0iddo/momo-scraper&quot;)
+
+run_input = {&#x27;keywords&#x27;: [&#x27;iphone&#x27;], &#x27;maxItems&#x27;: 20}
+
+rows = tool.invoke({&quot;run_input&quot;: run_input})
+print(rows)
+</code></pre><h3>CrewAI (crewai-tools)</h3>
+<pre><code>from crewai_tools import ApifyActorsTool
+
+# set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(actor_name=&quot;v0iddo/momo-scraper&quot;)
+
+# then give it to an agent: Agent(role=..., goal=..., backstory=..., tools=[tool])
+</code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
+<code>v0iddo/momo-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
+<h2>Price</h2>
+<p>$1.45 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.015 per 1,000. See the <a href="https://apify.com/v0iddo/momo-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One search runs per keyword and pasted search URL, as momo shows it. Several searches share Maximum results: each gives its share first, then the rest follow in order. A product comes once a run...</li>
+<li>Prices are whole New Taiwan dollars (currency TWD) as a visitor without an account sees them: price is the price on the card (priceFrom true when it is the lowest of several variants, priceMax the...</li>
+<li>stock is the count momo shows; availability is inStock, soldOutRestocking, outOfStock or comingSoon (saleStartsAt, Taiwan time). salesVolume is the lower bound of the total sales momo shows...</li>
+<li>sellerName is momo for products momo sells itself (soldByMomo) and the shop&#x27;s name for marketplace products (sellerId is the shop code). Sponsored products are kept where momo places them...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Momo Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include imageUrl, name, brand, price, originalPrice, discountPercent, stock, salesVolume, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Momo Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/momo-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$1.45 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.015 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/momo-scraper">Open Momo Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/aldi-au-scraper/">ALDI Scraper</a>: ALDI scraper for ALDI Australia groceries by search word, category, offer list or Special Buys date: name,...</li>
+<li><a href="/falabella-scraper/">Falabella Scraper</a>: falabella scraper for Falabella Chile: name, brand, price, CMR card price, crossed price, discount, rating,...</li>
+<li><a href="/rbauction-scraper/">Rbauction Scraper</a>: rbauction scraper for Ritchie Bros heavy equipment and truck auctions: make, model, year, hours or mileage,...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

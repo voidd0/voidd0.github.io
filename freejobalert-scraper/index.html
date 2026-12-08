@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeJobAlert Scraper: India Government Job Notifications | vøiddo</title>
+<meta name="description" content="FreeJobAlert scraper for India&#x27;s government job notifications: recruiting board and organization, post, num... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/freejobalert-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FreeJobAlert Scraper: India Government Job Notifications | vøiddo">
+<meta property="og:description" content="FreeJobAlert scraper for India&#x27;s government job notifications: recruiting board and organization, post, num... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/freejobalert-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the FreeJobAlert Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, board, organization, vacancies, qualification, postDate, lastDate, section, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the FreeJobAlert Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/freejobalert-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$2.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.75 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
+<h1>FreeJobAlert Scraper: how to get India Government Job Notifications as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">FreeJobAlert scraper for India&#x27;s government job notifications: recruiting board and organization, post, number of posts, qualification, advertisement number, post date and last date, state, city and pay when the notice states it. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/freejobalert-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/freejobalert-scraper">Open FreeJobAlert Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>title</code></td><td>Notice</td><td>text</td><td>BOB Various Posts Online Form 2026 (138 Vacancy)</td></tr>
+<tr><td><code>board</code></td><td>Board</td><td>text</td><td>BOB</td></tr>
+<tr><td><code>organization</code></td><td>Organization</td><td>text</td><td>Bank of Baroda</td></tr>
+<tr><td><code>vacancies</code></td><td>Posts</td><td>number</td><td>138</td></tr>
+<tr><td><code>qualification</code></td><td>Qualification</td><td>text</td><td>B.Tech/B.E, M.E/M.Tech, M.Sc, M.Com, MCA, PGDCA</td></tr>
+<tr><td><code>postDate</code></td><td>Posted</td><td>date</td><td>2026-12-08</td></tr>
+<tr><td><code>lastDate</code></td><td>Last date</td><td>date</td><td>2026-12-28</td></tr>
+<tr><td><code>section</code></td><td>Section</td><td>text</td><td>Banks</td></tr>
+<tr><td><code>city</code></td><td>City</td><td>text</td><td></td></tr>
+<tr><td><code>salaryText</code></td><td>Pay</td><td>text</td><td></td></tr>
+<tr><td><code>url</code></td><td>Notice page</td><td>URL</td><td>https://www.freejobalert.com/articles/bob-recruitment-2026-deputy-m...</td></tr>
+<tr><td><code>noticeId</code></td><td></td><td>text</td><td>3088536</td></tr>
+<tr><td><code>postName</code></td><td></td><td>text</td><td>Deputy Manager, Assistant Vice President and More</td></tr>
+<tr><td><code>qualifications</code></td><td></td><td>list</td><td>[&quot;B.Tech/B.E&quot;, &quot;M.E/M.Tech&quot;, &quot;M.Sc&quot;]</td></tr>
+<tr><td><code>advtNo</code></td><td></td><td>text</td><td>BOB/HRM/REC/ADVT/2026/21</td></tr>
+<tr><td><code>lastDateText</code></td><td></td><td>text</td><td>28-12-2026</td></tr>
+<tr><td><code>isOpen</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>sections</code></td><td></td><td>list</td><td>[&quot;Banks&quot;]</td></tr>
+<tr><td><code>officialWebsite</code></td><td></td><td>text</td><td>https://www.bankofbaroda.bank.in</td></tr>
+<tr><td><code>region</code></td><td></td><td>text</td><td>Maharashtra</td></tr>
+<tr><td><code>postalCode</code></td><td></td><td>text</td><td>400051</td></tr>
+<tr><td><code>employmentType</code></td><td></td><td>text</td><td>FULL_TIME</td></tr>
+<tr><td><code>validThrough</code></td><td></td><td>text</td><td>2026-12-28</td></tr>
+<tr><td><code>publishedAt</code></td><td></td><td>text</td><td>2026-12-08T01:50:30+05:30</td></tr>
+<tr><td><code>summary</code></td><td></td><td>text</td><td>The Bank of Baroda (BOB) has announced the Recruitment 2026 notific...</td></tr>
+<tr><td><code>listPage</code></td><td></td><td>text</td><td>https://www.freejobalert.com/latest-notifications/</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-07T22:32:45Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;sections&quot;: [
+    &quot;Banks&quot;,
+    &quot;Railways&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>sections</code></td><td>array</td><td>Sections of FreeJobAlert&#x27;s Latest Notifications: Banks, Other Govt Finance, UPSC, SSC, Other All India, All India Fellow, Defence, Railways, Medical Jobs or a state or...</td></tr>
+<tr><td><code>pageUrls</code></td><td>array</td><td>Optional FreeJobAlert topic pages, by name or link: bank-jobs, railway-jobs, teaching-faculty-jobs, engineering-jobs, police-defence-jobs, government-jobs or state-gov...</td></tr>
+<tr><td><code>keywords</code></td><td>array</td><td>Optional words such as SBI, Clerk, Constable, Teacher or Nursing, matched on the board, the post, the notice title, the qualification and the advertisement number.</td></tr>
+<tr><td><code>qualifications</code></td><td>array</td><td>Optional: only notices asking one of these, as FreeJobAlert writes them, such as 10TH, 12TH, ITI, Diploma, Graduate, B.Tech, MBBS or Nursing.</td></tr>
+<tr><td><code>openOnly</code></td><td>boolean</td><td>Skip notices whose last date is past (India time).</td></tr>
+<tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional. Only notices posted in the last N days.</td></tr>
+<tr><td><code>includeDetails</code></td><td>boolean</td><td>Adds the organization&#x27;s full name and website, city, state and postcode of the office, pay from and to, employment type and a short summary, one more request per notice.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same State key, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
+<tr><td><code>stateKey</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;noticeId&quot;: &quot;3088536&quot;,
+    &quot;title&quot;: &quot;BOB Various Posts Online Form 2026 (138 Vacancy)&quot;,
+    &quot;board&quot;: &quot;BOB&quot;,
+    &quot;organization&quot;: &quot;Bank of Baroda&quot;,
+    &quot;postName&quot;: &quot;Deputy Manager, Assistant Vice President and More&quot;,
+    &quot;vacancies&quot;: 138,
+    &quot;qualification&quot;: &quot;B.Tech/B.E, M.E/M.Tech, M.Sc, M.Com, MCA, PGDCA&quot;,
+    &quot;qualifications&quot;: [
+      &quot;B.Tech/B.E&quot;,
+      &quot;M.E/M.Tech&quot;,
+      &quot;M.Sc&quot;
+    ],
+    &quot;advtNo&quot;: &quot;BOB/HRM/REC/ADVT/2026/21&quot;,
+    &quot;postDate&quot;: &quot;2026-12-08&quot;,
+    &quot;lastDate&quot;: &quot;2026-12-28&quot;,
+    &quot;lastDateText&quot;: &quot;28-12-2026&quot;,
+    &quot;isOpen&quot;: true,
+    &quot;section&quot;: &quot;Banks&quot;,
+    &quot;sections&quot;: [
+      &quot;Banks&quot;
+    ],
+    &quot;officialWebsite&quot;: &quot;https://www.bankofbaroda.bank.in&quot;,
+    &quot;region&quot;: &quot;Maharashtra&quot;,
+    &quot;postalCode&quot;: &quot;400051&quot;,
+    &quot;employmentType&quot;: &quot;FULL_TIME&quot;,
+    &quot;validThrough&quot;: &quot;2026-12-28&quot;,
+    &quot;publishedAt&quot;: &quot;2026-12-08T01:50:30+05:30&quot;,
+    &quot;summary&quot;: &quot;The Bank of Baroda (BOB) has announced the Recruitment 2026 notification for 138 vacancies, including Assistant Vice President, Deputy Ma...&quot;,
+    &quot;url&quot;: &quot;https://www.freejobalert.com/articles/bob-recruitment-2026-deputy-manager-assistant-vice-president-3088536&quot;,
+    &quot;listPage&quot;: &quot;https://www.freejobalert.com/latest-notifications/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-07T22:32:45Z&quot;
+  },
+  {
+    &quot;noticeId&quot;: &quot;3088530&quot;,
+    &quot;title&quot;: &quot;BOB Various Posts Online Form 2026 (105 Vacancy)&quot;,
+    &quot;board&quot;: &quot;BOB&quot;,
+    &quot;organization&quot;: &quot;Bank of Baroda&quot;,
+    &quot;vacancies&quot;: 105,
+    &quot;qualification&quot;: &quot;B.Tech/B.E, M.E/M.Tech, MCA, LLB, Diploma, CS, ICWA, PG Diploma, ICSI&quot;,
+    &quot;qualifications&quot;: [
+      &quot;B.Tech/B.E&quot;,
+      &quot;M.E/M.Tech&quot;,
+      &quot;MCA&quot;
+    ],
+    &quot;advtNo&quot;: &quot;BOB/HRM/REC/ADVT/2026/22&quot;,
+    &quot;postDate&quot;: &quot;2026-12-08&quot;,
+    &quot;lastDate&quot;: &quot;2026-12-28&quot;,
+    &quot;lastDateText&quot;: &quot;28-12-2026&quot;,
+    &quot;isOpen&quot;: true,
+    &quot;section&quot;: &quot;Banks&quot;,
+    &quot;sections&quot;: [
+      &quot;Banks&quot;
+    ],
+    &quot;officialWebsite&quot;: &quot;https://www.bankofbaroda.bank.in&quot;,
+    &quot;region&quot;: &quot;Maharashtra&quot;,
+    &quot;postalCode&quot;: &quot;400051&quot;,
+    &quot;employmentType&quot;: &quot;FULL_TIME&quot;,
+    &quot;salaryText&quot;: &quot;INR 48,480 to 93,960 per month&quot;,
+    &quot;salaryMin&quot;: 48480,
+    &quot;salaryMax&quot;: 93960,
+    &quot;salaryCurrency&quot;: &quot;INR&quot;,
+    &quot;salaryPeriod&quot;: &quot;month&quot;,
+    &quot;validThrough&quot;: &quot;2026-12-28&quot;,
+    &quot;publishedAt&quot;: &quot;2026-12-08T01:21:17+05:30&quot;,
+    &quot;listPage&quot;: &quot;https://www.freejobalert.com/latest-notifications/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-07T22:32:45Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/freejobalert-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;sections&#x27;: [&#x27;Banks&#x27;, &#x27;Railways&#x27;], &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/freejobalert-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;sections&quot;: [
+    &quot;Banks&quot;,
+    &quot;Railways&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/freejobalert-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~freejobalert-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;sections&quot;: [&quot;Banks&quot;, &quot;Railways&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
+<p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
+client's MCP configuration, then ask for the data in plain words:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=v0iddo/freejobalert-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre><h3>LangChain (langchain-apify)</h3>
+<pre><code>from langchain_apify import ApifyActorsTool
+
+# pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(&quot;v0iddo/freejobalert-scraper&quot;)
+
+run_input = {&#x27;sections&#x27;: [&#x27;Banks&#x27;, &#x27;Railways&#x27;], &#x27;maxItems&#x27;: 20}
+
+rows = tool.invoke({&quot;run_input&quot;: run_input})
+print(rows)
+</code></pre><h3>CrewAI (crewai-tools)</h3>
+<pre><code>from crewai_tools import ApifyActorsTool
+
+# set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(actor_name=&quot;v0iddo/freejobalert-scraper&quot;)
+
+# then give it to an agent: Agent(role=..., goal=..., backstory=..., tools=[tool])
+</code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
+<code>v0iddo/freejobalert-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
+<h2>Price</h2>
+<p>$2.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.75 per 1,000. See the <a href="https://apify.com/v0iddo/freejobalert-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Rows come from FreeJobAlert&#x27;s Latest Notifications page, one request for every section, and from the topic pages you add. A notice listed in two sections (a state and Medical Jobs) is one row...</li>
+<li>board, postName, vacancies, qualification, advtNo, postDate and lastDate are the list&#x27;s own values. lastDate is empty when the list writes it in words (lastDateText keeps them); isOpen says...</li>
+<li>With Read each notice page on (the default), organization, officialWebsite, city, region, postalCode, employmentType, salaryMin, salaryMax, salaryCurrency, salaryPeriod, validThrough, publishedAt...</li>
+<li>Search terms are matched on the board, post, title, qualification and advertisement number; several searches share Maximum results: each gives its share first, then the rest follow in order.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the FreeJobAlert Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include title, board, organization, vacancies, qualification, postDate, lastDate, section, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the FreeJobAlert Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/freejobalert-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$2.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.75 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/freejobalert-scraper">Open FreeJobAlert Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/magneto365-scraper/">Magneto365 Scraper</a>: Magneto365 scraper for job postings in Colombia: title, company, city, monthly salary range in COP, contrac...</li>
+<li><a href="/mercor-jobs-scraper/">Mercor Jobs Scraper</a>: Mercor jobs scraper for the open listings of work.mercor.com: title, field, commitment, hourly rate from an...</li>
+<li><a href="/arbeitnow-scraper/">Arbeitnow Scraper</a>: Arbeitnow scraper for jobs in Germany: title, company, city, salary from and to, job type, tags, remote and...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

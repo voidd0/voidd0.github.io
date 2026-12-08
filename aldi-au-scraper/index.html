@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALDI Scraper: Australia Groceries, Unit Prices, Special Buys | vøiddo</title>
+<meta name="description" content="ALDI scraper for ALDI Australia groceries by search word, category, offer list or Special Buys date: name,... Python, JavaScript and cURL code, sample output and price per...">
+<link rel="canonical" href="https://voidd0.github.io/aldi-au-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ALDI Scraper: Australia Groceries, Unit Prices, Special Buys | vøiddo">
+<meta property="og:description" content="ALDI scraper for ALDI Australia groceries by search word, category, offer list or Special Buys date: name,... Python, JavaScript and cURL code, sample output and price per...">
+<meta property="og:url" content="https://voidd0.github.io/aldi-au-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the ALDI Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include productId, name, brand, size, price, unitPrice, unitMeasure, specialBuy, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the ALDI Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/aldi-au-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.50 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. Higher Apify plans pay less per result, down to $0.35 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / E-commerce, prices and app stores</nav>
+<h1>ALDI Scraper: how to get Australia Groceries, Unit Prices, Special Buys as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">ALDI scraper for ALDI Australia groceries by search word, category, offer list or Special Buys date: name, brand, pack size, price, unit price per kg, L or 100 g, Special Buy on sale date, category, image and product link. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/aldi-au-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/aldi-au-scraper">Open ALDI Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>productId</code></td><td>Product ID</td><td>text</td><td>000000000000398689</td></tr>
+<tr><td><code>name</code></td><td>Name</td><td>text</td><td>Full Cream Milk 2L</td></tr>
+<tr><td><code>brand</code></td><td>Brand</td><td>text</td><td>FARMDALE</td></tr>
+<tr><td><code>size</code></td><td>Size</td><td>text</td><td>2 l</td></tr>
+<tr><td><code>price</code></td><td>Price</td><td>number</td><td>3.39</td></tr>
+<tr><td><code>unitPrice</code></td><td>Unit price</td><td>number</td><td>1.7</td></tr>
+<tr><td><code>unitMeasure</code></td><td>Per</td><td>text</td><td>1 L</td></tr>
+<tr><td><code>specialBuy</code></td><td>Special Buy</td><td>true/false</td><td>false</td></tr>
+<tr><td><code>category</code></td><td>Category</td><td>text</td><td>Milk</td></tr>
+<tr><td><code>url</code></td><td>Product URL</td><td>URL</td><td>https://www.aldi.com.au/product/farmdale-full-cream-milk-2l-0000000...</td></tr>
+<tr><td><code>source</code></td><td></td><td>text</td><td>dairy-eggs-fridge/milk</td></tr>
+<tr><td><code>page</code></td><td></td><td>number</td><td>1</td></tr>
+<tr><td><code>position</code></td><td></td><td>number</td><td>1</td></tr>
+<tr><td><code>priceText</code></td><td></td><td>text</td><td>$3.39</td></tr>
+<tr><td><code>currency</code></td><td></td><td>text</td><td>AUD</td></tr>
+<tr><td><code>unitPriceText</code></td><td></td><td>text</td><td>$1.70 per 1 L</td></tr>
+<tr><td><code>soldByWeight</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>department</code></td><td></td><td>text</td><td>Dairy, Eggs &amp; Fridge</td></tr>
+<tr><td><code>categoryPath</code></td><td></td><td>text</td><td>dairy-eggs-fridge/milk</td></tr>
+<tr><td><code>image</code></td><td></td><td>text</td><td>https://dm.apac.cms.aldi.cx/is/image/aldiprodapac/product/jpg/scale...</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;categories&quot;: [
+    &quot;dairy-eggs-fridge/milk&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>searchTerms</code></td><td>array</td><td>Words such as milk, cheese or coffee.</td></tr>
+<tr><td><code>categories</code></td><td>array</td><td>ALDI categories as in the address of their page, for example dairy-eggs-fridge/milk, fruits-vegetables or super-savers, or the full https://www.aldi.com.au/products/...</td></tr>
+<tr><td><code>specialBuys</code></td><td>boolean</td><td>Also read the Special Buys of every on sale date ALDI lists (this week and the announced ones), with the date each goes on sale.</td></tr>
+<tr><td><code>allProducts</code></td><td>boolean</td><td>Read ALDI&#x27;s whole product list (about 3,300 products, 30 a page); raise Maximum results to match.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;source&quot;: &quot;dairy-eggs-fridge/milk&quot;,
+    &quot;page&quot;: 1,
+    &quot;position&quot;: 1,
+    &quot;productId&quot;: &quot;000000000000398689&quot;,
+    &quot;name&quot;: &quot;Full Cream Milk 2L&quot;,
+    &quot;brand&quot;: &quot;FARMDALE&quot;,
+    &quot;size&quot;: &quot;2 l&quot;,
+    &quot;price&quot;: 3.39,
+    &quot;priceText&quot;: &quot;$3.39&quot;,
+    &quot;currency&quot;: &quot;AUD&quot;,
+    &quot;unitPrice&quot;: 1.7,
+    &quot;unitMeasure&quot;: &quot;1 L&quot;,
+    &quot;unitPriceText&quot;: &quot;$1.70 per 1 L&quot;,
+    &quot;soldByWeight&quot;: false,
+    &quot;specialBuy&quot;: false,
+    &quot;department&quot;: &quot;Dairy, Eggs &amp; Fridge&quot;,
+    &quot;category&quot;: &quot;Milk&quot;,
+    &quot;categoryPath&quot;: &quot;dairy-eggs-fridge/milk&quot;,
+    &quot;image&quot;: &quot;https://dm.apac.cms.aldi.cx/is/image/aldiprodapac/product/jpg/scaleWidth/306/a17bcc6d-7a5f-49b9-adeb-224d162553d4/Full%20Cream%20Milk%202L&quot;,
+    &quot;url&quot;: &quot;https://www.aldi.com.au/product/farmdale-full-cream-milk-2l-000000000000398689&quot;
+  },
+  {
+    &quot;source&quot;: &quot;dairy-eggs-fridge/milk&quot;,
+    &quot;page&quot;: 1,
+    &quot;position&quot;: 2,
+    &quot;productId&quot;: &quot;000000000000398691&quot;,
+    &quot;name&quot;: &quot;Light Milk 2L&quot;,
+    &quot;brand&quot;: &quot;FARMDALE&quot;,
+    &quot;size&quot;: &quot;2 l&quot;,
+    &quot;price&quot;: 3.39,
+    &quot;priceText&quot;: &quot;$3.39&quot;,
+    &quot;currency&quot;: &quot;AUD&quot;,
+    &quot;unitPrice&quot;: 1.7,
+    &quot;unitMeasure&quot;: &quot;1 L&quot;,
+    &quot;unitPriceText&quot;: &quot;$1.70 per 1 L&quot;,
+    &quot;soldByWeight&quot;: false,
+    &quot;specialBuy&quot;: false,
+    &quot;department&quot;: &quot;Dairy, Eggs &amp; Fridge&quot;,
+    &quot;category&quot;: &quot;Milk&quot;,
+    &quot;categoryPath&quot;: &quot;dairy-eggs-fridge/milk&quot;,
+    &quot;image&quot;: &quot;https://dm.apac.cms.aldi.cx/is/image/aldiprodapac/product/jpg/scaleWidth/306/93645b60-eb11-4046-b28e-2b441f8585a4/Light%20Milk%202L&quot;,
+    &quot;url&quot;: &quot;https://www.aldi.com.au/product/farmdale-light-milk-2l-000000000000398691&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/aldi-au-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;categories&#x27;: [&#x27;dairy-eggs-fridge/milk&#x27;], &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/aldi-au-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;categories&quot;: [
+    &quot;dairy-eggs-fridge/milk&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/aldi-au-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~aldi-au-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;categories&quot;: [&quot;dairy-eggs-fridge/milk&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
+<p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
+client's MCP configuration, then ask for the data in plain words:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=v0iddo/aldi-au-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre><h3>LangChain (langchain-apify)</h3>
+<pre><code>from langchain_apify import ApifyActorsTool
+
+# pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(&quot;v0iddo/aldi-au-scraper&quot;)
+
+run_input = {&#x27;categories&#x27;: [&#x27;dairy-eggs-fridge/milk&#x27;], &#x27;maxItems&#x27;: 20}
+
+rows = tool.invoke({&quot;run_input&quot;: run_input})
+print(rows)
+</code></pre><h3>CrewAI (crewai-tools)</h3>
+<pre><code>from crewai_tools import ApifyActorsTool
+
+# set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(actor_name=&quot;v0iddo/aldi-au-scraper&quot;)
+
+# then give it to an agent: Agent(role=..., goal=..., backstory=..., tools=[tool])
+</code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
+<code>v0iddo/aldi-au-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
+<h2>Price</h2>
+<p>$0.50 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. Higher Apify plans pay less per result, down to $0.35 per 1,000. See the <a href="https://apify.com/v0iddo/aldi-au-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Reads ALDI Australia&#x27;s public list pages: categories, the offer lists (super-savers, new-low-price, limited-time-only), the Special Buys date pages and the list of every product. ALDI&#x27;s own search...</li>
+<li>price is the price the list shows, in AUD. For fruit and vegetables sold loose by the kilo it is the price of 1 kg (pricePer 1 kg), and unitPrice repeats it. For meat sold by weight in packs...</li>
+<li>Prices are those ALDI&#x27;s site shows a visitor who has not chosen a store. ALDI shows few was prices: its offers are its Super Savers, New Low Price and Limited Time Only lists (read them as...</li>
+<li>specialBuy is true for a product with an on sale date (onSaleDate, and onSaleText as ALDI writes it: On Sale Wed 09 Dec, While Stocks Last). source names the category, list or date a row was read...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the ALDI Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include productId, name, brand, size, price, unitPrice, unitMeasure, specialBuy, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the ALDI Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/aldi-au-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$0.50 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. Higher Apify plans pay less per result, down to $0.35 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/aldi-au-scraper">Open ALDI Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/momo-scraper/">Momo Scraper</a>: momo scraper for momoshop.com.tw in Taiwan: name, brand, price, list price, discount, member price, stock,...</li>
+<li><a href="/falabella-scraper/">Falabella Scraper</a>: falabella scraper for Falabella Chile: name, brand, price, CMR card price, crossed price, discount, rating,...</li>
+<li><a href="/rbauction-scraper/">Rbauction Scraper</a>: rbauction scraper for Ritchie Bros heavy equipment and truck auctions: make, model, year, hours or mileage,...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

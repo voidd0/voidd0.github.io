@@ -30,19 +30,19 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/luma-event-scraper</
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>name</code></td><td>Event Name</td><td>text</td><td>ATIHx Chicago Meetup</td></tr>
-<tr><td><code>startDate</code></td><td>Start Date</td><td>date</td><td>2026-11-12T19:30:00.000-06:00</td></tr>
-<tr><td><code>endDate</code></td><td>End Date</td><td>date</td><td>2026-11-12T21:30:00.000-06:00</td></tr>
+<tr><td><code>name</code></td><td>Event Name</td><td>text</td><td>Singles Mixer</td></tr>
+<tr><td><code>startDate</code></td><td>Start Date</td><td>date</td><td>2026-12-05T20:00:00.000-05:00</td></tr>
+<tr><td><code>endDate</code></td><td>End Date</td><td>date</td><td>2026-12-06T00:00:00.000-05:00</td></tr>
 <tr><td><code>locationType</code></td><td>Location Type</td><td>text</td><td>offline</td></tr>
-<tr><td><code>city</code></td><td>City</td><td>text</td><td>Chicago</td></tr>
-<tr><td><code>fullAddress</code></td><td>Full Address</td><td>text</td><td>Off Color Brewing Taproom The Mousetrap, 1460 N Kingsbury St, Chica...</td></tr>
-<tr><td><code>latitude</code></td><td>Latitude</td><td>number</td><td>41.907905</td></tr>
-<tr><td><code>longitude</code></td><td>Longitude</td><td>number</td><td>-87.6521195</td></tr>
+<tr><td><code>city</code></td><td>City</td><td>text</td><td>Queens</td></tr>
+<tr><td><code>fullAddress</code></td><td>Full Address</td><td>text</td><td>Elm Roastery, 83-30A Broadway, Elmhurst, NY 11373, USA</td></tr>
+<tr><td><code>latitude</code></td><td>Latitude</td><td>number</td><td>40.7403757</td></tr>
+<tr><td><code>longitude</code></td><td>Longitude</td><td>number</td><td>-73.8792728</td></tr>
 <tr><td><code>price</code></td><td>Ticket Price</td><td>number</td><td>0</td></tr>
 <tr><td><code>priceCurrency</code></td><td>Currency</td><td>text</td><td>USD</td></tr>
-<tr><td><code>soldOut</code></td><td>Sold Out</td><td>true/false</td><td>false</td></tr>
-<tr><td><code>url</code></td><td>Event URL</td><td>URL</td><td>https://luma.com/kbfqm4ry</td></tr>
-<tr><td><code>pageUrl</code></td><td>Luma Page</td><td>URL</td><td>https://luma.com/AllTechIsHuman</td></tr>
+<tr><td><code>soldOut</code></td><td>Sold Out</td><td>true/false</td><td>true</td></tr>
+<tr><td><code>url</code></td><td>Event URL</td><td>URL</td><td>https://luma.com/lmnccohc</td></tr>
+<tr><td><code>pageUrl</code></td><td>Luma Page</td><td>URL</td><td>https://luma.com/nyc</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -65,30 +65,34 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/luma-event-scraper</
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;name&quot;: &quot;ATIHx Chicago Meetup&quot;,
-    &quot;startDate&quot;: &quot;2026-11-12T19:30:00.000-06:00&quot;,
-    &quot;endDate&quot;: &quot;2026-11-12T21:30:00.000-06:00&quot;,
+    &quot;name&quot;: &quot;Singles Mixer&quot;,
+    &quot;startDate&quot;: &quot;2026-12-05T20:00:00.000-05:00&quot;,
+    &quot;endDate&quot;: &quot;2026-12-06T00:00:00.000-05:00&quot;,
     &quot;locationType&quot;: &quot;offline&quot;,
-    &quot;city&quot;: &quot;Chicago&quot;,
-    &quot;fullAddress&quot;: &quot;Off Color Brewing Taproom The Mousetrap, 1460 N Kingsbury St, Chicago, IL 60642, USA&quot;,
-    &quot;latitude&quot;: 41.907905,
-    &quot;longitude&quot;: -87.6521195,
+    &quot;city&quot;: &quot;Queens&quot;,
+    &quot;fullAddress&quot;: &quot;Elm Roastery, 83-30A Broadway, Elmhurst, NY 11373, USA&quot;,
+    &quot;latitude&quot;: 40.7403757,
+    &quot;longitude&quot;: -73.8792728,
     &quot;price&quot;: 0,
     &quot;priceCurrency&quot;: &quot;USD&quot;,
-    &quot;soldOut&quot;: false,
-    &quot;url&quot;: &quot;https://luma.com/kbfqm4ry&quot;,
-    &quot;pageUrl&quot;: &quot;https://luma.com/AllTechIsHuman&quot;
+    &quot;soldOut&quot;: true,
+    &quot;url&quot;: &quot;https://luma.com/lmnccohc&quot;,
+    &quot;pageUrl&quot;: &quot;https://luma.com/nyc&quot;
   },
   {
-    &quot;name&quot;: &quot;ATIHx Austin, Technology and Accessibility: A Conversation&quot;,
-    &quot;startDate&quot;: &quot;2026-11-18T17:30:00.000-06:00&quot;,
-    &quot;endDate&quot;: &quot;2026-11-18T20:00:00.000-06:00&quot;,
+    &quot;name&quot;: &quot;La Cultura Shop: NYC&#x27;s Biggest All Latino Holiday Mercado&quot;,
+    &quot;startDate&quot;: &quot;2026-12-06T11:00:00.000-05:00&quot;,
+    &quot;endDate&quot;: &quot;2026-12-06T17:30:00.000-05:00&quot;,
     &quot;locationType&quot;: &quot;offline&quot;,
-    &quot;price&quot;: 0,
+    &quot;city&quot;: &quot;Kings County&quot;,
+    &quot;fullAddress&quot;: &quot;155 Water St, Brooklyn, NY 11201, USA&quot;,
+    &quot;latitude&quot;: 40.7032769,
+    &quot;longitude&quot;: -73.98781,
+    &quot;price&quot;: 13.5,
     &quot;priceCurrency&quot;: &quot;USD&quot;,
     &quot;soldOut&quot;: false,
-    &quot;url&quot;: &quot;https://luma.com/4ikt86t0&quot;,
-    &quot;pageUrl&quot;: &quot;https://luma.com/AllTechIsHuman&quot;
+    &quot;url&quot;: &quot;https://luma.com/culturashop2&quot;,
+    &quot;pageUrl&quot;: &quot;https://luma.com/nyc&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

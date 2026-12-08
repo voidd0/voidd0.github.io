@@ -30,31 +30,32 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/tennis-scores-api</c
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>date</code></td><td>Date</td><td>text</td><td>2026-11-06</td></tr>
-<tr><td><code>time</code></td><td>Time</td><td>text</td><td>23:15</td></tr>
-<tr><td><code>tournamentName</code></td><td>Tournament</td><td>text</td><td>Paris</td></tr>
-<tr><td><code>player1</code></td><td>Player 1</td><td>text</td><td>Ruud C.</td></tr>
-<tr><td><code>player2</code></td><td>Player 2</td><td>text</td><td>Borges N.</td></tr>
-<tr><td><code>score</code></td><td>Score</td><td>text</td><td>7-6(5) 6-4</td></tr>
-<tr><td><code>winner</code></td><td>Winner</td><td>text</td><td>Ruud C.</td></tr>
-<tr><td><code>odds1</code></td><td>Odds 1</td><td>number</td><td>1.43</td></tr>
-<tr><td><code>odds2</code></td><td>Odds 2</td><td>number</td><td>2.83</td></tr>
+<tr><td><code>date</code></td><td>Date</td><td>text</td><td>2026-12-03</td></tr>
+<tr><td><code>time</code></td><td>Time</td><td>text</td><td>19:05</td></tr>
+<tr><td><code>tournamentName</code></td><td>Tournament</td><td>text</td><td>Quito WTA</td></tr>
+<tr><td><code>player1</code></td><td>Player 1</td><td>text</td><td>Pigossi L.</td></tr>
+<tr><td><code>player2</code></td><td>Player 2</td><td>text</td><td>Maria T.</td></tr>
+<tr><td><code>score</code></td><td>Score</td><td>text</td><td>6-4 6-2</td></tr>
+<tr><td><code>winner</code></td><td>Winner</td><td>text</td><td>Pigossi L.</td></tr>
+<tr><td><code>odds1</code></td><td>Odds 1</td><td>number</td><td>3.65</td></tr>
+<tr><td><code>odds2</code></td><td>Odds 2</td><td>number</td><td>1.26</td></tr>
 <tr><td><code>rank</code></td><td>Rank</td><td>number</td><td></td></tr>
 <tr><td><code>playerName</code></td><td>Player</td><td>text</td><td></td></tr>
 <tr><td><code>rankingPoints</code></td><td>Ranking Points</td><td>number</td><td></td></tr>
-<tr><td><code>tour</code></td><td>Tour</td><td>text</td><td>ATP</td></tr>
-<tr><td><code>url</code></td><td>URL</td><td>URL</td><td>https://www.tennisexplorer.com/match-detail/?id=3371175</td></tr>
-<tr><td><code>matchId</code></td><td></td><td>text</td><td>3371175</td></tr>
-<tr><td><code>startTimeUtc</code></td><td></td><td>text</td><td>2026-11-06T22:15:00Z</td></tr>
+<tr><td><code>tour</code></td><td>Tour</td><td>text</td><td>WTA</td></tr>
+<tr><td><code>url</code></td><td>URL</td><td>URL</td><td>https://www.tennisexplorer.com/match-detail/?id=3394155</td></tr>
+<tr><td><code>matchId</code></td><td></td><td>text</td><td>3394155</td></tr>
+<tr><td><code>startTimeUtc</code></td><td></td><td>text</td><td>2026-12-03T18:05:00Z</td></tr>
 <tr><td><code>status</code></td><td></td><td>text</td><td>finished</td></tr>
-<tr><td><code>matchType</code></td><td></td><td>text</td><td>atp-single</td></tr>
-<tr><td><code>tournamentUrl</code></td><td></td><td>text</td><td>https://www.tennisexplorer.com/paris/2026/atp-men/</td></tr>
-<tr><td><code>countryCode</code></td><td></td><td>text</td><td>FR</td></tr>
-<tr><td><code>player1Url</code></td><td></td><td>text</td><td>https://www.tennisexplorer.com/player/ruud-dfb38/</td></tr>
-<tr><td><code>player2Url</code></td><td></td><td>text</td><td>https://www.tennisexplorer.com/player/borges-8d823/</td></tr>
+<tr><td><code>matchType</code></td><td></td><td>text</td><td>wta-single</td></tr>
+<tr><td><code>tournamentUrl</code></td><td></td><td>text</td><td>https://www.tennisexplorer.com/quito-wta/2026/wta-women/</td></tr>
+<tr><td><code>countryCode</code></td><td></td><td>text</td><td>EC</td></tr>
+<tr><td><code>player1Url</code></td><td></td><td>text</td><td>https://www.tennisexplorer.com/player/pigossi-5e7c8/</td></tr>
+<tr><td><code>player2Seed</code></td><td></td><td>text</td><td>1</td></tr>
+<tr><td><code>player2Url</code></td><td></td><td>text</td><td>https://www.tennisexplorer.com/player/maria-8ad07/</td></tr>
 <tr><td><code>setsWon1</code></td><td></td><td>number</td><td>2</td></tr>
 <tr><td><code>setsWon2</code></td><td></td><td>number</td><td>0</td></tr>
-<tr><td><code>setScores</code></td><td></td><td>list</td><td>[&quot;7-6(5)&quot;, &quot;6-4&quot;]</td></tr>
+<tr><td><code>setScores</code></td><td></td><td>list</td><td>[&quot;6-4&quot;, &quot;6-2&quot;]</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -86,61 +87,59 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/tennis-scores-api</c
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;matchId&quot;: &quot;3371175&quot;,
-    &quot;date&quot;: &quot;2026-11-06&quot;,
-    &quot;time&quot;: &quot;23:15&quot;,
-    &quot;startTimeUtc&quot;: &quot;2026-11-06T22:15:00Z&quot;,
+    &quot;matchId&quot;: &quot;3394155&quot;,
+    &quot;date&quot;: &quot;2026-12-03&quot;,
+    &quot;time&quot;: &quot;19:05&quot;,
+    &quot;startTimeUtc&quot;: &quot;2026-12-03T18:05:00Z&quot;,
     &quot;status&quot;: &quot;finished&quot;,
-    &quot;tour&quot;: &quot;ATP&quot;,
-    &quot;matchType&quot;: &quot;atp-single&quot;,
-    &quot;tournamentName&quot;: &quot;Paris&quot;,
-    &quot;tournamentUrl&quot;: &quot;https://www.tennisexplorer.com/paris/2026/atp-men/&quot;,
-    &quot;countryCode&quot;: &quot;FR&quot;,
-    &quot;player1&quot;: &quot;Ruud C.&quot;,
-    &quot;player1Url&quot;: &quot;https://www.tennisexplorer.com/player/ruud-dfb38/&quot;,
-    &quot;player2&quot;: &quot;Borges N.&quot;,
-    &quot;player2Url&quot;: &quot;https://www.tennisexplorer.com/player/borges-8d823/&quot;,
+    &quot;tour&quot;: &quot;WTA&quot;,
+    &quot;matchType&quot;: &quot;wta-single&quot;,
+    &quot;tournamentName&quot;: &quot;Quito WTA&quot;,
+    &quot;tournamentUrl&quot;: &quot;https://www.tennisexplorer.com/quito-wta/2026/wta-women/&quot;,
+    &quot;countryCode&quot;: &quot;EC&quot;,
+    &quot;player1&quot;: &quot;Pigossi L.&quot;,
+    &quot;player1Url&quot;: &quot;https://www.tennisexplorer.com/player/pigossi-5e7c8/&quot;,
+    &quot;player2&quot;: &quot;Maria T.&quot;,
+    &quot;player2Seed&quot;: &quot;1&quot;,
+    &quot;player2Url&quot;: &quot;https://www.tennisexplorer.com/player/maria-8ad07/&quot;,
     &quot;setsWon1&quot;: 2,
     &quot;setsWon2&quot;: 0,
     &quot;setScores&quot;: [
-      &quot;7-6(5)&quot;,
-      &quot;6-4&quot;
+      &quot;6-4&quot;,
+      &quot;6-2&quot;
     ],
-    &quot;score&quot;: &quot;7-6(5) 6-4&quot;,
-    &quot;winner&quot;: &quot;Ruud C.&quot;,
-    &quot;odds1&quot;: 1.43,
-    &quot;odds2&quot;: 2.83,
-    &quot;url&quot;: &quot;https://www.tennisexplorer.com/match-detail/?id=3371175&quot;
+    &quot;score&quot;: &quot;6-4 6-2&quot;,
+    &quot;winner&quot;: &quot;Pigossi L.&quot;,
+    &quot;odds1&quot;: 3.65,
+    &quot;odds2&quot;: 1.26,
+    &quot;url&quot;: &quot;https://www.tennisexplorer.com/match-detail/?id=3394155&quot;
   },
   {
-    &quot;matchId&quot;: &quot;3371177&quot;,
-    &quot;date&quot;: &quot;2026-11-06&quot;,
-    &quot;time&quot;: &quot;20:05&quot;,
-    &quot;startTimeUtc&quot;: &quot;2026-11-06T19:05:00Z&quot;,
+    &quot;matchId&quot;: &quot;3394225&quot;,
+    &quot;date&quot;: &quot;2026-12-03&quot;,
+    &quot;time&quot;: &quot;16:10&quot;,
+    &quot;startTimeUtc&quot;: &quot;2026-12-03T15:10:00Z&quot;,
     &quot;status&quot;: &quot;finished&quot;,
-    &quot;tour&quot;: &quot;ATP&quot;,
-    &quot;matchType&quot;: &quot;atp-single&quot;,
-    &quot;tournamentName&quot;: &quot;Paris&quot;,
-    &quot;tournamentUrl&quot;: &quot;https://www.tennisexplorer.com/paris/2026/atp-men/&quot;,
-    &quot;countryCode&quot;: &quot;FR&quot;,
-    &quot;player1&quot;: &quot;Alcaraz C.&quot;,
-    &quot;player1Seed&quot;: &quot;2&quot;,
-    &quot;player1Url&quot;: &quot;https://www.tennisexplorer.com/player/alcaraz-5ab70/&quot;,
-    &quot;player2&quot;: &quot;Fritz T.&quot;,
-    &quot;player2Seed&quot;: &quot;11&quot;,
-    &quot;player2Url&quot;: &quot;https://www.tennisexplorer.com/player/fritz-f1aa7/&quot;,
+    &quot;tour&quot;: &quot;WTA&quot;,
+    &quot;matchType&quot;: &quot;wta-single&quot;,
+    &quot;tournamentName&quot;: &quot;Quito WTA&quot;,
+    &quot;tournamentUrl&quot;: &quot;https://www.tennisexplorer.com/quito-wta/2026/wta-women/&quot;,
+    &quot;countryCode&quot;: &quot;EC&quot;,
+    &quot;player1&quot;: &quot;Cherubini D.&quot;,
+    &quot;player1Url&quot;: &quot;https://www.tennisexplorer.com/player/cherubini/&quot;,
+    &quot;player2&quot;: &quot;Rencheli A.&quot;,
+    &quot;player2Url&quot;: &quot;https://www.tennisexplorer.com/player/rencheli-7a759/&quot;,
     &quot;setsWon1&quot;: 2,
-    &quot;setsWon2&quot;: 1,
+    &quot;setsWon2&quot;: 0,
     &quot;setScores&quot;: [
-      &quot;6-7(10)&quot;,
-      &quot;7-5&quot;,
+      &quot;6-1&quot;,
       &quot;6-3&quot;
     ],
-    &quot;score&quot;: &quot;6-7(10) 7-5 6-3&quot;,
-    &quot;winner&quot;: &quot;Alcaraz C.&quot;,
-    &quot;odds1&quot;: 1.32,
-    &quot;odds2&quot;: 3.37,
-    &quot;url&quot;: &quot;https://www.tennisexplorer.com/match-detail/?id=3371177&quot;
+    &quot;score&quot;: &quot;6-1 6-3&quot;,
+    &quot;winner&quot;: &quot;Cherubini D.&quot;,
+    &quot;odds1&quot;: 1.14,
+    &quot;odds2&quot;: 5.17,
+    &quot;url&quot;: &quot;https://www.tennisexplorer.com/match-detail/?id=3394225&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
