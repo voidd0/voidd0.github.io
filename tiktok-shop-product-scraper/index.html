@@ -294,7 +294,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/tiktok-shop-product-scraper&quot;
 <li>Reads public TikTok Shop product pages of the United States and the United Kingdom (shop.tiktok.com/us/pdp, shop.tiktok.com/gb/pdp). Products of other markets are refused by name before any...</li>
 <li>Not affiliated with TikTok. The data is what a visitor who is not logged in sees on the product page.</li>
 <li>Each row names its market in region (US, GB) and the currency of its prices in currency (USD, GBP); minPrice and maxPrice compare prices in that currency. A product ID alone is read as a United...</li>
-<li>One row per product, at most 500 products per run. Each product is one page request (two when the link has no product name in it), a few seconds apart.</li>
+<li>One row per product, at most 1,000 products per run. Each product is one page request (two when the link has no product name in it), a few seconds apart: about 10 products a minute, so for a long...</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the TikTok Shop Scraper return?</h3>
