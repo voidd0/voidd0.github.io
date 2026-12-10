@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapchat Ads Scraper: EU Ads Gallery and Political Ads | vøiddo</title>
+<meta name="description" content="Snapchat ads scraper for Snap&#x27;s public ad libraries: ads shown in the EU by advertiser with headline, landi... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/snapchat-ads-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Snapchat Ads Scraper: EU Ads Gallery and Political Ads | vøiddo">
+<meta property="og:description" content="Snapchat ads scraper for Snap&#x27;s public ad libraries: ads shown in the EU by advertiser with headline, landi... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/snapchat-ads-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Snapchat Ads Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include advertiser, library, headline, status, startDate, endDate, impressions, countries, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Snapchat Ads Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/snapchat-ads-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.99 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.693 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Social media and publishing</nav>
+<h1>Snapchat Ads Scraper: how to get EU Ads Gallery and Political Ads as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Snapchat ads scraper for Snap&#x27;s public ad libraries: ads shown in the EU by advertiser with headline, landing page, media, dates, impressions by country and targeting, plus political and advocacy ads of every country since 2018 with spend, impressions, candidate and targeting. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/snapchat-ads-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/snapchat-ads-scraper">Open Snapchat Ads Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>advertiser</code></td><td>Advertiser</td><td>text</td><td>Nike, Inc.</td></tr>
+<tr><td><code>library</code></td><td>Library</td><td>text</td><td>gallery</td></tr>
+<tr><td><code>headline</code></td><td>Headline</td><td>text</td><td>Nike Black Friday Days</td></tr>
+<tr><td><code>status</code></td><td>Status</td><td>text</td><td>ACTIVE</td></tr>
+<tr><td><code>startDate</code></td><td>Started</td><td>date</td><td>2026-11-18T08:00:00Z</td></tr>
+<tr><td><code>endDate</code></td><td>Ends</td><td>date</td><td>2026-11-30T22:59:00Z</td></tr>
+<tr><td><code>impressions</code></td><td>Impressions</td><td>number</td><td>1013412</td></tr>
+<tr><td><code>countries</code></td><td>Countries</td><td>list</td><td>[&quot;DE&quot;]</td></tr>
+<tr><td><code>spend</code></td><td>Spend</td><td>number</td><td></td></tr>
+<tr><td><code>currency</code></td><td>Currency</td><td>text</td><td></td></tr>
+<tr><td><code>landingUrl</code></td><td>Landing page</td><td>URL</td><td>https://www.nike.com/de/w/black-friday-2phlm?cp=15309889520_soc_CRN...</td></tr>
+<tr><td><code>creativeUrl</code></td><td>Creative</td><td>URL</td><td>https://cf-st.sc-cdn.net/d/Tka5H4w3MWmsudf5JAfGO.385?mo=GjMaCjICBH5...</td></tr>
+<tr><td><code>adId</code></td><td></td><td>text</td><td>e2ba6b19-23a8-4a39-ba29-129052118777</td></tr>
+<tr><td><code>brand</code></td><td></td><td>text</td><td>Nike</td></tr>
+<tr><td><code>adAccount</code></td><td></td><td>text</td><td>Nike EMEA - Initiative - Marketplace</td></tr>
+<tr><td><code>adName</code></td><td></td><td>text</td><td>CRN1SV3LRG7M_HO26 Cyber_Cyber Promo Phase 2_Unisex_Mixed_de_Cyber P...</td></tr>
+<tr><td><code>callToAction</code></td><td></td><td>text</td><td>SHOP NOW</td></tr>
+<tr><td><code>creativeType</code></td><td></td><td>text</td><td>WEB_VIEW</td></tr>
+<tr><td><code>adFormat</code></td><td></td><td>text</td><td>REMOTE_WEBPAGE</td></tr>
+<tr><td><code>mediaType</code></td><td></td><td>text</td><td>IMAGE</td></tr>
+<tr><td><code>languages</code></td><td></td><td>list</td><td>[&quot;de&quot;]</td></tr>
+<tr><td><code>impressionsByCountry</code></td><td></td><td>object</td><td>{&quot;DE&quot;: 1013412}</td></tr>
+<tr><td><code>targetAge</code></td><td></td><td>text</td><td>18+</td></tr>
+<tr><td><code>targeting</code></td><td></td><td>object</td><td>{&quot;regulated_content&quot;: false, &quot;demographics&quot;: [{&quot;min_age&quot;: &quot;18&quot;, &quot;ag...</td></tr>
+<tr><td><code>mediaUrls</code></td><td></td><td>list</td><td>[&quot;https://cf-st.sc-cdn.net/d/Tka5H4w3MWmsudf5JAfGO.385?mo=GjMaCjICB...</td></tr>
+<tr><td><code>logoUrl</code></td><td></td><td>text</td><td>https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L...</td></tr>
+<tr><td><code>reviewStatus</code></td><td></td><td>text</td><td>APPROVED</td></tr>
+<tr><td><code>regulatedContent</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>searchTerm</code></td><td></td><td>text</td><td>Nike</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-09T22:36:24Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;advertisers&quot;: [
+    &quot;Nike&quot;
+  ],
+  &quot;library&quot;: &quot;gallery&quot;,
+  &quot;countries&quot;: [
+    &quot;DE&quot;,
+    &quot;FR&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>advertisers</code></td><td>array</td><td>Advertiser or brand names, such as Nike or Zalando.</td></tr>
+<tr><td><code>library</code></td><td>string</td><td>Ads Gallery: commercial ads shown in the European Union in the last 12 months, with impressions by country, targeting, media and landing page.</td></tr>
+<tr><td><code>countries</code></td><td>array</td><td>Two letter country codes or names, such as DE, FR or United States.</td></tr>
+<tr><td><code>status</code></td><td>string</td><td>Active or paused ads only.</td></tr>
+<tr><td><code>startDate</code></td><td>string</td><td>Only ads shown on or after this day: a date such as 2026-06-01, or a window such as 30 days or 6 months.</td></tr>
+<tr><td><code>endDate</code></td><td>string</td><td>Only ads shown on or before this day (a date such as 2026-11-30).</td></tr>
+<tr><td><code>nameMatch</code></td><td>string</td><td>Exact keeps only ads whose paying advertiser, brand or organisation is one of the names (case and accents do not matter).</td></tr>
+<tr><td><code>startedFrom</code></td><td>string</td><td>Only ads whose start time is on or after this day (a date or a window such as 7 days).</td></tr>
+<tr><td><code>startedTo</code></td><td>string</td><td>Only ads whose start time is on or before this day.</td></tr>
+<tr><td><code>minImpressions</code></td><td>integer</td><td>Only ads with at least this many impressions in total.</td></tr>
+<tr><td><code>minSpend</code></td><td>integer</td><td>Political ads only: ads that spent at least this much, in the ad&#x27;s own currency.</td></tr>
+<tr><td><code>years</code></td><td>array</td><td>Political ads only: the yearly files to read, newest first.</td></tr>
+<tr><td><code>maxItemsPerAdvertiser</code></td><td>integer</td><td>The most ads a run takes for each advertiser name.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;adId&quot;: &quot;e2ba6b19-23a8-4a39-ba29-129052118777&quot;,
+    &quot;library&quot;: &quot;gallery&quot;,
+    &quot;advertiser&quot;: &quot;Nike, Inc.&quot;,
+    &quot;brand&quot;: &quot;Nike&quot;,
+    &quot;adAccount&quot;: &quot;Nike EMEA - Initiative - Marketplace&quot;,
+    &quot;adName&quot;: &quot;CRN1SV3LRG7M_HO26 Cyber_Cyber Promo Phase 2_Unisex_Mixed_de_Cyber Promo 2 Static&quot;,
+    &quot;headline&quot;: &quot;Nike Black Friday Days&quot;,
+    &quot;callToAction&quot;: &quot;SHOP NOW&quot;,
+    &quot;status&quot;: &quot;ACTIVE&quot;,
+    &quot;creativeType&quot;: &quot;WEB_VIEW&quot;,
+    &quot;adFormat&quot;: &quot;REMOTE_WEBPAGE&quot;,
+    &quot;mediaType&quot;: &quot;IMAGE&quot;,
+    &quot;languages&quot;: [
+      &quot;de&quot;
+    ],
+    &quot;startDate&quot;: &quot;2026-11-18T08:00:00Z&quot;,
+    &quot;endDate&quot;: &quot;2026-11-30T22:59:00Z&quot;,
+    &quot;impressions&quot;: 1013412,
+    &quot;impressionsByCountry&quot;: {
+      &quot;DE&quot;: 1013412
+    },
+    &quot;countries&quot;: [
+      &quot;DE&quot;
+    ],
+    &quot;targetAge&quot;: &quot;18+&quot;,
+    &quot;targeting&quot;: {
+      &quot;regulated_content&quot;: false,
+      &quot;demographics&quot;: [
+        {
+          &quot;min_age&quot;: &quot;18&quot;,
+          &quot;age_groups&quot;: [],
+          &quot;languages&quot;: [],
+          &quot;operation&quot;: &quot;INCLUDE&quot;,
+          &quot;advanced_demographics&quot;: []
+        }
+      ]
+    },
+    &quot;landingUrl&quot;: &quot;https://www.nike.com/de/w/black-friday-2phlm?cp=15309889520_soc_CRN1SV3LRG7M&quot;,
+    &quot;mediaUrls&quot;: [
+      &quot;https://cf-st.sc-cdn.net/d/Tka5H4w3MWmsudf5JAfGO.385?mo=GjMaCjICBH5IAlAPYAFQK1oZQWRzSW1hZ2VXZWJUb3BTbmFwUHJldmlld6IBBwiBAyICEgA%3D&amp;uc=15&quot;
+    ],
+    &quot;creativeUrl&quot;: &quot;https://cf-st.sc-cdn.net/d/Tka5H4w3MWmsudf5JAfGO.385?mo=GjMaCjICBH5IAlAPYAFQK1oZQWRzSW1hZ2VXZWJUb3BTbmFwUHJldmlld6IBBwiBAyICEgA%3D&amp;uc=15&quot;,
+    &quot;logoUrl&quot;: &quot;https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvQ0xpSzhleEdEUVA3VDJJek1qOXRmP2JvPUVnMGFBQm9BTWdFRVNBSlFHV0FCJnVjPTI...&quot;,
+    &quot;reviewStatus&quot;: &quot;APPROVED&quot;,
+    &quot;regulatedContent&quot;: false,
+    &quot;searchTerm&quot;: &quot;Nike&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-09T22:36:24Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/snapchat-ads-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;advertisers&#x27;: [&#x27;Nike&#x27;],
+ &#x27;library&#x27;: &#x27;gallery&#x27;,
+ &#x27;countries&#x27;: [&#x27;DE&#x27;, &#x27;FR&#x27;],
+ &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/snapchat-ads-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;advertisers&quot;: [
+    &quot;Nike&quot;
+  ],
+  &quot;library&quot;: &quot;gallery&quot;,
+  &quot;countries&quot;: [
+    &quot;DE&quot;,
+    &quot;FR&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/snapchat-ads-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~snapchat-ads-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;advertisers&quot;: [&quot;Nike&quot;], &quot;library&quot;: &quot;gallery&quot;, &quot;countries&quot;: [&quot;DE&quot;, &quot;FR&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
+<p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
+client's MCP configuration, then ask for the data in plain words:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=v0iddo/snapchat-ads-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre><h3>LangChain (langchain-apify)</h3>
+<pre><code>from langchain_apify import ApifyActorsTool
+
+# pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(&quot;v0iddo/snapchat-ads-scraper&quot;)
+
+run_input = {&#x27;advertisers&#x27;: [&#x27;Nike&#x27;],
+ &#x27;library&#x27;: &#x27;gallery&#x27;,
+ &#x27;countries&#x27;: [&#x27;DE&#x27;, &#x27;FR&#x27;],
+ &#x27;maxItems&#x27;: 20}
+
+rows = tool.invoke({&quot;run_input&quot;: run_input})
+print(rows)
+</code></pre><h3>CrewAI (crewai-tools)</h3>
+<pre><code>from crewai_tools import ApifyActorsTool
+
+# set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(actor_name=&quot;v0iddo/snapchat-ads-scraper&quot;)
+
+# then give it to an agent: Agent(role=..., goal=..., backstory=..., tools=[tool])
+</code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
+<code>v0iddo/snapchat-ads-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
+<h2>Price</h2>
+<p>$0.99 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.693 per 1,000. See the <a href="https://apify.com/v0iddo/snapchat-ads-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Two libraries. Ads Gallery: Snap&#x27;s public repository of commercial ads shown in the European Union in the last 12 months, read from Snap&#x27;s documented Ads Gallery API, searched by advertiser name....</li>
+<li>One row per ad. advertiser is the paying advertiser as Snap publishes it (the Paid for by name of a political ad); brand the Snapchat profile that shows the ad; adAccount and adName the account...</li>
+<li>impressions is the total Snap reports; impressionsByCountry and countries the EU states a gallery ad reached. A political ad has spend and currency, and its target country in countries.</li>
+<li>targetGender, targetAge, targetLanguages, targetRegions and targetInterests are the main targeting facts; targeting holds every criterion Snap publishes for the ad.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Snapchat Ads Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include advertiser, library, headline, status, startDate, endDate, impressions, countries, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Snapchat Ads Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/snapchat-ads-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$0.99 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.693 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/snapchat-ads-scraper">Open Snapchat Ads Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/telegram-channel-scraper/">Telegram Channel Scraper</a>: Telegram channel scraper for public channels: every post with its text, date, views, reactions, links, phot...</li>
+<li><a href="/kwai-scraper/">Kwai Scraper</a>: Kwai scraper for public videos and creators: caption, hashtags, views, likes, comment and share counts, dur...</li>
+<li><a href="/snapchat-scraper/">Snapchat Scraper</a>: Snapchat scraper for public creator profiles: name, subscribers, bio, and the Spotlight stats of each video...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

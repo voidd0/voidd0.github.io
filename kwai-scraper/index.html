@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kwai Scraper: Videos, Views, Likes and Creator Stats | vøiddo</title>
+<meta name="description" content="Kwai scraper for public videos and creators: caption, hashtags, views, likes, comment and share counts, dur... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/kwai-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kwai Scraper: Videos, Views, Likes and Creator Stats | vøiddo">
+<meta property="og:description" content="Kwai scraper for public videos and creators: caption, hashtags, views, likes, comment and share counts, dur... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/kwai-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Kwai Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, creatorName, viewCount, likeCount, commentCount, shareCount, durationSeconds, publishedAt, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Kwai Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/kwai-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.99 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.393 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Social media and publishing</nav>
+<h1>Kwai Scraper: how to get Videos, Views, Likes and Creator Stats as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Kwai scraper for public videos and creators: caption, hashtags, views, likes, comment and share counts, duration, posted date, thumbnail and music, with the creator&#x27;s followers, total likes, video count and bio. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/kwai-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/kwai-scraper">Open Kwai Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Como a Inteligência Artificial já está transformando a nossa socied...</td></tr>
+<tr><td><code>creatorName</code></td><td>Creator</td><td>text</td><td></td></tr>
+<tr><td><code>viewCount</code></td><td>Views</td><td>number</td><td>410</td></tr>
+<tr><td><code>likeCount</code></td><td>Likes</td><td>number</td><td>33</td></tr>
+<tr><td><code>commentCount</code></td><td>Comments</td><td>number</td><td>2</td></tr>
+<tr><td><code>shareCount</code></td><td>Shares</td><td>number</td><td>2</td></tr>
+<tr><td><code>durationSeconds</code></td><td>Seconds</td><td>number</td><td>35</td></tr>
+<tr><td><code>publishedAt</code></td><td>Posted</td><td>date</td><td>2026-08-03T22:31:03Z</td></tr>
+<tr><td><code>hashtags</code></td><td>Hashtags</td><td>list</td><td></td></tr>
+<tr><td><code>thumbnail</code></td><td>Thumbnail</td><td>image URL</td><td>https://p15-kimg.kwai.net/kimg/EKzM1y8qmgEKAnMzEg1waG90by1vdmVyc2Vh...</td></tr>
+<tr><td><code>url</code></td><td>Video</td><td>URL</td><td>https://www.kwai.com/@cnnbrasil/video/5206029804193083113</td></tr>
+<tr><td><code>type</code></td><td></td><td>text</td><td>video</td></tr>
+<tr><td><code>videoId</code></td><td></td><td>text</td><td>5206029804193083113</td></tr>
+<tr><td><code>caption</code></td><td></td><td>text</td><td>Como a Inteligência Artificial já está transformando a nossa socied...</td></tr>
+<tr><td><code>width</code></td><td></td><td>number</td><td>1280</td></tr>
+<tr><td><code>height</code></td><td></td><td>number</td><td>720</td></tr>
+<tr><td><code>pinned</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>transcript</code></td><td></td><td>text</td><td>PROMO PAODUZIOA COM INTELIGÊNCIA ARTIFICIAL. 3la. sia.</td></tr>
+<tr><td><code>source</code></td><td></td><td>text</td><td>@cnnbrasil</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-09T22:34:25Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;urls&quot;: [
+    &quot;https://www.kwai.com/@cnnbrasil&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>urls</code></td><td>array</td><td>One per line: a creator (https://www.kwai.com/@cnnbrasil, @cnnbrasil or cnnbrasil), a video (https://www.kwai.com/@cnnbrasil/video/5206029804193083113), a playlist (ht...</td></tr>
+<tr><td><code>hashtags</code></td><td>array</td><td>Words with or without #, such as futebol or #receitas.</td></tr>
+<tr><td><code>resultType</code></td><td>string</td><td>Videos (default): one row per video, with its creator.</td></tr>
+<tr><td><code>maxItemsPerInput</code></td><td>integer</td><td>Optional. At most this many rows from each creator, video, playlist, topic or hashtag.</td></tr>
+<tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional. Only videos posted in the last N days.</td></tr>
+<tr><td><code>includePlaylists</code></td><td>boolean</td><td>Videos of a creator past the 20 newest: the videos of each of its playlists, one page per playlist.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same State key, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
+<tr><td><code>stateKey</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;type&quot;: &quot;video&quot;,
+    &quot;videoId&quot;: &quot;5206029804193083113&quot;,
+    &quot;url&quot;: &quot;https://www.kwai.com/@cnnbrasil/video/5206029804193083113&quot;,
+    &quot;title&quot;: &quot;Como a Inteligência Artificial já está transformando a nossa sociedade? A partir desta segunda-feira&quot;,
+    &quot;caption&quot;: &quot;Como a Inteligência Artificial já está transformando a nossa sociedade? A partir desta segunda-feira (3), Alvaro Machado Dias passa a com...&quot;,
+    &quot;durationSeconds&quot;: 35,
+    &quot;width&quot;: 1280,
+    &quot;height&quot;: 720,
+    &quot;viewCount&quot;: 410,
+    &quot;likeCount&quot;: 33,
+    &quot;commentCount&quot;: 2,
+    &quot;shareCount&quot;: 2,
+    &quot;publishedAt&quot;: &quot;2026-08-03T22:31:03Z&quot;,
+    &quot;pinned&quot;: false,
+    &quot;thumbnail&quot;: &quot;https://p15-kimg.kwai.net/kimg/EKzM1y8qmgEKAnMzEg1waG90by1vdmVyc2VhGoQBdXBpYy8yMDI2LzA4LzA0LzA2L0JNakF5TmpBNE1EUXdOak13TlRGZk1UVXdNREF4TW...&quot;,
+    &quot;transcript&quot;: &quot;PROMO PAODUZIOA COM INTELIGÊNCIA ARTIFICIAL. 3la. sia.&quot;,
+    &quot;source&quot;: &quot;@cnnbrasil&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-09T22:34:25Z&quot;
+  },
+  {
+    &quot;type&quot;: &quot;video&quot;,
+    &quot;videoId&quot;: &quot;5248532526103814015&quot;,
+    &quot;url&quot;: &quot;https://www.kwai.com/@cnnbrasil/video/5248532526103814015&quot;,
+    &quot;durationSeconds&quot;: 95,
+    &quot;width&quot;: 720,
+    &quot;height&quot;: 1280,
+    &quot;viewCount&quot;: 461,
+    &quot;likeCount&quot;: 50,
+    &quot;commentCount&quot;: 2,
+    &quot;shareCount&quot;: 4,
+    &quot;publishedAt&quot;: &quot;2026-07-29T18:21:16Z&quot;,
+    &quot;pinned&quot;: false,
+    &quot;thumbnail&quot;: &quot;https://aws-br-pic.kwai.net/upic/2026/07/30/02/BMjAyNjA3MzAwMjE4MTRfMTUwMDAxMjkzODg5NjY1XzE1MDExMTE4Njg0NDE5MV8xXzM=_oscn2_Bdca1033548b82...&quot;,
+    &quot;source&quot;: &quot;@cnnbrasil&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-09T22:34:25Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/kwai-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;urls&#x27;: [&#x27;https://www.kwai.com/@cnnbrasil&#x27;], &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/kwai-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;urls&quot;: [
+    &quot;https://www.kwai.com/@cnnbrasil&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/kwai-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~kwai-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;urls&quot;: [&quot;https://www.kwai.com/@cnnbrasil&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
+<p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
+client's MCP configuration, then ask for the data in plain words:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=v0iddo/kwai-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre><h3>LangChain (langchain-apify)</h3>
+<pre><code>from langchain_apify import ApifyActorsTool
+
+# pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(&quot;v0iddo/kwai-scraper&quot;)
+
+run_input = {&#x27;urls&#x27;: [&#x27;https://www.kwai.com/@cnnbrasil&#x27;], &#x27;maxItems&#x27;: 20}
+
+rows = tool.invoke({&quot;run_input&quot;: run_input})
+print(rows)
+</code></pre><h3>CrewAI (crewai-tools)</h3>
+<pre><code>from crewai_tools import ApifyActorsTool
+
+# set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(actor_name=&quot;v0iddo/kwai-scraper&quot;)
+
+# then give it to an agent: Agent(role=..., goal=..., backstory=..., tools=[tool])
+</code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
+<code>v0iddo/kwai-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
+<h2>Price</h2>
+<p>$1.99 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.393 per 1,000. See the <a href="https://apify.com/v0iddo/kwai-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>A creator page holds the creator&#x27;s 20 newest videos (a pinned video among them may be older); Kwai shows older ones only in its app. With Read the creators&#x27; playlists on, each playlist of the...</li>
+<li>Several links and hashtags share Maximum results: each gives its share first, then the rest follow in order. Maximum results for each link or hashtag caps each of them.</li>
+<li>title is the first line of the caption without its hashtags (Kwai videos have no title of their own); caption is the whole text, hashtags the hashtags in it. categories are Kwai&#x27;s own labels, when...</li>
+<li>creatorFollowers, creatorLikes (likes received), creatorVideoCount and creatorBio come with videos read from a creator page or a video link; videos of a topic or a playlist carry the creator&#x27;s...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Kwai Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include title, creatorName, viewCount, likeCount, commentCount, shareCount, durationSeconds, publishedAt, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Kwai Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/kwai-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$1.99 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.393 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/kwai-scraper">Open Kwai Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/telegram-channel-scraper/">Telegram Channel Scraper</a>: Telegram channel scraper for public channels: every post with its text, date, views, reactions, links, phot...</li>
+<li><a href="/snapchat-ads-scraper/">Snapchat Ads Scraper</a>: Snapchat ads scraper for Snap&#x27;s public ad libraries: ads shown in the EU by advertiser with headline, landi...</li>
+<li><a href="/snapchat-scraper/">Snapchat Scraper</a>: Snapchat scraper for public creator profiles: name, subscribers, bio, and the Spotlight stats of each video...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

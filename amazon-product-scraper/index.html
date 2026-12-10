@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amazon Product Scraper: Details, ASIN, Price, Sales Rank | vøiddo</title>
-<meta name="description" content="Scrape Amazon.com product pages from ASINs or links: title, brand, price, list price, rating, ratings count... Python, JavaScript and cURL code, sample output and price...">
+<meta name="description" content="Scrape product pages of Amazon.com and 4 more Amazon stores (Brazil, Australia, Japan, Singapore) from ASIN... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/amazon-product-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Amazon Product Scraper: Details, ASIN, Price, Sales Rank | vøiddo">
-<meta property="og:description" content="Scrape Amazon.com product pages from ASINs or links: title, brand, price, list price, rating, ratings count... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:description" content="Scrape product pages of Amazon.com and 4 more Amazon stores (Brazil, Australia, Japan, Singapore) from ASIN... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/amazon-product-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Amazon Product Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include asin, title, brand, price, listPrice, rating, ratingsCount, inStock, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Amazon Product Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/amazon-product-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$4.99 per 1,000 results. You pay per result row. The Actor also charges $0.003 per actor start. Higher Apify plans pay less per result, down to $3.493 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Amazon Product Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include asin, title, brand, price, listPrice, discountPercent, rating, ratingsCount, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Amazon Product Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/amazon-product-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$4.99 per 1,000 results. You pay per result row. The Actor also charges $0.003 per actor start. Higher Apify plans pay less per result, down to $3.493 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / E-commerce, prices and app stores</nav>
 <h1>Amazon Product Scraper: how to get Details, ASIN, Price, Sales Rank as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Scrape Amazon.com product pages from ASINs or links: title, brand, price, list price, rating, ratings count, stock status, features, description, images, categories, best sellers rank, variations and product details. This guide shows the output fields, a working input, and
+<p class="lead">Scrape product pages of Amazon.com and 4 more Amazon stores (Brazil, Australia, Japan, Singapore) from ASINs or links: title, brand, price, currency, list price, rating, ratings count, stock status, features, images, best sellers rank and product details. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/amazon-product-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/amazon-product-scraper">Open Amazon Product Scraper on Apify</a></p>
 <h2>More on voiddo.com</h2>
@@ -30,27 +30,26 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/amazon-product-scrap
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>asin</code></td><td>ASIN</td><td>text</td><td>B074PVTPBW</td></tr>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Mighty Patch Hero Cosmetics Original Nighttime Acne Pimple Patches,...</td></tr>
-<tr><td><code>brand</code></td><td>Brand</td><td>text</td><td>Mighty Patch</td></tr>
-<tr><td><code>price</code></td><td>Price</td><td>number</td><td>10.39</td></tr>
-<tr><td><code>listPrice</code></td><td>List price</td><td>number</td><td>12.99</td></tr>
-<tr><td><code>rating</code></td><td>Stars</td><td>number</td><td>4.6</td></tr>
-<tr><td><code>ratingsCount</code></td><td>Ratings</td><td>number</td><td>187522</td></tr>
+<tr><td><code>asin</code></td><td>ASIN</td><td>text</td><td>B09B8V1LZ3</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Amazon Echo Dot (5th gen), Vibrant sounding speaker, Great for bedr...</td></tr>
+<tr><td><code>brand</code></td><td>Brand</td><td>text</td><td>Amazon</td></tr>
+<tr><td><code>price</code></td><td>Price</td><td>number</td><td>39.99</td></tr>
+<tr><td><code>listPrice</code></td><td>List price</td><td>number</td><td>79.99</td></tr>
+<tr><td><code>discountPercent</code></td><td>Discount (%)</td><td>number</td><td>50</td></tr>
+<tr><td><code>rating</code></td><td>Stars</td><td>number</td><td>4.7</td></tr>
+<tr><td><code>ratingsCount</code></td><td>Ratings</td><td>number</td><td>203283</td></tr>
+<tr><td><code>starsBreakdown</code></td><td>Stars breakdown (%)</td><td>object</td><td></td></tr>
+<tr><td><code>boughtInPastMonth</code></td><td>Bought in past month</td><td>text</td><td>10K+ bought in past month</td></tr>
+<tr><td><code>boughtInPastMonthCount</code></td><td>Bought in past month (count)</td><td>number</td><td>10000</td></tr>
 <tr><td><code>inStock</code></td><td>In stock</td><td>true/false</td><td>true</td></tr>
-<tr><td><code>mainImage</code></td><td>Image</td><td>image URL</td><td>https://m.media-amazon.com/images/I/619GVXIlhjL._SL1500_.jpg</td></tr>
-<tr><td><code>url</code></td><td>Product URL</td><td>URL</td><td>https://www.amazon.com/dp/B074PVTPBW</td></tr>
+<tr><td><code>mainImage</code></td><td>Image</td><td>image URL</td><td>https://m.media-amazon.com/images/I/61V0QJrxh7L._AC_SL1500_.jpg</td></tr>
+<tr><td><code>url</code></td><td>Product URL</td><td>URL</td><td>https://www.amazon.com/dp/B09B8V1LZ3</td></tr>
 <tr><td><code>currency</code></td><td></td><td>text</td><td>USD</td></tr>
-<tr><td><code>availability</code></td><td></td><td>text</td><td>In Stock</td></tr>
-<tr><td><code>features</code></td><td></td><td>list</td><td>[&quot;THE ORIGINAL AWARD-WINNING ACNE PATCH. Mighty Patch is a hydrocol...</td></tr>
-<tr><td><code>images</code></td><td></td><td>list</td><td>[&quot;https://m.media-amazon.com/images/I/619GVXIlhjL._SL1500_.jpg&quot;, &quot;h...</td></tr>
-<tr><td><code>categories</code></td><td></td><td>list</td><td>[&quot;Beauty &amp; Personal Care&quot;, &quot;Skin Care&quot;, &quot;Face&quot;]</td></tr>
-<tr><td><code>variationsCount</code></td><td></td><td>number</td><td>10</td></tr>
-<tr><td><code>variationAsins</code></td><td></td><td>list</td><td>[&quot;B0HHFG4Q64&quot;, &quot;B0D38DMBPQ&quot;, &quot;B0H73JKWLX&quot;]</td></tr>
-<tr><td><code>dimensions</code></td><td></td><td>text</td><td>5.5 x 3.25 x 0.75 inches; 0.63 ounces</td></tr>
-<tr><td><code>model</code></td><td></td><td>text</td><td>MP001CA</td></tr>
-<tr><td><code>manufacturer</code></td><td></td><td>text</td><td>Mighty Patch</td></tr>
-<tr><td><code>specifications</code></td><td></td><td>object</td><td>{&quot;Item Form&quot;: &quot;Patch&quot;, &quot;Scent Name&quot;: &quot;Unscented&quot;, &quot;Product Benefits...</td></tr>
+<tr><td><code>availability</code></td><td></td><td>text</td><td>Only 12 left in stock (more on the way).</td></tr>
+<tr><td><code>description</code></td><td></td><td>text</td><td>Enhance your smart home hub experience with the Charcoal colored 20...</td></tr>
+<tr><td><code>images</code></td><td></td><td>list</td><td>[&quot;https://m.media-amazon.com/images/I/61V0QJrxh7L._AC_SL1500_.jpg&quot;,...</td></tr>
+<tr><td><code>variationsCount</code></td><td></td><td>number</td><td>6</td></tr>
+<tr><td><code>variationAsins</code></td><td></td><td>list</td><td>[&quot;B09B8V1LZ3&quot;, &quot;B0HKL4CT1J&quot;, &quot;B09B93ZDG4&quot;]</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -69,7 +68,8 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/amazon-product-scrap
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>products</code></td><td>array</td><td>Amazon.com ASINs such as B09B8V1LZ3, or product links such as https://www.amazon.com/dp/B09B8V1LZ3 (any link with /dp/ or /gp/product/ and the ASIN in it).</td></tr>
+<tr><td><code>products</code></td><td>array</td><td>ASINs such as B09B8V1LZ3, or product links such as https://www.amazon.com/dp/B09B8V1LZ3 (any link with /dp/ or /gp/product/ and the ASIN in it).</td></tr>
+<tr><td><code>store</code></td><td>string</td><td>The Amazon store the ASINs are read on, with its own prices, currency, stock and ranks.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
@@ -85,55 +85,85 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/amazon-product-scrap
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;asin&quot;: &quot;B074PVTPBW&quot;,
-    &quot;url&quot;: &quot;https://www.amazon.com/dp/B074PVTPBW&quot;,
-    &quot;title&quot;: &quot;Mighty Patch Hero Cosmetics Original Nighttime Acne Pimple Patches, 36 Ct&quot;,
-    &quot;brand&quot;: &quot;Mighty Patch&quot;,
-    &quot;price&quot;: 10.39,
+    &quot;asin&quot;: &quot;B09B8V1LZ3&quot;,
+    &quot;url&quot;: &quot;https://www.amazon.com/dp/B09B8V1LZ3&quot;,
+    &quot;title&quot;: &quot;Amazon Echo Dot (5th gen), Vibrant sounding speaker, Great for bedrooms, dining rooms and offices, Designed for Alexa+, Charcoal&quot;,
+    &quot;brand&quot;: &quot;Amazon&quot;,
+    &quot;price&quot;: 39.99,
     &quot;currency&quot;: &quot;USD&quot;,
-    &quot;listPrice&quot;: 12.99,
-    &quot;rating&quot;: 4.6,
-    &quot;ratingsCount&quot;: 187522,
-    &quot;availability&quot;: &quot;In Stock&quot;,
+    &quot;listPrice&quot;: 79.99,
+    &quot;discountPercent&quot;: 50,
+    &quot;rating&quot;: 4.7,
+    &quot;ratingsCount&quot;: 203283,
+    &quot;boughtInPastMonth&quot;: &quot;10K+ bought in past month&quot;,
+    &quot;boughtInPastMonthCount&quot;: 10000,
+    &quot;availability&quot;: &quot;Only 12 left in stock (more on the way).&quot;,
     &quot;inStock&quot;: true,
-    &quot;features&quot;: [
-      &quot;THE ORIGINAL AWARD-WINNING ACNE PATCH. Mighty Patch is a hydrocolloid sticker that visibly flattens pimples overnight. No popping necessa...&quot;,
-      &quot;SHRINKS ZITS IN 6 HOURS. With 50% more gunk-absorbing power than other brands, our pure medical-grade hydrocolloid effortlessly pulls the...&quot;,
-      &quot;ALL-NIGHT ADHESION. Strong enough to stay on through a whole night of tossing, turning, and pillow-squishing. Easy to remove in the AM wi...&quot;
-    ],
+    &quot;description&quot;: &quot;Enhance your smart home hub experience with the Charcoal colored 2022 Echo Dot 5th generation smart speaker featuring Alexa capabilities...&quot;,
     &quot;images&quot;: [
-      &quot;https://m.media-amazon.com/images/I/619GVXIlhjL._SL1500_.jpg&quot;,
-      &quot;https://m.media-amazon.com/images/I/81nUFHl9PLL._SL1500_.jpg&quot;,
-      &quot;https://m.media-amazon.com/images/I/81sTfpLWQoL._SL1500_.jpg&quot;
+      &quot;https://m.media-amazon.com/images/I/61V0QJrxh7L._AC_SL1500_.jpg&quot;,
+      &quot;https://m.media-amazon.com/images/I/71hNp8d9WvL._AC_SL1500_.jpg&quot;,
+      &quot;https://m.media-amazon.com/images/I/61qr4W1Hb0L._AC_SL1500_.jpg&quot;
     ],
-    &quot;mainImage&quot;: &quot;https://m.media-amazon.com/images/I/619GVXIlhjL._SL1500_.jpg&quot;,
-    &quot;categories&quot;: [
-      &quot;Beauty &amp; Personal Care&quot;,
-      &quot;Skin Care&quot;,
-      &quot;Face&quot;
-    ],
-    &quot;variationsCount&quot;: 10,
+    &quot;mainImage&quot;: &quot;https://m.media-amazon.com/images/I/61V0QJrxh7L._AC_SL1500_.jpg&quot;,
+    &quot;variationsCount&quot;: 6,
     &quot;variationAsins&quot;: [
-      &quot;B0HHFG4Q64&quot;,
-      &quot;B0D38DMBPQ&quot;,
-      &quot;B0H73JKWLX&quot;
+      &quot;B09B8V1LZ3&quot;,
+      &quot;B0HKL4CT1J&quot;,
+      &quot;B09B93ZDG4&quot;
+    ]
+  },
+  {
+    &quot;asin&quot;: &quot;B09HM94VDS&quot;,
+    &quot;url&quot;: &quot;https://www.amazon.com/dp/B09HM94VDS&quot;,
+    &quot;title&quot;: &quot;Logitech MX Master 3S Wireless Bluetooth Mouse, Ultra-Fast Scrolling 8K DPI&quot;,
+    &quot;brand&quot;: &quot;Logitech&quot;,
+    &quot;rating&quot;: 4.5,
+    &quot;ratingsCount&quot;: 8730,
+    &quot;starsBreakdown&quot;: {
+      &quot;1&quot;: 6,
+      &quot;2&quot;: 3,
+      &quot;3&quot;: 4,
+      &quot;4&quot;: 8,
+      &quot;5&quot;: 79
+    },
+    &quot;availability&quot;: &quot;Currently unavailable. We don&#x27;t know when or if this item will be back in stock.&quot;,
+    &quot;inStock&quot;: false,
+    &quot;description&quot;: &quot;Logitech MX Master 3S Performance Wireless Mouse Introducing the Logitech MX Master 3S - a logitech bluetooth mouse remastered. Now with...&quot;,
+    &quot;images&quot;: [
+      &quot;https://m.media-amazon.com/images/I/61+OT7FPABL._AC_SL1500_.jpg&quot;,
+      &quot;https://m.media-amazon.com/images/I/71CNqx+P0LL._AC_SL1500_.jpg&quot;,
+      &quot;https://m.media-amazon.com/images/I/713sBxy8URL._AC_SL1500_.jpg&quot;
     ],
-    &quot;dimensions&quot;: &quot;5.5 x 3.25 x 0.75 inches; 0.63 ounces&quot;,
-    &quot;model&quot;: &quot;MP001CA&quot;,
-    &quot;manufacturer&quot;: &quot;Mighty Patch&quot;,
+    &quot;mainImage&quot;: &quot;https://m.media-amazon.com/images/I/61+OT7FPABL._AC_SL1500_.jpg&quot;,
+    &quot;categories&quot;: [
+      &quot;Electronics&quot;,
+      &quot;Computers &amp; Accessories&quot;,
+      &quot;Computer Accessories &amp; Peripherals&quot;
+    ],
+    &quot;variationsCount&quot;: 3,
+    &quot;variationAsins&quot;: [
+      &quot;B0BKVY4WKT&quot;,
+      &quot;B0G4S2RV4F&quot;,
+      &quot;B0G4S24Y3T&quot;
+    ],
+    &quot;dimensions&quot;: &quot;4.92\&quot;L x 3.32\&quot;W&quot;,
+    &quot;weight&quot;: &quot;4.97 ounces&quot;,
+    &quot;model&quot;: &quot;910-006557&quot;,
+    &quot;manufacturer&quot;: &quot;Logitech&quot;,
     &quot;specifications&quot;: {
-      &quot;Item Form&quot;: &quot;Patch&quot;,
-      &quot;Scent Name&quot;: &quot;Unscented&quot;,
-      &quot;Product Benefits&quot;: &quot;Blemishes Treatment&quot;,
-      &quot;Skin Type&quot;: &quot;Combination, Dry, Normal, Oily, Sensitive&quot;,
-      &quot;Target Use Body Part&quot;: &quot;Face&quot;,
-      &quot;Active Ingredients&quot;: &quot;Hydrocolloid&quot;,
-      &quot;Container Type&quot;: &quot;Carton&quot;,
-      &quot;Brand Name&quot;: &quot;Mighty Patch&quot;,
-      &quot;Set Name&quot;: &quot;Original&quot;,
-      &quot;Item Highlight&quot;: &quot;#1 Hydrocolloid Acne Patches, Shrinking Zits &amp; Whiteheads in 1 Use, Spot Treatment, Pimple Stickers for Face&quot;,
-      &quot;Unit Count&quot;: &quot;36 Count&quot;,
-      &quot;Number of Items&quot;: &quot;1&quot;
+      &quot;Connectivity Technology&quot;: &quot;Radio Frequency, USB, Wi-Fi&quot;,
+      &quot;Additional Features&quot;: &quot;Lightweight, Portable, Rechargeable, Wireless&quot;,
+      &quot;Movement Detection&quot;: &quot;Optical&quot;,
+      &quot;Button Quantity&quot;: &quot;7&quot;,
+      &quot;Hand Orientation&quot;: &quot;Left&quot;,
+      &quot;Compatible Devices&quot;: &quot;Laptop, Personal Computer&quot;,
+      &quot;Operating System&quot;: &quot;Multi OS&quot;,
+      &quot;Battery Average Life&quot;: &quot;70 days&quot;,
+      &quot;Number of Batteries&quot;: &quot;1 Lithium Polymer batteries required. (included)&quot;,
+      &quot;Hardware Platform&quot;: &quot;Mac, PC&quot;,
+      &quot;Power Source&quot;: &quot;Battery Powered&quot;,
+      &quot;Mouse Maximum Sensitivity&quot;: &quot;8000 dots_per_inch&quot;
     }
   }
 ]</code></pre>
@@ -223,14 +253,14 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/amazon-product-scraper&quot;)
 <p>$4.99 per 1,000 results. You pay per result row. The Actor also charges $0.003 per actor start. Higher Apify plans pay less per result, down to $3.493 per 1,000. See the <a href="https://apify.com/v0iddo/amazon-product-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>Links from other Amazon stores (amazon.co.uk, amazon.de and so on) are read by their ASIN on amazon.com. An entry that is not an ASIN or a product link is skipped and named in the log; the run...</li>
-<li>A store field set to another Amazon store (domain, amazonDomain, domainCode or marketplace, for example amazon.de or DE) ends the run before any page is read, with no rows, and the status message...</li>
-<li>Covers amazon.com (United States). One row per product, at most 1000 products per run. Each product is one page request of about 2 MB, so large lists take a while.</li>
+<li>A product link of amazon.com or of another store this actor reads is read on its own store. Links of the other Amazon stores (amazon.co.uk, amazon.de and so on) are read by their ASIN on the store...</li>
+<li>The store fields of other tools (domain, amazonDomain, domainCode, marketplace or website, for example amazon.ca or CA) are read as Amazon store. One that names a store this actor does not read...</li>
+<li>Covers amazon.com (United States) and amazon.com.br (Brazil), amazon.com.au (Australia), amazon.co.jp (Japan), amazon.sg (Singapore). amazon.de, amazon.co.uk, amazon.fr, amazon.es, amazon.nl...</li>
 <li>What a run costs: each product is one row. From 3 December 2026, at $4.99 per 1,000 rows plus $0.003 per run start (an Apify account without a discount; paid plans pay less per row), 100 products...</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Amazon Product Scraper return?</h3>
-<p>Each result is one row in an Apify dataset. Fields include asin, title, brand, price, listPrice, rating, ratingsCount, inStock, and more. The table above shows every field with an example value.</p>
+<p>Each result is one row in an Apify dataset. Fields include asin, title, brand, price, listPrice, discountPercent, rating, ratingsCount, and more. The table above shows every field with an example value.</p>
 <h3>How do I use the Amazon Product Scraper from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/amazon-product-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>

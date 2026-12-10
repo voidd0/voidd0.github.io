@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge and Dedupe Datasets: Combine, Deduplicate, Clean Rows | vøiddo</title>
+<meta name="description" content="Merge datasets from Apify, plus JSON and CSV file links, into one and remove duplicates by chosen fields or... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/merge-datasets/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Merge and Dedupe Datasets: Combine, Deduplicate, Clean Rows | vøiddo">
+<meta property="og:description" content="Merge datasets from Apify, plus JSON and CSV file links, into one and remove duplicates by chosen fields or... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/merge-datasets/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Merge and Dedupe Datasets return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include country_currency_desc, exchange_rate, record_date. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Merge and Dedupe Datasets from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/merge-datasets with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.40 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. Higher Apify plans pay less per result, down to $0.28 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Developer data, packages and registries</nav>
+<h1>Merge and Dedupe Datasets: how to get Combine, Deduplicate, Clean Rows as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Merge datasets from Apify, plus JSON and CSV file links, into one and remove duplicates by chosen fields or the whole row. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/merge-datasets</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/merge-datasets">Open Merge and Dedupe Datasets on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>country_currency_desc</code></td><td>Country and currency</td><td>text</td><td>Afghanistan-Afghani</td></tr>
+<tr><td><code>exchange_rate</code></td><td>Exchange rate</td><td>text</td><td>70.86</td></tr>
+<tr><td><code>record_date</code></td><td>Record date</td><td>text</td><td>2025-03-31</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;fileUrls&quot;: [
+    &quot;https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?format=csv&amp;filter=record_date:eq:2024-12-31&amp;fields=record_date,country_currency_desc,exchange_rate&amp;sort=country_currency_desc&amp;page[size]=300&quot;,
+    &quot;https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?format=json&amp;filter=record_date:eq:2025-03-31&amp;fields=record_date,country_currency_desc,exchange_rate&amp;sort=country_currency_desc&amp;page[size]=300&quot;
+  ],
+  &quot;samplePerSource&quot;: 500,
+  &quot;dedupeFields&quot;: [
+    &quot;country_currency_desc&quot;
+  ],
+  &quot;keep&quot;: &quot;last&quot;,
+  &quot;selectFields&quot;: [
+    &quot;country_currency_desc&quot;,
+    &quot;exchange_rate&quot;,
+    &quot;record_date&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>datasetIds</code></td><td>array</td><td>Datasets of your Apify account, merged in the order given: pick them, or give their IDs, dataset links or run links through the API (a run link reads the run&#x27;s default...</td></tr>
+<tr><td><code>fileUrls</code></td><td>array</td><td>Public links to JSON, JSON Lines or CSV files (comma, semicolon, tab or pipe separated), up to 40 MB each, read after the datasets.</td></tr>
+<tr><td><code>rows</code></td><td>array</td><td>Rows pasted or sent through the API, a list of objects, merged last.</td></tr>
+<tr><td><code>itemsPath</code></td><td>string</td><td>For a JSON file whose list of rows sits inside an object: the key, with dots for deeper levels, for example response.items.</td></tr>
+<tr><td><code>samplePerSource</code></td><td>integer</td><td>Read only the first rows of every dataset, file and pasted list, for a quick preview or to cap a huge source.</td></tr>
+<tr><td><code>dedupe</code></td><td>boolean</td><td>Remove rows that repeat an earlier or later row.</td></tr>
+<tr><td><code>dedupeFields</code></td><td>array</td><td>Rows with the same values in these fields are duplicates, for example url or id, or email and phone together.</td></tr>
+<tr><td><code>keep</code></td><td>string</td><td>First copy: the earliest row in the merge order stays.</td></tr>
+<tr><td><code>ignoreCase</code></td><td>boolean</td><td>Compare text ignoring upper and lower case and repeated spaces inside it.</td></tr>
+<tr><td><code>keepEmptyKeys</code></td><td>boolean</td><td>A row whose Fields that make a row unique are all empty cannot be compared.</td></tr>
+<tr><td><code>selectFields</code></td><td>array</td><td>Fields in the result rows, in this order.</td></tr>
+<tr><td><code>dropFields</code></td><td>array</td><td>Fields to take out of the result rows, such as internal ids.</td></tr>
+<tr><td><code>sourceField</code></td><td>string</td><td>Add a field with this name to every row, holding where the row came from: the dataset ID, the file link or rows.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;country_currency_desc&quot;: &quot;Afghanistan-Afghani&quot;,
+    &quot;exchange_rate&quot;: &quot;70.86&quot;,
+    &quot;record_date&quot;: &quot;2025-03-31&quot;
+  },
+  {
+    &quot;country_currency_desc&quot;: &quot;Albania-Lek&quot;,
+    &quot;exchange_rate&quot;: &quot;90.96&quot;,
+    &quot;record_date&quot;: &quot;2025-03-31&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/merge-datasets</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;fileUrls&#x27;: [&#x27;https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?format=csv&amp;filter=record_date:eq:2024-12-31&amp;fields=record_date,country_currency_desc,exchange_rate&amp;sort=country_currency_desc&amp;page[size]=300&#x27;,
+              &#x27;https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?format=json&amp;filter=record_date:eq:2025-03-31&amp;fields=record_date,country_currency_desc,exchange_rate&amp;sort=country_currency_desc&amp;page[size]=300&#x27;],
+ &#x27;samplePerSource&#x27;: 500,
+ &#x27;dedupeFields&#x27;: [&#x27;country_currency_desc&#x27;],
+ &#x27;keep&#x27;: &#x27;last&#x27;,
+ &#x27;selectFields&#x27;: [&#x27;country_currency_desc&#x27;, &#x27;exchange_rate&#x27;, &#x27;record_date&#x27;],
+ &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/merge-datasets&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;fileUrls&quot;: [
+    &quot;https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?format=csv&amp;filter=record_date:eq:2024-12-31&amp;fields=record_date,country_currency_desc,exchange_rate&amp;sort=country_currency_desc&amp;page[size]=300&quot;,
+    &quot;https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?format=json&amp;filter=record_date:eq:2025-03-31&amp;fields=record_date,country_currency_desc,exchange_rate&amp;sort=country_currency_desc&amp;page[size]=300&quot;
+  ],
+  &quot;samplePerSource&quot;: 500,
+  &quot;dedupeFields&quot;: [
+    &quot;country_currency_desc&quot;
+  ],
+  &quot;keep&quot;: &quot;last&quot;,
+  &quot;selectFields&quot;: [
+    &quot;country_currency_desc&quot;,
+    &quot;exchange_rate&quot;,
+    &quot;record_date&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/merge-datasets&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~merge-datasets/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;fileUrls&quot;: [&quot;https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?format=csv&amp;filter=record_date:eq:2024-12-31&amp;fields=record_date,country_currency_desc,exchange_rate&amp;sort=country_currency_desc&amp;page[size]=300&quot;, &quot;https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?format=json&amp;filter=record_date:eq:2025-03-31&amp;fields=record_date,country_currency_desc,exchange_rate&amp;sort=country_currency_desc&amp;page[size]=300&quot;], &quot;samplePerSource&quot;: 500, &quot;dedupeFields&quot;: [&quot;country_currency_desc&quot;], &quot;keep&quot;: &quot;last&quot;, &quot;selectFields&quot;: [&quot;country_currency_desc&quot;, &quot;exchange_rate&quot;, &quot;record_date&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
+<p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
+client's MCP configuration, then ask for the data in plain words:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=v0iddo/merge-datasets&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre><h3>LangChain (langchain-apify)</h3>
+<pre><code>from langchain_apify import ApifyActorsTool
+
+# pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(&quot;v0iddo/merge-datasets&quot;)
+
+run_input = {&#x27;fileUrls&#x27;: [&#x27;https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?format=csv&amp;filter=record_date:eq:2024-12-31&amp;fields=record_date,country_currency_desc,exchange_rate&amp;sort=country_currency_desc&amp;page[size]=300&#x27;,
+              &#x27;https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?format=json&amp;filter=record_date:eq:2025-03-31&amp;fields=record_date,country_currency_desc,exchange_rate&amp;sort=country_currency_desc&amp;page[size]=300&#x27;],
+ &#x27;samplePerSource&#x27;: 500,
+ &#x27;dedupeFields&#x27;: [&#x27;country_currency_desc&#x27;],
+ &#x27;keep&#x27;: &#x27;last&#x27;,
+ &#x27;selectFields&#x27;: [&#x27;country_currency_desc&#x27;, &#x27;exchange_rate&#x27;, &#x27;record_date&#x27;],
+ &#x27;maxItems&#x27;: 20}
+
+rows = tool.invoke({&quot;run_input&quot;: run_input})
+print(rows)
+</code></pre><h3>CrewAI (crewai-tools)</h3>
+<pre><code>from crewai_tools import ApifyActorsTool
+
+# set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(actor_name=&quot;v0iddo/merge-datasets&quot;)
+
+# then give it to an agent: Agent(role=..., goal=..., backstory=..., tools=[tool])
+</code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
+<code>v0iddo/merge-datasets</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
+<h2>Price</h2>
+<p>$0.40 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. Higher Apify plans pay less per result, down to $0.28 per 1,000. See the <a href="https://apify.com/v0iddo/merge-datasets/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One row in the result for each row that stays: rows removed as duplicates, rows left out for having no key or none of the chosen fields, and sources that cannot be read are not charged. Maximum...</li>
+<li>Sources are read in this order: datasets, file links, then pasted rows. A source that cannot be read is named in the last message of the run and the others are still merged; the log says how many...</li>
+<li>Values are compared after trimming. Numbers compare by value, so 5, 5.0 and the CSV text 5 are one value, and a missing field, null and empty text are one value. Tick Ignore case and extra spaces...</li>
+<li>Keep the first copy and rows come out as they are read. Keep the last copy and the whole input is read first, one compact copy of each distinct row in memory: give the run more memory for millions...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Merge and Dedupe Datasets return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include country_currency_desc, exchange_rate, record_date. The table above shows every field with an example value.</p>
+<h3>How do I use the Merge and Dedupe Datasets from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/merge-datasets</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$0.40 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. Higher Apify plans pay less per result, down to $0.28 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/merge-datasets">Open Merge and Dedupe Datasets on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/image-to-text-ocr/">Image to Text OCR</a>: Image to text OCR for photos, screenshots, receipts, signs and scanned pages: the text of each image with i...</li>
+<li><a href="/google-play-scraper/">Google Play App Details Scraper</a>: Google Play scraper for app details: title, developer, rating, ratings count, installs, price, genre, conte...</li>
+<li><a href="/domain-availability-checker/">Domain Availability Checker</a>: Domain availability checker for domains in bulk: one row per domain with available or registered, registrar...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>
