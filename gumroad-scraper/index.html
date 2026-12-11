@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gumroad Scraper: Digital Products, Prices and Ratings | vøiddo</title>
+<meta name="description" content="Gumroad scraper for digital products on Discover: name, price and currency, pay what you want, type, rating... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/gumroad-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Gumroad Scraper: Digital Products, Prices and Ratings | vøiddo">
+<meta property="og:description" content="Gumroad scraper for digital products on Discover: name, price and currency, pay what you want, type, rating... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/gumroad-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Gumroad Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include name, price, currency, isPayWhatYouWant, productType, ratingAverage, ratingCount, position, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Gumroad Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/gumroad-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$4.90 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $3.43 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / E-commerce, prices and app stores</nav>
+<h1>Gumroad Scraper: how to get Digital Products, Prices and Ratings as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Gumroad scraper for digital products on Discover: name, price and currency, pay what you want, type, rating and count, rank and link. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/gumroad-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/gumroad-scraper">Open Gumroad Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td>Product</td><td>text</td><td>Headquarters Notion Productivity Template</td></tr>
+<tr><td><code>price</code></td><td>Price</td><td>number</td><td>79</td></tr>
+<tr><td><code>currency</code></td><td>Currency</td><td>text</td><td>AUD</td></tr>
+<tr><td><code>isPayWhatYouWant</code></td><td>Pay what you want</td><td>true/false</td><td>false</td></tr>
+<tr><td><code>productType</code></td><td>Type</td><td>text</td><td>digital</td></tr>
+<tr><td><code>ratingAverage</code></td><td>Rating</td><td>number</td><td>5</td></tr>
+<tr><td><code>ratingCount</code></td><td>Ratings</td><td>number</td><td>203</td></tr>
+<tr><td><code>position</code></td><td>Rank</td><td>number</td><td>1</td></tr>
+<tr><td><code>thumbnailUrl</code></td><td>Image</td><td>image URL</td><td>https://public-files.gumroad.com/amydmj889wi1brzz5eeztpayq9ii</td></tr>
+<tr><td><code>url</code></td><td>Product</td><td>URL</td><td>https://gumroad.com/l/hpqcg</td></tr>
+<tr><td><code>productId</code></td><td></td><td>text</td><td>rS7gSD0HH4dRnYrlzIQHkg==</td></tr>
+<tr><td><code>permalink</code></td><td></td><td>text</td><td>hpqcg</td></tr>
+<tr><td><code>isSalesLimited</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>searchQuery</code></td><td></td><td>text</td><td>notion template</td></tr>
+<tr><td><code>sortBy</code></td><td></td><td>text</td><td>featured</td></tr>
+<tr><td><code>searchResultsTotal</code></td><td></td><td>number</td><td>19801</td></tr>
+<tr><td><code>detailsRead</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-10T22:15:55Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;searchQueries&quot;: [
+    &quot;notion template&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>searchQueries</code></td><td>array</td><td>Words such as notion template, lightroom presets or procreate brushes.</td></tr>
+<tr><td><code>categories</code></td><td>array</td><td>Optional Discover categories, as the path of a category link (design, 3d/3d-modeling, software-development) or by name (Drawing &amp; Painting).</td></tr>
+<tr><td><code>tags</code></td><td>array</td><td>Optional Discover tags such as notion or productivity: products with any of them.</td></tr>
+<tr><td><code>sortBy</code></td><td>string</td><td>Optional. Empty: featured, Gumroad&#x27;s own order (its top sellers first).</td></tr>
+<tr><td><code>minPrice</code></td><td>integer</td><td>Optional, in the product&#x27;s own currency (most are USD).</td></tr>
+<tr><td><code>maxPrice</code></td><td>integer</td><td>Optional, in the product&#x27;s own currency.</td></tr>
+<tr><td><code>zeroPriceOnly</code></td><td>boolean</td><td>Only products listed at 0: pay what you want from 0, or no charge at all.</td></tr>
+<tr><td><code>payWhatYouWantOnly</code></td><td>boolean</td><td>Only products whose buyers choose the price.</td></tr>
+<tr><td><code>minRating</code></td><td>integer</td><td>Optional, 1 to 5 stars. Products without ratings are left out while this is set.</td></tr>
+<tr><td><code>minReviews</code></td><td>integer</td><td>Optional. Only products with at least this many ratings.</td></tr>
+<tr><td><code>fileTypes</code></td><td>array</td><td>Optional formats a product must contain, such as pdf, zip, mp4, psd or epub (Gumroad&#x27;s own filter).</td></tr>
+<tr><td><code>productTypes</code></td><td>array</td><td>Optional. Only these kinds of product; checked on each row.</td></tr>
+<tr><td><code>includeDetails</code></td><td>boolean</td><td>Off: rows hold what Discover lists show, quick.</td></tr>
+<tr><td><code>productUrls</code></td><td>array</td><td>Gumroad product links such as https://gumroad.com/l/hpqcg or a creator&#x27;s /l/ link.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;productId&quot;: &quot;rS7gSD0HH4dRnYrlzIQHkg==&quot;,
+    &quot;permalink&quot;: &quot;hpqcg&quot;,
+    &quot;name&quot;: &quot;Headquarters Notion Productivity Template&quot;,
+    &quot;price&quot;: 79,
+    &quot;currency&quot;: &quot;AUD&quot;,
+    &quot;isPayWhatYouWant&quot;: false,
+    &quot;productType&quot;: &quot;digital&quot;,
+    &quot;ratingAverage&quot;: 5,
+    &quot;ratingCount&quot;: 203,
+    &quot;thumbnailUrl&quot;: &quot;https://public-files.gumroad.com/amydmj889wi1brzz5eeztpayq9ii&quot;,
+    &quot;isSalesLimited&quot;: false,
+    &quot;url&quot;: &quot;https://gumroad.com/l/hpqcg&quot;,
+    &quot;position&quot;: 1,
+    &quot;searchQuery&quot;: &quot;notion template&quot;,
+    &quot;sortBy&quot;: &quot;featured&quot;,
+    &quot;searchResultsTotal&quot;: 19801,
+    &quot;detailsRead&quot;: false,
+    &quot;scrapedAt&quot;: &quot;2026-12-10T22:15:55Z&quot;
+  },
+  {
+    &quot;productId&quot;: &quot;ND-WoQbTx1d9m1phJKOT9Q==&quot;,
+    &quot;permalink&quot;: &quot;mghmmj&quot;,
+    &quot;name&quot;: &quot;Obsidian Starter Kit and Community&quot;,
+    &quot;price&quot;: 279.99,
+    &quot;currency&quot;: &quot;EUR&quot;,
+    &quot;isPayWhatYouWant&quot;: false,
+    &quot;productType&quot;: &quot;digital&quot;,
+    &quot;ratingAverage&quot;: 4.8,
+    &quot;ratingCount&quot;: 52,
+    &quot;thumbnailUrl&quot;: &quot;https://public-files.gumroad.com/j4x9mgidfiy0f2qnzkf030dhpbnf&quot;,
+    &quot;isSalesLimited&quot;: false,
+    &quot;url&quot;: &quot;https://gumroad.com/l/mghmmj&quot;,
+    &quot;position&quot;: 2,
+    &quot;searchQuery&quot;: &quot;notion template&quot;,
+    &quot;sortBy&quot;: &quot;featured&quot;,
+    &quot;searchResultsTotal&quot;: 19801,
+    &quot;detailsRead&quot;: false,
+    &quot;scrapedAt&quot;: &quot;2026-12-10T22:15:55Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/gumroad-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;searchQueries&#x27;: [&#x27;notion template&#x27;], &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/gumroad-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;searchQueries&quot;: [
+    &quot;notion template&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/gumroad-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~gumroad-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;searchQueries&quot;: [&quot;notion template&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
+<p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
+client's MCP configuration, then ask for the data in plain words:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=v0iddo/gumroad-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre><h3>LangChain (langchain-apify)</h3>
+<pre><code>from langchain_apify import ApifyActorsTool
+
+# pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(&quot;v0iddo/gumroad-scraper&quot;)
+
+run_input = {&#x27;searchQueries&#x27;: [&#x27;notion template&#x27;], &#x27;maxItems&#x27;: 20}
+
+rows = tool.invoke({&quot;run_input&quot;: run_input})
+print(rows)
+</code></pre><h3>CrewAI (crewai-tools)</h3>
+<pre><code>from crewai_tools import ApifyActorsTool
+
+# set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(actor_name=&quot;v0iddo/gumroad-scraper&quot;)
+
+# then give it to an agent: Agent(role=..., goal=..., backstory=..., tools=[tool])
+</code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
+<code>v0iddo/gumroad-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
+<h2>Price</h2>
+<p>$4.90 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $3.43 per 1,000. See the <a href="https://apify.com/v0iddo/gumroad-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One search runs per search term and category, with the tags and filters you chose; pasted search URLs are read as they are, filters included. Several searches share Maximum results: each gives its...</li>
+<li>price is the listed price in the product&#x27;s own currency (currency, most are USD), as a number: 79 is 79.00. A pay what you want product shows its minimum, often 0; with product pages read...</li>
+<li>position is the product&#x27;s place in the list as Gumroad orders it (1 is the top); searchResultsTotal is how many products the search found. Gumroad shows at most 10,000 of one search: split a...</li>
+<li>Minimum and maximum price, minimum rating and number of ratings, tags and file types are sent to Gumroad as its own Discover page sends them. Gumroad&#x27;s price filter also lists products shown at 0...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Gumroad Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include name, price, currency, isPayWhatYouWant, productType, ratingAverage, ratingCount, position, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Gumroad Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/gumroad-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$4.90 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $3.43 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/gumroad-scraper">Open Gumroad Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/momo-scraper/">Momo Scraper</a>: momo scraper for momoshop.com.tw in Taiwan: name, brand, price, list price, discount, member price, stock,...</li>
+<li><a href="/aldi-au-scraper/">ALDI Scraper</a>: ALDI scraper for ALDI Australia groceries by search word, category, offer list or Special Buys date: name,...</li>
+<li><a href="/falabella-scraper/">Falabella Scraper</a>: falabella scraper for Falabella Chile: name, brand, price, CMR card price, crossed price, discount, rating,...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

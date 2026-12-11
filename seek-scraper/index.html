@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seek Scraper: Jobs in Australia and New Zealand with Salaries | vøiddo</title>
+<meta name="description" content="Seek scraper for job ads on seek.com.au and seek.co.nz, no login: title, company, place, salary with min, m... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/seek-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Seek Scraper: Jobs in Australia and New Zealand with Salaries | vøiddo">
+<meta property="og:description" content="Seek scraper for job ads on seek.com.au and seek.co.nz, no login: title, company, place, salary with min, m... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/seek-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Seek Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, company, location, salary, workType, workArrangement, classification, listedAt, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Seek Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/seek-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.05 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
+<h1>Seek Scraper: how to get Jobs in Australia and New Zealand with Salaries as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Seek scraper for job ads on seek.com.au and seek.co.nz, no login: title, company, place, salary with min, max and period, work type, work arrangement, classification, listing date and link. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/seek-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/seek-scraper">Open Seek Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Registered Nurse - Aged Care</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Fairview Care</td></tr>
+<tr><td><code>location</code></td><td>Location</td><td>text</td><td>Oteha, Auckland</td></tr>
+<tr><td><code>salary</code></td><td>Salary</td><td>text</td><td>$36 - $48 per hour</td></tr>
+<tr><td><code>workType</code></td><td>Work type</td><td>text</td><td>Full time</td></tr>
+<tr><td><code>workArrangement</code></td><td>Arrangement</td><td>text</td><td>On-site</td></tr>
+<tr><td><code>classification</code></td><td>Classification</td><td>text</td><td>Healthcare &amp; Medical</td></tr>
+<tr><td><code>listedAt</code></td><td>Listed</td><td>date</td><td>2026-12-09T20:43:43Z</td></tr>
+<tr><td><code>url</code></td><td>Ad</td><td>URL</td><td>https://nz.seek.com/job/96390294</td></tr>
+<tr><td><code>jobId</code></td><td></td><td>text</td><td>96390294</td></tr>
+<tr><td><code>advertiserId</code></td><td></td><td>text</td><td>46081370</td></tr>
+<tr><td><code>privateAdvertiser</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>area</code></td><td></td><td>text</td><td>Rodney &amp; North Shore</td></tr>
+<tr><td><code>countryCode</code></td><td></td><td>text</td><td>NZ</td></tr>
+<tr><td><code>salaryMin</code></td><td></td><td>number</td><td>36</td></tr>
+<tr><td><code>salaryMax</code></td><td></td><td>number</td><td>48</td></tr>
+<tr><td><code>salaryPeriod</code></td><td></td><td>text</td><td>hourly</td></tr>
+<tr><td><code>salaryCurrency</code></td><td></td><td>text</td><td>NZD</td></tr>
+<tr><td><code>classificationId</code></td><td></td><td>text</td><td>1211</td></tr>
+<tr><td><code>subClassification</code></td><td></td><td>text</td><td>Nursing - Aged Care</td></tr>
+<tr><td><code>subClassificationId</code></td><td></td><td>text</td><td>6339</td></tr>
+<tr><td><code>teaser</code></td><td></td><td>text</td><td>Join Fairview Care in Albany as a Registered Nurse. Enjoy certainty...</td></tr>
+<tr><td><code>bulletPoints</code></td><td></td><td>list</td><td>[&quot;Supportive team culture with ongoing professional development&quot;, &quot;...</td></tr>
+<tr><td><code>description</code></td><td></td><td>text</td><td>Fairview Care, Oteha, Albany
+Use your clinical judgement every day,...</td></tr>
+<tr><td><code>expiresAt</code></td><td></td><td>text</td><td>2027-01-09T12:59:59Z</td></tr>
+<tr><td><code>isExpired</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>applyOnEmployerSite</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>promoted</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>logoUrl</code></td><td></td><td>text</td><td>https://bx-branding-gateway.cloud.seek.com.au/6af4c261-63ff-4d33-a2...</td></tr>
+<tr><td><code>role</code></td><td></td><td>text</td><td>aged-care-registered-nurse</td></tr>
+<tr><td><code>site</code></td><td></td><td>text</td><td>NZ</td></tr>
+<tr><td><code>searchKeyword</code></td><td></td><td>text</td><td>registered nurse</td></tr>
+<tr><td><code>searchLocation</code></td><td></td><td>text</td><td>All New Zealand</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-10T22:43:55Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;searchTerms&quot;: [
+    &quot;developer&quot;
+  ],
+  &quot;location&quot;: &quot;Sydney NSW&quot;,
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>searchTerms</code></td><td>array</td><td>Job titles or words such as developer, registered nurse or barista.</td></tr>
+<tr><td><code>location</code></td><td>string</td><td>Optional. A place as Seek writes it, such as Sydney NSW, All Melbourne VIC, Parramatta NSW 2150, Auckland or All Wellington.</td></tr>
+<tr><td><code>site</code></td><td>string</td><td>Where the search terms are searched.</td></tr>
+<tr><td><code>classifications</code></td><td>array</td><td>Optional. Seek&#x27;s job fields, such as Information &amp; Communication Technology or Healthcare &amp; Medical.</td></tr>
+<tr><td><code>subclassifications</code></td><td>array</td><td>Optional. Seek&#x27;s finer job fields, such as Developers/Programmers or Nursing: Aged Care.</td></tr>
+<tr><td><code>workTypes</code></td><td>array</td><td>Optional. Several: jobs of any of them.</td></tr>
+<tr><td><code>workArrangements</code></td><td>array</td><td>Optional. Several: jobs of any of them.</td></tr>
+<tr><td><code>salaryMin</code></td><td>integer</td><td>Optional. Jobs Seek files at or above this pay, in the period below (AUD or NZD).</td></tr>
+<tr><td><code>salaryMax</code></td><td>integer</td><td>Optional. Jobs Seek files at or below this pay, in the period below.</td></tr>
+<tr><td><code>salaryPeriod</code></td><td>string</td><td>The period of Salary from and Salary to.</td></tr>
+<tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional. Jobs listed in the past this many days, such as 1, 3, 7, 14 or 31.</td></tr>
+<tr><td><code>sort</code></td><td>string</td><td>Seek&#x27;s order of a search.</td></tr>
+<tr><td><code>radius</code></td><td>integer</td><td>Optional. Jobs this many kilometres around a suburb given as the place (Seek&#x27;s own choices are 5, 10, 25, 50, 100).</td></tr>
+<tr><td><code>includeDetails</code></td><td>boolean</td><td>Each row also gets the full ad text, the closing date, the area and whether the ad applies on the employer&#x27;s site.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;jobId&quot;: &quot;96390294&quot;,
+    &quot;url&quot;: &quot;https://nz.seek.com/job/96390294&quot;,
+    &quot;title&quot;: &quot;Registered Nurse - Aged Care&quot;,
+    &quot;company&quot;: &quot;Fairview Care&quot;,
+    &quot;advertiserId&quot;: &quot;46081370&quot;,
+    &quot;privateAdvertiser&quot;: false,
+    &quot;location&quot;: &quot;Oteha, Auckland&quot;,
+    &quot;area&quot;: &quot;Rodney &amp; North Shore&quot;,
+    &quot;countryCode&quot;: &quot;NZ&quot;,
+    &quot;salary&quot;: &quot;$36 - $48 per hour&quot;,
+    &quot;salaryMin&quot;: 36,
+    &quot;salaryMax&quot;: 48,
+    &quot;salaryPeriod&quot;: &quot;hourly&quot;,
+    &quot;salaryCurrency&quot;: &quot;NZD&quot;,
+    &quot;workType&quot;: &quot;Full time&quot;,
+    &quot;workArrangement&quot;: &quot;On-site&quot;,
+    &quot;classification&quot;: &quot;Healthcare &amp; Medical&quot;,
+    &quot;classificationId&quot;: &quot;1211&quot;,
+    &quot;subClassification&quot;: &quot;Nursing - Aged Care&quot;,
+    &quot;subClassificationId&quot;: &quot;6339&quot;,
+    &quot;listedAt&quot;: &quot;2026-12-09T20:43:43Z&quot;,
+    &quot;teaser&quot;: &quot;Join Fairview Care in Albany as a Registered Nurse. Enjoy certainty of hours and great staffing ratios while delivering person-centered a...&quot;,
+    &quot;bulletPoints&quot;: [
+      &quot;Supportive team culture with ongoing professional development&quot;,
+      &quot;Excellent staff-to-resident ratios that support quality care&quot;,
+      &quot;Certainty of hours with consistent roster patterns&quot;
+    ],
+    &quot;description&quot;: &quot;Fairview Care, Oteha, Albany\nUse your clinical judgement every day, get to know the people you care for, and lead a team that respects ea...&quot;,
+    &quot;expiresAt&quot;: &quot;2027-01-09T12:59:59Z&quot;,
+    &quot;isExpired&quot;: false,
+    &quot;applyOnEmployerSite&quot;: false,
+    &quot;promoted&quot;: true,
+    &quot;logoUrl&quot;: &quot;https://bx-branding-gateway.cloud.seek.com.au/6af4c261-63ff-4d33-a28c-bb9c1a1c7bc2.1/jdpLogo&quot;,
+    &quot;role&quot;: &quot;aged-care-registered-nurse&quot;,
+    &quot;site&quot;: &quot;NZ&quot;,
+    &quot;searchKeyword&quot;: &quot;registered nurse&quot;,
+    &quot;searchLocation&quot;: &quot;All New Zealand&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-10T22:43:55Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/seek-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;searchTerms&#x27;: [&#x27;developer&#x27;], &#x27;location&#x27;: &#x27;Sydney NSW&#x27;, &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/seek-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;searchTerms&quot;: [
+    &quot;developer&quot;
+  ],
+  &quot;location&quot;: &quot;Sydney NSW&quot;,
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/seek-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~seek-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;searchTerms&quot;: [&quot;developer&quot;], &quot;location&quot;: &quot;Sydney NSW&quot;, &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
+<p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
+client's MCP configuration, then ask for the data in plain words:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=v0iddo/seek-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre><h3>LangChain (langchain-apify)</h3>
+<pre><code>from langchain_apify import ApifyActorsTool
+
+# pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(&quot;v0iddo/seek-scraper&quot;)
+
+run_input = {&#x27;searchTerms&#x27;: [&#x27;developer&#x27;], &#x27;location&#x27;: &#x27;Sydney NSW&#x27;, &#x27;maxItems&#x27;: 20}
+
+rows = tool.invoke({&quot;run_input&quot;: run_input})
+print(rows)
+</code></pre><h3>CrewAI (crewai-tools)</h3>
+<pre><code>from crewai_tools import ApifyActorsTool
+
+# set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(actor_name=&quot;v0iddo/seek-scraper&quot;)
+
+# then give it to an agent: Agent(role=..., goal=..., backstory=..., tools=[tool])
+</code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
+<code>v0iddo/seek-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
+<h2>Price</h2>
+<p>$1.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.05 per 1,000. See the <a href="https://apify.com/v0iddo/seek-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One search runs per search term, place and country, with the filters you chose; a pasted Seek search link is read with its own filters. Several searches share Maximum results: each gives its share...</li>
+<li>Seek lists at most 500 jobs of one search. When a search finds more and you ask for more, the run reads it classification by classification, and a classification with more than 500...</li>
+<li>salary is the ad&#x27;s own salary text (empty when the ad shows none). salaryMin, salaryMax and salaryPeriod (annual, monthly, weekly, daily or hourly) are read from it; salaryCurrency is AUD or NZD.</li>
+<li>classification and subClassification are the first of the ad&#x27;s Seek job fields (an ad has one, rarely two). listedAt is the time Seek listed the ad, in UTC.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Seek Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include title, company, location, salary, workType, workArrangement, classification, listedAt, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Seek Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/seek-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$1.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.05 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/seek-scraper">Open Seek Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/magneto365-scraper/">Magneto365 Scraper</a>: Magneto365 scraper for job postings in Colombia: title, company, city, monthly salary range in COP, contrac...</li>
+<li><a href="/freejobalert-scraper/">FreeJobAlert Scraper</a>: FreeJobAlert scraper for India&#x27;s government job notifications: recruiting board and organization, post, num...</li>
+<li><a href="/mercor-jobs-scraper/">Mercor Jobs Scraper</a>: Mercor jobs scraper for the open listings of work.mercor.com: title, field, commitment, hourly rate from an...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>
