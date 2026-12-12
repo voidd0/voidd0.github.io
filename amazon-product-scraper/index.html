@@ -30,26 +30,25 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/amazon-product-scrap
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>asin</code></td><td>ASIN</td><td>text</td><td>B09B8V1LZ3</td></tr>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Amazon Echo Dot (5th gen), Vibrant sounding speaker, Great for bedr...</td></tr>
+<tr><td><code>asin</code></td><td>ASIN</td><td>text</td><td>B0BP9SNVH9</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td></td></tr>
 <tr><td><code>brand</code></td><td>Brand</td><td>text</td><td>Amazon</td></tr>
-<tr><td><code>price</code></td><td>Price</td><td>number</td><td>39.99</td></tr>
-<tr><td><code>listPrice</code></td><td>List price</td><td>number</td><td>79.99</td></tr>
-<tr><td><code>discountPercent</code></td><td>Discount (%)</td><td>number</td><td>50</td></tr>
-<tr><td><code>rating</code></td><td>Stars</td><td>number</td><td>4.7</td></tr>
-<tr><td><code>ratingsCount</code></td><td>Ratings</td><td>number</td><td>203283</td></tr>
-<tr><td><code>starsBreakdown</code></td><td>Stars breakdown (%)</td><td>object</td><td></td></tr>
-<tr><td><code>boughtInPastMonth</code></td><td>Bought in past month</td><td>text</td><td>10K+ bought in past month</td></tr>
-<tr><td><code>boughtInPastMonthCount</code></td><td>Bought in past month (count)</td><td>number</td><td>10000</td></tr>
+<tr><td><code>price</code></td><td>Price</td><td>number</td><td>49.99</td></tr>
+<tr><td><code>listPrice</code></td><td>List price</td><td>number</td><td>84.99</td></tr>
+<tr><td><code>discountPercent</code></td><td>Discount (%)</td><td>number</td><td>41</td></tr>
+<tr><td><code>rating</code></td><td>Stars</td><td>number</td><td>4.6</td></tr>
+<tr><td><code>ratingsCount</code></td><td>Ratings</td><td>number</td><td>85173</td></tr>
+<tr><td><code>starsBreakdown</code></td><td>Stars breakdown (%)</td><td>object</td><td>{&quot;1&quot;: 4, &quot;2&quot;: 1, &quot;3&quot;: 4, &quot;4&quot;: 10, &quot;5&quot;: 81}</td></tr>
 <tr><td><code>inStock</code></td><td>In stock</td><td>true/false</td><td>true</td></tr>
-<tr><td><code>mainImage</code></td><td>Image</td><td>image URL</td><td>https://m.media-amazon.com/images/I/61V0QJrxh7L._AC_SL1500_.jpg</td></tr>
-<tr><td><code>url</code></td><td>Product URL</td><td>URL</td><td>https://www.amazon.com/dp/B09B8V1LZ3</td></tr>
+<tr><td><code>mainImage</code></td><td>Image</td><td>image URL</td><td>https://m.media-amazon.com/images/I/71qHLUUfbOL._AC_SL1500_.jpg</td></tr>
+<tr><td><code>url</code></td><td>Product URL</td><td>URL</td><td>https://www.amazon.com/dp/B0BP9SNVH9</td></tr>
 <tr><td><code>currency</code></td><td></td><td>text</td><td>USD</td></tr>
-<tr><td><code>availability</code></td><td></td><td>text</td><td>Only 12 left in stock (more on the way).</td></tr>
-<tr><td><code>description</code></td><td></td><td>text</td><td>Enhance your smart home hub experience with the Charcoal colored 20...</td></tr>
-<tr><td><code>images</code></td><td></td><td>list</td><td>[&quot;https://m.media-amazon.com/images/I/61V0QJrxh7L._AC_SL1500_.jpg&quot;,...</td></tr>
-<tr><td><code>variationsCount</code></td><td></td><td>number</td><td>6</td></tr>
-<tr><td><code>variationAsins</code></td><td></td><td>list</td><td>[&quot;B09B8V1LZ3&quot;, &quot;B0HKL4CT1J&quot;, &quot;B09B93ZDG4&quot;]</td></tr>
+<tr><td><code>availability</code></td><td></td><td>text</td><td>In Stock</td></tr>
+<tr><td><code>features</code></td><td></td><td>list</td><td>[&quot;The newest Fire TV experience (2026) - Our biggest update to Fire...</td></tr>
+<tr><td><code>description</code></td><td></td><td>text</td><td>Our most powerful streaming stick with lightning-fast app starts. I...</td></tr>
+<tr><td><code>images</code></td><td></td><td>list</td><td>[&quot;https://m.media-amazon.com/images/I/71qHLUUfbOL._AC_SL1500_.jpg&quot;,...</td></tr>
+<tr><td><code>variationsCount</code></td><td></td><td>number</td><td>1</td></tr>
+<tr><td><code>variationAsins</code></td><td></td><td>list</td><td>[&quot;B0BP9SNVH9&quot;]</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -85,86 +84,40 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/amazon-product-scrap
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;asin&quot;: &quot;B09B8V1LZ3&quot;,
-    &quot;url&quot;: &quot;https://www.amazon.com/dp/B09B8V1LZ3&quot;,
-    &quot;title&quot;: &quot;Amazon Echo Dot (5th gen), Vibrant sounding speaker, Great for bedrooms, dining rooms and offices, Designed for Alexa+, Charcoal&quot;,
+    &quot;asin&quot;: &quot;B0BP9SNVH9&quot;,
+    &quot;url&quot;: &quot;https://www.amazon.com/dp/B0BP9SNVH9&quot;,
     &quot;brand&quot;: &quot;Amazon&quot;,
-    &quot;price&quot;: 39.99,
+    &quot;price&quot;: 49.99,
     &quot;currency&quot;: &quot;USD&quot;,
-    &quot;listPrice&quot;: 79.99,
-    &quot;discountPercent&quot;: 50,
-    &quot;rating&quot;: 4.7,
-    &quot;ratingsCount&quot;: 203283,
-    &quot;boughtInPastMonth&quot;: &quot;10K+ bought in past month&quot;,
-    &quot;boughtInPastMonthCount&quot;: 10000,
-    &quot;availability&quot;: &quot;Only 12 left in stock (more on the way).&quot;,
-    &quot;inStock&quot;: true,
-    &quot;description&quot;: &quot;Enhance your smart home hub experience with the Charcoal colored 2022 Echo Dot 5th generation smart speaker featuring Alexa capabilities...&quot;,
-    &quot;images&quot;: [
-      &quot;https://m.media-amazon.com/images/I/61V0QJrxh7L._AC_SL1500_.jpg&quot;,
-      &quot;https://m.media-amazon.com/images/I/71hNp8d9WvL._AC_SL1500_.jpg&quot;,
-      &quot;https://m.media-amazon.com/images/I/61qr4W1Hb0L._AC_SL1500_.jpg&quot;
-    ],
-    &quot;mainImage&quot;: &quot;https://m.media-amazon.com/images/I/61V0QJrxh7L._AC_SL1500_.jpg&quot;,
-    &quot;variationsCount&quot;: 6,
-    &quot;variationAsins&quot;: [
-      &quot;B09B8V1LZ3&quot;,
-      &quot;B0HKL4CT1J&quot;,
-      &quot;B09B93ZDG4&quot;
-    ]
-  },
-  {
-    &quot;asin&quot;: &quot;B09HM94VDS&quot;,
-    &quot;url&quot;: &quot;https://www.amazon.com/dp/B09HM94VDS&quot;,
-    &quot;title&quot;: &quot;Logitech MX Master 3S Wireless Bluetooth Mouse, Ultra-Fast Scrolling 8K DPI&quot;,
-    &quot;brand&quot;: &quot;Logitech&quot;,
-    &quot;rating&quot;: 4.5,
-    &quot;ratingsCount&quot;: 8730,
+    &quot;listPrice&quot;: 84.99,
+    &quot;discountPercent&quot;: 41,
+    &quot;rating&quot;: 4.6,
+    &quot;ratingsCount&quot;: 85173,
     &quot;starsBreakdown&quot;: {
-      &quot;1&quot;: 6,
-      &quot;2&quot;: 3,
+      &quot;1&quot;: 4,
+      &quot;2&quot;: 1,
       &quot;3&quot;: 4,
-      &quot;4&quot;: 8,
-      &quot;5&quot;: 79
+      &quot;4&quot;: 10,
+      &quot;5&quot;: 81
     },
-    &quot;availability&quot;: &quot;Currently unavailable. We don&#x27;t know when or if this item will be back in stock.&quot;,
-    &quot;inStock&quot;: false,
-    &quot;description&quot;: &quot;Logitech MX Master 3S Performance Wireless Mouse Introducing the Logitech MX Master 3S - a logitech bluetooth mouse remastered. Now with...&quot;,
+    &quot;availability&quot;: &quot;In Stock&quot;,
+    &quot;inStock&quot;: true,
+    &quot;features&quot;: [
+      &quot;The newest Fire TV experience (2026) - Our biggest update to Fire TV has a new, modern design that gets you to your entertainment fast. B...&quot;,
+      &quot;Elevate your entertainment experience with a powerful processor for lightning-fast app starts and fluid navigation.&quot;,
+      &quot;Cloud gaming, no console required - Stream Call of Duty: Black Ops 7, Hogwarts Legacy, Outer Worlds 2, Ninja Gaiden 4, and hundreds of ga...&quot;
+    ],
+    &quot;description&quot;: &quot;Our most powerful streaming stick with lightning-fast app starts. Includes Fire TV Ambient Experience plus support for Wi-Fi 6E and Dolby...&quot;,
     &quot;images&quot;: [
-      &quot;https://m.media-amazon.com/images/I/61+OT7FPABL._AC_SL1500_.jpg&quot;,
-      &quot;https://m.media-amazon.com/images/I/71CNqx+P0LL._AC_SL1500_.jpg&quot;,
-      &quot;https://m.media-amazon.com/images/I/713sBxy8URL._AC_SL1500_.jpg&quot;
+      &quot;https://m.media-amazon.com/images/I/71qHLUUfbOL._AC_SL1500_.jpg&quot;,
+      &quot;https://m.media-amazon.com/images/I/61WSW6X9+uL._AC_SL1500_.jpg&quot;,
+      &quot;https://m.media-amazon.com/images/I/615rYxc0y+L._AC_SL1500_.jpg&quot;
     ],
-    &quot;mainImage&quot;: &quot;https://m.media-amazon.com/images/I/61+OT7FPABL._AC_SL1500_.jpg&quot;,
-    &quot;categories&quot;: [
-      &quot;Electronics&quot;,
-      &quot;Computers &amp; Accessories&quot;,
-      &quot;Computer Accessories &amp; Peripherals&quot;
-    ],
-    &quot;variationsCount&quot;: 3,
+    &quot;mainImage&quot;: &quot;https://m.media-amazon.com/images/I/71qHLUUfbOL._AC_SL1500_.jpg&quot;,
+    &quot;variationsCount&quot;: 1,
     &quot;variationAsins&quot;: [
-      &quot;B0BKVY4WKT&quot;,
-      &quot;B0G4S2RV4F&quot;,
-      &quot;B0G4S24Y3T&quot;
-    ],
-    &quot;dimensions&quot;: &quot;4.92\&quot;L x 3.32\&quot;W&quot;,
-    &quot;weight&quot;: &quot;4.97 ounces&quot;,
-    &quot;model&quot;: &quot;910-006557&quot;,
-    &quot;manufacturer&quot;: &quot;Logitech&quot;,
-    &quot;specifications&quot;: {
-      &quot;Connectivity Technology&quot;: &quot;Radio Frequency, USB, Wi-Fi&quot;,
-      &quot;Additional Features&quot;: &quot;Lightweight, Portable, Rechargeable, Wireless&quot;,
-      &quot;Movement Detection&quot;: &quot;Optical&quot;,
-      &quot;Button Quantity&quot;: &quot;7&quot;,
-      &quot;Hand Orientation&quot;: &quot;Left&quot;,
-      &quot;Compatible Devices&quot;: &quot;Laptop, Personal Computer&quot;,
-      &quot;Operating System&quot;: &quot;Multi OS&quot;,
-      &quot;Battery Average Life&quot;: &quot;70 days&quot;,
-      &quot;Number of Batteries&quot;: &quot;1 Lithium Polymer batteries required. (included)&quot;,
-      &quot;Hardware Platform&quot;: &quot;Mac, PC&quot;,
-      &quot;Power Source&quot;: &quot;Battery Powered&quot;,
-      &quot;Mouse Maximum Sensitivity&quot;: &quot;8000 dots_per_inch&quot;
-    }
+      &quot;B0BP9SNVH9&quot;
+    ]
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
