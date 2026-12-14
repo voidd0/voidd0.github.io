@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amazon Product Scraper: Details, ASIN, Price, Sales Rank | vøiddo</title>
-<meta name="description" content="Scrape product pages of Amazon.com and 4 more Amazon stores (Brazil, Australia, Japan, Singapore) from ASIN... Python, JavaScript and cURL code, sample output and price...">
+<meta name="description" content="Scrape Amazon product pages from ASINs or links: title, brand, price, rating, stock, images, sales rank. Python, JavaScript and cURL code, sample output and price per...">
 <link rel="canonical" href="https://voidd0.github.io/amazon-product-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Amazon Product Scraper: Details, ASIN, Price, Sales Rank | vøiddo">
-<meta property="og:description" content="Scrape product pages of Amazon.com and 4 more Amazon stores (Brazil, Australia, Japan, Singapore) from ASIN... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:description" content="Scrape Amazon product pages from ASINs or links: title, brand, price, rating, stock, images, sales rank. Python, JavaScript and cURL code, sample output and price per...">
 <meta property="og:url" content="https://voidd0.github.io/amazon-product-scraper/">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Amazon Product Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include asin, title, brand, price, listPrice, discountPercent, rating, ratingsCount, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Amazon Product Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/amazon-product-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$4.99 per 1,000 results. You pay per result row. The Actor also charges $0.003 per actor start. Higher Apify plans pay less per result, down to $3.493 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
@@ -18,7 +18,7 @@
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / E-commerce, prices and app stores</nav>
 <h1>Amazon Product Scraper: how to get Details, ASIN, Price, Sales Rank as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Scrape product pages of Amazon.com and 4 more Amazon stores (Brazil, Australia, Japan, Singapore) from ASINs or links: title, brand, price, currency, list price, rating, ratings count, stock status, features, images, best sellers rank and product details. This guide shows the output fields, a working input, and
+<p class="lead">Scrape Amazon product pages from ASINs or links: title, brand, price, rating, stock, images, sales rank. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/amazon-product-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/amazon-product-scraper">Open Amazon Product Scraper on Apify</a></p>
 <h2>More on voiddo.com</h2>
@@ -238,9 +238,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/amazon-product-scraper&quot;)
 <p>$4.99 per 1,000 results. You pay per result row. The Actor also charges $0.003 per actor start. Higher Apify plans pay less per result, down to $3.493 per 1,000. See the <a href="https://apify.com/v0iddo/amazon-product-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
+<li>When Amazon answers with its robot check, the run stops there and tries no other network: rows already read are kept and the products left are named. Run them again later.</li>
 <li>A product link of amazon.com or of another store this actor reads is read on its own store. Links of the other Amazon stores (amazon.co.uk, amazon.de and so on) are read by their ASIN on the store...</li>
 <li>The store fields of other tools (domain, amazonDomain, domainCode, marketplace or website, for example amazon.ca or CA) are read as Amazon store. One that names a store this actor does not read...</li>
-<li>Covers amazon.com (United States) and amazon.com.br (Brazil), amazon.com.au (Australia), amazon.co.jp (Japan), amazon.sg (Singapore). amazon.de, amazon.co.uk, amazon.fr, amazon.es, amazon.nl...</li>
 <li>What a run costs: each product is one row. From 3 December 2026, at $4.99 per 1,000 rows plus $0.003 per run start (an Apify account without a discount; paid plans pay less per row), 100 products...</li>
 </ul>
 <h2>FAQ</h2>
