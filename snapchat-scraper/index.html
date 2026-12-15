@@ -11,7 +11,7 @@
 <meta property="og:description" content="Snapchat scraper for public creator profiles: name, subscribers, bio, and the Spotlight stats of each video... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/snapchat-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Snapchat Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include handle, rowType, displayName, subscriberCount, videoTitle, viewCount, likeCount, uploadDate, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Snapchat Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/snapchat-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.69 per 1,000 results. You pay per result row. The Actor also charges $0.001 per actor start. Higher Apify plans pay less per result, down to $1.183 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Snapchat Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include handle, rowType, displayName, subscriberCount, isVerified, videoTitle, viewCount, likeCount, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Snapchat Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/snapchat-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.69 per 1,000 results. You pay per result row. The Actor also charges $0.001 per actor start. Higher Apify plans pay less per result, down to $1.183 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
@@ -32,22 +32,32 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/snapchat-scraper</co
 <tbody>
 <tr><td><code>handle</code></td><td>Handle</td><td>text</td><td></td></tr>
 <tr><td><code>rowType</code></td><td>Row Type</td><td>text</td><td>spotlight</td></tr>
-<tr><td><code>displayName</code></td><td>Display Name</td><td>text</td><td>David Dobrik</td></tr>
-<tr><td><code>subscriberCount</code></td><td>Subscribers</td><td>number</td><td>5900300</td></tr>
-<tr><td><code>videoTitle</code></td><td>Video Title</td><td>text</td><td>David Dobrik Drinks Water in Kitchen - Behind the Scenes</td></tr>
-<tr><td><code>viewCount</code></td><td>Views</td><td>number</td><td>81632</td></tr>
-<tr><td><code>likeCount</code></td><td>Likes</td><td>number</td><td>2889</td></tr>
-<tr><td><code>uploadDate</code></td><td>Upload Date</td><td>date</td><td>2026-04-02</td></tr>
+<tr><td><code>displayName</code></td><td>Display Name</td><td>text</td><td>NBA</td></tr>
+<tr><td><code>subscriberCount</code></td><td>Subscribers</td><td>number</td><td>3551900</td></tr>
+<tr><td><code>isVerified</code></td><td>Verified</td><td>true/false</td><td>true</td></tr>
+<tr><td><code>videoTitle</code></td><td>Video Title</td><td>text</td><td></td></tr>
+<tr><td><code>viewCount</code></td><td>Views</td><td>number</td><td>230</td></tr>
+<tr><td><code>likeCount</code></td><td>Likes</td><td>number</td><td>29</td></tr>
+<tr><td><code>recommendCount</code></td><td>Recommends</td><td>number</td><td>3</td></tr>
+<tr><td><code>uploadDate</code></td><td>Upload Date</td><td>date</td><td>2026-12-14</td></tr>
 <tr><td><code>highlightTitle</code></td><td>Highlight Title</td><td>text</td><td></td></tr>
 <tr><td><code>snapCount</code></td><td>Snaps</td><td>number</td><td></td></tr>
-<tr><td><code>thumbnailUrl</code></td><td>Thumbnail</td><td>image URL</td><td>https://cf-st.sc-cdn.net/d/HT7gBc69uwRZ3YCypzmU6.1400.IRZXSOY?mo=Gk...</td></tr>
-<tr><td><code>url</code></td><td>Video URL</td><td>URL</td><td>https://www.snapchat.com/@daviddobrik/spotlight/W7_EDlXWTBiXAEEniNo...</td></tr>
-<tr><td><code>mediaUrls</code></td><td>Photo and Video Links</td><td>list</td><td></td></tr>
-<tr><td><code>bio</code></td><td></td><td>text</td><td>welcome to my snap yo!!!</td></tr>
+<tr><td><code>thumbnailUrl</code></td><td>Thumbnail</td><td>image URL</td><td>https://cf-st.sc-cdn.net/d/A5U41Ew5K8DmyhBFeGAEX.256.IRZXSOY?mo=GlA...</td></tr>
+<tr><td><code>url</code></td><td>Video URL</td><td>URL</td><td>https://www.snapchat.com/@nba/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYaG...</td></tr>
+<tr><td><code>mediaUrls</code></td><td>Photo and Video Links</td><td>list</td><td>[&quot;https://cf-st.sc-cdn.net/d/gcaCnKVYyE8xZjRFc9b0y.27.IRZXSOY?mo=Gm...</td></tr>
+<tr><td><code>bio</code></td><td></td><td>text</td><td>30 teams, 1 goal.</td></tr>
+<tr><td><code>websiteUrl</code></td><td></td><td>text</td><td>NBA.com</td></tr>
 <tr><td><code>profilePictureUrl</code></td><td></td><td>text</td><td>https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L...</td></tr>
-<tr><td><code>commentCount</code></td><td></td><td>number</td><td>147</td></tr>
-<tr><td><code>shareCount</code></td><td></td><td>number</td><td>11</td></tr>
-<tr><td><code>keywords</code></td><td></td><td>list</td><td>[&quot;David Dobrik&quot;, &quot;David Dobrik behind the scenes&quot;, &quot;how to drink wa...</td></tr>
+<tr><td><code>createdAt</code></td><td></td><td>text</td><td>2018-05-17T22:48:15Z</td></tr>
+<tr><td><code>lastUpdatedAt</code></td><td></td><td>text</td><td>2026-12-13T17:31:21Z</td></tr>
+<tr><td><code>heroImageUrl</code></td><td></td><td>text</td><td>https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L...</td></tr>
+<tr><td><code>businessProfileId</code></td><td></td><td>text</td><td>ea71b19b-5eb1-4dda-afb8-13ced485f180</td></tr>
+<tr><td><code>commentCount</code></td><td></td><td>number</td><td>0</td></tr>
+<tr><td><code>shareCount</code></td><td></td><td>number</td><td>0</td></tr>
+<tr><td><code>keywords</code></td><td></td><td>list</td><td>[&quot;Wembanyama baseline pass&quot;, &quot;San Antonio Spurs highlights&quot;, &quot;NBA n...</td></tr>
+<tr><td><code>spotlightId</code></td><td></td><td>text</td><td>W7_EDlXWTBiXAEEniNoMPwAAYaGVyaHp0dXNlAaJyk3XUAaJykuvaAAAAAA</td></tr>
+<tr><td><code>description</code></td><td></td><td>text</td><td>Witness a jaw-dropping moment from the San Antonio Spurs&#x27; Victor We...</td></tr>
+<tr><td><code>publishedAt</code></td><td></td><td>text</td><td>2026-12-14T03:22:40Z</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -70,6 +80,12 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/snapchat-scraper</co
 <tr><td><code>spotlightUrls</code></td><td>array</td><td>Single Spotlight video links: snapchat.com/spotlight/ and the video id, or snapchat.com/@name/spotlight/ and the id.</td></tr>
 <tr><td><code>includeHighlights</code></td><td>boolean</td><td>Adds one row for each Highlight the creator saved on the profile and one for the Story posted in the last 24 hours, if any: title, number of snaps, newest snap date, c...</td></tr>
 <tr><td><code>includeExtras</code></td><td>boolean</td><td>Adds four lists from the same profile page to every row of the creator: stories (the Story posted in the last 24 hours, with the links to its photos and videos when th...</td></tr>
+<tr><td><code>minViews</code></td><td>integer</td><td>Optional. Only Spotlight videos with at least this many views become rows; a video whose views the page does not show is left out.</td></tr>
+<tr><td><code>minLikes</code></td><td>integer</td><td>Optional. Only Spotlight videos with at least this many likes become rows; a video whose likes the page does not show is left out.</td></tr>
+<tr><td><code>postedAfter</code></td><td>string</td><td>Optional. Only Spotlight videos posted on or after this date: 2026-11-01, 2026-11-01T12:00:00Z, or a span back from the run&#x27;s start such as 24h, 7d, 30 days, 2 weeks o...</td></tr>
+<tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional. Only Spotlight videos posted in this many days before the run&#x27;s start (0 or empty: no limit).</td></tr>
+<tr><td><code>includeKeywords</code></td><td>array</td><td>Optional. A Spotlight video becomes a row only when one of these words is in its title, caption, description, keywords, or the creator&#x27;s handle or bio (upper or lower...</td></tr>
+<tr><td><code>excludeKeywords</code></td><td>array</td><td>Optional. A Spotlight video with any of these words in its title, caption, description, keywords, or the creator&#x27;s handle or bio is left out and not charged.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
@@ -83,44 +99,36 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/snapchat-scraper</co
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;displayName&quot;: &quot;David Dobrik&quot;,
-    &quot;subscriberCount&quot;: 5900300,
-    &quot;bio&quot;: &quot;welcome to my snap yo!!!&quot;,
-    &quot;profilePictureUrl&quot;: &quot;https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvbVNOaVdwTGdyWUhFeUNLRjUyTVZIP2JvPUVnMGFBQm9BTWdFRVNBSlFHV0FCJnVjPTI...&quot;,
+    &quot;displayName&quot;: &quot;NBA&quot;,
+    &quot;subscriberCount&quot;: 3551900,
+    &quot;bio&quot;: &quot;30 teams, 1 goal.&quot;,
+    &quot;websiteUrl&quot;: &quot;NBA.com&quot;,
+    &quot;profilePictureUrl&quot;: &quot;https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvQ1dyd2o4SjBGQ0ZESzZzdkk5WUJiP2JvPUVna3lBUVJJQWxBWllBRSUzRCZ1Yz0yNQ....&quot;,
+    &quot;isVerified&quot;: true,
+    &quot;createdAt&quot;: &quot;2018-05-17T22:48:15Z&quot;,
+    &quot;lastUpdatedAt&quot;: &quot;2026-12-13T17:31:21Z&quot;,
+    &quot;heroImageUrl&quot;: &quot;https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvMm8xRTBBazluQW1VTDBPU2hHd1p6P2JvPUVna3lBUVJJQWxBWllBRSUzRCZ1Yz0yNQ....&quot;,
+    &quot;businessProfileId&quot;: &quot;ea71b19b-5eb1-4dda-afb8-13ced485f180&quot;,
     &quot;rowType&quot;: &quot;spotlight&quot;,
-    &quot;videoTitle&quot;: &quot;David Dobrik Drinks Water in Kitchen - Behind the Scenes&quot;,
-    &quot;viewCount&quot;: 81632,
-    &quot;likeCount&quot;: 2889,
-    &quot;commentCount&quot;: 147,
-    &quot;shareCount&quot;: 11,
-    &quot;uploadDate&quot;: &quot;2026-04-02&quot;,
+    &quot;viewCount&quot;: 230,
+    &quot;likeCount&quot;: 29,
+    &quot;commentCount&quot;: 0,
+    &quot;shareCount&quot;: 0,
+    &quot;uploadDate&quot;: &quot;2026-12-14&quot;,
     &quot;keywords&quot;: [
-      &quot;David Dobrik&quot;,
-      &quot;David Dobrik behind the scenes&quot;,
-      &quot;how to drink water&quot;
+      &quot;Wembanyama baseline pass&quot;,
+      &quot;San Antonio Spurs highlights&quot;,
+      &quot;NBA no look pass&quot;
     ],
-    &quot;thumbnailUrl&quot;: &quot;https://cf-st.sc-cdn.net/d/HT7gBc69uwRZ3YCypzmU6.1400.IRZXSOY?mo=GkYaCTIBBEgCUC5gAVClAloQRGZMYXJnZVRodW1ibmFpbKIBEAj4CiILEgAqB0lSWlhTT1mi...&quot;,
-    &quot;url&quot;: &quot;https://www.snapchat.com/@daviddobrik/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYaGVnd3Nqa3ZvAZ1L1sUjAZ1L1rMtAAAAAQ&quot;
-  },
-  {
-    &quot;displayName&quot;: &quot;David Dobrik&quot;,
-    &quot;subscriberCount&quot;: 5900300,
-    &quot;bio&quot;: &quot;welcome to my snap yo!!!&quot;,
-    &quot;profilePictureUrl&quot;: &quot;https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvbVNOaVdwTGdyWUhFeUNLRjUyTVZIP2JvPUVnMGFBQm9BTWdFRVNBSlFHV0FCJnVjPTI...&quot;,
-    &quot;rowType&quot;: &quot;spotlight&quot;,
-    &quot;videoTitle&quot;: &quot;David Dobrik&#x27;s Casual Snack Time Vlog&quot;,
-    &quot;viewCount&quot;: 149419,
-    &quot;likeCount&quot;: 2519,
-    &quot;commentCount&quot;: 251,
-    &quot;shareCount&quot;: 44,
-    &quot;uploadDate&quot;: &quot;2026-04-01&quot;,
-    &quot;keywords&quot;: [
-      &quot;David Dobrik snack time&quot;,
-      &quot;David Dobrik casual vlog&quot;,
-      &quot;eating sour patch kids&quot;
+    &quot;thumbnailUrl&quot;: &quot;https://cf-st.sc-cdn.net/d/A5U41Ew5K8DmyhBFeGAEX.256.IRZXSOY?mo=GlAaCzIBBEgCUC5gAWgNUKABWhBEZkxhcmdlVGh1bWJuYWlsogEUCIACIg8KAmgNEgAqB0lSW...&quot;,
+    &quot;url&quot;: &quot;https://www.snapchat.com/@nba/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYaGVyaHp0dXNlAaJyk3XUAaJykuvaAAAAAA&quot;,
+    &quot;mediaUrls&quot;: [
+      &quot;https://cf-st.sc-cdn.net/d/gcaCnKVYyE8xZjRFc9b0y.27.IRZXSOY?mo=GmgaCzIBBEgCUC5gAWgNUKIBWhBTcG90bGlnaHRTaGFyaW5nogE-CBsSKQonCK2b7wEgATCcBD...&quot;
     ],
-    &quot;thumbnailUrl&quot;: &quot;https://cf-st.sc-cdn.net/d/eNJ32Jvs3CY4JA9xn25gp.1400.IRZXSOY?mo=GkYaCTIBBEgCUC5gAVClAloQRGZMYXJnZVRodW1ibmFpbKIBEAj4CiILEgAqB0lSWlhTT1mi...&quot;,
-    &quot;url&quot;: &quot;https://www.snapchat.com/@daviddobrik/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYcHJ2eml3cGdoAZ1LUHDGAZ1LUDf_AAAAAQ&quot;
+    &quot;spotlightId&quot;: &quot;W7_EDlXWTBiXAEEniNoMPwAAYaGVyaHp0dXNlAaJyk3XUAaJykuvaAAAAAA&quot;,
+    &quot;description&quot;: &quot;Witness a jaw-dropping moment from the San Antonio Spurs&#x27; Victor Wembanyama. In a packed arena, he executes a perfectly timed, no-look pa...&quot;,
+    &quot;publishedAt&quot;: &quot;2026-12-14T03:22:40Z&quot;,
+    &quot;recommendCount&quot;: 3
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -205,7 +213,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/snapchat-scraper&quot;)
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Snapchat Scraper return?</h3>
-<p>Each result is one row in an Apify dataset. Fields include handle, rowType, displayName, subscriberCount, videoTitle, viewCount, likeCount, uploadDate, and more. The table above shows every field with an example value.</p>
+<p>Each result is one row in an Apify dataset. Fields include handle, rowType, displayName, subscriberCount, isVerified, videoTitle, viewCount, likeCount, and more. The table above shows every field with an example value.</p>
 <h3>How do I use the Snapchat Scraper from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/snapchat-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>
@@ -219,9 +227,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/snapchat-scraper&quot;)
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/snapchat-scraper">Open Snapchat Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/telegram-channel-scraper/">Telegram Channel Scraper</a>: Telegram channel scraper for public channels: every post with its text, date, views, reactions, links, phot...</li>
-<li><a href="/snapchat-ads-scraper/">Snapchat Ads Scraper</a>: Snapchat ads scraper for Snap&#x27;s public ad libraries: ads shown in the EU by advertiser with headline, landi...</li>
-<li><a href="/kwai-scraper/">Kwai Scraper</a>: Kwai scraper for public videos and creators: caption, hashtags, views, likes, comment and share counts, dur...</li>
+<li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
+<li><a href="/instagram-reels-transcript-scraper/">Instagram Reels Transcript Scraper</a>: Instagram reels transcript scraper: speech to text for public reels and video posts by link, or the latest...</li>
+<li><a href="/tiktok-profile-scraper/">TikTok Profile Scraper</a>: TikTok profile scraper for public accounts, no login or cookies: one row for each username with exact follo...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
