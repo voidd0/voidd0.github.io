@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twitch Scraper: Channels, Live Streams, Clips, Videos and Kick | vøiddo</title>
+<meta name="description" content="Twitch scraper for public channels, live streams, clips, videos and categories, no login: followers, live v... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/twitch-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Twitch Scraper: Channels, Live Streams, Clips, Videos and Kick | vøiddo">
+<meta property="og:description" content="Twitch scraper for public channels, live streams, clips, videos and categories, no login: followers, live v... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/twitch-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Twitch Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include type, channel, title, category, followers, viewers, views, createdAt, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Twitch Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/twitch-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$2.55 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.785 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Social media and publishing</nav>
+<h1>Twitch Scraper: how to get Channels, Live Streams, Clips, Videos and Kick as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Twitch scraper for public channels, live streams, clips, videos and categories, no login: followers, live viewers, stream titles, categories, view counts, dates and links. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/twitch-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/twitch-scraper">Open Twitch Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>type</code></td><td>Type</td><td>text</td><td>channel</td></tr>
+<tr><td><code>channel</code></td><td>Channel</td><td>text</td><td>riotgames</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>GEN vs BLG | WORLDS 2026 | Finals</td></tr>
+<tr><td><code>category</code></td><td>Category</td><td>text</td><td>League of Legends</td></tr>
+<tr><td><code>followers</code></td><td>Followers</td><td>number</td><td>7416677</td></tr>
+<tr><td><code>viewers</code></td><td>Live viewers</td><td>number</td><td></td></tr>
+<tr><td><code>views</code></td><td>Views</td><td>number</td><td></td></tr>
+<tr><td><code>createdAt</code></td><td>Created</td><td>date</td><td>2012-09-08T06:53:10Z</td></tr>
+<tr><td><code>url</code></td><td>Link</td><td>URL</td><td>https://www.twitch.tv/riotgames</td></tr>
+<tr><td><code>platform</code></td><td></td><td>text</td><td>twitch</td></tr>
+<tr><td><code>id</code></td><td></td><td>text</td><td>36029255</td></tr>
+<tr><td><code>description</code></td><td></td><td>text</td><td>Welcome to the Riot Games channel, home of LoL Esports and other li...</td></tr>
+<tr><td><code>channelName</code></td><td></td><td>text</td><td>Riot Games</td></tr>
+<tr><td><code>channelId</code></td><td></td><td>text</td><td>36029255</td></tr>
+<tr><td><code>categoryId</code></td><td></td><td>text</td><td>21779</td></tr>
+<tr><td><code>isLive</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>language</code></td><td></td><td>text</td><td>en</td></tr>
+<tr><td><code>isPartner</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>isAffiliate</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>isMature</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>thumbnailUrl</code></td><td></td><td>text</td><td>https://static-cdn.jtvnw.net/jtv_user_pictures/38179bd5-2370-41b2-9...</td></tr>
+<tr><td><code>profileImageUrl</code></td><td></td><td>text</td><td>https://static-cdn.jtvnw.net/jtv_user_pictures/35b02a12-d516-499e-9...</td></tr>
+<tr><td><code>bannerImageUrl</code></td><td></td><td>text</td><td>https://static-cdn.jtvnw.net/jtv_user_pictures/b41a1ec3-0565-409e-b...</td></tr>
+<tr><td><code>lastStreamTitle</code></td><td></td><td>text</td><td>GEN vs BLG | WORLDS 2026 | Finals</td></tr>
+<tr><td><code>lastStreamAt</code></td><td></td><td>text</td><td>2026-11-15T00:41:34Z</td></tr>
+<tr><td><code>source</code></td><td></td><td>text</td><td>riotgames</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-15T15:19:05Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;dataType&quot;: &quot;channels&quot;,
+  &quot;channels&quot;: [
+    &quot;riotgames&quot;,
+    &quot;twitch&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>dataType</code></td><td>string</td><td>Channels: one row per channel, with followers, live status and last stream.</td></tr>
+<tr><td><code>platform</code></td><td>string</td><td>Where channel names and categories are looked up.</td></tr>
+<tr><td><code>channels</code></td><td>array</td><td>Channel names or links, such as riotgames or https://www.twitch.tv/riotgames, or https://kick.com/name.</td></tr>
+<tr><td><code>searchTerms</code></td><td>array</td><td>Words to search Twitch channels for, such as speedrun or valorant: each gives the channels Twitch finds (What to get: Channels).</td></tr>
+<tr><td><code>categories</code></td><td>array</td><td>Game or category names, slugs or links, such as Just Chatting, counter-strike or https://www.twitch.tv/directory/category/valorant.</td></tr>
+<tr><td><code>languages</code></td><td>array</td><td>Live streams only: language codes such as en, de or es.</td></tr>
+<tr><td><code>includeVideos</code></td><td>boolean</td><td>Twitch channel rows carry the channel&#x27;s recent videos (title, views, length, date, link) inside the row, at no extra charge.</td></tr>
+<tr><td><code>includeClips</code></td><td>boolean</td><td>Twitch channel rows carry the channel&#x27;s most viewed clips of the clip period inside the row, at no extra charge.</td></tr>
+<tr><td><code>maxVideosPerChannel</code></td><td>integer</td><td>Optional. Videos: at most this many video rows of each channel (up to 100).</td></tr>
+<tr><td><code>maxClipsPerChannel</code></td><td>integer</td><td>Optional. Clips: at most this many clip rows of each channel or category (up to 100).</td></tr>
+<tr><td><code>clipPeriod</code></td><td>string</td><td>Clips made in this period, most viewed first.</td></tr>
+<tr><td><code>broadcastType</code></td><td>string</td><td>Twitch videos of this type.</td></tr>
+<tr><td><code>videoSort</code></td><td>string</td><td>The order of a channel&#x27;s videos.</td></tr>
+<tr><td><code>minFollowers</code></td><td>integer</td><td>Optional. Channel rows and Twitch live stream rows of channels with at least this many followers.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;platform&quot;: &quot;twitch&quot;,
+    &quot;type&quot;: &quot;channel&quot;,
+    &quot;id&quot;: &quot;36029255&quot;,
+    &quot;url&quot;: &quot;https://www.twitch.tv/riotgames&quot;,
+    &quot;title&quot;: &quot;GEN vs BLG | WORLDS 2026 | Finals&quot;,
+    &quot;description&quot;: &quot;Welcome to the Riot Games channel, home of LoL Esports and other livestreams related to our games. For LoL Esports broadcasts, schedules,...&quot;,
+    &quot;channel&quot;: &quot;riotgames&quot;,
+    &quot;channelName&quot;: &quot;Riot Games&quot;,
+    &quot;channelId&quot;: &quot;36029255&quot;,
+    &quot;category&quot;: &quot;League of Legends&quot;,
+    &quot;categoryId&quot;: &quot;21779&quot;,
+    &quot;followers&quot;: 7416677,
+    &quot;isLive&quot;: false,
+    &quot;createdAt&quot;: &quot;2012-09-08T06:53:10Z&quot;,
+    &quot;language&quot;: &quot;en&quot;,
+    &quot;isPartner&quot;: true,
+    &quot;isAffiliate&quot;: false,
+    &quot;isMature&quot;: false,
+    &quot;thumbnailUrl&quot;: &quot;https://static-cdn.jtvnw.net/jtv_user_pictures/38179bd5-2370-41b2-9297-5bda81345277-channel_offline_image-1920x1080.jpeg&quot;,
+    &quot;profileImageUrl&quot;: &quot;https://static-cdn.jtvnw.net/jtv_user_pictures/35b02a12-d516-499e-90f8-7899f136fa18-profile_image-300x300.png&quot;,
+    &quot;bannerImageUrl&quot;: &quot;https://static-cdn.jtvnw.net/jtv_user_pictures/b41a1ec3-0565-409e-b504-47a027546f49-profile_banner-480.jpeg&quot;,
+    &quot;lastStreamTitle&quot;: &quot;GEN vs BLG | WORLDS 2026 | Finals&quot;,
+    &quot;lastStreamAt&quot;: &quot;2026-11-15T00:41:34Z&quot;,
+    &quot;source&quot;: &quot;riotgames&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-15T15:19:05Z&quot;
+  },
+  {
+    &quot;platform&quot;: &quot;twitch&quot;,
+    &quot;type&quot;: &quot;channel&quot;,
+    &quot;id&quot;: &quot;12826&quot;,
+    &quot;url&quot;: &quot;https://www.twitch.tv/twitch&quot;,
+    &quot;title&quot;: &quot;Gifting subs and donating to charity! #Twitchmas&quot;,
+    &quot;description&quot;: &quot;Twitch is where thousands of communities come together for whatever, every day.&quot;,
+    &quot;channel&quot;: &quot;twitch&quot;,
+    &quot;channelName&quot;: &quot;Twitch&quot;,
+    &quot;channelId&quot;: &quot;12826&quot;,
+    &quot;category&quot;: &quot;Just Chatting&quot;,
+    &quot;categoryId&quot;: &quot;509658&quot;,
+    &quot;followers&quot;: 2512574,
+    &quot;isLive&quot;: false,
+    &quot;createdAt&quot;: &quot;2007-05-22T10:39:54Z&quot;,
+    &quot;language&quot;: &quot;en&quot;,
+    &quot;isPartner&quot;: true,
+    &quot;isAffiliate&quot;: false,
+    &quot;isMature&quot;: false,
+    &quot;thumbnailUrl&quot;: &quot;https://static-cdn.jtvnw.net/jtv_user_pictures/3f5f72bf-ae59-4470-8f8a-730d9ef87500-channel_offline_image-1920x1080.png&quot;,
+    &quot;profileImageUrl&quot;: &quot;https://static-cdn.jtvnw.net/jtv_user_pictures/af7f1cbd-d1a8-4688-bc45-b0758e932e18-profile_image-300x300.png&quot;,
+    &quot;bannerImageUrl&quot;: &quot;https://static-cdn.jtvnw.net/jtv_user_pictures/35f18c28-7f6f-438c-a967-0859d144d3a3-profile_banner-480.png&quot;,
+    &quot;lastStreamTitle&quot;: &quot;Gifting subs and donating to charity! #Twitchmas&quot;,
+    &quot;lastStreamAt&quot;: &quot;2026-12-11T20:06:49Z&quot;,
+    &quot;source&quot;: &quot;twitch&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-15T15:19:05Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/twitch-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;dataType&#x27;: &#x27;channels&#x27;, &#x27;channels&#x27;: [&#x27;riotgames&#x27;, &#x27;twitch&#x27;], &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/twitch-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;dataType&quot;: &quot;channels&quot;,
+  &quot;channels&quot;: [
+    &quot;riotgames&quot;,
+    &quot;twitch&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/twitch-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~twitch-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;dataType&quot;: &quot;channels&quot;, &quot;channels&quot;: [&quot;riotgames&quot;, &quot;twitch&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
+<p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
+client's MCP configuration, then ask for the data in plain words:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=v0iddo/twitch-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre><h3>LangChain (langchain-apify)</h3>
+<pre><code>from langchain_apify import ApifyActorsTool
+
+# pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(&quot;v0iddo/twitch-scraper&quot;)
+
+run_input = {&#x27;dataType&#x27;: &#x27;channels&#x27;, &#x27;channels&#x27;: [&#x27;riotgames&#x27;, &#x27;twitch&#x27;], &#x27;maxItems&#x27;: 20}
+
+rows = tool.invoke({&quot;run_input&quot;: run_input})
+print(rows)
+</code></pre><h3>CrewAI (crewai-tools)</h3>
+<pre><code>from crewai_tools import ApifyActorsTool
+
+# set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(actor_name=&quot;v0iddo/twitch-scraper&quot;)
+
+# then give it to an agent: Agent(role=..., goal=..., backstory=..., tools=[tool])
+</code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
+<code>v0iddo/twitch-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
+<h2>Price</h2>
+<p>$2.55 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.785 per 1,000. See the <a href="https://apify.com/v0iddo/twitch-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Each row is one channel, live stream, clip, video or category, with type and platform saying which. Every row costs the same.</li>
+<li>A channel row has the channel name, display name, bio, followers, partner and affiliate status, the stream title and category, live status with viewers, the last stream, account date and images. A...</li>
+<li>A clip row has title, views, length, date, category, the channel and the video it came from. A video row has title, views, length, date, type and category. A category row has viewers, followers...</li>
+<li>Twitch lists give their first page: 30 live streams per category and language, up to 100 clips or videos per channel, the top 100 categories. Searches give up to 1,000 channels. More languages or...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Twitch Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include type, channel, title, category, followers, viewers, views, createdAt, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Twitch Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/twitch-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$2.55 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.785 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/twitch-scraper">Open Twitch Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/tiktok-transcript-scraper/">TikTok Transcript Scraper</a>: TikTok transcript scraper: the speech of public videos as text, by link or for the latest videos of an acco...</li>
+<li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
+<li><a href="/instagram-reels-transcript-scraper/">Instagram Reels Transcript Scraper</a>: Instagram reels transcript scraper: speech to text for public reels and video posts by link, or the latest...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

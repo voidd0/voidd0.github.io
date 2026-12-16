@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram Profile Scraper: Followers, Posts, Engagement | vøiddo</title>
+<meta name="description" content="Instagram profile scraper for public accounts, no login or cookies: one row for each username with exact fo... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/instagram-profile-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Instagram Profile Scraper: Followers, Posts, Engagement | vøiddo">
+<meta property="og:description" content="Instagram profile scraper for public accounts, no login or cookies: one row for each username with exact fo... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/instagram-profile-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Instagram Profile Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include username, fullName, followers, postsCount, isVerified, engagementRate, avgLikes, avgComments, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Instagram Profile Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/instagram-profile-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.70 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Social media and publishing</nav>
+<h1>Instagram Profile Scraper: how to get Followers, Posts, Engagement as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Instagram profile scraper for public accounts, no login or cookies: one row for each username with exact followers, posts count, verified badge and picture, the 6 latest posts with likes and comments, and the engagement rate. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/instagram-profile-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/instagram-profile-scraper">Open Instagram Profile Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>username</code></td><td>Username</td><td>text</td><td></td></tr>
+<tr><td><code>fullName</code></td><td>Name</td><td>text</td><td></td></tr>
+<tr><td><code>followers</code></td><td>Followers</td><td>number</td><td>267057296</td></tr>
+<tr><td><code>postsCount</code></td><td>Posts</td><td>number</td><td>32276</td></tr>
+<tr><td><code>isVerified</code></td><td>Verified</td><td>true/false</td><td>true</td></tr>
+<tr><td><code>engagementRate</code></td><td>Engagement, %</td><td>number</td><td>0.015</td></tr>
+<tr><td><code>avgLikes</code></td><td>Average likes</td><td>number</td><td>40856.8</td></tr>
+<tr><td><code>avgComments</code></td><td>Average comments</td><td>number</td><td>181</td></tr>
+<tr><td><code>lastPostAt</code></td><td>Last post</td><td>date</td><td>2026-12-15T02:00:01Z</td></tr>
+<tr><td><code>url</code></td><td>Link</td><td>URL</td><td>https://www.instagram.com/natgeo/</td></tr>
+<tr><td><code>id</code></td><td></td><td>text</td><td>787132</td></tr>
+<tr><td><code>hasStory</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>avatarUrl</code></td><td></td><td>text</td><td>https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-19/683576066_1...</td></tr>
+<tr><td><code>latestPosts</code></td><td></td><td>list</td><td>[{&quot;url&quot;: &quot;https://www.instagram.com/p/Dg76ZsqDG1M/&quot;, &quot;type&quot;: &quot;carou...</td></tr>
+<tr><td><code>source</code></td><td></td><td>text</td><td>@natgeo</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-15T13:26:18Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;usernames&quot;: [
+    &quot;@natgeo&quot;,
+    &quot;@adidas&quot;,
+    &quot;@lego&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>usernames</code></td><td>array</td><td>Instagram usernames such as @nasa, or links of profiles.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;id&quot;: &quot;787132&quot;,
+    &quot;url&quot;: &quot;https://www.instagram.com/natgeo/&quot;,
+    &quot;followers&quot;: 267057296,
+    &quot;postsCount&quot;: 32276,
+    &quot;isVerified&quot;: true,
+    &quot;hasStory&quot;: false,
+    &quot;avatarUrl&quot;: &quot;https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-19/683576066_18653628823019133_9051036240972105113_n.jpg?stp=dst-jpg_s150x150_tt6&amp;_n...&quot;,
+    &quot;lastPostAt&quot;: &quot;2026-12-15T02:00:01Z&quot;,
+    &quot;avgLikes&quot;: 40856.8,
+    &quot;avgComments&quot;: 181,
+    &quot;engagementRate&quot;: 0.015,
+    &quot;latestPosts&quot;: [
+      {
+        &quot;url&quot;: &quot;https://www.instagram.com/p/Dg76ZsqDG1M/&quot;,
+        &quot;type&quot;: &quot;carousel&quot;,
+        &quot;caption&quot;: &quot;For decades, psychologists have focused on how a wandering mind disrupts our concentration, but recent research is revealing the benefits...&quot;,
+        &quot;hashtags&quot;: [],
+        &quot;likes&quot;: 5765,
+        &quot;comments&quot;: 57,
+        &quot;postedAt&quot;: &quot;2026-12-15T02:00:01Z&quot;,
+        &quot;imageUrl&quot;: &quot;https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/954482951_18729239488019133_4290917816637243418_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat...&quot;,
+        &quot;location&quot;: null,
+        &quot;isPaidPartnership&quot;: false
+      },
+      {
+        &quot;url&quot;: &quot;https://www.instagram.com/p/Dg8oFB5gGIp/&quot;,
+        &quot;type&quot;: &quot;video&quot;,
+        &quot;caption&quot;: &quot;During the 10 days he spent in a blind waiting to photograph a quetzal for our Pictures of the Year 2026, National Geographic Explorer an...&quot;,
+        &quot;hashtags&quot;: [],
+        &quot;likes&quot;: 51843,
+        &quot;comments&quot;: 190,
+        &quot;postedAt&quot;: &quot;2026-12-14T23:24:28Z&quot;,
+        &quot;imageUrl&quot;: &quot;https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/954377400_18729371485019133_4568150508718468381_n.jpg?stp=dst-jpg_e15_tt6&amp;_nc_cat...&quot;,
+        &quot;location&quot;: null,
+        &quot;isPaidPartnership&quot;: false
+      },
+      {
+        &quot;url&quot;: &quot;https://www.instagram.com/p/Dg8TuWDk-jV/&quot;,
+        &quot;type&quot;: &quot;carousel&quot;,
+        &quot;caption&quot;: &quot;In this image from our Pictures of the Year 2026, Nat Geo photographer and Explorer @jaimerojo fixed his camera traps 82 feet (25 meters)...&quot;,
+        &quot;hashtags&quot;: [],
+        &quot;likes&quot;: 107986,
+        &quot;comments&quot;: 361,
+        &quot;postedAt&quot;: &quot;2026-12-14T20:26:05Z&quot;,
+        &quot;imageUrl&quot;: &quot;https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/958126817_18729317437019133_7874218123589699031_n.jpg?stp=dst-jpg_e35_tt6&amp;_nc_cat...&quot;,
+        &quot;location&quot;: null,
+        &quot;isPaidPartnership&quot;: false
+      }
+    ],
+    &quot;source&quot;: &quot;@natgeo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-15T13:26:18Z&quot;
+  },
+  {
+    &quot;id&quot;: &quot;20269764&quot;,
+    &quot;url&quot;: &quot;https://www.instagram.com/adidas/&quot;,
+    &quot;followers&quot;: 29758927,
+    &quot;postsCount&quot;: 1772,
+    &quot;isVerified&quot;: true,
+    &quot;hasStory&quot;: true,
+    &quot;avatarUrl&quot;: &quot;https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-19/839334195_18666329605045765_5263068549495526888_n.jpg?stp=dst-jpg_s150x150_tt6&amp;_n...&quot;,
+    &quot;lastPostAt&quot;: &quot;2026-12-13T04:17:56Z&quot;,
+    &quot;avgLikes&quot;: 16182.2,
+    &quot;avgComments&quot;: 109.3,
+    &quot;engagementRate&quot;: 0.055,
+    &quot;source&quot;: &quot;@adidas&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-15T13:26:20Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/instagram-profile-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;usernames&#x27;: [&#x27;@natgeo&#x27;, &#x27;@adidas&#x27;, &#x27;@lego&#x27;], &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/instagram-profile-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;usernames&quot;: [
+    &quot;@natgeo&quot;,
+    &quot;@adidas&quot;,
+    &quot;@lego&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/instagram-profile-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~instagram-profile-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;usernames&quot;: [&quot;@natgeo&quot;, &quot;@adidas&quot;, &quot;@lego&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
+<p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
+client's MCP configuration, then ask for the data in plain words:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=v0iddo/instagram-profile-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre><h3>LangChain (langchain-apify)</h3>
+<pre><code>from langchain_apify import ApifyActorsTool
+
+# pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(&quot;v0iddo/instagram-profile-scraper&quot;)
+
+run_input = {&#x27;usernames&#x27;: [&#x27;@natgeo&#x27;, &#x27;@adidas&#x27;, &#x27;@lego&#x27;], &#x27;maxItems&#x27;: 20}
+
+rows = tool.invoke({&quot;run_input&quot;: run_input})
+print(rows)
+</code></pre><h3>CrewAI (crewai-tools)</h3>
+<pre><code>from crewai_tools import ApifyActorsTool
+
+# set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(actor_name=&quot;v0iddo/instagram-profile-scraper&quot;)
+
+# then give it to an agent: Agent(role=..., goal=..., backstory=..., tools=[tool])
+</code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
+<code>v0iddo/instagram-profile-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
+<h2>Price</h2>
+<p>$1.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.70 per 1,000. See the <a href="https://apify.com/v0iddo/instagram-profile-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One username gives one row, about 4 seconds each; a name given twice is read once.</li>
+<li>A row has the 6 newest posts. Older posts, the bio, links in the bio, the accounts it follows, video views, comments and follower lists are not read.</li>
+<li>The engagement rate is the average of likes and comments of these posts, divided by the followers. Posts with hidden likes are listed and not counted.</li>
+<li>A username that does not exist, a private account, or one that Instagram does not let other sites embed gives no row and costs nothing; the run names it at the end.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Instagram Profile Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include username, fullName, followers, postsCount, isVerified, engagementRate, avgLikes, avgComments, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Instagram Profile Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/instagram-profile-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$1.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.70 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/instagram-profile-scraper">Open Instagram Profile Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/tiktok-transcript-scraper/">TikTok Transcript Scraper</a>: TikTok transcript scraper: the speech of public videos as text, by link or for the latest videos of an acco...</li>
+<li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
+<li><a href="/instagram-reels-transcript-scraper/">Instagram Reels Transcript Scraper</a>: Instagram reels transcript scraper: speech to text for public reels and video posts by link, or the latest...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

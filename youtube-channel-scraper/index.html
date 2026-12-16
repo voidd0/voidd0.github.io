@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Channel Scraper: Videos, Shorts, Live, Subscribers | vøiddo</title>
+<meta name="description" content="YouTube channel scraper for public channels and playlists, no login or cookies: one row for each channel (s... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/youtube-channel-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="YouTube Channel Scraper: Videos, Shorts, Live, Subscribers | vøiddo">
+<meta property="og:description" content="YouTube channel scraper for public channels and playlists, no login or cookies: one row for each channel (s... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/youtube-channel-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the YouTube Channel Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include type, title, channelName, subscribers, views, publishedText, duration, videosCount, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the YouTube Channel Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/youtube-channel-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Social media and publishing</nav>
+<h1>YouTube Channel Scraper: how to get Videos, Shorts, Live, Subscribers as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">YouTube channel scraper for public channels and playlists, no login or cookies: one row for each channel (subscribers, videos, views, country, links) and its videos, Shorts or live streams, newest, popular or oldest first. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/youtube-channel-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/youtube-channel-scraper">Open YouTube Channel Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>type</code></td><td>Type</td><td>text</td><td>video</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Same tool, different purpose: how web data can do good</td></tr>
+<tr><td><code>channelName</code></td><td>Channel</td><td>text</td><td>Apify</td></tr>
+<tr><td><code>subscribers</code></td><td>Subscribers</td><td>number</td><td>48800</td></tr>
+<tr><td><code>views</code></td><td>Views</td><td>number</td><td>219</td></tr>
+<tr><td><code>publishedText</code></td><td>Posted</td><td>text</td><td>19 hours ago</td></tr>
+<tr><td><code>duration</code></td><td>Duration</td><td>text</td><td>2:19</td></tr>
+<tr><td><code>videosCount</code></td><td>Videos on the channel</td><td>number</td><td></td></tr>
+<tr><td><code>country</code></td><td>Country</td><td>text</td><td></td></tr>
+<tr><td><code>url</code></td><td>Link</td><td>URL</td><td>https://www.youtube.com/watch?v=vUxke1RaW_s</td></tr>
+<tr><td><code>id</code></td><td></td><td>text</td><td>vUxke1RaW_s</td></tr>
+<tr><td><code>channelId</code></td><td></td><td>text</td><td>UCTgwcoeGGKmZ3zzCXN2qo_A</td></tr>
+<tr><td><code>channelUrl</code></td><td></td><td>text</td><td>https://www.youtube.com/@Apify</td></tr>
+<tr><td><code>durationSeconds</code></td><td></td><td>number</td><td>139</td></tr>
+<tr><td><code>isShort</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>isLive</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>thumbnailUrl</code></td><td></td><td>text</td><td>https://i.ytimg.com/vi/vUxke1RaW_s/hqdefault.jpg</td></tr>
+<tr><td><code>source</code></td><td></td><td>text</td><td>@Apify</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-15T13:20:39Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;channels&quot;: [
+    &quot;@Apify&quot;
+  ],
+  &quot;maxVideosPerSource&quot;: 5,
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>channels</code></td><td>array</td><td>Channel handles such as @Apify, channel IDs (UC...) or channel links.</td></tr>
+<tr><td><code>startUrls</code></td><td>array</td><td>Links copied from YouTube: a channel, a channel tab (Videos, Shorts or Live) or a playlist, or a playlist ID.</td></tr>
+<tr><td><code>maxVideosPerSource</code></td><td>integer</td><td>Optional. At most this many videos from each channel or playlist.</td></tr>
+<tr><td><code>channelTab</code></td><td>string</td><td>Which list of each channel to read.</td></tr>
+<tr><td><code>channelSort</code></td><td>string</td><td>The order of a channel&#x27;s videos, as the channel page sorts them.</td></tr>
+<tr><td><code>channelDetails</code></td><td>boolean</td><td>Also give one row for each channel: subscribers, total views, video count, country, joined date, links and the full description.</td></tr>
+<tr><td><code>postedAfter</code></td><td>string</td><td>Optional. A date (2026-12-01) or a time back from now (7 days, 3 months): older videos are left out.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input already returned, so a scheduled run gives each new row once.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;type&quot;: &quot;video&quot;,
+    &quot;id&quot;: &quot;vUxke1RaW_s&quot;,
+    &quot;url&quot;: &quot;https://www.youtube.com/watch?v=vUxke1RaW_s&quot;,
+    &quot;title&quot;: &quot;Same tool, different purpose: how web data can do good&quot;,
+    &quot;channelName&quot;: &quot;Apify&quot;,
+    &quot;channelId&quot;: &quot;UCTgwcoeGGKmZ3zzCXN2qo_A&quot;,
+    &quot;channelUrl&quot;: &quot;https://www.youtube.com/@Apify&quot;,
+    &quot;subscribers&quot;: 48800,
+    &quot;views&quot;: 219,
+    &quot;publishedText&quot;: &quot;19 hours ago&quot;,
+    &quot;duration&quot;: &quot;2:19&quot;,
+    &quot;durationSeconds&quot;: 139,
+    &quot;isShort&quot;: false,
+    &quot;isLive&quot;: false,
+    &quot;thumbnailUrl&quot;: &quot;https://i.ytimg.com/vi/vUxke1RaW_s/hqdefault.jpg&quot;,
+    &quot;source&quot;: &quot;@Apify&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-15T13:20:39Z&quot;
+  },
+  {
+    &quot;type&quot;: &quot;video&quot;,
+    &quot;id&quot;: &quot;7RMi_WyK9vY&quot;,
+    &quot;url&quot;: &quot;https://www.youtube.com/watch?v=7RMi_WyK9vY&quot;,
+    &quot;title&quot;: &quot;There’s an Actor for That. Now What? | Run by Apify 2026&quot;,
+    &quot;channelName&quot;: &quot;Apify&quot;,
+    &quot;channelId&quot;: &quot;UCTgwcoeGGKmZ3zzCXN2qo_A&quot;,
+    &quot;channelUrl&quot;: &quot;https://www.youtube.com/@Apify&quot;,
+    &quot;subscribers&quot;: 48800,
+    &quot;views&quot;: 195,
+    &quot;publishedText&quot;: &quot;1 day ago&quot;,
+    &quot;duration&quot;: &quot;19:29&quot;,
+    &quot;durationSeconds&quot;: 1169,
+    &quot;isShort&quot;: false,
+    &quot;isLive&quot;: false,
+    &quot;thumbnailUrl&quot;: &quot;https://i.ytimg.com/vi/7RMi_WyK9vY/hqdefault.jpg&quot;,
+    &quot;source&quot;: &quot;@Apify&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-15T13:20:39Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/youtube-channel-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;channels&#x27;: [&#x27;@Apify&#x27;], &#x27;maxVideosPerSource&#x27;: 5, &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/youtube-channel-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;channels&quot;: [
+    &quot;@Apify&quot;
+  ],
+  &quot;maxVideosPerSource&quot;: 5,
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/youtube-channel-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~youtube-channel-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;channels&quot;: [&quot;@Apify&quot;], &quot;maxVideosPerSource&quot;: 5, &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
+<p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
+client's MCP configuration, then ask for the data in plain words:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=v0iddo/youtube-channel-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre><h3>LangChain (langchain-apify)</h3>
+<pre><code>from langchain_apify import ApifyActorsTool
+
+# pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(&quot;v0iddo/youtube-channel-scraper&quot;)
+
+run_input = {&#x27;channels&#x27;: [&#x27;@Apify&#x27;], &#x27;maxVideosPerSource&#x27;: 5, &#x27;maxItems&#x27;: 20}
+
+rows = tool.invoke({&quot;run_input&quot;: run_input})
+print(rows)
+</code></pre><h3>CrewAI (crewai-tools)</h3>
+<pre><code>from crewai_tools import ApifyActorsTool
+
+# set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(actor_name=&quot;v0iddo/youtube-channel-scraper&quot;)
+
+# then give it to an agent: Agent(role=..., goal=..., backstory=..., tools=[tool])
+</code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
+<code>v0iddo/youtube-channel-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
+<h2>Price</h2>
+<p>$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. See the <a href="https://apify.com/v0iddo/youtube-channel-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Each channel and each playlist is one source; videos are unique by ID across the run. A channel gives its Videos, Shorts or Live tab newest first, most popular first or oldest first. Videos per...</li>
+<li>A video row has the title, views, the age YouTube shows (4 days ago), duration, thumbnail and the channel with its subscribers. A Short has no duration in the list. Views are the number the list...</li>
+<li>Channel details add one row a channel: subscribers, total views, video count, country, joined date, links and the full description, as the channel&#x27;s about panel shows them.</li>
+<li>Counts YouTube shows rounded (1.2M views, 46.5K subscribers) are read as 1200000 and 46500.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the YouTube Channel Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include type, title, channelName, subscribers, views, publishedText, duration, videosCount, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the YouTube Channel Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/youtube-channel-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/youtube-channel-scraper">Open YouTube Channel Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/tiktok-transcript-scraper/">TikTok Transcript Scraper</a>: TikTok transcript scraper: the speech of public videos as text, by link or for the latest videos of an acco...</li>
+<li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
+<li><a href="/instagram-reels-transcript-scraper/">Instagram Reels Transcript Scraper</a>: Instagram reels transcript scraper: speech to text for public reels and video posts by link, or the latest...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

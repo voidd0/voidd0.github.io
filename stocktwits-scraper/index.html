@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stocktwits Scraper: Messages, Sentiment and Trending Stocks | vøiddo</title>
+<meta name="description" content="Stocktwits scraper for stock and crypto messages with the Bullish or Bearish label, likes, replies, cashtag... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/stocktwits-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Stocktwits Scraper: Messages, Sentiment and Trending Stocks | vøiddo">
+<meta property="og:description" content="Stocktwits scraper for stock and crypto messages with the Bullish or Bearish label, likes, replies, cashtag... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/stocktwits-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Stocktwits Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include symbol, createdAt, sentiment, body, likes, replies, priceAtPost, symbolUrl, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Stocktwits Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/stocktwits-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.77 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.539 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Social media and publishing</nav>
+<h1>Stocktwits Scraper: how to get Messages, Sentiment and Trending Stocks as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Stocktwits scraper for stock and crypto messages with the Bullish or Bearish label, likes, replies, cashtags, price at post and price targets, plus trending symbols with rank, trend summary, market cap, P/E, EPS, beta and sector. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/stocktwits-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/stocktwits-scraper">Open Stocktwits Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>symbol</code></td><td>Symbol</td><td>text</td><td>AAPL</td></tr>
+<tr><td><code>createdAt</code></td><td>Posted</td><td>date</td><td>2026-12-15T15:14:12Z</td></tr>
+<tr><td><code>sentiment</code></td><td>Sentiment</td><td>text</td><td>Bearish</td></tr>
+<tr><td><code>body</code></td><td>Message</td><td>text</td><td>$AAPL</td></tr>
+<tr><td><code>likes</code></td><td>Likes</td><td>number</td><td>0</td></tr>
+<tr><td><code>replies</code></td><td>Replies</td><td>number</td><td>0</td></tr>
+<tr><td><code>priceAtPost</code></td><td>Price at post</td><td>number</td><td>329.98</td></tr>
+<tr><td><code>symbolUrl</code></td><td>Symbol page</td><td>URL</td><td>https://stocktwits.com/symbol/AAPL</td></tr>
+<tr><td><code>rowType</code></td><td></td><td>text</td><td>message</td></tr>
+<tr><td><code>messageId</code></td><td></td><td>text</td><td>671657962</td></tr>
+<tr><td><code>symbolTitle</code></td><td></td><td>text</td><td>Apple Inc</td></tr>
+<tr><td><code>exchange</code></td><td></td><td>text</td><td>NASDAQ</td></tr>
+<tr><td><code>instrumentClass</code></td><td></td><td>text</td><td>Stock</td></tr>
+<tr><td><code>watchlistCount</code></td><td></td><td>number</td><td>1007124</td></tr>
+<tr><td><code>reshares</code></td><td></td><td>number</td><td>0</td></tr>
+<tr><td><code>isReply</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>symbols</code></td><td></td><td>list</td><td>[&quot;AAPL&quot;]</td></tr>
+<tr><td><code>hasChart</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>postedVia</code></td><td></td><td>text</td><td>StockTwits Web</td></tr>
+<tr><td><code>officialAccount</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>mode</code></td><td></td><td>text</td><td>symbol</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-15T15:15:32Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;mode&quot;: &quot;symbol&quot;,
+  &quot;symbols&quot;: [
+    &quot;AAPL&quot;,
+    &quot;TSLA&quot;,
+    &quot;BTC.X&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>mode</code></td><td>string</td><td>symbol: the newest messages of the symbols below.</td></tr>
+<tr><td><code>symbols</code></td><td>array</td><td>Tickers as Stocktwits spells them: AAPL, TSLA, SPY, crypto with .X (BTC.X, ETH.X), other exchanges with their suffix (BB.TSX).</td></tr>
+<tr><td><code>maxMessagesPerSymbol</code></td><td>integer</td><td>Up to 30: Stocktwits gives the newest 30 messages of a symbol (more is read as 30, 0 as all 30).</td></tr>
+<tr><td><code>maxTrendingSymbols</code></td><td>integer</td><td>How many symbols from the top of Stocktwits&#x27; trending list (it lists 30).</td></tr>
+<tr><td><code>sentiment</code></td><td>string</td><td>Keep only messages their authors labelled Bullish or Bearish.</td></tr>
+<tr><td><code>onlyPriceTargets</code></td><td>boolean</td><td>Keep only messages with a price target: the author&#x27;s price prediction with a date.</td></tr>
+<tr><td><code>newerThanMessageId</code></td><td>integer</td><td>Optional. Only messages posted after this one (a higher message ID).</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same State key, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
+<tr><td><code>stateKey</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;rowType&quot;: &quot;message&quot;,
+    &quot;messageId&quot;: &quot;671657962&quot;,
+    &quot;symbol&quot;: &quot;AAPL&quot;,
+    &quot;symbolTitle&quot;: &quot;Apple Inc&quot;,
+    &quot;exchange&quot;: &quot;NASDAQ&quot;,
+    &quot;instrumentClass&quot;: &quot;Stock&quot;,
+    &quot;watchlistCount&quot;: 1007124,
+    &quot;createdAt&quot;: &quot;2026-12-15T15:14:12Z&quot;,
+    &quot;sentiment&quot;: &quot;Bearish&quot;,
+    &quot;body&quot;: &quot;$AAPL&quot;,
+    &quot;likes&quot;: 0,
+    &quot;replies&quot;: 0,
+    &quot;reshares&quot;: 0,
+    &quot;isReply&quot;: false,
+    &quot;symbols&quot;: [
+      &quot;AAPL&quot;
+    ],
+    &quot;priceAtPost&quot;: 329.98,
+    &quot;hasChart&quot;: false,
+    &quot;postedVia&quot;: &quot;StockTwits Web&quot;,
+    &quot;officialAccount&quot;: false,
+    &quot;symbolUrl&quot;: &quot;https://stocktwits.com/symbol/AAPL&quot;,
+    &quot;mode&quot;: &quot;symbol&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-15T15:15:32Z&quot;
+  },
+  {
+    &quot;rowType&quot;: &quot;message&quot;,
+    &quot;messageId&quot;: &quot;671657597&quot;,
+    &quot;symbol&quot;: &quot;AAPL&quot;,
+    &quot;symbolTitle&quot;: &quot;Apple Inc&quot;,
+    &quot;exchange&quot;: &quot;NASDAQ&quot;,
+    &quot;instrumentClass&quot;: &quot;Stock&quot;,
+    &quot;watchlistCount&quot;: 1007124,
+    &quot;createdAt&quot;: &quot;2026-12-15T15:12:45Z&quot;,
+    &quot;sentiment&quot;: &quot;Bearish&quot;,
+    &quot;body&quot;: &quot;$QQQ $SPY $NVDA $CRWV $AAPL \n\nGET THE FUNK OUT WHILE YOU CAN!!!!\nBear market, CONFIRMED\n\nDon&#x27;t be a hero.  Heroes die.&quot;,
+    &quot;likes&quot;: 1,
+    &quot;replies&quot;: 0,
+    &quot;reshares&quot;: 0,
+    &quot;isReply&quot;: false,
+    &quot;symbols&quot;: [
+      &quot;QQQ&quot;,
+      &quot;SPY&quot;,
+      &quot;NVDA&quot;
+    ],
+    &quot;priceAtPost&quot;: 330.18,
+    &quot;hasChart&quot;: false,
+    &quot;postedVia&quot;: &quot;StockTwits For Android&quot;,
+    &quot;officialAccount&quot;: false,
+    &quot;symbolUrl&quot;: &quot;https://stocktwits.com/symbol/AAPL&quot;,
+    &quot;mode&quot;: &quot;symbol&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-15T15:15:32Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/stocktwits-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;mode&#x27;: &#x27;symbol&#x27;, &#x27;symbols&#x27;: [&#x27;AAPL&#x27;, &#x27;TSLA&#x27;, &#x27;BTC.X&#x27;], &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/stocktwits-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;mode&quot;: &quot;symbol&quot;,
+  &quot;symbols&quot;: [
+    &quot;AAPL&quot;,
+    &quot;TSLA&quot;,
+    &quot;BTC.X&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/stocktwits-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~stocktwits-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;mode&quot;: &quot;symbol&quot;, &quot;symbols&quot;: [&quot;AAPL&quot;, &quot;TSLA&quot;, &quot;BTC.X&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
+<p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
+client's MCP configuration, then ask for the data in plain words:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=v0iddo/stocktwits-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre><h3>LangChain (langchain-apify)</h3>
+<pre><code>from langchain_apify import ApifyActorsTool
+
+# pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(&quot;v0iddo/stocktwits-scraper&quot;)
+
+run_input = {&#x27;mode&#x27;: &#x27;symbol&#x27;, &#x27;symbols&#x27;: [&#x27;AAPL&#x27;, &#x27;TSLA&#x27;, &#x27;BTC.X&#x27;], &#x27;maxItems&#x27;: 20}
+
+rows = tool.invoke({&quot;run_input&quot;: run_input})
+print(rows)
+</code></pre><h3>CrewAI (crewai-tools)</h3>
+<pre><code>from crewai_tools import ApifyActorsTool
+
+# set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(actor_name=&quot;v0iddo/stocktwits-scraper&quot;)
+
+# then give it to an agent: Agent(role=..., goal=..., backstory=..., tools=[tool])
+</code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
+<code>v0iddo/stocktwits-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
+<h2>Price</h2>
+<p>$0.77 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.539 per 1,000. See the <a href="https://apify.com/v0iddo/stocktwits-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Stocktwits gives the newest 30 messages of a symbol to a reader that obeys its robots.txt: its pages of older messages are links with a query, which robots.txt closes. So a run reads up to 30...</li>
+<li>Modes: symbol reads the symbols you give; trending reads Stocktwits&#x27; trending stream (messages of all symbols); trending-streams reads the trending list, then the messages of its top symbols...</li>
+<li>sentiment is the Bullish or Bearish label the author gave the message; it is empty when the author gave none. priceAtPost is the price of the row&#x27;s symbol Stocktwits stored with the message....</li>
+<li>Authors are never part of a row: no user names, display names, avatars, follower counts or user IDs. In the texts @mentions read @user, e-mail addresses and phone numbers are removed, and links to...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Stocktwits Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include symbol, createdAt, sentiment, body, likes, replies, priceAtPost, symbolUrl, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Stocktwits Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/stocktwits-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$0.77 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.539 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/stocktwits-scraper">Open Stocktwits Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/tiktok-transcript-scraper/">TikTok Transcript Scraper</a>: TikTok transcript scraper: the speech of public videos as text, by link or for the latest videos of an acco...</li>
+<li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
+<li><a href="/instagram-reels-transcript-scraper/">Instagram Reels Transcript Scraper</a>: Instagram reels transcript scraper: speech to text for public reels and video posts by link, or the latest...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

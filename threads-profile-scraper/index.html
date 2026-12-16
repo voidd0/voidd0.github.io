@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threads Profile Scraper: Followers, Bio, Links, Posts | vøiddo</title>
+<meta name="description" content="Threads profile scraper for public accounts, no login or cookies: one row for each username with followers,... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/threads-profile-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Threads Profile Scraper: Followers, Bio, Links, Posts | vøiddo">
+<meta property="og:description" content="Threads profile scraper for public accounts, no login or cookies: one row for each username with followers,... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/threads-profile-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Threads Profile Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include username, fullName, followers, threadsCount, isVerified, avgLikes, engagementRate, lastPostAt, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Threads Profile Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/threads-profile-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.05 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Social media and publishing</nav>
+<h1>Threads Profile Scraper: how to get Followers, Bio, Links, Posts as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Threads profile scraper for public accounts, no login or cookies: one row for each username with followers, bio, links, verified badge and picture, up to 4 recent posts with likes, replies and reposts, and the average engagement of these posts. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/threads-profile-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/threads-profile-scraper">Open Threads Profile Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>username</code></td><td>Username</td><td>text</td><td></td></tr>
+<tr><td><code>fullName</code></td><td>Name</td><td>text</td><td></td></tr>
+<tr><td><code>followers</code></td><td>Followers</td><td>number</td><td>15328468</td></tr>
+<tr><td><code>threadsCount</code></td><td>Threads</td><td>number</td><td>177</td></tr>
+<tr><td><code>isVerified</code></td><td>Verified</td><td>true/false</td><td>true</td></tr>
+<tr><td><code>avgLikes</code></td><td>Average likes</td><td>number</td><td>404.8</td></tr>
+<tr><td><code>engagementRate</code></td><td>Engagement, %</td><td>number</td><td>0.003</td></tr>
+<tr><td><code>lastPostAt</code></td><td>Last post</td><td>date</td><td>2026-11-22T19:21:07Z</td></tr>
+<tr><td><code>bio</code></td><td>Bio</td><td>text</td><td>Just Do It.</td></tr>
+<tr><td><code>url</code></td><td>Link</td><td>URL</td><td>https://www.threads.com/@nike</td></tr>
+<tr><td><code>id</code></td><td></td><td>text</td><td>63454848350</td></tr>
+<tr><td><code>links</code></td><td></td><td>list</td><td>[{&quot;title&quot;: null, &quot;url&quot;: &quot;https://empli.fi/nike/&quot;}]</td></tr>
+<tr><td><code>isPrivate</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>avatarUrl</code></td><td></td><td>text</td><td>https://scontent-iad6-1.cdninstagram.com/v/t51.2885-19/467733497_22...</td></tr>
+<tr><td><code>avgReplies</code></td><td></td><td>number</td><td>5.8</td></tr>
+<tr><td><code>latestPosts</code></td><td></td><td>list</td><td>[{&quot;url&quot;: &quot;https://www.threads.com/@nike/post/DgDizQzG8wK&quot;, &quot;text&quot;: ...</td></tr>
+<tr><td><code>source</code></td><td></td><td>text</td><td>@nike</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-15T13:24:17Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;usernames&quot;: [
+    &quot;@nike&quot;,
+    &quot;@natgeo&quot;,
+    &quot;@nasa&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>usernames</code></td><td>array</td><td>Threads usernames such as @nasa, or links of Threads or Instagram profiles (the name is the same on both).</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;id&quot;: &quot;63454848350&quot;,
+    &quot;url&quot;: &quot;https://www.threads.com/@nike&quot;,
+    &quot;followers&quot;: 15328468,
+    &quot;threadsCount&quot;: 177,
+    &quot;bio&quot;: &quot;Just Do It.&quot;,
+    &quot;links&quot;: [
+      {
+        &quot;title&quot;: null,
+        &quot;url&quot;: &quot;https://empli.fi/nike/&quot;
+      }
+    ],
+    &quot;isVerified&quot;: true,
+    &quot;isPrivate&quot;: false,
+    &quot;avatarUrl&quot;: &quot;https://scontent-iad6-1.cdninstagram.com/v/t51.2885-19/467733497_2299328197118830_1129133478722126916_n.jpg?_nc_cat=109&amp;_nc_map=urlgen_bu...&quot;,
+    &quot;lastPostAt&quot;: &quot;2026-11-22T19:21:07Z&quot;,
+    &quot;avgLikes&quot;: 404.8,
+    &quot;avgReplies&quot;: 5.8,
+    &quot;engagementRate&quot;: 0.003,
+    &quot;latestPosts&quot;: [
+      {
+        &quot;url&quot;: &quot;https://www.threads.com/@nike/post/DgDizQzG8wK&quot;,
+        &quot;text&quot;: &quot;He just lifted the last trophy of the year in Turin. What makes Carlos Alcaraz the toughest matchup on tour?&quot;,
+        &quot;postedAt&quot;: &quot;2026-11-22T19:21:07Z&quot;,
+        &quot;likes&quot;: 296,
+        &quot;replies&quot;: 7,
+        &quot;reposts&quot;: 13,
+        &quot;quotes&quot;: 4,
+        &quot;shares&quot;: 4,
+        &quot;media&quot;: &quot;image&quot;,
+        &quot;repostOf&quot;: null
+      },
+      {
+        &quot;url&quot;: &quot;https://www.threads.com/@nike/post/Df8TcdYkQNl&quot;,
+        &quot;text&quot;: &quot;2027. Formula 1 x Nike.\n\nThere&#x27;s more fast out there.&quot;,
+        &quot;postedAt&quot;: &quot;2026-11-19T23:58:57Z&quot;,
+        &quot;likes&quot;: 746,
+        &quot;replies&quot;: 6,
+        &quot;reposts&quot;: 55,
+        &quot;quotes&quot;: 10,
+        &quot;shares&quot;: 43,
+        &quot;media&quot;: &quot;video&quot;,
+        &quot;repostOf&quot;: null
+      },
+      {
+        &quot;url&quot;: &quot;https://www.threads.com/@nike/post/Df0VbFYEq3a&quot;,
+        &quot;text&quot;: &quot;The last great idea is just the start of what’s next.&quot;,
+        &quot;postedAt&quot;: &quot;2026-11-16T21:36:48Z&quot;,
+        &quot;likes&quot;: 250,
+        &quot;replies&quot;: 5,
+        &quot;reposts&quot;: 23,
+        &quot;quotes&quot;: 5,
+        &quot;shares&quot;: 16,
+        &quot;media&quot;: &quot;video&quot;,
+        &quot;repostOf&quot;: null
+      }
+    ],
+    &quot;source&quot;: &quot;@nike&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-15T13:24:17Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/threads-profile-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;usernames&#x27;: [&#x27;@nike&#x27;, &#x27;@natgeo&#x27;, &#x27;@nasa&#x27;], &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/threads-profile-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;usernames&quot;: [
+    &quot;@nike&quot;,
+    &quot;@natgeo&quot;,
+    &quot;@nasa&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/threads-profile-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~threads-profile-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;usernames&quot;: [&quot;@nike&quot;, &quot;@natgeo&quot;, &quot;@nasa&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
+<p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
+client's MCP configuration, then ask for the data in plain words:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=v0iddo/threads-profile-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre><h3>LangChain (langchain-apify)</h3>
+<pre><code>from langchain_apify import ApifyActorsTool
+
+# pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(&quot;v0iddo/threads-profile-scraper&quot;)
+
+run_input = {&#x27;usernames&#x27;: [&#x27;@nike&#x27;, &#x27;@natgeo&#x27;, &#x27;@nasa&#x27;], &#x27;maxItems&#x27;: 20}
+
+rows = tool.invoke({&quot;run_input&quot;: run_input})
+print(rows)
+</code></pre><h3>CrewAI (crewai-tools)</h3>
+<pre><code>from crewai_tools import ApifyActorsTool
+
+# set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(actor_name=&quot;v0iddo/threads-profile-scraper&quot;)
+
+# then give it to an agent: Agent(role=..., goal=..., backstory=..., tools=[tool])
+</code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
+<code>v0iddo/threads-profile-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
+<h2>Price</h2>
+<p>$1.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.05 per 1,000. See the <a href="https://apify.com/v0iddo/threads-profile-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One username gives one row, about 4 seconds each; a name given twice is read once.</li>
+<li>Threads shows a visitor without login 4 posts of a profile: the newest, and a pinned post on top if the account has one. So a row has at most 4 posts. Older posts, searches, replies of other...</li>
+<li>Average likes and the engagement rate are counted on the account&#x27;s own posts among these 4; reposts of other accounts are listed but not counted.</li>
+<li>A username that does not exist, or that Threads shows only after login, gives no row and costs nothing; the run names it at the end.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Threads Profile Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include username, fullName, followers, threadsCount, isVerified, avgLikes, engagementRate, lastPostAt, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Threads Profile Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/threads-profile-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$1.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.05 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/threads-profile-scraper">Open Threads Profile Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/tiktok-transcript-scraper/">TikTok Transcript Scraper</a>: TikTok transcript scraper: the speech of public videos as text, by link or for the latest videos of an acco...</li>
+<li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
+<li><a href="/instagram-reels-transcript-scraper/">Instagram Reels Transcript Scraper</a>: Instagram reels transcript scraper: speech to text for public reels and video posts by link, or the latest...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

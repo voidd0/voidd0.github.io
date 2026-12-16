@@ -27,29 +27,29 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/irishjobs-scraper</c
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
 <tr><td><code>title</code></td><td>Title</td><td>text</td><td>Accountant</td></tr>
-<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Embassy of South Africa</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Hays Specialist Recruitment Ireland Ltd</td></tr>
 <tr><td><code>location</code></td><td>Location</td><td>text</td><td>Dublin, County Dublin</td></tr>
 <tr><td><code>county</code></td><td>County</td><td>text</td><td>Dublin</td></tr>
-<tr><td><code>salaryText</code></td><td>Salary</td><td>text</td><td>€40,934 - €45,463 per annum</td></tr>
-<tr><td><code>salaryMin</code></td><td>Salary min</td><td>number</td><td>40934</td></tr>
-<tr><td><code>salaryMax</code></td><td>Salary max</td><td>number</td><td>45463</td></tr>
-<tr><td><code>salaryInterval</code></td><td>Salary period</td><td>text</td><td>year</td></tr>
-<tr><td><code>datePosted</code></td><td>Posted</td><td>date</td><td>2026-10-23T11:38:11Z</td></tr>
+<tr><td><code>salaryText</code></td><td>Salary</td><td>text</td><td>€30.00 - €34.00 per hour</td></tr>
+<tr><td><code>salaryMin</code></td><td>Salary min</td><td>number</td><td>30</td></tr>
+<tr><td><code>salaryMax</code></td><td>Salary max</td><td>number</td><td>34</td></tr>
+<tr><td><code>salaryInterval</code></td><td>Salary period</td><td>text</td><td>hour</td></tr>
+<tr><td><code>datePosted</code></td><td>Posted</td><td>date</td><td>2026-12-10T10:50:05Z</td></tr>
 <tr><td><code>site</code></td><td>Board</td><td>text</td><td>irishjobs.ie</td></tr>
-<tr><td><code>url</code></td><td>Posting</td><td>URL</td><td>https://www.irishjobs.ie/job/accountant/embassy-of-south-africa-job...</td></tr>
-<tr><td><code>jobId</code></td><td></td><td>text</td><td>108231343</td></tr>
+<tr><td><code>url</code></td><td>Posting</td><td>URL</td><td>https://www.irishjobs.ie/job/accountant/hays-specialist-recruitment...</td></tr>
+<tr><td><code>jobId</code></td><td></td><td>text</td><td>108452943</td></tr>
 <tr><td><code>confidentialEmployer</code></td><td></td><td>true/false</td><td>false</td></tr>
-<tr><td><code>companyId</code></td><td></td><td>number</td><td>1291046</td></tr>
-<tr><td><code>companyUrl</code></td><td></td><td>text</td><td>https://www.irishjobs.ie/jobs/embassy-of-south-africa?cmpId=1291046...</td></tr>
+<tr><td><code>companyId</code></td><td></td><td>number</td><td>1242553</td></tr>
+<tr><td><code>companyUrl</code></td><td></td><td>text</td><td>https://www.irishjobs.ie/jobs/hays-specialist-recruitment-ireland-l...</td></tr>
 <tr><td><code>town</code></td><td></td><td>text</td><td>Dublin</td></tr>
 <tr><td><code>country</code></td><td></td><td>text</td><td>Ireland</td></tr>
 <tr><td><code>countryCode</code></td><td></td><td>text</td><td>ie</td></tr>
 <tr><td><code>salaryCurrency</code></td><td></td><td>text</td><td>EUR</td></tr>
 <tr><td><code>salaryHidden</code></td><td></td><td>true/false</td><td>false</td></tr>
-<tr><td><code>validThrough</code></td><td></td><td>text</td><td>2026-11-23</td></tr>
-<tr><td><code>description</code></td><td></td><td>text</td><td>THE SOUTH AFRICAN EMBASSY IN DUBLIN SEEKS TO EMPLOY A FULL-TIME ACC...</td></tr>
+<tr><td><code>validThrough</code></td><td></td><td>text</td><td>2027-01-08</td></tr>
+<tr><td><code>description</code></td><td></td><td>text</td><td>Do you want to complete a temporary contract whilst you wait for th...</td></tr>
 <tr><td><code>searchTerm</code></td><td></td><td>text</td><td>accountant</td></tr>
-<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-11-15T05:21:48Z</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-14T06:55:47Z</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -81,56 +81,56 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/irishjobs-scraper</c
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;jobId&quot;: &quot;108231343&quot;,
+    &quot;jobId&quot;: &quot;108452943&quot;,
     &quot;site&quot;: &quot;irishjobs.ie&quot;,
     &quot;title&quot;: &quot;Accountant&quot;,
-    &quot;company&quot;: &quot;Embassy of South Africa&quot;,
+    &quot;company&quot;: &quot;Hays Specialist Recruitment Ireland Ltd&quot;,
     &quot;confidentialEmployer&quot;: false,
-    &quot;companyId&quot;: 1291046,
-    &quot;companyUrl&quot;: &quot;https://www.irishjobs.ie/jobs/embassy-of-south-africa?cmpId=1291046&amp;cmp=1&quot;,
+    &quot;companyId&quot;: 1242553,
+    &quot;companyUrl&quot;: &quot;https://www.irishjobs.ie/jobs/hays-specialist-recruitment-ireland-ltd?cmpId=1242553&amp;cmp=1&quot;,
     &quot;location&quot;: &quot;Dublin, County Dublin&quot;,
     &quot;town&quot;: &quot;Dublin&quot;,
     &quot;county&quot;: &quot;Dublin&quot;,
     &quot;country&quot;: &quot;Ireland&quot;,
     &quot;countryCode&quot;: &quot;ie&quot;,
-    &quot;salaryText&quot;: &quot;€40,934 - €45,463 per annum&quot;,
-    &quot;salaryMin&quot;: 40934,
-    &quot;salaryMax&quot;: 45463,
+    &quot;salaryText&quot;: &quot;€30.00 - €34.00 per hour&quot;,
+    &quot;salaryMin&quot;: 30,
+    &quot;salaryMax&quot;: 34,
     &quot;salaryCurrency&quot;: &quot;EUR&quot;,
-    &quot;salaryInterval&quot;: &quot;year&quot;,
+    &quot;salaryInterval&quot;: &quot;hour&quot;,
     &quot;salaryHidden&quot;: false,
-    &quot;datePosted&quot;: &quot;2026-10-23T11:38:11Z&quot;,
-    &quot;validThrough&quot;: &quot;2026-11-23&quot;,
-    &quot;description&quot;: &quot;THE SOUTH AFRICAN EMBASSY IN DUBLIN SEEKS TO EMPLOY A FULL-TIME ACCOUNTANTMINIMUM REQUIREMENTSRelevant tertiary qualification PLUS minimu...&quot;,
-    &quot;url&quot;: &quot;https://www.irishjobs.ie/job/accountant/embassy-of-south-africa-job108231343&quot;,
+    &quot;datePosted&quot;: &quot;2026-12-10T10:50:05Z&quot;,
+    &quot;validThrough&quot;: &quot;2027-01-08&quot;,
+    &quot;description&quot;: &quot;Do you want to complete a temporary contract whilst you wait for the right permanent position ? 3 month temporary role offering an immedi...&quot;,
+    &quot;url&quot;: &quot;https://www.irishjobs.ie/job/accountant/hays-specialist-recruitment-job108452943&quot;,
     &quot;searchTerm&quot;: &quot;accountant&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-15T05:21:48Z&quot;
+    &quot;scrapedAt&quot;: &quot;2026-12-14T06:55:47Z&quot;
   },
   {
-    &quot;jobId&quot;: &quot;108262166&quot;,
+    &quot;jobId&quot;: &quot;108327682&quot;,
     &quot;site&quot;: &quot;irishjobs.ie&quot;,
     &quot;title&quot;: &quot;Accountant&quot;,
-    &quot;company&quot;: &quot;Osborne Recruitment&quot;,
+    &quot;company&quot;: &quot;Hays Specialist Recruitment Ireland Ltd&quot;,
     &quot;confidentialEmployer&quot;: false,
-    &quot;companyId&quot;: 1242619,
-    &quot;companyUrl&quot;: &quot;https://www.irishjobs.ie/jobs/osborne-recruitment?cmpId=1242619&amp;cmp=1&quot;,
+    &quot;companyId&quot;: 1242553,
+    &quot;companyUrl&quot;: &quot;https://www.irishjobs.ie/jobs/hays-specialist-recruitment-ireland-ltd?cmpId=1242553&amp;cmp=1&quot;,
     &quot;location&quot;: &quot;Dublin, County Dublin&quot;,
     &quot;town&quot;: &quot;Dublin&quot;,
     &quot;county&quot;: &quot;Dublin&quot;,
     &quot;country&quot;: &quot;Ireland&quot;,
     &quot;countryCode&quot;: &quot;ie&quot;,
-    &quot;salaryText&quot;: &quot;€60,000 per annum&quot;,
-    &quot;salaryMin&quot;: 60000,
-    &quot;salaryMax&quot;: 60000,
+    &quot;salaryText&quot;: &quot;€50,000 - €55,000 per annum&quot;,
+    &quot;salaryMin&quot;: 50000,
+    &quot;salaryMax&quot;: 55000,
     &quot;salaryCurrency&quot;: &quot;EUR&quot;,
     &quot;salaryInterval&quot;: &quot;year&quot;,
     &quot;salaryHidden&quot;: false,
-    &quot;datePosted&quot;: &quot;2026-10-30T12:37:05Z&quot;,
-    &quot;validThrough&quot;: &quot;2026-11-30&quot;,
-    &quot;description&quot;: &quot;AccountantAt Osborne we are currently recruiting for an Accountant to join a leading global manufacturer of electronic products and syste...&quot;,
-    &quot;url&quot;: &quot;https://www.irishjobs.ie/job/accountant/osborne-recruitment-job108262166&quot;,
+    &quot;datePosted&quot;: &quot;2026-11-16T15:00:17Z&quot;,
+    &quot;validThrough&quot;: &quot;2026-12-15&quot;,
+    &quot;description&quot;: &quot;Are you looking for a part-time accounting position, offering flexibility?Leading charity/not-for-profit organisation require an experien...&quot;,
+    &quot;url&quot;: &quot;https://www.irishjobs.ie/job/accountant/hays-specialist-recruitment-job108327682&quot;,
     &quot;searchTerm&quot;: &quot;accountant&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-15T05:21:48Z&quot;
+    &quot;scrapedAt&quot;: &quot;2026-12-14T06:55:47Z&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -233,9 +233,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/irishjobs-scraper&quot;)
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/irishjobs-scraper">Open IrishJobs Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
+<li><a href="/linkedin-jobs-scraper/">LinkedIn Jobs Scraper</a>: LinkedIn jobs scraper for the public job search, no login: title, company, place, date posted, salary as sh...</li>
 <li><a href="/seek-scraper/">Seek Scraper</a>: Seek scraper for job ads on seek.com.au and seek.co.nz, no login: title, company, place, salary with min, m...</li>
 <li><a href="/magneto365-scraper/">Magneto365 Scraper</a>: Magneto365 scraper for job postings in Colombia: title, company, city, monthly salary range in COP, contrac...</li>
-<li><a href="/freejobalert-scraper/">FreeJobAlert Scraper</a>: FreeJobAlert scraper for India&#x27;s government job notifications: recruiting board and organization, post, num...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok Video Scraper: Views, Likes, Comments, Shares | vøiddo</title>
+<meta name="description" content="TikTok video scraper for links of public videos and photo posts, or the latest videos of an account, withou... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/tiktok-video-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TikTok Video Scraper: Views, Likes, Comments, Shares | vøiddo">
+<meta property="og:description" content="TikTok video scraper for links of public videos and photo posts, or the latest videos of an account, withou... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/tiktok-video-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the TikTok Video Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include url, username, caption, views, likes, comments, shares, saves, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the TikTok Video Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/tiktok-video-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.70 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Social media and publishing</nav>
+<h1>TikTok Video Scraper: how to get Views, Likes, Comments, Shares as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">TikTok video scraper for links of public videos and photo posts, or the latest videos of an account, without login or cookies: views, likes, comments, shares, saves, caption, hashtags, sound, length, commercial content label and engagement rate. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/tiktok-video-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/tiktok-video-scraper">Open TikTok Video Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>url</code></td><td>Link</td><td>URL</td><td>https://www.tiktok.com/@lego/video/7711737614746832158</td></tr>
+<tr><td><code>username</code></td><td>Account</td><td>text</td><td></td></tr>
+<tr><td><code>caption</code></td><td>Caption</td><td>text</td><td>huh, never knew I could use it for that… #LEGO #Humor #WrongAnswers </td></tr>
+<tr><td><code>views</code></td><td>Views</td><td>number</td><td>9200000</td></tr>
+<tr><td><code>likes</code></td><td>Likes</td><td>number</td><td>34000</td></tr>
+<tr><td><code>comments</code></td><td>Comments</td><td>number</td><td>1230</td></tr>
+<tr><td><code>shares</code></td><td>Shares</td><td>number</td><td>636</td></tr>
+<tr><td><code>saves</code></td><td>Saves</td><td>number</td><td>2044</td></tr>
+<tr><td><code>engagementRate</code></td><td>Engagement, %</td><td>number</td><td>0.41</td></tr>
+<tr><td><code>createdAt</code></td><td>Published</td><td>date</td><td>2026-11-24T14:01:05Z</td></tr>
+<tr><td><code>durationSeconds</code></td><td>Length, s</td><td>number</td><td>15</td></tr>
+<tr><td><code>id</code></td><td></td><td>text</td><td>7711737614746832158</td></tr>
+<tr><td><code>type</code></td><td></td><td>text</td><td>video</td></tr>
+<tr><td><code>isVerified</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>hashtags</code></td><td></td><td>list</td><td>[&quot;lego&quot;, &quot;humor&quot;, &quot;wronganswers&quot;]</td></tr>
+<tr><td><code>reposts</code></td><td></td><td>number</td><td>0</td></tr>
+<tr><td><code>resolution</code></td><td></td><td>text</td><td>576x1024</td></tr>
+<tr><td><code>coverUrl</code></td><td></td><td>text</td><td>https://p16-common-sign.tiktokcdn-us.com/tos-useast8-p-0068-tx2/oQR...</td></tr>
+<tr><td><code>sound</code></td><td></td><td>object</td><td>{&quot;title&quot;: &quot;original sound&quot;, &quot;isOriginal&quot;: true}</td></tr>
+<tr><td><code>language</code></td><td></td><td>text</td><td>en</td></tr>
+<tr><td><code>captionsLanguage</code></td><td></td><td>text</td><td>en</td></tr>
+<tr><td><code>isCommercialContent</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>country</code></td><td></td><td>text</td><td>GB</td></tr>
+<tr><td><code>source</code></td><td></td><td>text</td><td>https://www.tiktok.com/@lego/video/7711737614746832158</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-15T13:22:26Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;videoUrls&quot;: [
+    &quot;https://www.tiktok.com/@lego/video/7711737614746832158&quot;,
+    &quot;https://www.tiktok.com/@nasa/video/7715524278552235278&quot;,
+    &quot;https://www.tiktok.com/@gordonramsayofficial/video/7712609127603703062&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>videoUrls</code></td><td>array</td><td>Links such as https://www.tiktok.com/@lego/video/7711737614746832158, photo posts or short vm.tiktok.com links.</td></tr>
+<tr><td><code>usernames</code></td><td>array</td><td>Usernames such as @lego, or profile links.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;url&quot;: &quot;https://www.tiktok.com/@lego/video/7711737614746832158&quot;,
+    &quot;id&quot;: &quot;7711737614746832158&quot;,
+    &quot;type&quot;: &quot;video&quot;,
+    &quot;isVerified&quot;: true,
+    &quot;caption&quot;: &quot;huh, never knew I could use it for that… #LEGO #Humor #WrongAnswers &quot;,
+    &quot;hashtags&quot;: [
+      &quot;lego&quot;,
+      &quot;humor&quot;,
+      &quot;wronganswers&quot;
+    ],
+    &quot;views&quot;: 9200000,
+    &quot;likes&quot;: 34000,
+    &quot;comments&quot;: 1230,
+    &quot;shares&quot;: 636,
+    &quot;saves&quot;: 2044,
+    &quot;reposts&quot;: 0,
+    &quot;engagementRate&quot;: 0.41,
+    &quot;createdAt&quot;: &quot;2026-11-24T14:01:05Z&quot;,
+    &quot;durationSeconds&quot;: 15,
+    &quot;resolution&quot;: &quot;576x1024&quot;,
+    &quot;coverUrl&quot;: &quot;https://p16-common-sign.tiktokcdn-us.com/tos-useast8-p-0068-tx2/oQRilCjoA0BEwB0tiAmQOaFmAYIAUKEPAAWYO~tplv-tiktokx-dmt-logom:tos-useast8-...&quot;,
+    &quot;sound&quot;: {
+      &quot;title&quot;: &quot;original sound&quot;,
+      &quot;isOriginal&quot;: true
+    },
+    &quot;language&quot;: &quot;en&quot;,
+    &quot;captionsLanguage&quot;: &quot;en&quot;,
+    &quot;isCommercialContent&quot;: true,
+    &quot;country&quot;: &quot;GB&quot;,
+    &quot;source&quot;: &quot;https://www.tiktok.com/@lego/video/7711737614746832158&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-15T13:22:26Z&quot;
+  },
+  {
+    &quot;url&quot;: &quot;https://www.tiktok.com/@nasa/video/7715524278552235278&quot;,
+    &quot;id&quot;: &quot;7715524278552235278&quot;,
+    &quot;type&quot;: &quot;video&quot;,
+    &quot;isVerified&quot;: true,
+    &quot;views&quot;: 1400000,
+    &quot;likes&quot;: 28800,
+    &quot;comments&quot;: 2182,
+    &quot;shares&quot;: 871,
+    &quot;saves&quot;: 2882,
+    &quot;reposts&quot;: 0,
+    &quot;engagementRate&quot;: 2.48,
+    &quot;createdAt&quot;: &quot;2026-12-04T18:54:59Z&quot;,
+    &quot;durationSeconds&quot;: 91,
+    &quot;resolution&quot;: &quot;720x1280&quot;,
+    &quot;coverUrl&quot;: &quot;https://p16-common-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/o8atBEHMEygU4xAErAvgTDQIYiMAKiABA1kII~tplv-tiktokx-origin.image?dr=9636&amp;x-...&quot;,
+    &quot;sound&quot;: {
+      &quot;title&quot;: &quot;original sound - NASA&quot;,
+      &quot;isOriginal&quot;: false
+    },
+    &quot;language&quot;: &quot;en&quot;,
+    &quot;captionsLanguage&quot;: &quot;en&quot;,
+    &quot;isCommercialContent&quot;: false,
+    &quot;country&quot;: &quot;US&quot;,
+    &quot;source&quot;: &quot;https://www.tiktok.com/@nasa/video/7715524278552235278&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-15T13:22:28Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/tiktok-video-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;videoUrls&#x27;: [&#x27;https://www.tiktok.com/@lego/video/7711737614746832158&#x27;,
+               &#x27;https://www.tiktok.com/@nasa/video/7715524278552235278&#x27;,
+               &#x27;https://www.tiktok.com/@gordonramsayofficial/video/7712609127603703062&#x27;],
+ &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/tiktok-video-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;videoUrls&quot;: [
+    &quot;https://www.tiktok.com/@lego/video/7711737614746832158&quot;,
+    &quot;https://www.tiktok.com/@nasa/video/7715524278552235278&quot;,
+    &quot;https://www.tiktok.com/@gordonramsayofficial/video/7712609127603703062&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/tiktok-video-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~tiktok-video-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;videoUrls&quot;: [&quot;https://www.tiktok.com/@lego/video/7711737614746832158&quot;, &quot;https://www.tiktok.com/@nasa/video/7715524278552235278&quot;, &quot;https://www.tiktok.com/@gordonramsayofficial/video/7712609127603703062&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
+<p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
+client's MCP configuration, then ask for the data in plain words:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=v0iddo/tiktok-video-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre><h3>LangChain (langchain-apify)</h3>
+<pre><code>from langchain_apify import ApifyActorsTool
+
+# pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(&quot;v0iddo/tiktok-video-scraper&quot;)
+
+run_input = {&#x27;videoUrls&#x27;: [&#x27;https://www.tiktok.com/@lego/video/7711737614746832158&#x27;,
+               &#x27;https://www.tiktok.com/@nasa/video/7715524278552235278&#x27;,
+               &#x27;https://www.tiktok.com/@gordonramsayofficial/video/7712609127603703062&#x27;],
+ &#x27;maxItems&#x27;: 20}
+
+rows = tool.invoke({&quot;run_input&quot;: run_input})
+print(rows)
+</code></pre><h3>CrewAI (crewai-tools)</h3>
+<pre><code>from crewai_tools import ApifyActorsTool
+
+# set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(actor_name=&quot;v0iddo/tiktok-video-scraper&quot;)
+
+# then give it to an agent: Agent(role=..., goal=..., backstory=..., tools=[tool])
+</code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
+<code>v0iddo/tiktok-video-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
+<h2>Price</h2>
+<p>$1.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.70 per 1,000. See the <a href="https://apify.com/v0iddo/tiktok-video-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One link gives one row; a link given twice is read once.</li>
+<li>For an account TikTok shows the 10 newest videos and up to 3 pinned ones to visitors without a login. Older videos can be read by their links.</li>
+<li>A removed or private video, or one that needs a login because of age or region, gives no row and costs nothing; the run names it at the end.</li>
+<li>TikTok rounds views, likes, comments and shares above 10,000 for visitors, as 534,300. Smaller numbers are exact.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the TikTok Video Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include url, username, caption, views, likes, comments, shares, saves, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the TikTok Video Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/tiktok-video-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$1.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.70 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/tiktok-video-scraper">Open TikTok Video Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/tiktok-transcript-scraper/">TikTok Transcript Scraper</a>: TikTok transcript scraper: the speech of public videos as text, by link or for the latest videos of an acco...</li>
+<li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
+<li><a href="/instagram-reels-transcript-scraper/">Instagram Reels Transcript Scraper</a>: Instagram reels transcript scraper: speech to text for public reels and video posts by link, or the latest...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

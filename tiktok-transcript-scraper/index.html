@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok Transcript Scraper: Video to Text, SRT, Stats | vøiddo</title>
+<meta name="description" content="TikTok transcript scraper: the speech of public videos as text, by link or for the latest videos of an acco... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/tiktok-transcript-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TikTok Transcript Scraper: Video to Text, SRT, Stats | vøiddo">
+<meta property="og:description" content="TikTok transcript scraper: the speech of public videos as text, by link or for the latest videos of an acco... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/tiktok-transcript-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the TikTok Transcript Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include url, username, transcript, language, durationSeconds, views, likes, note, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the TikTok Transcript Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/tiktok-transcript-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.05 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Social media and publishing</nav>
+<h1>TikTok Transcript Scraper: how to get Video to Text, SRT, Stats as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">TikTok transcript scraper: the speech of public videos as text, by link or for the latest videos of an account, without login. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/tiktok-transcript-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/tiktok-transcript-scraper">Open TikTok Transcript Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>url</code></td><td>Link</td><td>URL</td><td>https://www.tiktok.com/@bbcnews/video/7718803663984053526</td></tr>
+<tr><td><code>username</code></td><td>Account</td><td>text</td><td></td></tr>
+<tr><td><code>transcript</code></td><td>Transcript</td><td>text</td><td>That&#x27;s so crazy looking. Look at Michelle just taking photos out. O...</td></tr>
+<tr><td><code>language</code></td><td>Language</td><td>text</td><td>en</td></tr>
+<tr><td><code>durationSeconds</code></td><td>Length, s</td><td>number</td><td>20</td></tr>
+<tr><td><code>views</code></td><td>Views</td><td>number</td><td>664600</td></tr>
+<tr><td><code>likes</code></td><td>Likes</td><td>number</td><td>48500</td></tr>
+<tr><td><code>note</code></td><td>Note</td><td>text</td><td></td></tr>
+<tr><td><code>id</code></td><td></td><td>text</td><td>7718803663984053526</td></tr>
+<tr><td><code>isAutomatic</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>wordCount</code></td><td></td><td>number</td><td>25</td></tr>
+<tr><td><code>segments</code></td><td></td><td>list</td><td>[{&quot;start&quot;: 6.8, &quot;end&quot;: 8.98, &quot;text&quot;: &quot;That&#x27;s so crazy looking.&quot;}, {...</td></tr>
+<tr><td><code>caption</code></td><td></td><td>text</td><td>Sometimes dreams DO come true. YouTuber Michelle Khare and balloon ...</td></tr>
+<tr><td><code>hashtags</code></td><td></td><td>list</td><td>[&quot;up&quot;, &quot;carlfredricksen&quot;, &quot;stunt&quot;]</td></tr>
+<tr><td><code>comments</code></td><td></td><td>number</td><td>475</td></tr>
+<tr><td><code>shares</code></td><td></td><td>number</td><td>6146</td></tr>
+<tr><td><code>saves</code></td><td></td><td>number</td><td>3108</td></tr>
+<tr><td><code>engagementRate</code></td><td></td><td>number</td><td>8.76</td></tr>
+<tr><td><code>createdAt</code></td><td></td><td>text</td><td>2026-12-13T15:00:10Z</td></tr>
+<tr><td><code>sound</code></td><td></td><td>object</td><td>{&quot;title&quot;: &quot;original sound - BBC News&quot;, &quot;isOriginal&quot;: true}</td></tr>
+<tr><td><code>coverUrl</code></td><td></td><td>text</td><td>https://p16-common-sign.tiktokcdn-us.com/tos-no1a-p-4864-no/oIspjF6...</td></tr>
+<tr><td><code>billedTranscripts</code></td><td></td><td>number</td><td>1</td></tr>
+<tr><td><code>source</code></td><td></td><td>text</td><td>https://www.tiktok.com/@bbcnews/video/7718803663984053526</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-15T04:37:18Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;videoUrls&quot;: [
+    &quot;https://www.tiktok.com/@bbcnews/video/7718803663984053526&quot;,
+    &quot;https://www.tiktok.com/@mrbeast/video/7714042816300584223&quot;
+  ],
+  &quot;maxItems&quot;: 2
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>videoUrls</code></td><td>array</td><td>Links such as https://www.tiktok.com/@lego/video/7711737614746832158 or short vm.tiktok.com links.</td></tr>
+<tr><td><code>usernames</code></td><td>array</td><td>Usernames such as @bbcnews, or profile links.</td></tr>
+<tr><td><code>includeSegments</code></td><td>boolean</td><td>Return the text also as segments with start and end seconds.</td></tr>
+<tr><td><code>includeSubtitles</code></td><td>boolean</td><td>Return the text also as SRT and WebVTT subtitles.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;url&quot;: &quot;https://www.tiktok.com/@bbcnews/video/7718803663984053526&quot;,
+    &quot;id&quot;: &quot;7718803663984053526&quot;,
+    &quot;transcript&quot;: &quot;That&#x27;s so crazy looking. Look at Michelle just taking photos out. Oh, I love that. Oh, she&#x27;s. That&#x27;s crazy. Oh, my gosh, that&#x27;s so wild.&quot;,
+    &quot;language&quot;: &quot;en&quot;,
+    &quot;isAutomatic&quot;: true,
+    &quot;wordCount&quot;: 25,
+    &quot;segments&quot;: [
+      {
+        &quot;start&quot;: 6.8,
+        &quot;end&quot;: 8.98,
+        &quot;text&quot;: &quot;That&#x27;s so crazy looking.&quot;
+      },
+      {
+        &quot;start&quot;: 10.32,
+        &quot;end&quot;: 12.16,
+        &quot;text&quot;: &quot;Look at Michelle just taking photos out.&quot;
+      },
+      {
+        &quot;start&quot;: 12.161,
+        &quot;end&quot;: 13.501,
+        &quot;text&quot;: &quot;Oh, I love that.&quot;
+      }
+    ],
+    &quot;durationSeconds&quot;: 20,
+    &quot;caption&quot;: &quot;Sometimes dreams DO come true. YouTuber Michelle Khare and balloon pilot Jonathan Trapp recreated the flying house from the film ‘Up’. #U...&quot;,
+    &quot;hashtags&quot;: [
+      &quot;up&quot;,
+      &quot;carlfredricksen&quot;,
+      &quot;stunt&quot;
+    ],
+    &quot;views&quot;: 664600,
+    &quot;likes&quot;: 48500,
+    &quot;comments&quot;: 475,
+    &quot;shares&quot;: 6146,
+    &quot;saves&quot;: 3108,
+    &quot;engagementRate&quot;: 8.76,
+    &quot;createdAt&quot;: &quot;2026-12-13T15:00:10Z&quot;,
+    &quot;sound&quot;: {
+      &quot;title&quot;: &quot;original sound - BBC News&quot;,
+      &quot;isOriginal&quot;: true
+    },
+    &quot;coverUrl&quot;: &quot;https://p16-common-sign.tiktokcdn-us.com/tos-no1a-p-4864-no/oIspjF6wEQgQg8H0refLGD6EBDQNrDkrFDuxB2~tplv-tiktokx-origin.image?dr=9636&amp;x-ex...&quot;,
+    &quot;billedTranscripts&quot;: 1,
+    &quot;source&quot;: &quot;https://www.tiktok.com/@bbcnews/video/7718803663984053526&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-15T04:37:18Z&quot;
+  },
+  {
+    &quot;url&quot;: &quot;https://www.tiktok.com/@mrbeast/video/7714042816300584223&quot;,
+    &quot;id&quot;: &quot;7714042816300584223&quot;,
+    &quot;transcript&quot;: &quot;I would say like maybe 900 grams. I would guess maybe 500 grams. 940. I mean, it&#x27;s not fair to him. I give away money all the time. What&#x27;...&quot;,
+    &quot;language&quot;: &quot;en&quot;,
+    &quot;isAutomatic&quot;: true,
+    &quot;wordCount&quot;: 219,
+    &quot;segments&quot;: [
+      {
+        &quot;start&quot;: 0.98,
+        &quot;end&quot;: 2.7,
+        &quot;text&quot;: &quot;I would say like maybe 900 grams.&quot;
+      },
+      {
+        &quot;start&quot;: 2.701,
+        &quot;end&quot;: 4.961,
+        &quot;text&quot;: &quot;I would guess maybe 500 grams.&quot;
+      },
+      {
+        &quot;start&quot;: 5.06,
+        &quot;end&quot;: 6.22,
+        &quot;text&quot;: &quot;940. I mean,&quot;
+      }
+    ],
+    &quot;durationSeconds&quot;: 61,
+    &quot;caption&quot;: &quot;Can Arnold Schwarzenegger Guess the Weight? The Man with the Bag comes out on Wednesday, December 2, 2026, streaming worldwide on Prime V...&quot;,
+    &quot;hashtags&quot;: [
+      &quot;primepartner&quot;
+    ],
+    &quot;views&quot;: 10500000,
+    &quot;likes&quot;: 961900,
+    &quot;comments&quot;: 14100,
+    &quot;shares&quot;: 11100,
+    &quot;saves&quot;: 40007,
+    &quot;engagementRate&quot;: 9.78,
+    &quot;createdAt&quot;: &quot;2026-11-30T19:06:02Z&quot;,
+    &quot;sound&quot;: {
+      &quot;title&quot;: &quot;original sound&quot;,
+      &quot;isOriginal&quot;: true
+    },
+    &quot;coverUrl&quot;: &quot;https://p19-common-sign.tiktokcdn-us.com/tos-useast8-p-0068-tx2/o8NyRAA3rAEJaYWNCeFEAkDYEDARugAIE0fUVc~tplv-tiktokx-origin.image?dr=9636&amp;...&quot;,
+    &quot;billedTranscripts&quot;: 1,
+    &quot;source&quot;: &quot;https://www.tiktok.com/@mrbeast/video/7714042816300584223&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-15T04:37:20Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/tiktok-transcript-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;videoUrls&#x27;: [&#x27;https://www.tiktok.com/@bbcnews/video/7718803663984053526&#x27;,
+               &#x27;https://www.tiktok.com/@mrbeast/video/7714042816300584223&#x27;],
+ &#x27;maxItems&#x27;: 2}
+
+run = client.actor(&quot;v0iddo/tiktok-transcript-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;videoUrls&quot;: [
+    &quot;https://www.tiktok.com/@bbcnews/video/7718803663984053526&quot;,
+    &quot;https://www.tiktok.com/@mrbeast/video/7714042816300584223&quot;
+  ],
+  &quot;maxItems&quot;: 2
+};
+
+const run = await client.actor(&#x27;v0iddo/tiktok-transcript-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~tiktok-transcript-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;videoUrls&quot;: [&quot;https://www.tiktok.com/@bbcnews/video/7718803663984053526&quot;, &quot;https://www.tiktok.com/@mrbeast/video/7714042816300584223&quot;], &quot;maxItems&quot;: 2}&#x27;
+</code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
+<p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
+client's MCP configuration, then ask for the data in plain words:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=v0iddo/tiktok-transcript-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre><h3>LangChain (langchain-apify)</h3>
+<pre><code>from langchain_apify import ApifyActorsTool
+
+# pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(&quot;v0iddo/tiktok-transcript-scraper&quot;)
+
+run_input = {&#x27;videoUrls&#x27;: [&#x27;https://www.tiktok.com/@bbcnews/video/7718803663984053526&#x27;,
+               &#x27;https://www.tiktok.com/@mrbeast/video/7714042816300584223&#x27;],
+ &#x27;maxItems&#x27;: 2}
+
+rows = tool.invoke({&quot;run_input&quot;: run_input})
+print(rows)
+</code></pre><h3>CrewAI (crewai-tools)</h3>
+<pre><code>from crewai_tools import ApifyActorsTool
+
+# set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(actor_name=&quot;v0iddo/tiktok-transcript-scraper&quot;)
+
+# then give it to an agent: Agent(role=..., goal=..., backstory=..., tools=[tool])
+</code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
+<code>v0iddo/tiktok-transcript-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
+<h2>Price</h2>
+<p>$1.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.05 per 1,000. See the <a href="https://apify.com/v0iddo/tiktok-transcript-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>One link gives one row; a link given twice is read once.</li>
+<li>The text is TikTok&#x27;s own: captions it makes from the speech, or the ones the creator added. They come in the language spoken and can have mistakes in names, slang and songs.</li>
+<li>About six in ten of the videos we read had captions. A video with music only, or whose creator switched captions off, gives a row with the reason and costs nothing.</li>
+<li>For an account TikTok shows the 10 newest videos and up to 3 pinned ones to visitors without a login. Older videos can be read by their links.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the TikTok Transcript Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include url, username, transcript, language, durationSeconds, views, likes, note, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the TikTok Transcript Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/tiktok-transcript-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$1.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.05 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/tiktok-transcript-scraper">Open TikTok Transcript Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
+<li><a href="/instagram-reels-transcript-scraper/">Instagram Reels Transcript Scraper</a>: Instagram reels transcript scraper: speech to text for public reels and video posts by link, or the latest...</li>
+<li><a href="/tiktok-profile-scraper/">TikTok Profile Scraper</a>: TikTok profile scraper for public accounts, no login or cookies: one row for each username with exact follo...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

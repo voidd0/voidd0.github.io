@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ricardo Scraper: Swiss Listings, Prices, Bids and Auctions | vøiddo</title>
+<meta name="description" content="Ricardo scraper for Swiss marketplace listings: title, price in CHF, current bid, bids, buy now price, end... Python, JavaScript and cURL code, sample output and price per...">
+<link rel="canonical" href="https://voidd0.github.io/ricardo-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ricardo Scraper: Swiss Listings, Prices, Bids and Auctions | vøiddo">
+<meta property="og:description" content="Ricardo scraper for Swiss marketplace listings: title, price in CHF, current bid, bids, buy now price, end... Python, JavaScript and cURL code, sample output and price per...">
+<meta property="og:url" content="https://voidd0.github.io/ricardo-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Ricardo Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, price, offerType, bidsCount, buyNowPrice, endDate, condition, itemCity, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Ricardo Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/ricardo-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / E-commerce, prices and app stores</nav>
+<h1>Ricardo Scraper: how to get Swiss Listings, Prices, Bids and Auctions as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Ricardo scraper for Swiss marketplace listings: title, price in CHF, current bid, bids, buy now price, end time, condition, brand, shipping options and costs, item town and postcode, image and link. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/ricardo-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/ricardo-scraper">Open Ricardo Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>OKI C841 Laser Farbdrucker, nur A3, einseitig.</td></tr>
+<tr><td><code>price</code></td><td>Price (CHF)</td><td>number</td><td>10</td></tr>
+<tr><td><code>offerType</code></td><td>Offer</td><td>text</td><td>auctionAndBuyNow</td></tr>
+<tr><td><code>bidsCount</code></td><td>Bids</td><td>number</td><td>0</td></tr>
+<tr><td><code>buyNowPrice</code></td><td>Buy now (CHF)</td><td>number</td><td>100</td></tr>
+<tr><td><code>endDate</code></td><td>Ends</td><td>date</td><td>2026-12-20T10:39:00Z</td></tr>
+<tr><td><code>condition</code></td><td>Condition</td><td>text</td><td>acceptable</td></tr>
+<tr><td><code>itemCity</code></td><td>Town</td><td>text</td><td>Basel</td></tr>
+<tr><td><code>shippingCostMin</code></td><td>Shipping from (CHF)</td><td>number</td><td></td></tr>
+<tr><td><code>imageUrl</code></td><td>Image</td><td>image URL</td><td>https://img.ricardostatic.ch/images/122ca240-c802-43b7-9fb5-5115492...</td></tr>
+<tr><td><code>url</code></td><td>Listing</td><td>URL</td><td>https://www.ricardo.ch/de/a/oki-c841-laser-farbdrucker-nur-a3-einse...</td></tr>
+<tr><td><code>listingId</code></td><td></td><td>text</td><td>1338370198</td></tr>
+<tr><td><code>currency</code></td><td></td><td>text</td><td>CHF</td></tr>
+<tr><td><code>currentBid</code></td><td></td><td>number</td><td>10</td></tr>
+<tr><td><code>hasAuction</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>hasBuyNow</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>canMakeAnOffer</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>brand</code></td><td></td><td>text</td><td>Oki</td></tr>
+<tr><td><code>productType</code></td><td></td><td>text</td><td>printer</td></tr>
+<tr><td><code>categoryId</code></td><td></td><td>number</td><td>39136</td></tr>
+<tr><td><code>startDate</code></td><td></td><td>text</td><td>2026-12-13T10:49:00Z</td></tr>
+<tr><td><code>hoursLeft</code></td><td></td><td>number</td><td>115.4</td></tr>
+<tr><td><code>createdAt</code></td><td></td><td>text</td><td>2026-12-13T10:49:00Z</td></tr>
+<tr><td><code>shippingOptions</code></td><td></td><td>list</td><td>[{&quot;method&quot;: &quot;get_by_buyer&quot;, &quot;cost&quot;: 0}]</td></tr>
+<tr><td><code>pickupPossible</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>freeShipping</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>itemZipCode</code></td><td></td><td>text</td><td>4051</td></tr>
+<tr><td><code>thumbnailUrl</code></td><td></td><td>text</td><td>https://img.ricardostatic.ch/images/122ca240-c802-43b7-9fb5-5115492...</td></tr>
+<tr><td><code>promoted</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>promoLevel</code></td><td></td><td>text</td><td>bronze</td></tr>
+<tr><td><code>highlight</code></td><td></td><td>text</td><td>boost</td></tr>
+<tr><td><code>moneyGuard</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>co2SavingsKg</code></td><td></td><td>number</td><td>29</td></tr>
+<tr><td><code>position</code></td><td></td><td>number</td><td>1</td></tr>
+<tr><td><code>page</code></td><td></td><td>number</td><td>1</td></tr>
+<tr><td><code>listType</code></td><td></td><td>text</td><td>category</td></tr>
+<tr><td><code>listUrl</code></td><td></td><td>text</td><td>https://www.ricardo.ch/de/c/computer-netzwerk-39091/</td></tr>
+<tr><td><code>listTotal</code></td><td></td><td>number</td><td>62882</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-15T15:17:12Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;searchTerms&quot;: [
+    &quot;rolex&quot;
+  ],
+  &quot;startUrls&quot;: [
+    &quot;https://www.ricardo.ch/de/c/computer-netzwerk-39091/&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>searchTerms</code></td><td>array</td><td>Words as you type them in Ricardo&#x27;s search box, such as iphone 15, rolex submariner or lego.</td></tr>
+<tr><td><code>startUrls</code></td><td>array</td><td>Category, search or brand pages of ricardo.ch copied from your browser, such as https://www.ricardo.ch/de/c/uhren-81990/ .</td></tr>
+<tr><td><code>language</code></td><td>string</td><td>The language of the pages read for search terms and category IDs.</td></tr>
+<tr><td><code>maxPages</code></td><td>integer</td><td>Optional. How many pages of 60 listings to read of each category.</td></tr>
+<tr><td><code>offerType</code></td><td>string</td><td>Keep auctions, buy now offers, or both.</td></tr>
+<tr><td><code>conditions</code></td><td>array</td><td>Optional. Keep only listings in one of these conditions.</td></tr>
+<tr><td><code>minPrice</code></td><td>number</td><td>Optional. Keep listings whose price is at least this: the current bid of an auction, else the buy now price.</td></tr>
+<tr><td><code>maxPrice</code></td><td>number</td><td>Optional. Keep listings whose price is at most this.</td></tr>
+<tr><td><code>endingWithinHours</code></td><td>integer</td><td>Optional. Keep only listings that end within this many hours, such as 24 for the auctions of the next day.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same State key, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
+<tr><td><code>stateKey</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;listingId&quot;: &quot;1338370198&quot;,
+    &quot;title&quot;: &quot;OKI C841 Laser Farbdrucker, nur A3, einseitig.&quot;,
+    &quot;url&quot;: &quot;https://www.ricardo.ch/de/a/oki-c841-laser-farbdrucker-nur-a3-einseitig-1338370198/&quot;,
+    &quot;price&quot;: 10,
+    &quot;currency&quot;: &quot;CHF&quot;,
+    &quot;currentBid&quot;: 10,
+    &quot;bidsCount&quot;: 0,
+    &quot;buyNowPrice&quot;: 100,
+    &quot;offerType&quot;: &quot;auctionAndBuyNow&quot;,
+    &quot;hasAuction&quot;: true,
+    &quot;hasBuyNow&quot;: true,
+    &quot;canMakeAnOffer&quot;: false,
+    &quot;condition&quot;: &quot;acceptable&quot;,
+    &quot;brand&quot;: &quot;Oki&quot;,
+    &quot;productType&quot;: &quot;printer&quot;,
+    &quot;categoryId&quot;: 39136,
+    &quot;startDate&quot;: &quot;2026-12-13T10:49:00Z&quot;,
+    &quot;endDate&quot;: &quot;2026-12-20T10:39:00Z&quot;,
+    &quot;hoursLeft&quot;: 115.4,
+    &quot;createdAt&quot;: &quot;2026-12-13T10:49:00Z&quot;,
+    &quot;shippingOptions&quot;: [
+      {
+        &quot;method&quot;: &quot;get_by_buyer&quot;,
+        &quot;cost&quot;: 0
+      }
+    ],
+    &quot;pickupPossible&quot;: true,
+    &quot;freeShipping&quot;: false,
+    &quot;itemZipCode&quot;: &quot;4051&quot;,
+    &quot;itemCity&quot;: &quot;Basel&quot;,
+    &quot;imageUrl&quot;: &quot;https://img.ricardostatic.ch/images/122ca240-c802-43b7-9fb5-5115492b90aa/t_1800x1350/oki-c841-laser-farbdrucker-nur-a3-einseitig&quot;,
+    &quot;thumbnailUrl&quot;: &quot;https://img.ricardostatic.ch/images/122ca240-c802-43b7-9fb5-5115492b90aa/t_265x200/oki-c841-laser-farbdrucker-nur-a3-einseitig&quot;,
+    &quot;promoted&quot;: true,
+    &quot;promoLevel&quot;: &quot;bronze&quot;,
+    &quot;highlight&quot;: &quot;boost&quot;,
+    &quot;moneyGuard&quot;: false,
+    &quot;co2SavingsKg&quot;: 29,
+    &quot;position&quot;: 1,
+    &quot;page&quot;: 1,
+    &quot;listType&quot;: &quot;category&quot;,
+    &quot;listUrl&quot;: &quot;https://www.ricardo.ch/de/c/computer-netzwerk-39091/&quot;,
+    &quot;listTotal&quot;: 62882,
+    &quot;scrapedAt&quot;: &quot;2026-12-15T15:17:12Z&quot;
+  },
+  {
+    &quot;listingId&quot;: &quot;1337963764&quot;,
+    &quot;title&quot;: &quot;Apple Mac Studio M1 Max 32 GB RAM Mini-PC&quot;,
+    &quot;url&quot;: &quot;https://www.ricardo.ch/de/a/apple-mac-studio-m1-max-32-gb-ram-mini-pc-1337963764/&quot;,
+    &quot;price&quot;: 1050,
+    &quot;currency&quot;: &quot;CHF&quot;,
+    &quot;currentBid&quot;: 1050,
+    &quot;bidsCount&quot;: 111,
+    &quot;offerType&quot;: &quot;auction&quot;,
+    &quot;hasAuction&quot;: true,
+    &quot;hasBuyNow&quot;: false,
+    &quot;canMakeAnOffer&quot;: false,
+    &quot;condition&quot;: &quot;like_new&quot;,
+    &quot;brand&quot;: &quot;Apple&quot;,
+    &quot;productType&quot;: &quot;pc&quot;,
+    &quot;categoryId&quot;: 39289,
+    &quot;startDate&quot;: &quot;2026-12-08T15:34:00Z&quot;,
+    &quot;endDate&quot;: &quot;2026-12-15T15:34:00Z&quot;,
+    &quot;hoursLeft&quot;: 0.3,
+    &quot;createdAt&quot;: &quot;2026-12-08T15:34:00Z&quot;,
+    &quot;shippingOptions&quot;: [
+      {
+        &quot;method&quot;: &quot;parcel_b_10kg&quot;,
+        &quot;cost&quot;: 12
+      },
+      {
+        &quot;method&quot;: &quot;get_by_buyer&quot;,
+        &quot;cost&quot;: 0
+      }
+    ],
+    &quot;shippingCostMin&quot;: 12,
+    &quot;pickupPossible&quot;: true,
+    &quot;freeShipping&quot;: false,
+    &quot;itemZipCode&quot;: &quot;2542&quot;,
+    &quot;itemCity&quot;: &quot;Pieterlen&quot;,
+    &quot;imageUrl&quot;: &quot;https://img.ricardostatic.ch/images/3c7ff3ec-b8b5-4f96-98ba-560680573f7f/t_1800x1350/apple-mac-studio-m1-max-32-gb-ram-mini-pc&quot;,
+    &quot;thumbnailUrl&quot;: &quot;https://img.ricardostatic.ch/images/3c7ff3ec-b8b5-4f96-98ba-560680573f7f/t_265x200/apple-mac-studio-m1-max-32-gb-ram-mini-pc&quot;,
+    &quot;promoted&quot;: false,
+    &quot;highlight&quot;: &quot;popular&quot;,
+    &quot;moneyGuard&quot;: true,
+    &quot;position&quot;: 2,
+    &quot;page&quot;: 1,
+    &quot;listType&quot;: &quot;category&quot;,
+    &quot;listUrl&quot;: &quot;https://www.ricardo.ch/de/c/computer-netzwerk-39091/&quot;,
+    &quot;listTotal&quot;: 62882,
+    &quot;scrapedAt&quot;: &quot;2026-12-15T15:17:12Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/ricardo-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;searchTerms&#x27;: [&#x27;rolex&#x27;],
+ &#x27;startUrls&#x27;: [&#x27;https://www.ricardo.ch/de/c/computer-netzwerk-39091/&#x27;],
+ &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/ricardo-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;searchTerms&quot;: [
+    &quot;rolex&quot;
+  ],
+  &quot;startUrls&quot;: [
+    &quot;https://www.ricardo.ch/de/c/computer-netzwerk-39091/&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/ricardo-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~ricardo-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;searchTerms&quot;: [&quot;rolex&quot;], &quot;startUrls&quot;: [&quot;https://www.ricardo.ch/de/c/computer-netzwerk-39091/&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
+<p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
+client's MCP configuration, then ask for the data in plain words:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=v0iddo/ricardo-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre><h3>LangChain (langchain-apify)</h3>
+<pre><code>from langchain_apify import ApifyActorsTool
+
+# pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(&quot;v0iddo/ricardo-scraper&quot;)
+
+run_input = {&#x27;searchTerms&#x27;: [&#x27;rolex&#x27;],
+ &#x27;startUrls&#x27;: [&#x27;https://www.ricardo.ch/de/c/computer-netzwerk-39091/&#x27;],
+ &#x27;maxItems&#x27;: 20}
+
+rows = tool.invoke({&quot;run_input&quot;: run_input})
+print(rows)
+</code></pre><h3>CrewAI (crewai-tools)</h3>
+<pre><code>from crewai_tools import ApifyActorsTool
+
+# set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(actor_name=&quot;v0iddo/ricardo-scraper&quot;)
+
+# then give it to an agent: Agent(role=..., goal=..., backstory=..., tools=[tool])
+</code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
+<code>v0iddo/ricardo-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
+<h2>Price</h2>
+<p>$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. See the <a href="https://apify.com/v0iddo/ricardo-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Search terms and search links give the first page of their search, up to 60 listings in Ricardo&#x27;s order: Ricardo&#x27;s robots.txt closes the later pages and the filters of a search to automated...</li>
+<li>Filters robots.txt closes on Ricardo&#x27;s pages (price range, condition, offer type, sort) are applied here to each row instead: minPrice and maxPrice, conditions, offerType and endingWithinHours....</li>
+<li>price is the current bid of an auction (its start price while bidsCount is 0), else the buy now price, in CHF. offerType is auction, buyNow or auctionAndBuyNow; currentBid and buyNowPrice are each...</li>
+<li>condition is Ricardo&#x27;s key: new, likenew, acceptable (used) or damaged. shippingOptions lists each delivery Ricardo offers with its cost (getby_buyer is pickup by the buyer); shippingCostMin is...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Ricardo Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include title, price, offerType, bidsCount, buyNowPrice, endDate, condition, itemCity, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Ricardo Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/ricardo-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/ricardo-scraper">Open Ricardo Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/gumroad-scraper/">Gumroad Scraper</a>: Gumroad scraper for digital products on Discover: name, price and currency, pay what you want, type, rating...</li>
+<li><a href="/momo-scraper/">Momo Scraper</a>: momo scraper for momoshop.com.tw in Taiwan: name, brand, price, list price, discount, member price, stock,...</li>
+<li><a href="/aldi-au-scraper/">ALDI Scraper</a>: ALDI scraper for ALDI Australia groceries by search word, category, offer list or Special Buys date: name,...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

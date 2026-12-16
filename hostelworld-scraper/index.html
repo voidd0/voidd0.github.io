@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hostelworld Scraper: Hostels, Ratings, Dorm and Room Prices | vøiddo</title>
+<meta name="description" content="Hostelworld scraper for hostels in any city: name, rating and its seven parts, reviews count, lowest dorm b... Python, JavaScript and cURL code, sample output and price...">
+<link rel="canonical" href="https://voidd0.github.io/hostelworld-scraper/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hostelworld Scraper: Hostels, Ratings, Dorm and Room Prices | vøiddo">
+<meta property="og:description" content="Hostelworld scraper for hostels in any city: name, rating and its seven parts, reviews count, lowest dorm b... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:url" content="https://voidd0.github.io/hostelworld-scraper/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Hostelworld Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include name, rating, reviewsCount, dormPriceFrom, privatePriceFrom, city, cityCenterDistanceKm, badges, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Hostelworld Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/hostelworld-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.27 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.889 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
+<main>
+<nav class="crumbs"><a href="/">Guides</a> / Events and travel</nav>
+<h1>Hostelworld Scraper: how to get Hostels, Ratings, Dorm and Room Prices as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Hostelworld scraper for hostels in any city: name, rating and its seven parts, reviews count, lowest dorm bed and private room price, address, coordinates, distance to the centre, badges, awards and link. This guide shows the output fields, a working input, and
+Python, JavaScript and cURL code for the Actor <code>v0iddo/hostelworld-scraper</code> on Apify.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/hostelworld-scraper">Open Hostelworld Scraper on Apify</a></p>
+<h2>What data you get</h2>
+<p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
+<table>
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td>Property</td><td>text</td><td>Yes! Lisbon Hostel</td></tr>
+<tr><td><code>rating</code></td><td>Rating</td><td>number</td><td>9.68</td></tr>
+<tr><td><code>reviewsCount</code></td><td>Reviews</td><td>number</td><td>15282</td></tr>
+<tr><td><code>dormPriceFrom</code></td><td>Dorm from (EUR)</td><td>number</td><td>20</td></tr>
+<tr><td><code>privatePriceFrom</code></td><td>Private from (EUR)</td><td>number</td><td>32</td></tr>
+<tr><td><code>city</code></td><td>City</td><td>text</td><td>Lisbon</td></tr>
+<tr><td><code>cityCenterDistanceKm</code></td><td>To the centre (km)</td><td>number</td><td>0.53</td></tr>
+<tr><td><code>badges</code></td><td>Badges</td><td>list</td><td></td></tr>
+<tr><td><code>imageUrl</code></td><td>Image</td><td>image URL</td><td>https://a.hwstatic.com/image/upload/f_auto,q_auto,t_40/propertyimag...</td></tr>
+<tr><td><code>url</code></td><td>Property</td><td>URL</td><td>https://www.hostelworld.com/hostels/p/36649/yes-lisbon-hostel/</td></tr>
+<tr><td><code>propertyId</code></td><td></td><td>text</td><td>36649</td></tr>
+<tr><td><code>propertyType</code></td><td></td><td>text</td><td>hostel</td></tr>
+<tr><td><code>ratings</code></td><td></td><td>object</td><td>{&quot;security&quot;: 9.8, &quot;location&quot;: 9.84, &quot;staff&quot;: 9.81, &quot;atmosphere&quot;: 9....</td></tr>
+<tr><td><code>priceFrom</code></td><td></td><td>number</td><td>20</td></tr>
+<tr><td><code>currency</code></td><td></td><td>text</td><td>EUR</td></tr>
+<tr><td><code>address</code></td><td></td><td>text</td><td>Rua de Sao Juliao 148</td></tr>
+<tr><td><code>country</code></td><td></td><td>text</td><td>Portugal</td></tr>
+<tr><td><code>continent</code></td><td></td><td>text</td><td>Europe</td></tr>
+<tr><td><code>latitude</code></td><td></td><td>number</td><td>38.7091373</td></tr>
+<tr><td><code>longitude</code></td><td></td><td>number</td><td>-9.1377152</td></tr>
+<tr><td><code>hasAvailability</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>awards</code></td><td></td><td>list</td><td>[{&quot;year&quot;: 2026, &quot;award&quot;: &quot;HOSCARCONTINENTWINNER&quot;, &quot;place&quot;: 10, &quot;are...</td></tr>
+<tr><td><code>shortDescription</code></td><td></td><td>text</td><td>.Yes! Hostels give a whole new meaning to hostels, providing the be...</td></tr>
+<tr><td><code>imagesCount</code></td><td></td><td>number</td><td>30</td></tr>
+<tr><td><code>detailsRead</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>position</code></td><td></td><td>number</td><td>1</td></tr>
+<tr><td><code>page</code></td><td></td><td>number</td><td>1</td></tr>
+<tr><td><code>listType</code></td><td></td><td>text</td><td>city</td></tr>
+<tr><td><code>listName</code></td><td></td><td>text</td><td>Lisbon</td></tr>
+<tr><td><code>listUrl</code></td><td></td><td>text</td><td>https://www.hostelworld.com/hostels/europe/portugal/lisbon/</td></tr>
+<tr><td><code>listTotal</code></td><td></td><td>number</td><td>80</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-15T15:20:54Z</td></tr>
+</tbody>
+</table>
+<h2>Input example</h2>
+<p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
+<pre><code>{
+  &quot;locations&quot;: [
+    &quot;Lisbon&quot;
+  ],
+  &quot;startUrls&quot;: [
+    &quot;https://www.hostelworld.com/hostels/europe/spain/barcelona/&quot;
+  ],
+  &quot;maxItems&quot;: 20
+}</code></pre>
+<table>
+<thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>locations</code></td><td>array</td><td>City names as Hostelworld spells them, such as Lisbon, Barcelona or Bangkok.</td></tr>
+<tr><td><code>startUrls</code></td><td>array</td><td>Hostelworld pages copied from your browser: a city such as https://www.hostelworld.com/hostels/europe/portugal/lisbon/ , a district (.../d/barri-gotic/), a filter such...</td></tr>
+<tr><td><code>maxPages</code></td><td>integer</td><td>Optional. How many pages of 30 properties to read of each city, district or filter, in Hostelworld&#x27;s order.</td></tr>
+<tr><td><code>includeDetails</code></td><td>boolean</td><td>Also read each property&#x27;s own page: full description, facilities, check in and check out times, cancellation, taxes, house rules, payment methods and all photos.</td></tr>
+<tr><td><code>minRating</code></td><td>number</td><td>Optional. Keep properties rated at least this on Hostelworld&#x27;s scale of 0 to 10, such as 8.5.</td></tr>
+<tr><td><code>maxPrice</code></td><td>number</td><td>Optional. Keep properties whose cheapest bed or room per night, as Hostelworld shows it, is at most this many euros.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same State key, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
+<tr><td><code>stateKey</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
+</tbody>
+</table>
+<h2>Output sample</h2>
+<p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
+<pre><code>[
+  {
+    &quot;propertyId&quot;: &quot;36649&quot;,
+    &quot;name&quot;: &quot;Yes! Lisbon Hostel&quot;,
+    &quot;propertyType&quot;: &quot;hostel&quot;,
+    &quot;url&quot;: &quot;https://www.hostelworld.com/hostels/p/36649/yes-lisbon-hostel/&quot;,
+    &quot;rating&quot;: 9.68,
+    &quot;reviewsCount&quot;: 15282,
+    &quot;ratings&quot;: {
+      &quot;security&quot;: 9.8,
+      &quot;location&quot;: 9.84,
+      &quot;staff&quot;: 9.81,
+      &quot;atmosphere&quot;: 9.62,
+      &quot;cleanliness&quot;: 9.65,
+      &quot;valueForMoney&quot;: 9.5,
+      &quot;facilities&quot;: 9.57
+    },
+    &quot;dormPriceFrom&quot;: 20,
+    &quot;privatePriceFrom&quot;: 32,
+    &quot;priceFrom&quot;: 20,
+    &quot;currency&quot;: &quot;EUR&quot;,
+    &quot;address&quot;: &quot;Rua de Sao Juliao 148&quot;,
+    &quot;city&quot;: &quot;Lisbon&quot;,
+    &quot;country&quot;: &quot;Portugal&quot;,
+    &quot;continent&quot;: &quot;Europe&quot;,
+    &quot;latitude&quot;: 38.7091373,
+    &quot;longitude&quot;: -9.1377152,
+    &quot;cityCenterDistanceKm&quot;: 0.53,
+    &quot;hasAvailability&quot;: true,
+    &quot;awards&quot;: [
+      {
+        &quot;year&quot;: 2026,
+        &quot;award&quot;: &quot;HOSCARCONTINENTWINNER&quot;,
+        &quot;place&quot;: 10,
+        &quot;area&quot;: &quot;Europe&quot;
+      }
+    ],
+    &quot;shortDescription&quot;: &quot;.Yes! Hostels give a whole new meaning to hostels, providing the best service and infrastructure in the best possible location. In Yes! L...&quot;,
+    &quot;imageUrl&quot;: &quot;https://a.hwstatic.com/image/upload/f_auto,q_auto,t_40/propertyimages/3/36649/clgjsiiqn96qksjzxbxm.jpg&quot;,
+    &quot;imagesCount&quot;: 30,
+    &quot;detailsRead&quot;: false,
+    &quot;position&quot;: 1,
+    &quot;page&quot;: 1,
+    &quot;listType&quot;: &quot;city&quot;,
+    &quot;listName&quot;: &quot;Lisbon&quot;,
+    &quot;listUrl&quot;: &quot;https://www.hostelworld.com/hostels/europe/portugal/lisbon/&quot;,
+    &quot;listTotal&quot;: 80,
+    &quot;scrapedAt&quot;: &quot;2026-12-15T15:20:54Z&quot;
+  },
+  {
+    &quot;propertyId&quot;: &quot;15529&quot;,
+    &quot;name&quot;: &quot;Home Lisbon Hostel&quot;,
+    &quot;propertyType&quot;: &quot;hostel&quot;,
+    &quot;url&quot;: &quot;https://www.hostelworld.com/hostels/p/15529/home-lisbon-hostel/&quot;,
+    &quot;rating&quot;: 9.74,
+    &quot;reviewsCount&quot;: 14181,
+    &quot;ratings&quot;: {
+      &quot;security&quot;: 9.79,
+      &quot;location&quot;: 9.86,
+      &quot;staff&quot;: 9.74,
+      &quot;atmosphere&quot;: 9.73,
+      &quot;cleanliness&quot;: 9.76,
+      &quot;valueForMoney&quot;: 9.68,
+      &quot;facilities&quot;: 9.62
+    },
+    &quot;dormPriceFrom&quot;: 20.95,
+    &quot;privatePriceFrom&quot;: 49.88,
+    &quot;priceFrom&quot;: 20.95,
+    &quot;currency&quot;: &quot;EUR&quot;,
+    &quot;address&quot;: &quot;Rua de Sao Nicolau, 13, 2E&quot;,
+    &quot;city&quot;: &quot;Lisbon&quot;,
+    &quot;country&quot;: &quot;Portugal&quot;,
+    &quot;continent&quot;: &quot;Europe&quot;,
+    &quot;latitude&quot;: 38.7105255,
+    &quot;longitude&quot;: -9.1361789,
+    &quot;cityCenterDistanceKm&quot;: 0.44,
+    &quot;hasAvailability&quot;: true,
+    &quot;awards&quot;: [
+      {
+        &quot;year&quot;: 2025,
+        &quot;award&quot;: &quot;BESTMEDIUMHOSTELC&quot;,
+        &quot;place&quot;: 2,
+        &quot;area&quot;: &quot;Europe&quot;
+      }
+    ],
+    &quot;imageUrl&quot;: &quot;https://a.hwstatic.com/image/upload/f_auto,q_auto,t_40/propertyimages/1/15529/tdkofzqlugdtnxh4mcwb.jpg&quot;,
+    &quot;imagesCount&quot;: 30,
+    &quot;detailsRead&quot;: false,
+    &quot;position&quot;: 2,
+    &quot;page&quot;: 1,
+    &quot;listType&quot;: &quot;city&quot;,
+    &quot;listName&quot;: &quot;Lisbon&quot;,
+    &quot;listUrl&quot;: &quot;https://www.hostelworld.com/hostels/europe/portugal/lisbon/&quot;,
+    &quot;listTotal&quot;: 80,
+    &quot;scrapedAt&quot;: &quot;2026-12-15T15:20:54Z&quot;
+  }
+]</code></pre>
+<h2>Code: Python, JavaScript and cURL</h2>
+<p>Get your API token in Apify Console under Settings, then Integrations. The Actor id is <code>v0iddo/hostelworld-scraper</code>.</p>
+<h3>Python (apify-client)</h3>
+<pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
+
+run_input = {&#x27;locations&#x27;: [&#x27;Lisbon&#x27;],
+ &#x27;startUrls&#x27;: [&#x27;https://www.hostelworld.com/hostels/europe/spain/barcelona/&#x27;],
+ &#x27;maxItems&#x27;: 20}
+
+run = client.actor(&quot;v0iddo/hostelworld-scraper&quot;).call(run_input=run_input)
+for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
+    print(item)
+</code></pre><h3>JavaScript (apify-client)</h3>
+<pre><code>import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
+
+const input = {
+  &quot;locations&quot;: [
+    &quot;Lisbon&quot;
+  ],
+  &quot;startUrls&quot;: [
+    &quot;https://www.hostelworld.com/hostels/europe/spain/barcelona/&quot;
+  ],
+  &quot;maxItems&quot;: 20
+};
+
+const run = await client.actor(&#x27;v0iddo/hostelworld-scraper&#x27;).call(input);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+</code></pre><h3>cURL</h3>
+<pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~hostelworld-scraper/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;locations&quot;: [&quot;Lisbon&quot;], &quot;startUrls&quot;: [&quot;https://www.hostelworld.com/hostels/europe/spain/barcelona/&quot;], &quot;maxItems&quot;: 20}&#x27;
+</code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
+<p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
+client's MCP configuration, then ask for the data in plain words:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=v0iddo/hostelworld-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}
+</code></pre><h3>LangChain (langchain-apify)</h3>
+<pre><code>from langchain_apify import ApifyActorsTool
+
+# pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(&quot;v0iddo/hostelworld-scraper&quot;)
+
+run_input = {&#x27;locations&#x27;: [&#x27;Lisbon&#x27;],
+ &#x27;startUrls&#x27;: [&#x27;https://www.hostelworld.com/hostels/europe/spain/barcelona/&#x27;],
+ &#x27;maxItems&#x27;: 20}
+
+rows = tool.invoke({&quot;run_input&quot;: run_input})
+print(rows)
+</code></pre><h3>CrewAI (crewai-tools)</h3>
+<pre><code>from crewai_tools import ApifyActorsTool
+
+# set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
+tool = ApifyActorsTool(actor_name=&quot;v0iddo/hostelworld-scraper&quot;)
+
+# then give it to an agent: Agent(role=..., goal=..., backstory=..., tools=[tool])
+</code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
+<code>v0iddo/hostelworld-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
+<h2>Price</h2>
+<p>$1.27 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.889 per 1,000. See the <a href="https://apify.com/v0iddo/hostelworld-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Cities are read page by page in Hostelworld&#x27;s own order, 30 properties a page, all pages up to Pages per city. A city name is read as Hostelworld&#x27;s link for it (hostelworld.com/hostels/Lisbon...</li>
+<li>Prices are in euros, as Hostelworld&#x27;s city pages show them: dormPriceFrom is the cheapest dorm bed per night, privatePriceFrom the cheapest private room, priceFrom the lower of the two; where...</li>
+<li>rating is Hostelworld&#x27;s score from 0 to 10 with reviewsCount reviews; ratings holds its seven parts (security, location, staff, atmosphere, cleanliness, valueForMoney, facilities). awards are...</li>
+<li>With Property details each property&#x27;s own page is read too: description, facilities by name, check in and check out times, the days before arrival a booking can be cancelled at no cost, pets...</li>
+</ul>
+<h2>FAQ</h2>
+<h3>What data does the Hostelworld Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include name, rating, reviewsCount, dormPriceFrom, privatePriceFrom, city, cityCenterDistanceKm, badges, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Hostelworld Scraper from Python?</h3>
+<p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/hostelworld-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
+<h3>Can I use it without writing code?</h3>
+<p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
+<h3>How much does it cost?</h3>
+<p>$1.27 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.889 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<h3>How do I limit the number of results?</h3>
+<p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
+<h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
+<p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/hostelworld-scraper">Open Hostelworld Scraper on Apify</a></p>
+<h2>Related guides</h2>
+<ul>
+<li><a href="/airbnb-rooms-scraper/">Airbnb Rooms Scraper</a>: Airbnb rooms scraper: paste listing links or IDs and get one row each with type, guests, beds by room, ever...</li>
+<li><a href="/wongnai-scraper/">Wongnai Scraper</a>: Wongnai scraper for Thailand: restaurants, cafes, spas, hotels and shops by keyword and place, with rating,...</li>
+<li><a href="/posh-vip-scraper/">Posh.vip Scraper</a>: Posh.vip scraper for party, nightlife and social events in 15 US cities: title, local and UTC start, venue,...</li>
+</ul>
+</main>
+<footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
+Example code lives in <a href="https://github.com/voidd0/apify-actors">github.com/voidd0/apify-actors</a>.</footer>
+</body>
+</html>

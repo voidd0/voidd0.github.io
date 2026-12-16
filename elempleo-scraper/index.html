@@ -38,7 +38,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/elempleo-scraper</co
 <tr><td><code>salaryMax</code></td><td>Salary max</td><td>number</td><td>6000000</td></tr>
 <tr><td><code>contractType</code></td><td>Contract</td><td>text</td><td>Indefinido</td></tr>
 <tr><td><code>workMode</code></td><td>Work mode</td><td>text</td><td>onsite</td></tr>
-<tr><td><code>postedText</code></td><td>Posted</td><td>text</td><td>Hace 1 semana</td></tr>
+<tr><td><code>postedText</code></td><td>Posted</td><td>text</td><td>Hace 1 mes</td></tr>
 <tr><td><code>url</code></td><td>Posting</td><td>URL</td><td>https://www.elempleo.com/co/ofertas-trabajo/contadora-1886790169</td></tr>
 <tr><td><code>jobId</code></td><td></td><td>text</td><td>1886790169</td></tr>
 <tr><td><code>confidentialEmployer</code></td><td></td><td>true/false</td><td>true</td></tr>
@@ -52,7 +52,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/elempleo-scraper</co
 
 Compañía multinacional especializada en soluciones de ...</td></tr>
 <tr><td><code>searchTerm</code></td><td></td><td>text</td><td>contador</td></tr>
-<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-11-15T06:24:38Z</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-11T04:33:42Z</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -100,23 +100,23 @@ Compañía multinacional especializada en soluciones de ...</td></tr>
     &quot;tags&quot;: [
       &quot;contador&quot;
     ],
-    &quot;postedText&quot;: &quot;Hace 1 semana&quot;,
+    &quot;postedText&quot;: &quot;Hace 1 mes&quot;,
     &quot;description&quot;: &quot;CONTADOR(A)\n\nCompañía multinacional especializada en soluciones de refrigeración industrial y eficiencia energética, nos encontramos en l...&quot;,
     &quot;url&quot;: &quot;https://www.elempleo.com/co/ofertas-trabajo/contadora-1886790169&quot;,
     &quot;searchTerm&quot;: &quot;contador&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-15T06:24:38Z&quot;
+    &quot;scrapedAt&quot;: &quot;2026-12-11T04:33:42Z&quot;
   },
   {
-    &quot;jobId&quot;: &quot;1886777492&quot;,
-    &quot;title&quot;: &quot;Contador financiero&quot;,
+    &quot;jobId&quot;: &quot;1886784304&quot;,
+    &quot;title&quot;: &quot;Contador sap&quot;,
     &quot;company&quot;: &quot;SUMMAR PRODUCTIVIDAD S.A.S&quot;,
     &quot;confidentialEmployer&quot;: false,
     &quot;city&quot;: &quot;Bogotá&quot;,
     &quot;country&quot;: &quot;Colombia&quot;,
     &quot;countryCode&quot;: &quot;co&quot;,
-    &quot;salaryText&quot;: &quot;$4 a $4,5 millones&quot;,
-    &quot;salaryMin&quot;: 4000000,
-    &quot;salaryMax&quot;: 4500000,
+    &quot;salaryText&quot;: &quot;$3 a $3,5 millones&quot;,
+    &quot;salaryMin&quot;: 3000000,
+    &quot;salaryMax&quot;: 3500000,
     &quot;salaryCurrency&quot;: &quot;COP&quot;,
     &quot;salaryInterval&quot;: &quot;month&quot;,
     &quot;salaryHidden&quot;: false,
@@ -127,10 +127,10 @@ Compañía multinacional especializada en soluciones de ...</td></tr>
       &quot;contador&quot;
     ],
     &quot;postedText&quot;: &quot;Hace 1 mes&quot;,
-    &quot;description&quot;: &quot;Nos encontramos en la búsqueda de Contador Financiero para fortalecer su equipo contable en la ciudad de Bogotá.\nSi eres un profesional a...&quot;,
-    &quot;url&quot;: &quot;https://www.elempleo.com/co/ofertas-trabajo/contador-financiero-1886777492&quot;,
+    &quot;description&quot;: &quot;Reconocida entidad financiera requiere CONTADOR con manejo de SAP, con experiencia reciente y continua de dos años minimo, realizando ges...&quot;,
+    &quot;url&quot;: &quot;https://www.elempleo.com/co/ofertas-trabajo/contador-sap-1886784304&quot;,
     &quot;searchTerm&quot;: &quot;contador&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-15T06:24:38Z&quot;
+    &quot;scrapedAt&quot;: &quot;2026-12-11T04:33:42Z&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -230,9 +230,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/elempleo-scraper&quot;)
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/elempleo-scraper">Open elempleo Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
+<li><a href="/linkedin-jobs-scraper/">LinkedIn Jobs Scraper</a>: LinkedIn jobs scraper for the public job search, no login: title, company, place, date posted, salary as sh...</li>
 <li><a href="/seek-scraper/">Seek Scraper</a>: Seek scraper for job ads on seek.com.au and seek.co.nz, no login: title, company, place, salary with min, m...</li>
 <li><a href="/magneto365-scraper/">Magneto365 Scraper</a>: Magneto365 scraper for job postings in Colombia: title, company, city, monthly salary range in COP, contrac...</li>
-<li><a href="/freejobalert-scraper/">FreeJobAlert Scraper</a>: FreeJobAlert scraper for India&#x27;s government job notifications: recruiting board and organization, post, num...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
