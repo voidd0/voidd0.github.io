@@ -26,26 +26,26 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/zillow-scraper</code
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>address</code></td><td>Address</td><td>text</td><td>12703 Timberside Dr, Austin, TX 78727</td></tr>
-<tr><td><code>priceText</code></td><td>Price</td><td>text</td><td>$498,000</td></tr>
-<tr><td><code>price</code></td><td>Price (USD)</td><td>number</td><td>498000</td></tr>
-<tr><td><code>beds</code></td><td>Beds</td><td>number</td><td>3</td></tr>
-<tr><td><code>baths</code></td><td>Baths</td><td>number</td><td>2</td></tr>
-<tr><td><code>livingArea</code></td><td>Living area (sq ft)</td><td>number</td><td>1438</td></tr>
+<tr><td><code>address</code></td><td>Address</td><td>text</td><td>1900 Woodland Ave, Austin, TX 78741</td></tr>
+<tr><td><code>priceText</code></td><td>Price</td><td>text</td><td>$750,000</td></tr>
+<tr><td><code>price</code></td><td>Price (USD)</td><td>number</td><td>750000</td></tr>
+<tr><td><code>beds</code></td><td>Beds</td><td>number</td><td>4</td></tr>
+<tr><td><code>baths</code></td><td>Baths</td><td>number</td><td>3</td></tr>
+<tr><td><code>livingArea</code></td><td>Living area (sq ft)</td><td>number</td><td>2073</td></tr>
 <tr><td><code>homeType</code></td><td>Home type</td><td>text</td><td>SINGLE_FAMILY</td></tr>
 <tr><td><code>status</code></td><td>Status</td><td>text</td><td>FOR_SALE</td></tr>
-<tr><td><code>daysOnZillow</code></td><td>Days on Zillow</td><td>number</td><td>7</td></tr>
-<tr><td><code>brokerName</code></td><td>Brokerage</td><td>text</td><td>Ready Real Estate</td></tr>
-<tr><td><code>url</code></td><td>Listing</td><td>URL</td><td>https://www.zillow.com/homedetails/12703-Timberside-Dr-Austin-TX-78...</td></tr>
-<tr><td><code>zpid</code></td><td></td><td>text</td><td>339458430</td></tr>
-<tr><td><code>street</code></td><td></td><td>text</td><td>12703 Timberside Dr</td></tr>
+<tr><td><code>daysOnZillow</code></td><td>Days on Zillow</td><td>number</td><td>19</td></tr>
+<tr><td><code>brokerName</code></td><td>Brokerage</td><td>text</td><td>eXp Realty, LLC</td></tr>
+<tr><td><code>url</code></td><td>Listing</td><td>URL</td><td>https://www.zillow.com/homedetails/1900-Woodland-Ave-Austin-TX-7874...</td></tr>
+<tr><td><code>zpid</code></td><td></td><td>text</td><td>29461521</td></tr>
+<tr><td><code>street</code></td><td></td><td>text</td><td>1900 Woodland Ave</td></tr>
 <tr><td><code>city</code></td><td></td><td>text</td><td>Austin</td></tr>
 <tr><td><code>state</code></td><td></td><td>text</td><td>TX</td></tr>
-<tr><td><code>zipcode</code></td><td></td><td>text</td><td>78727</td></tr>
-<tr><td><code>lotArea</code></td><td></td><td>number</td><td>6599</td></tr>
-<tr><td><code>latitude</code></td><td></td><td>number</td><td>30.426064</td></tr>
-<tr><td><code>longitude</code></td><td></td><td>number</td><td>-97.706955</td></tr>
-<tr><td><code>imgSrc</code></td><td></td><td>text</td><td>https://photos.zillowstatic.com/fp/ac699e2f4316f2d775bef763eb55dc04...</td></tr>
+<tr><td><code>zipcode</code></td><td></td><td>text</td><td>78741</td></tr>
+<tr><td><code>lotArea</code></td><td></td><td>number</td><td>13094</td></tr>
+<tr><td><code>latitude</code></td><td></td><td>number</td><td>30.23775</td></tr>
+<tr><td><code>longitude</code></td><td></td><td>number</td><td>-97.730865</td></tr>
+<tr><td><code>imgSrc</code></td><td></td><td>text</td><td>https://photos.zillowstatic.com/fp/4d725a95e9caddf8d55180f13ca38f3a...</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -75,48 +75,48 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/zillow-scraper</code
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;zpid&quot;: &quot;339458430&quot;,
-    &quot;address&quot;: &quot;12703 Timberside Dr, Austin, TX 78727&quot;,
-    &quot;street&quot;: &quot;12703 Timberside Dr&quot;,
+    &quot;zpid&quot;: &quot;29461521&quot;,
+    &quot;address&quot;: &quot;1900 Woodland Ave, Austin, TX 78741&quot;,
+    &quot;street&quot;: &quot;1900 Woodland Ave&quot;,
     &quot;city&quot;: &quot;Austin&quot;,
     &quot;state&quot;: &quot;TX&quot;,
-    &quot;zipcode&quot;: &quot;78727&quot;,
-    &quot;price&quot;: 498000,
-    &quot;priceText&quot;: &quot;$498,000&quot;,
-    &quot;beds&quot;: 3,
-    &quot;baths&quot;: 2,
-    &quot;livingArea&quot;: 1438,
-    &quot;lotArea&quot;: 6599,
+    &quot;zipcode&quot;: &quot;78741&quot;,
+    &quot;price&quot;: 750000,
+    &quot;priceText&quot;: &quot;$750,000&quot;,
+    &quot;beds&quot;: 4,
+    &quot;baths&quot;: 3,
+    &quot;livingArea&quot;: 2073,
+    &quot;lotArea&quot;: 13094,
     &quot;homeType&quot;: &quot;SINGLE_FAMILY&quot;,
     &quot;status&quot;: &quot;FOR_SALE&quot;,
-    &quot;daysOnZillow&quot;: 7,
-    &quot;latitude&quot;: 30.426064,
-    &quot;longitude&quot;: -97.706955,
-    &quot;brokerName&quot;: &quot;Ready Real Estate&quot;,
-    &quot;imgSrc&quot;: &quot;https://photos.zillowstatic.com/fp/ac699e2f4316f2d775bef763eb55dc04-p_e.jpg&quot;,
-    &quot;url&quot;: &quot;https://www.zillow.com/homedetails/12703-Timberside-Dr-Austin-TX-78727/339458430_zpid/&quot;
+    &quot;daysOnZillow&quot;: 19,
+    &quot;latitude&quot;: 30.23775,
+    &quot;longitude&quot;: -97.730865,
+    &quot;brokerName&quot;: &quot;eXp Realty, LLC&quot;,
+    &quot;imgSrc&quot;: &quot;https://photos.zillowstatic.com/fp/4d725a95e9caddf8d55180f13ca38f3a-p_e.jpg&quot;,
+    &quot;url&quot;: &quot;https://www.zillow.com/homedetails/1900-Woodland-Ave-Austin-TX-78741/29461521_zpid/&quot;
   },
   {
-    &quot;zpid&quot;: &quot;64483231&quot;,
-    &quot;address&quot;: &quot;5406 S Hearsey Dr, Austin, TX 78744&quot;,
-    &quot;street&quot;: &quot;5406 S Hearsey Dr&quot;,
+    &quot;zpid&quot;: &quot;29434579&quot;,
+    &quot;address&quot;: &quot;1101 Silverton Ct, Austin, TX 78753&quot;,
+    &quot;street&quot;: &quot;1101 Silverton Ct&quot;,
     &quot;city&quot;: &quot;Austin&quot;,
     &quot;state&quot;: &quot;TX&quot;,
-    &quot;zipcode&quot;: &quot;78744&quot;,
-    &quot;price&quot;: 325000,
-    &quot;priceText&quot;: &quot;$325,000&quot;,
+    &quot;zipcode&quot;: &quot;78753&quot;,
+    &quot;price&quot;: 312000,
+    &quot;priceText&quot;: &quot;$312,000&quot;,
     &quot;beds&quot;: 3,
     &quot;baths&quot;: 3,
-    &quot;livingArea&quot;: 2170,
-    &quot;lotArea&quot;: 6477,
+    &quot;livingArea&quot;: 1328,
+    &quot;lotArea&quot;: 7841,
     &quot;homeType&quot;: &quot;SINGLE_FAMILY&quot;,
     &quot;status&quot;: &quot;FOR_SALE&quot;,
-    &quot;daysOnZillow&quot;: 148,
-    &quot;latitude&quot;: 30.19809,
-    &quot;longitude&quot;: -97.732635,
-    &quot;brokerName&quot;: &quot;Opendoor Brokerage LLC&quot;,
-    &quot;imgSrc&quot;: &quot;https://photos.zillowstatic.com/fp/6bce3d65f34594e4e9bb4cf4e37a8051-p_e.jpg&quot;,
-    &quot;url&quot;: &quot;https://www.zillow.com/homedetails/5406-S-Hearsey-Dr-Austin-TX-78744/64483231_zpid/&quot;
+    &quot;daysOnZillow&quot;: 97,
+    &quot;latitude&quot;: 30.384905,
+    &quot;longitude&quot;: -97.66158,
+    &quot;brokerName&quot;: &quot;Sprout Realty&quot;,
+    &quot;imgSrc&quot;: &quot;https://photos.zillowstatic.com/fp/8c39775c61383a44fe29c4878a34efbf-p_e.jpg&quot;,
+    &quot;url&quot;: &quot;https://www.zillow.com/homedetails/1101-Silverton-Ct-Austin-TX-78753/29434579_zpid/&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

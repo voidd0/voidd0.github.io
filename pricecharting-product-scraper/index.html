@@ -30,20 +30,20 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/pricecharting-produc
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>productId</code></td><td>Product ID</td><td>text</td><td>6889</td></tr>
-<tr><td><code>title</code></td><td>Product</td><td>text</td><td>Chrono Trigger</td></tr>
+<tr><td><code>productId</code></td><td>Product ID</td><td>text</td><td>6910</td></tr>
+<tr><td><code>title</code></td><td>Product</td><td>text</td><td>EarthBound</td></tr>
 <tr><td><code>consoleName</code></td><td>Console or set</td><td>text</td><td>Super Nintendo</td></tr>
-<tr><td><code>loosePrice</code></td><td>Loose or ungraded USD</td><td>number</td><td>270</td></tr>
-<tr><td><code>cibPrice</code></td><td>Complete in box USD</td><td>number</td><td>849.97</td></tr>
-<tr><td><code>newPrice</code></td><td>New USD</td><td>number</td><td>1641.76</td></tr>
-<tr><td><code>imageUrl</code></td><td>Image</td><td>image URL</td><td>https://storage.googleapis.com/images.pricecharting.com/rfif6ydrmbu...</td></tr>
-<tr><td><code>url</code></td><td>Product page</td><td>URL</td><td>https://www.pricecharting.com/game/super-nintendo/chrono-trigger</td></tr>
+<tr><td><code>loosePrice</code></td><td>Loose or ungraded USD</td><td>number</td><td>393.5</td></tr>
+<tr><td><code>cibPrice</code></td><td>Complete in box USD</td><td>number</td><td>2250</td></tr>
+<tr><td><code>newPrice</code></td><td>New USD</td><td>number</td><td>7200</td></tr>
+<tr><td><code>imageUrl</code></td><td>Image</td><td>image URL</td><td>https://storage.googleapis.com/images.pricecharting.com/hf2mz237b5f...</td></tr>
+<tr><td><code>url</code></td><td>Product page</td><td>URL</td><td>https://www.pricecharting.com/game/super-nintendo/earthbound</td></tr>
 <tr><td><code>category</code></td><td></td><td>text</td><td>Video Games</td></tr>
-<tr><td><code>prices</code></td><td></td><td>object</td><td>{&quot;Loose&quot;: 270, &quot;Complete&quot;: 849.97, &quot;New&quot;: 1641.76}</td></tr>
+<tr><td><code>prices</code></td><td></td><td>object</td><td>{&quot;Loose&quot;: 393.5, &quot;Complete&quot;: 2250, &quot;New&quot;: 7200}</td></tr>
 <tr><td><code>currency</code></td><td></td><td>text</td><td>USD</td></tr>
 <tr><td><code>consoleUrl</code></td><td></td><td>text</td><td>https://www.pricecharting.com/console/super-nintendo</td></tr>
 <tr><td><code>sourceUrl</code></td><td></td><td>text</td><td>https://www.pricecharting.com/console/super-nintendo</td></tr>
-<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-11-18T06:02:51Z</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-13T04:37:02Z</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -71,44 +71,44 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/pricecharting-produc
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;productId&quot;: &quot;6889&quot;,
-    &quot;title&quot;: &quot;Chrono Trigger&quot;,
-    &quot;consoleName&quot;: &quot;Super Nintendo&quot;,
-    &quot;category&quot;: &quot;Video Games&quot;,
-    &quot;loosePrice&quot;: 270,
-    &quot;cibPrice&quot;: 849.97,
-    &quot;newPrice&quot;: 1641.76,
-    &quot;prices&quot;: {
-      &quot;Loose&quot;: 270,
-      &quot;Complete&quot;: 849.97,
-      &quot;New&quot;: 1641.76
-    },
-    &quot;currency&quot;: &quot;USD&quot;,
-    &quot;imageUrl&quot;: &quot;https://storage.googleapis.com/images.pricecharting.com/rfif6ydrmbugtrol/1600.jpg&quot;,
-    &quot;url&quot;: &quot;https://www.pricecharting.com/game/super-nintendo/chrono-trigger&quot;,
-    &quot;consoleUrl&quot;: &quot;https://www.pricecharting.com/console/super-nintendo&quot;,
-    &quot;sourceUrl&quot;: &quot;https://www.pricecharting.com/console/super-nintendo&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-18T06:02:51Z&quot;
-  },
-  {
     &quot;productId&quot;: &quot;6910&quot;,
     &quot;title&quot;: &quot;EarthBound&quot;,
     &quot;consoleName&quot;: &quot;Super Nintendo&quot;,
     &quot;category&quot;: &quot;Video Games&quot;,
-    &quot;loosePrice&quot;: 385,
-    &quot;cibPrice&quot;: 2285.92,
-    &quot;newPrice&quot;: 2312.22,
+    &quot;loosePrice&quot;: 393.5,
+    &quot;cibPrice&quot;: 2250,
+    &quot;newPrice&quot;: 7200,
     &quot;prices&quot;: {
-      &quot;Loose&quot;: 385,
-      &quot;Complete&quot;: 2285.92,
-      &quot;New&quot;: 2312.22
+      &quot;Loose&quot;: 393.5,
+      &quot;Complete&quot;: 2250,
+      &quot;New&quot;: 7200
     },
     &quot;currency&quot;: &quot;USD&quot;,
     &quot;imageUrl&quot;: &quot;https://storage.googleapis.com/images.pricecharting.com/hf2mz237b5f4r5iz/1600.jpg&quot;,
     &quot;url&quot;: &quot;https://www.pricecharting.com/game/super-nintendo/earthbound&quot;,
     &quot;consoleUrl&quot;: &quot;https://www.pricecharting.com/console/super-nintendo&quot;,
     &quot;sourceUrl&quot;: &quot;https://www.pricecharting.com/console/super-nintendo&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-18T06:02:51Z&quot;
+    &quot;scrapedAt&quot;: &quot;2026-12-13T04:37:02Z&quot;
+  },
+  {
+    &quot;productId&quot;: &quot;6889&quot;,
+    &quot;title&quot;: &quot;Chrono Trigger&quot;,
+    &quot;consoleName&quot;: &quot;Super Nintendo&quot;,
+    &quot;category&quot;: &quot;Video Games&quot;,
+    &quot;loosePrice&quot;: 267.5,
+    &quot;cibPrice&quot;: 804.16,
+    &quot;newPrice&quot;: 1642.44,
+    &quot;prices&quot;: {
+      &quot;Loose&quot;: 267.5,
+      &quot;Complete&quot;: 804.16,
+      &quot;New&quot;: 1642.44
+    },
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;imageUrl&quot;: &quot;https://storage.googleapis.com/images.pricecharting.com/rfif6ydrmbugtrol/1600.jpg&quot;,
+    &quot;url&quot;: &quot;https://www.pricecharting.com/game/super-nintendo/chrono-trigger&quot;,
+    &quot;consoleUrl&quot;: &quot;https://www.pricecharting.com/console/super-nintendo&quot;,
+    &quot;sourceUrl&quot;: &quot;https://www.pricecharting.com/console/super-nintendo&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-13T04:37:02Z&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

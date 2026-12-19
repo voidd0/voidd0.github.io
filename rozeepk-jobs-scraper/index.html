@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rozee.pk Jobs Scraper: Pakistan Jobs, Salaries and Skills | vøiddo</title>
-<meta name="description" content="Scrape job listings from Rozee.pk by keyword and optional city. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
+<meta name="description" content="Rozee.pk jobs scraper for listings by keyword and optional city. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
 <link rel="canonical" href="https://voidd0.github.io/rozeepk-jobs-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Rozee.pk Jobs Scraper: Pakistan Jobs, Salaries and Skills | vøiddo">
-<meta property="og:description" content="Scrape job listings from Rozee.pk by keyword and optional city. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
+<meta property="og:description" content="Rozee.pk jobs scraper for listings by keyword and optional city. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
 <meta property="og:url" content="https://voidd0.github.io/rozeepk-jobs-scraper/">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Rozee.pk Jobs Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include jobId, title, company, city, jobType, experience, salaryMin, salaryMax, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Rozee.pk Jobs Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/rozeepk-jobs-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.79 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.553 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
@@ -18,7 +18,7 @@
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
 <h1>Rozee.pk Jobs Scraper: how to get Pakistan Jobs, Salaries and Skills as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Scrape job listings from Rozee.pk by keyword and optional city. This guide shows the output fields, a working input, and
+<p class="lead">Rozee.pk jobs scraper for listings by keyword and optional city. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/rozeepk-jobs-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/rozeepk-jobs-scraper">Open Rozee.pk Jobs Scraper on Apify</a></p>
 <h2>More on voiddo.com</h2>
@@ -30,21 +30,21 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rozeepk-jobs-scraper
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>jobId</code></td><td>Job ID</td><td>text</td><td>1951816</td></tr>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Associate Developer Service Now</td></tr>
-<tr><td><code>company</code></td><td>Company</td><td>text</td><td>US Based Company for IT Services</td></tr>
+<tr><td><code>jobId</code></td><td>Job ID</td><td>text</td><td>2003396</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Java Backend Developer - WFH/ Remote-Work (5 Years Exp Needed At le...</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Seeka Technology</td></tr>
 <tr><td><code>city</code></td><td>City</td><td>text</td><td>All Cities</td></tr>
-<tr><td><code>jobType</code></td><td>Job Type</td><td>text</td><td>Full Time/Permanent</td></tr>
-<tr><td><code>experience</code></td><td>Experience</td><td>text</td><td>1 Year</td></tr>
-<tr><td><code>salaryMin</code></td><td>Salary Min</td><td>number</td><td>150000</td></tr>
-<tr><td><code>salaryMax</code></td><td>Salary Max</td><td>number</td><td>150000</td></tr>
+<tr><td><code>jobType</code></td><td>Job Type</td><td>text</td><td>First Shift (Day)</td></tr>
+<tr><td><code>experience</code></td><td>Experience</td><td>text</td><td>3 Years</td></tr>
+<tr><td><code>salaryMin</code></td><td>Salary Min</td><td>number</td><td></td></tr>
+<tr><td><code>salaryMax</code></td><td>Salary Max</td><td>number</td><td></td></tr>
 <tr><td><code>currency</code></td><td>Currency</td><td>text</td><td>PKR</td></tr>
-<tr><td><code>skills</code></td><td>Skills</td><td>list</td><td>[&quot;Business Analysis&quot;, &quot;IT Service Management&quot;, &quot;Incident Management&quot;]</td></tr>
-<tr><td><code>postedDate</code></td><td>Posted Date</td><td>date</td><td>2026-11-11</td></tr>
-<tr><td><code>applyBy</code></td><td>Apply By</td><td>date</td><td>2026-12-10</td></tr>
-<tr><td><code>url</code></td><td>Job URL</td><td>URL</td><td>https://www.rozee.pk/job/joblink/us-based-company-for-it-services-a...</td></tr>
+<tr><td><code>skills</code></td><td>Skills</td><td>list</td><td></td></tr>
+<tr><td><code>postedDate</code></td><td>Posted Date</td><td>date</td><td>2026-12-01</td></tr>
+<tr><td><code>applyBy</code></td><td>Apply By</td><td>date</td><td>2026-12-31</td></tr>
+<tr><td><code>url</code></td><td>Job URL</td><td>URL</td><td>https://www.rozee.pk/job/joblink/java-backend-developer-wfh-remote-...</td></tr>
 <tr><td><code>country</code></td><td></td><td>text</td><td>Pakistan</td></tr>
-<tr><td><code>description</code></td><td></td><td>text</td><td>The role supports ServiceNow administration, development, quality a...</td></tr>
+<tr><td><code>description</code></td><td></td><td>text</td><td>We are seeking an experienced Java Backend Developer with a minimum...</td></tr>
 <tr><td><code>sponsored</code></td><td></td><td>true/false</td><td>false</td></tr>
 </tbody>
 </table>
@@ -71,26 +71,19 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rozeepk-jobs-scraper
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;jobId&quot;: &quot;1951816&quot;,
-    &quot;title&quot;: &quot;Associate Developer Service Now&quot;,
-    &quot;company&quot;: &quot;US Based Company for IT Services&quot;,
+    &quot;jobId&quot;: &quot;2003396&quot;,
+    &quot;title&quot;: &quot;Java Backend Developer - WFH/ Remote-Work (5 Years Exp Needed At least)&quot;,
+    &quot;company&quot;: &quot;Seeka Technology&quot;,
     &quot;city&quot;: &quot;All Cities&quot;,
     &quot;country&quot;: &quot;Pakistan&quot;,
-    &quot;jobType&quot;: &quot;Full Time/Permanent&quot;,
-    &quot;experience&quot;: &quot;1 Year&quot;,
-    &quot;salaryMin&quot;: 150000,
-    &quot;salaryMax&quot;: 150000,
+    &quot;jobType&quot;: &quot;First Shift (Day)&quot;,
+    &quot;experience&quot;: &quot;3 Years&quot;,
     &quot;currency&quot;: &quot;PKR&quot;,
-    &quot;skills&quot;: [
-      &quot;Business Analysis&quot;,
-      &quot;IT Service Management&quot;,
-      &quot;Incident Management&quot;
-    ],
-    &quot;description&quot;: &quot;The role supports ServiceNow administration, development, quality assurance, and business analysis as part of the Digital Leadership Prog...&quot;,
-    &quot;postedDate&quot;: &quot;2026-11-11&quot;,
-    &quot;applyBy&quot;: &quot;2026-12-10&quot;,
+    &quot;description&quot;: &quot;We are seeking an experienced Java Backend Developer with a minimum of five years of professional experience, specializing in backend sea...&quot;,
+    &quot;postedDate&quot;: &quot;2026-12-01&quot;,
+    &quot;applyBy&quot;: &quot;2026-12-31&quot;,
     &quot;sponsored&quot;: false,
-    &quot;url&quot;: &quot;https://www.rozee.pk/job/joblink/us-based-company-for-it-services-associate-developer-service-now-jobs-1951816&quot;
+    &quot;url&quot;: &quot;https://www.rozee.pk/job/joblink/java-backend-developer-wfh-remote-work-5-years-exp-needed-at-least-jobs-2003396&quot;
   },
   {
     &quot;jobId&quot;: &quot;1951809&quot;,
@@ -110,7 +103,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rozeepk-jobs-scraper
     ],
     &quot;description&quot;: &quot;The ServiceNow Developer designs, develops, and implements scalable ServiceNow solutions, integrations, workflow automation, and platform...&quot;,
     &quot;postedDate&quot;: &quot;2026-11-11&quot;,
-    &quot;applyBy&quot;: &quot;2026-12-10&quot;,
+    &quot;applyBy&quot;: &quot;2027-01-11&quot;,
     &quot;sponsored&quot;: false,
     &quot;url&quot;: &quot;https://www.rozee.pk/job/joblink/us-based-company-for-it-services-developer-service-now-e3-jobs-1951809&quot;
   }

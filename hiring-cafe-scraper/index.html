@@ -26,22 +26,22 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/hiring-cafe-scraper<
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>jobTitle</code></td><td>Job Title</td><td>text</td><td>3rd Grade Math and Science Teacher</td></tr>
-<tr><td><code>companyName</code></td><td>Company</td><td>text</td><td>Independence Charter School</td></tr>
-<tr><td><code>location</code></td><td>Location</td><td>text</td><td>Philadelphia, Pennsylvania, United States</td></tr>
+<tr><td><code>jobTitle</code></td><td>Job Title</td><td>text</td><td>Logistics Pilot</td></tr>
+<tr><td><code>companyName</code></td><td>Company</td><td>text</td><td>Life Flight Network</td></tr>
+<tr><td><code>location</code></td><td>Location</td><td>text</td><td>Aurora, Oregon, United States</td></tr>
 <tr><td><code>workplaceType</code></td><td>Workplace Type</td><td>text</td><td>Onsite</td></tr>
-<tr><td><code>seniorityLevel</code></td><td>Seniority</td><td>text</td><td>No Prior Experience Required</td></tr>
+<tr><td><code>seniorityLevel</code></td><td>Seniority</td><td>text</td><td>Entry Level</td></tr>
 <tr><td><code>employmentType</code></td><td>Employment Type</td><td>text</td><td>Full Time</td></tr>
-<tr><td><code>yearlySalaryMin</code></td><td>Yearly Salary Min</td><td>number</td><td></td></tr>
-<tr><td><code>yearlySalaryMax</code></td><td>Yearly Salary Max</td><td>number</td><td></td></tr>
-<tr><td><code>jobCategory</code></td><td>Job Category</td><td>text</td><td>Education services</td></tr>
-<tr><td><code>technicalTools</code></td><td>Technical Tools</td><td>list</td><td>[&quot;computer&quot;, &quot;hand-held learning devices&quot;]</td></tr>
-<tr><td><code>applyUrl</code></td><td>Apply URL</td><td>URL</td><td>https://drive.google.com/file/d/19ItfUV7rowYxhycH9tuQjjmerYjQf0gs/view</td></tr>
-<tr><td><code>url</code></td><td>Listing URL</td><td>URL</td><td>https://hiringcafe.com/jobs/duz53471pryuurzo</td></tr>
-<tr><td><code>requirementsSummary</code></td><td></td><td>text</td><td>Bachelor&#x27;s degree in teaching, Pennsylvania state certification in ...</td></tr>
+<tr><td><code>yearlySalaryMin</code></td><td>Yearly Salary Min</td><td>number</td><td>85000</td></tr>
+<tr><td><code>yearlySalaryMax</code></td><td>Yearly Salary Max</td><td>number</td><td>90000</td></tr>
+<tr><td><code>jobCategory</code></td><td>Job Category</td><td>text</td><td>Transportation Services</td></tr>
+<tr><td><code>technicalTools</code></td><td>Technical Tools</td><td>list</td><td>[&quot;Microsoft Office&quot;]</td></tr>
+<tr><td><code>applyUrl</code></td><td>Apply URL</td><td>URL</td><td>/applyclick/0/n1uontc2hoev1ueg</td></tr>
+<tr><td><code>url</code></td><td>Listing URL</td><td>URL</td><td>https://hiringcafe.com/jobs/n1uontc2hoev1ueg</td></tr>
+<tr><td><code>requirementsSummary</code></td><td></td><td>text</td><td>High school diploma required; 2+ years professional pilot experienc...</td></tr>
 <tr><td><code>visaSponsorship</code></td><td></td><td>true/false</td><td>false</td></tr>
-<tr><td><code>source</code></td><td></td><td>text</td><td>adhoc</td></tr>
-<tr><td><code>requisitionId</code></td><td></td><td>text</td><td>duz53471pryuurzo</td></tr>
+<tr><td><code>source</code></td><td></td><td>text</td><td>adp</td></tr>
+<tr><td><code>requisitionId</code></td><td></td><td>text</td><td>n1uontc2hoev1ueg</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -65,42 +65,44 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/hiring-cafe-scraper<
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;jobTitle&quot;: &quot;3rd Grade Math and Science Teacher&quot;,
-    &quot;companyName&quot;: &quot;Independence Charter School&quot;,
-    &quot;location&quot;: &quot;Philadelphia, Pennsylvania, United States&quot;,
-    &quot;workplaceType&quot;: &quot;Onsite&quot;,
-    &quot;seniorityLevel&quot;: &quot;No Prior Experience Required&quot;,
-    &quot;employmentType&quot;: &quot;Full Time&quot;,
-    &quot;jobCategory&quot;: &quot;Education services&quot;,
-    &quot;technicalTools&quot;: [
-      &quot;computer&quot;,
-      &quot;hand-held learning devices&quot;
-    ],
-    &quot;requirementsSummary&quot;: &quot;Bachelor&#x27;s degree in teaching, Pennsylvania state certification in Elementary Education PreK-4 or K-6, cultural responsiveness, communica...&quot;,
-    &quot;visaSponsorship&quot;: false,
-    &quot;applyUrl&quot;: &quot;https://drive.google.com/file/d/19ItfUV7rowYxhycH9tuQjjmerYjQf0gs/view&quot;,
-    &quot;url&quot;: &quot;https://hiringcafe.com/jobs/duz53471pryuurzo&quot;,
-    &quot;source&quot;: &quot;adhoc&quot;,
-    &quot;requisitionId&quot;: &quot;duz53471pryuurzo&quot;
-  },
-  {
-    &quot;jobTitle&quot;: &quot;3rd-5th Grade School Counselor - Long Term Substitute&quot;,
-    &quot;companyName&quot;: &quot;Independence Charter School&quot;,
-    &quot;location&quot;: &quot;Philadelphia, Pennsylvania, United States&quot;,
+    &quot;jobTitle&quot;: &quot;Logistics Pilot&quot;,
+    &quot;companyName&quot;: &quot;Life Flight Network&quot;,
+    &quot;location&quot;: &quot;Aurora, Oregon, United States&quot;,
     &quot;workplaceType&quot;: &quot;Onsite&quot;,
     &quot;seniorityLevel&quot;: &quot;Entry Level&quot;,
-    &quot;employmentType&quot;: &quot;Full Time, Temporary&quot;,
-    &quot;jobCategory&quot;: &quot;Education services&quot;,
+    &quot;employmentType&quot;: &quot;Full Time&quot;,
+    &quot;yearlySalaryMin&quot;: 85000,
+    &quot;yearlySalaryMax&quot;: 90000,
+    &quot;jobCategory&quot;: &quot;Transportation Services&quot;,
     &quot;technicalTools&quot;: [
-      &quot;computer&quot;,
-      &quot;hand-held learning devices&quot;
+      &quot;Microsoft Office&quot;
     ],
-    &quot;requirementsSummary&quot;: &quot;Bachelor&#x27;s degree in counseling or social work; PA School Counseling Certification (Elementary) highly preferred; cultural responsiveness...&quot;,
+    &quot;requirementsSummary&quot;: &quot;High school diploma required; 2+ years professional pilot experience; FAA Commercial FW certificate; 1500 hours PIC, 500 hours retractabl...&quot;,
     &quot;visaSponsorship&quot;: false,
-    &quot;applyUrl&quot;: &quot;https://drive.google.com/file/d/1ygkqRWgyWP3WhPDJGRxyCpfrm9Y1ZOJI/view&quot;,
-    &quot;url&quot;: &quot;https://hiringcafe.com/jobs/ljym5jjcfac5qe0q&quot;,
-    &quot;source&quot;: &quot;adhoc&quot;,
-    &quot;requisitionId&quot;: &quot;ljym5jjcfac5qe0q&quot;
+    &quot;applyUrl&quot;: &quot;/applyclick/0/n1uontc2hoev1ueg&quot;,
+    &quot;url&quot;: &quot;https://hiringcafe.com/jobs/n1uontc2hoev1ueg&quot;,
+    &quot;source&quot;: &quot;adp&quot;,
+    &quot;requisitionId&quot;: &quot;n1uontc2hoev1ueg&quot;
+  },
+  {
+    &quot;jobTitle&quot;: &quot;Hangar Mechanic&quot;,
+    &quot;companyName&quot;: &quot;Life Flight Network&quot;,
+    &quot;location&quot;: &quot;Aurora, Oregon, United States&quot;,
+    &quot;workplaceType&quot;: &quot;Onsite&quot;,
+    &quot;seniorityLevel&quot;: &quot;Mid Level&quot;,
+    &quot;employmentType&quot;: &quot;Full Time&quot;,
+    &quot;yearlySalaryMin&quot;: 82097.59999999999,
+    &quot;yearlySalaryMax&quot;: 95430.40000000001,
+    &quot;jobCategory&quot;: &quot;Skilled Trades - Mechanical and Electrical&quot;,
+    &quot;technicalTools&quot;: [
+      &quot;Microsoft Office&quot;
+    ],
+    &quot;requirementsSummary&quot;: &quot;Two years of aviation science trade school or equivalent; three years as Airframe and Powerplant Mechanic; A&amp;P certification; thorough kn...&quot;,
+    &quot;visaSponsorship&quot;: false,
+    &quot;applyUrl&quot;: &quot;/applyclick/0/yr3pryg45pxvgkf3&quot;,
+    &quot;url&quot;: &quot;https://hiringcafe.com/jobs/yr3pryg45pxvgkf3&quot;,
+    &quot;source&quot;: &quot;adp&quot;,
+    &quot;requisitionId&quot;: &quot;yr3pryg45pxvgkf3&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

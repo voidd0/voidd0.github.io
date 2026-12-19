@@ -30,22 +30,22 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/aliexpress-scraper</
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>productId</code></td><td>Product ID</td><td>text</td><td>3256813273775472</td></tr>
-<tr><td><code>image</code></td><td>Image</td><td>image URL</td><td>https://ae-pic-a1.aliexpress-media.com/kf/Seafc726f8c6247c48e492e80...</td></tr>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Wireless Earbuds, Bluetooth 5.4 Earbuds Stereo Bass, Bluetooth Head...</td></tr>
-<tr><td><code>price</code></td><td>Price</td><td>number</td><td>11.95</td></tr>
+<tr><td><code>productId</code></td><td>Product ID</td><td>text</td><td>3256812924699567</td></tr>
+<tr><td><code>image</code></td><td>Image</td><td>image URL</td><td>https://ae-pic-a1.aliexpress-media.com/kf/Sb52dc1abf75e4777a2df3294...</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>TWS True Wireless Stereo Headset Touch Contro With Charging Case Wi...</td></tr>
+<tr><td><code>price</code></td><td>Price</td><td>number</td><td>1.09</td></tr>
 <tr><td><code>currency</code></td><td>Currency</td><td>text</td><td>USD</td></tr>
-<tr><td><code>discountPercent</code></td><td>Discount %</td><td>number</td><td>70</td></tr>
-<tr><td><code>rating</code></td><td>Stars</td><td>number</td><td></td></tr>
-<tr><td><code>sold</code></td><td>Sold</td><td>number</td><td></td></tr>
-<tr><td><code>choice</code></td><td>Choice</td><td>true/false</td><td>false</td></tr>
-<tr><td><code>url</code></td><td>Product URL</td><td>URL</td><td>https://www.aliexpress.com/item/3256813273775472.html</td></tr>
+<tr><td><code>discountPercent</code></td><td>Discount %</td><td>number</td><td>92</td></tr>
+<tr><td><code>rating</code></td><td>Stars</td><td>number</td><td>4.9</td></tr>
+<tr><td><code>sold</code></td><td>Sold</td><td>number</td><td>2000</td></tr>
+<tr><td><code>choice</code></td><td>Choice</td><td>true/false</td><td>true</td></tr>
+<tr><td><code>url</code></td><td>Product URL</td><td>URL</td><td>https://www.aliexpress.com/item/3256812924699567.html</td></tr>
 <tr><td><code>searchTerm</code></td><td></td><td>text</td><td>wireless earbuds</td></tr>
 <tr><td><code>page</code></td><td></td><td>number</td><td>1</td></tr>
 <tr><td><code>position</code></td><td></td><td>number</td><td>1</td></tr>
-<tr><td><code>originalPrice</code></td><td></td><td>number</td><td>40.97</td></tr>
-<tr><td><code>freeShipping</code></td><td></td><td>true/false</td><td>false</td></tr>
-<tr><td><code>delivery</code></td><td></td><td>text</td><td>Fastest delivery in 4 days</td></tr>
+<tr><td><code>soldText</code></td><td></td><td>text</td><td>2K+ sold</td></tr>
+<tr><td><code>freeShipping</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>delivery</code></td><td></td><td>text</td><td>Delivery: Dec. 27 - Jan. 03</td></tr>
 <tr><td><code>ad</code></td><td></td><td>true/false</td><td>false</td></tr>
 </tbody>
 </table>
@@ -84,37 +84,36 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/aliexpress-scraper</
     &quot;searchTerm&quot;: &quot;wireless earbuds&quot;,
     &quot;page&quot;: 1,
     &quot;position&quot;: 1,
-    &quot;productId&quot;: &quot;3256813273775472&quot;,
-    &quot;title&quot;: &quot;Wireless Earbuds, Bluetooth 5.4 Earbuds Stereo Bass, Bluetooth Headphones in Ear Noise Cancelling Mic, Earphones IP7 Waterproof Sports, 3...&quot;,
-    &quot;price&quot;: 11.95,
-    &quot;originalPrice&quot;: 40.97,
-    &quot;discountPercent&quot;: 70,
+    &quot;productId&quot;: &quot;3256812924699567&quot;,
+    &quot;title&quot;: &quot;TWS True Wireless Stereo Headset Touch Contro With Charging Case Wireless Earphones In-ear Smart Earbuds With Microphone&quot;,
+    &quot;price&quot;: 1.09,
+    &quot;discountPercent&quot;: 92,
     &quot;currency&quot;: &quot;USD&quot;,
-    &quot;choice&quot;: false,
-    &quot;freeShipping&quot;: false,
-    &quot;delivery&quot;: &quot;Fastest delivery in 4 days&quot;,
+    &quot;rating&quot;: 4.9,
+    &quot;sold&quot;: 2000,
+    &quot;soldText&quot;: &quot;2K+ sold&quot;,
+    &quot;choice&quot;: true,
+    &quot;freeShipping&quot;: true,
+    &quot;delivery&quot;: &quot;Delivery: Dec. 27 - Jan. 03&quot;,
     &quot;ad&quot;: false,
-    &quot;image&quot;: &quot;https://ae-pic-a1.aliexpress-media.com/kf/Seafc726f8c6247c48e492e80361dbb0ah.jpg&quot;,
-    &quot;url&quot;: &quot;https://www.aliexpress.com/item/3256813273775472.html&quot;
+    &quot;image&quot;: &quot;https://ae-pic-a1.aliexpress-media.com/kf/Sb52dc1abf75e4777a2df3294034572d2X.jpg&quot;,
+    &quot;url&quot;: &quot;https://www.aliexpress.com/item/3256812924699567.html&quot;
   },
   {
     &quot;searchTerm&quot;: &quot;wireless earbuds&quot;,
     &quot;page&quot;: 1,
     &quot;position&quot;: 2,
-    &quot;productId&quot;: &quot;3256811621288203&quot;,
-    &quot;title&quot;: &quot;2026 New Air 3【 Pro3 】 Bluetooth Wireless Earbuds With Heart Rate Monitoring, Active Noise Cancellation Headphones, Waterproof for Daily...&quot;,
-    &quot;price&quot;: 13.25,
-    &quot;originalPrice&quot;: 57.51,
-    &quot;discountPercent&quot;: 76,
+    &quot;productId&quot;: &quot;3256813597785822&quot;,
+    &quot;title&quot;: &quot;HTC NE66 Bone Conduction Wireless Bluetooth Headphones Bluetooth 5.4 Open Ear Sport Wireless Headset 26g Lightweight 8H Battery HD Call B...&quot;,
+    &quot;price&quot;: 13.29,
+    &quot;discountPercent&quot;: 83,
     &quot;currency&quot;: &quot;USD&quot;,
-    &quot;rating&quot;: 4.9,
-    &quot;sold&quot;: 4000,
-    &quot;soldText&quot;: &quot;4,000+ sold&quot;,
     &quot;choice&quot;: false,
-    &quot;freeShipping&quot;: false,
+    &quot;freeShipping&quot;: true,
+    &quot;delivery&quot;: &quot;Fastest delivery in 4 days&quot;,
     &quot;ad&quot;: false,
-    &quot;image&quot;: &quot;https://ae-pic-a1.aliexpress-media.com/kf/Sa57a4580c1274b01988d5df3fa8e76cbx.jpg&quot;,
-    &quot;url&quot;: &quot;https://www.aliexpress.com/item/3256811621288203.html&quot;
+    &quot;image&quot;: &quot;https://ae-pic-a1.aliexpress-media.com/kf/S7cc1ea34958048599086dc06c976ad2cD.jpg&quot;,
+    &quot;url&quot;: &quot;https://www.aliexpress.com/item/3256813597785822.html&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

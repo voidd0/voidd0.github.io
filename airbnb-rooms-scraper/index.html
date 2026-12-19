@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Airbnb Scraper: Rooms, Amenities, Ratings by Listing Link | vøiddo</title>
+<title>Airbnb Rooms Scraper: Listing Details, Amenities, Ratings | vøiddo</title>
 <meta name="description" content="Airbnb rooms scraper: paste listing links or IDs and get one row each with type, guests, beds by room, ever... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/airbnb-rooms-scraper/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Airbnb Scraper: Rooms, Amenities, Ratings by Listing Link | vøiddo">
+<meta property="og:title" content="Airbnb Rooms Scraper: Listing Details, Amenities, Ratings | vøiddo">
 <meta property="og:description" content="Airbnb rooms scraper: paste listing links or IDs and get one row each with type, guests, beds by room, ever... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/airbnb-rooms-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Airbnb Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include name, propertyType, location, guests, bedrooms, beds, bathrooms, rating, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Airbnb Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/airbnb-rooms-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.70 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.19 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Airbnb Rooms Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include name, propertyType, location, guests, bedrooms, beds, bathrooms, rating, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Airbnb Rooms Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/airbnb-rooms-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.70 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.19 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Events and travel</nav>
-<h1>Airbnb Scraper: how to get Rooms, Amenities, Ratings by Listing Link as JSON/CSV (API, Python, no code)</h1>
+<h1>Airbnb Rooms Scraper: how to get Listing Details, Amenities, Ratings as JSON/CSV (API, Python, no code)</h1>
 <p class="lead">Airbnb rooms scraper: paste listing links or IDs and get one row each with type, guests, beds by room, every amenity, house rules, rating with its six parts, review topics, coordinates and all photos. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/airbnb-rooms-scraper</code> on Apify.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/airbnb-rooms-scraper">Open Airbnb Scraper on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/airbnb-rooms-scraper">Open Airbnb Rooms Scraper on Apify</a></p>
 <h2>What data you get</h2>
 <p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
 <table>
@@ -262,9 +262,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/airbnb-rooms-scraper&quot;)
 <li>Texts are in English: Airbnb translates names and descriptions on its page.</li>
 </ul>
 <h2>FAQ</h2>
-<h3>What data does the Airbnb Scraper return?</h3>
+<h3>What data does the Airbnb Rooms Scraper return?</h3>
 <p>Each result is one row in an Apify dataset. Fields include name, propertyType, location, guests, bedrooms, beds, bathrooms, rating, and more. The table above shows every field with an example value.</p>
-<h3>How do I use the Airbnb Scraper from Python?</h3>
+<h3>How do I use the Airbnb Rooms Scraper from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/airbnb-rooms-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
@@ -274,7 +274,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/airbnb-rooms-scraper&quot;)
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
 <p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/airbnb-rooms-scraper">Open Airbnb Scraper on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/airbnb-rooms-scraper">Open Airbnb Rooms Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
 <li><a href="/hostelworld-scraper/">Hostelworld Scraper</a>: Hostelworld scraper for hostels in any city: name, rating and its seven parts, reviews count, lowest dorm b...</li>

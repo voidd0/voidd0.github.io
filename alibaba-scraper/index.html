@@ -30,35 +30,29 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/alibaba-scraper</cod
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>productId</code></td><td>Product ID</td><td>text</td><td>1601352453758</td></tr>
-<tr><td><code>image</code></td><td>Image</td><td>image URL</td><td>https://s.alicdn.com/@sc04/kf/H5bb008e8f1f7411ca4b38cf29bdf3e34s.jpg</td></tr>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>12V Cob LED Strip Light CE Rohs FCC Certified 5M Flexible Strip for...</td></tr>
-<tr><td><code>priceMin</code></td><td>Price from</td><td>number</td><td>0.4</td></tr>
-<tr><td><code>priceMax</code></td><td>Price to</td><td>number</td><td>0.4</td></tr>
+<tr><td><code>productId</code></td><td>Product ID</td><td>text</td><td>1601356499273</td></tr>
+<tr><td><code>image</code></td><td>Image</td><td>image URL</td><td>https://s.alicdn.com/@sc04/kf/He19cc81c05eb4402be4ecab1a5b35b76g.jpg</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>5V COB LED Strip 320LED/s 5m TV Backlight 3000K 4000K 6000K CE Rohs...</td></tr>
+<tr><td><code>priceMin</code></td><td>Price from</td><td>number</td><td>0.42</td></tr>
+<tr><td><code>priceMax</code></td><td>Price to</td><td>number</td><td>0.59</td></tr>
 <tr><td><code>currency</code></td><td>Currency</td><td>text</td><td>USD</td></tr>
-<tr><td><code>minOrder</code></td><td>Min order</td><td>number</td><td>15</td></tr>
+<tr><td><code>minOrder</code></td><td>Min order</td><td>number</td><td>5</td></tr>
 <tr><td><code>minOrderUnit</code></td><td>Unit</td><td>text</td><td>meters</td></tr>
-<tr><td><code>sold</code></td><td>Sold</td><td>number</td><td>5220</td></tr>
+<tr><td><code>sold</code></td><td>Sold</td><td>number</td><td></td></tr>
 <tr><td><code>supplierName</code></td><td>Supplier</td><td>text</td><td>Shenzhen Chengjie Lighting Co., Ltd.</td></tr>
 <tr><td><code>supplierCountry</code></td><td>Country</td><td>text</td><td>China</td></tr>
-<tr><td><code>verifiedSupplier</code></td><td>Verified supplier</td><td>true/false</td><td>true</td></tr>
-<tr><td><code>tradeAssurance</code></td><td>Trade Assurance</td><td>true/false</td><td>true</td></tr>
-<tr><td><code>supplierReviews</code></td><td>Supplier reviews</td><td>number</td><td>470</td></tr>
-<tr><td><code>url</code></td><td>Product URL</td><td>URL</td><td>https://www.alibaba.com/product-detail/Cob-Led-Strip-light-12v-Ce_1...</td></tr>
+<tr><td><code>verifiedSupplier</code></td><td>Verified supplier</td><td>true/false</td><td></td></tr>
+<tr><td><code>tradeAssurance</code></td><td>Trade Assurance</td><td>true/false</td><td>false</td></tr>
+<tr><td><code>supplierReviews</code></td><td>Supplier reviews</td><td>number</td><td>476</td></tr>
+<tr><td><code>url</code></td><td>Product URL</td><td>URL</td><td>https://www.alibaba.com/product-detail/5V-COB-LED-Strip-320LED-s_16...</td></tr>
 <tr><td><code>searchTerm</code></td><td></td><td>text</td><td>led strip lights</td></tr>
 <tr><td><code>page</code></td><td></td><td>number</td><td>1</td></tr>
 <tr><td><code>position</code></td><td></td><td>number</td><td>1</td></tr>
-<tr><td><code>priceText</code></td><td></td><td>text</td><td>US $0.40</td></tr>
-<tr><td><code>minOrderText</code></td><td></td><td>text</td><td>15 meters</td></tr>
-<tr><td><code>quantityPrices</code></td><td></td><td>list</td><td>[{&quot;minQuantity&quot;: 1, &quot;maxQuantity&quot;: null, &quot;price&quot;: 0.4, &quot;unit&quot;: &quot;Met...</td></tr>
-<tr><td><code>soldText</code></td><td></td><td>text</td><td>5,220 sold</td></tr>
-<tr><td><code>productRating</code></td><td></td><td>number</td><td>4.5</td></tr>
+<tr><td><code>priceText</code></td><td></td><td>text</td><td>$0.42-0.59</td></tr>
+<tr><td><code>minOrderText</code></td><td></td><td>text</td><td>5 meters</td></tr>
 <tr><td><code>supplierRating</code></td><td></td><td>number</td><td>4.6</td></tr>
-<tr><td><code>certifications</code></td><td></td><td>list</td><td>[&quot;DECLARATION OF CONFORMITY&quot;, &quot;CE&quot;, &quot;UKCA&quot;]</td></tr>
 <tr><td><code>supplierCountryCode</code></td><td></td><td>text</td><td>CN</td></tr>
 <tr><td><code>supplierYears</code></td><td></td><td>number</td><td>3</td></tr>
-<tr><td><code>goldSupplier</code></td><td></td><td>true/false</td><td>true</td></tr>
-<tr><td><code>responseRate</code></td><td></td><td>number</td><td>99.7</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -103,83 +97,47 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/alibaba-scraper</cod
     &quot;searchTerm&quot;: &quot;led strip lights&quot;,
     &quot;page&quot;: 1,
     &quot;position&quot;: 1,
-    &quot;productId&quot;: &quot;1601352453758&quot;,
-    &quot;title&quot;: &quot;12V Cob LED Strip Light CE Rohs FCC Certified 5M Flexible Strip for Commercial Furniture &amp; Ceiling for Home &amp; Office Lighting&quot;,
-    &quot;priceMin&quot;: 0.4,
-    &quot;priceMax&quot;: 0.4,
+    &quot;productId&quot;: &quot;1601356499273&quot;,
+    &quot;title&quot;: &quot;5V COB LED Strip 320LED/s 5m TV Backlight 3000K 4000K 6000K CE Rohs FCC Certified Landscape Lighting Flexible Strip Light&quot;,
+    &quot;priceMin&quot;: 0.42,
+    &quot;priceMax&quot;: 0.59,
     &quot;currency&quot;: &quot;USD&quot;,
-    &quot;priceText&quot;: &quot;US $0.40&quot;,
-    &quot;minOrder&quot;: 15,
+    &quot;priceText&quot;: &quot;$0.42-0.59&quot;,
+    &quot;minOrder&quot;: 5,
     &quot;minOrderUnit&quot;: &quot;meters&quot;,
-    &quot;minOrderText&quot;: &quot;15 meters&quot;,
-    &quot;quantityPrices&quot;: [
-      {
-        &quot;minQuantity&quot;: 1,
-        &quot;maxQuantity&quot;: null,
-        &quot;price&quot;: 0.4,
-        &quot;unit&quot;: &quot;Meter&quot;
-      }
-    ],
-    &quot;sold&quot;: 5220,
-    &quot;soldText&quot;: &quot;5,220 sold&quot;,
-    &quot;productRating&quot;: 4.5,
+    &quot;minOrderText&quot;: &quot;5 meters&quot;,
     &quot;supplierRating&quot;: 4.6,
-    &quot;supplierReviews&quot;: 470,
-    &quot;certifications&quot;: [
-      &quot;DECLARATION OF CONFORMITY&quot;,
-      &quot;CE&quot;,
-      &quot;UKCA&quot;
-    ],
+    &quot;supplierReviews&quot;: 476,
     &quot;supplierName&quot;: &quot;Shenzhen Chengjie Lighting Co., Ltd.&quot;,
     &quot;supplierCountry&quot;: &quot;China&quot;,
     &quot;supplierCountryCode&quot;: &quot;CN&quot;,
     &quot;supplierYears&quot;: 3,
-    &quot;goldSupplier&quot;: true,
-    &quot;verifiedSupplier&quot;: true,
-    &quot;tradeAssurance&quot;: true,
-    &quot;responseRate&quot;: 99.7,
-    &quot;image&quot;: &quot;https://s.alicdn.com/@sc04/kf/H5bb008e8f1f7411ca4b38cf29bdf3e34s.jpg&quot;,
-    &quot;url&quot;: &quot;https://www.alibaba.com/product-detail/Cob-Led-Strip-light-12v-Ce_1601352453758.html&quot;
+    &quot;tradeAssurance&quot;: false,
+    &quot;image&quot;: &quot;https://s.alicdn.com/@sc04/kf/He19cc81c05eb4402be4ecab1a5b35b76g.jpg&quot;,
+    &quot;url&quot;: &quot;https://www.alibaba.com/product-detail/5V-COB-LED-Strip-320LED-s_1601356499273.html?selectedCarrierCode=SEMI_MANAGED_STANDARD%40%40STANDA...&quot;
   },
   {
     &quot;searchTerm&quot;: &quot;led strip lights&quot;,
     &quot;page&quot;: 1,
     &quot;position&quot;: 2,
-    &quot;productId&quot;: &quot;1601629023546&quot;,
-    &quot;title&quot;: &quot;USB Smart LED Strip Light for Tv &amp; Gaming RGB Remote Music Syncs Monitor LED Backlight for PC Gaming Room Decor Christmas Gifts&quot;,
-    &quot;priceMin&quot;: 3.43,
-    &quot;priceMax&quot;: 4.29,
+    &quot;productId&quot;: &quot;1600891006286&quot;,
+    &quot;title&quot;: &quot;0.5-5M 1Set LED Colorful Light Strip 60LEDs/M 2835 RGB USB 5V Mini LED Controller 3 17 24 44 Key Remote Blue Tooth APP Control&quot;,
+    &quot;priceMin&quot;: 1.03,
+    &quot;priceMax&quot;: 4.73,
     &quot;currency&quot;: &quot;USD&quot;,
-    &quot;priceText&quot;: &quot;US $3.43-$4.29&quot;,
+    &quot;priceText&quot;: &quot;$1.03-4.73&quot;,
     &quot;minOrder&quot;: 2,
-    &quot;minOrderUnit&quot;: &quot;pieces&quot;,
-    &quot;minOrderText&quot;: &quot;2 pieces&quot;,
-    &quot;quantityPrices&quot;: [
-      {
-        &quot;minQuantity&quot;: 1,
-        &quot;maxQuantity&quot;: null,
-        &quot;price&quot;: 4.29,
-        &quot;unit&quot;: &quot;Piece&quot;
-      }
-    ],
-    &quot;sold&quot;: 155,
-    &quot;soldText&quot;: &quot;155 sold&quot;,
-    &quot;productRating&quot;: 4.9,
-    &quot;supplierRating&quot;: 4.8,
-    &quot;supplierReviews&quot;: 74,
-    &quot;certifications&quot;: [
-      &quot;DECLARATION OF CONFORMITY&quot;
-    ],
-    &quot;supplierName&quot;: &quot;Ningbo How-Lighting Co., Ltd.&quot;,
+    &quot;minOrderUnit&quot;: &quot;sets&quot;,
+    &quot;minOrderText&quot;: &quot;2 sets&quot;,
+    &quot;supplierRating&quot;: 4.6,
+    &quot;supplierReviews&quot;: 105,
+    &quot;supplierName&quot;: &quot;Shenzhen Chuhong Trading Co., Ltd.&quot;,
     &quot;supplierCountry&quot;: &quot;China&quot;,
     &quot;supplierCountryCode&quot;: &quot;CN&quot;,
     &quot;supplierYears&quot;: 6,
-    &quot;goldSupplier&quot;: true,
-    &quot;verifiedSupplier&quot;: true,
-    &quot;tradeAssurance&quot;: true,
-    &quot;responseRate&quot;: 98.5,
-    &quot;image&quot;: &quot;https://s.alicdn.com/@sc04/kf/H60f1d55e3e04481d9eca66f3608677f8P.png&quot;,
-    &quot;url&quot;: &quot;https://www.alibaba.com/product-detail/USB-Smart-LED-Strip-Light-for_1601629023546.html&quot;
+    &quot;tradeAssurance&quot;: false,
+    &quot;image&quot;: &quot;https://s.alicdn.com/@sc04/kf/Ha800f16382bb4a93b8befae8e8df4150C.jpg&quot;,
+    &quot;url&quot;: &quot;https://www.alibaba.com/product-detail/0-5-5M-1Set-LED-Colorful_1600891006286.html?priceId=b2f5fbae6b70499fac85fc531d5f420b&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

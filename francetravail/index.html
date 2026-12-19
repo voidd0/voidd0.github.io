@@ -26,26 +26,26 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/francetravail</code>
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>offerId</code></td><td>Offer ID</td><td>text</td><td>215WFWM</td></tr>
-<tr><td><code>title</code></td><td>Job Title</td><td>text</td><td>DEVELOPPEUR .NET ET PYTHON - PARIS LA DÉFENSE (H/F)</td></tr>
-<tr><td><code>companyName</code></td><td>Company</td><td>text</td><td>ORSYS</td></tr>
-<tr><td><code>location</code></td><td>Location</td><td>text</td><td>75 - Paris 1er Arrondissement</td></tr>
-<tr><td><code>city</code></td><td>Town</td><td>text</td><td>Paris 1er Arrondissement</td></tr>
+<tr><td><code>offerId</code></td><td>Offer ID</td><td>text</td><td>216WMSQ</td></tr>
+<tr><td><code>title</code></td><td>Job Title</td><td>text</td><td>Développeur C - Paris (H/F)</td></tr>
+<tr><td><code>companyName</code></td><td>Company</td><td>text</td><td>LD Recrutement</td></tr>
+<tr><td><code>location</code></td><td>Location</td><td>text</td><td>75 - Paris</td></tr>
+<tr><td><code>city</code></td><td>Town</td><td>text</td><td>Paris</td></tr>
 <tr><td><code>contractType</code></td><td>Contract Type</td><td>text</td><td>CDI</td></tr>
 <tr><td><code>contractDuration</code></td><td>Contract Length</td><td>text</td><td></td></tr>
 <tr><td><code>workingHours</code></td><td>Working Hours</td><td>text</td><td>Temps plein</td></tr>
-<tr><td><code>weeklyHours</code></td><td>Hours per Week</td><td>number</td><td>37</td></tr>
+<tr><td><code>weeklyHours</code></td><td>Hours per Week</td><td>number</td><td>35</td></tr>
 <tr><td><code>schedule</code></td><td>Schedule</td><td>text</td><td>Travail en journée</td></tr>
-<tr><td><code>salaryText</code></td><td>Salary</td><td>text</td><td>Mensuel de 4000.0 Euros à 6000.0 Euros</td></tr>
-<tr><td><code>salaryPeriod</code></td><td>Salary Period</td><td>text</td><td>monthly</td></tr>
-<tr><td><code>salaryMin</code></td><td>Salary Min (EUR)</td><td>number</td><td>4000</td></tr>
-<tr><td><code>salaryMax</code></td><td>Salary Max (EUR)</td><td>number</td><td>6000</td></tr>
-<tr><td><code>salaryCurrency</code></td><td>Currency</td><td>text</td><td>EUR</td></tr>
+<tr><td><code>salaryText</code></td><td>Salary</td><td>text</td><td>60-65K</td></tr>
+<tr><td><code>salaryPeriod</code></td><td>Salary Period</td><td>text</td><td></td></tr>
+<tr><td><code>salaryMin</code></td><td>Salary Min (EUR)</td><td>number</td><td></td></tr>
+<tr><td><code>salaryMax</code></td><td>Salary Max (EUR)</td><td>number</td><td></td></tr>
+<tr><td><code>salaryCurrency</code></td><td>Currency</td><td>text</td><td></td></tr>
 <tr><td><code>benefits</code></td><td>Benefits</td><td>list</td><td></td></tr>
-<tr><td><code>snippet</code></td><td>Description Snippet</td><td>text</td><td>Rattaché au service SI - études et développements, vos missions ser...</td></tr>
-<tr><td><code>postedAge</code></td><td>Posted</td><td>text</td><td>Publié il y a 19 jours</td></tr>
+<tr><td><code>snippet</code></td><td>Description Snippet</td><td>text</td><td>LE PROJET Dans le cadre d&#x27;un nouveau projet, je suis à la recherche...</td></tr>
+<tr><td><code>postedAge</code></td><td>Posted</td><td>text</td><td>Publié il y a 18 jours</td></tr>
 <tr><td><code>source</code></td><td>Source</td><td>text</td><td>France Travail</td></tr>
-<tr><td><code>url</code></td><td>Offer URL</td><td>URL</td><td>https://candidat.francetravail.fr/offres/recherche/detail/215WFWM</td></tr>
+<tr><td><code>url</code></td><td>Offer URL</td><td>URL</td><td>https://candidat.francetravail.fr/offres/recherche/detail/216WMSQ</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -79,49 +79,36 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/francetravail</code>
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;offerId&quot;: &quot;215WFWM&quot;,
-    &quot;title&quot;: &quot;DEVELOPPEUR .NET ET PYTHON - PARIS LA DÉFENSE (H/F)&quot;,
-    &quot;companyName&quot;: &quot;ORSYS&quot;,
-    &quot;location&quot;: &quot;75 - Paris 1er Arrondissement&quot;,
-    &quot;city&quot;: &quot;Paris 1er Arrondissement&quot;,
-    &quot;contractType&quot;: &quot;CDI&quot;,
-    &quot;workingHours&quot;: &quot;Temps plein&quot;,
-    &quot;weeklyHours&quot;: 37,
-    &quot;schedule&quot;: &quot;Travail en journée&quot;,
-    &quot;salaryText&quot;: &quot;Mensuel de 4000.0 Euros à 6000.0 Euros&quot;,
-    &quot;salaryPeriod&quot;: &quot;monthly&quot;,
-    &quot;salaryMin&quot;: 4000,
-    &quot;salaryMax&quot;: 6000,
-    &quot;salaryCurrency&quot;: &quot;EUR&quot;,
-    &quot;snippet&quot;: &quot;Rattaché au service SI - études et développements, vos missions seront de : * Concevoir et développer de nouveaux projets de bout en bout...&quot;,
-    &quot;postedAge&quot;: &quot;Publié il y a 19 jours&quot;,
-    &quot;source&quot;: &quot;France Travail&quot;,
-    &quot;url&quot;: &quot;https://candidat.francetravail.fr/offres/recherche/detail/215WFWM&quot;
-  },
-  {
-    &quot;offerId&quot;: &quot;216NKZK&quot;,
-    &quot;title&quot;: &quot;Ingénieur(e) Automatisation et Cybersécurité ICS/SCADA (H/F)&quot;,
-    &quot;companyName&quot;: &quot;CLOUDSEC CONSULTING&quot;,
-    &quot;location&quot;: &quot;75 - PARIS&quot;,
-    &quot;city&quot;: &quot;PARIS&quot;,
+    &quot;offerId&quot;: &quot;216WMSQ&quot;,
+    &quot;title&quot;: &quot;Développeur C - Paris (H/F)&quot;,
+    &quot;companyName&quot;: &quot;LD Recrutement&quot;,
+    &quot;location&quot;: &quot;75 - Paris&quot;,
+    &quot;city&quot;: &quot;Paris&quot;,
     &quot;contractType&quot;: &quot;CDI&quot;,
     &quot;workingHours&quot;: &quot;Temps plein&quot;,
     &quot;weeklyHours&quot;: 35,
     &quot;schedule&quot;: &quot;Travail en journée&quot;,
-    &quot;salaryText&quot;: &quot;Annuel de 31000.0 Euros&quot;,
-    &quot;salaryPeriod&quot;: &quot;yearly&quot;,
-    &quot;salaryMin&quot;: 31000,
-    &quot;salaryMax&quot;: 31000,
-    &quot;salaryCurrency&quot;: &quot;EUR&quot;,
-    &quot;benefits&quot;: [
-      &quot;Complémentaire santé&quot;,
-      &quot;Indemnité transports&quot;,
-      &quot;Titres restaurant / Prime de panier&quot;
-    ],
-    &quot;snippet&quot;: &quot;Vous concevez, développez et sécurisez des solutions d&#x27;automatisation pour des infrastructures industrielles. Votre mission combine progr...&quot;,
-    &quot;postedAge&quot;: &quot;Publié hier&quot;,
+    &quot;salaryText&quot;: &quot;60-65K&quot;,
+    &quot;snippet&quot;: &quot;LE PROJET Dans le cadre d&#x27;un nouveau projet, je suis à la recherche d&#x27;un Ingénieur Développement C expérimenté, spécialisé en développeme...&quot;,
+    &quot;postedAge&quot;: &quot;Publié il y a 18 jours&quot;,
     &quot;source&quot;: &quot;France Travail&quot;,
-    &quot;url&quot;: &quot;https://candidat.francetravail.fr/offres/recherche/detail/216NKZK&quot;
+    &quot;url&quot;: &quot;https://candidat.francetravail.fr/offres/recherche/detail/216WMSQ&quot;
+  },
+  {
+    &quot;offerId&quot;: &quot;217NXRR&quot;,
+    &quot;title&quot;: &quot;Assistant support du projet SI de la formation continue (H/F)&quot;,
+    &quot;companyName&quot;: &quot;SORBONNE UNIVERSITE&quot;,
+    &quot;location&quot;: &quot;75 - PARIS 13&quot;,
+    &quot;city&quot;: &quot;PARIS 13&quot;,
+    &quot;contractType&quot;: &quot;CDD&quot;,
+    &quot;contractDuration&quot;: &quot;12 Mois&quot;,
+    &quot;workingHours&quot;: &quot;Temps plein&quot;,
+    &quot;schedule&quot;: &quot;Travail en journée&quot;,
+    &quot;salaryText&quot;: &quot;A partir de 2174 euros brut mensuel&quot;,
+    &quot;snippet&quot;: &quot;Ce poste est à pourvoir au sein de la Faculté de Santé de Sorbonne Université. Localisation : Faculté de santé Sorbonne-Université - 91,...&quot;,
+    &quot;postedAge&quot;: &quot;Publié il y a 2 jours&quot;,
+    &quot;source&quot;: &quot;France Travail&quot;,
+    &quot;url&quot;: &quot;https://candidat.francetravail.fr/offres/recherche/detail/217NXRR&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

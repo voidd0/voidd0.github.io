@@ -26,17 +26,17 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/meinestadt-de-job-sc
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>jobId</code></td><td>Job ID</td><td>text</td><td>100016198952</td></tr>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Customer Service Representative (f/m/d)</td></tr>
-<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Excelitas Deutschland GmbH</td></tr>
-<tr><td><code>city</code></td><td>City</td><td>text</td><td>Feldkirchen Kr. München</td></tr>
+<tr><td><code>jobId</code></td><td>Job ID</td><td>text</td><td>100016270430</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Senior Manager Accounts Payable &amp; Intercompany (m/w/d)</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>DSV Holding Germany GmbH</td></tr>
+<tr><td><code>city</code></td><td>City</td><td>text</td><td>Bremen</td></tr>
 <tr><td><code>industry</code></td><td>Industry</td><td>text</td><td></td></tr>
-<tr><td><code>employmentType</code></td><td>Employment Type</td><td>text</td><td></td></tr>
-<tr><td><code>datePosted</code></td><td>Date Posted</td><td>date</td><td>2026-11-16</td></tr>
-<tr><td><code>validThrough</code></td><td>Valid Through</td><td>date</td><td>2027-01-15</td></tr>
-<tr><td><code>salaryMin</code></td><td>Salary Min</td><td>number</td><td>36297</td></tr>
-<tr><td><code>salaryMax</code></td><td>Salary Max</td><td>number</td><td>50538</td></tr>
-<tr><td><code>url</code></td><td>Job URL</td><td>URL</td><td>https://jobs.meinestadt.de/feldkirchen-muenchen/premium?id=10001619...</td></tr>
+<tr><td><code>employmentType</code></td><td>Employment Type</td><td>text</td><td>Vollzeit</td></tr>
+<tr><td><code>datePosted</code></td><td>Date Posted</td><td>date</td><td>2026-12-08</td></tr>
+<tr><td><code>validThrough</code></td><td>Valid Through</td><td>date</td><td>2027-01-23</td></tr>
+<tr><td><code>salaryMin</code></td><td>Salary Min</td><td>number</td><td>85000</td></tr>
+<tr><td><code>salaryMax</code></td><td>Salary Max</td><td>number</td><td>120000</td></tr>
+<tr><td><code>url</code></td><td>Job URL</td><td>URL</td><td>https://jobs.meinestadt.de/stadt-bremen/premium?id=100016270430</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -64,27 +64,28 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/meinestadt-de-job-sc
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;jobId&quot;: &quot;100016198952&quot;,
-    &quot;title&quot;: &quot;Customer Service Representative (f/m/d)&quot;,
-    &quot;company&quot;: &quot;Excelitas Deutschland GmbH&quot;,
-    &quot;city&quot;: &quot;Feldkirchen Kr. München&quot;,
-    &quot;datePosted&quot;: &quot;2026-11-16&quot;,
-    &quot;validThrough&quot;: &quot;2027-01-15&quot;,
-    &quot;salaryMin&quot;: 36297,
-    &quot;salaryMax&quot;: 50538,
-    &quot;url&quot;: &quot;https://jobs.meinestadt.de/feldkirchen-muenchen/premium?id=100016198952&quot;
+    &quot;jobId&quot;: &quot;100016270430&quot;,
+    &quot;title&quot;: &quot;Senior Manager Accounts Payable &amp; Intercompany (m/w/d)&quot;,
+    &quot;company&quot;: &quot;DSV Holding Germany GmbH&quot;,
+    &quot;city&quot;: &quot;Bremen&quot;,
+    &quot;employmentType&quot;: &quot;Vollzeit&quot;,
+    &quot;datePosted&quot;: &quot;2026-12-08&quot;,
+    &quot;validThrough&quot;: &quot;2027-01-23&quot;,
+    &quot;salaryMin&quot;: 85000,
+    &quot;salaryMax&quot;: 120000,
+    &quot;url&quot;: &quot;https://jobs.meinestadt.de/stadt-bremen/premium?id=100016270430&quot;
   },
   {
-    &quot;jobId&quot;: &quot;100016125636006&quot;,
-    &quot;title&quot;: &quot;Mobility Manager (m/w/d)&quot;,
-    &quot;company&quot;: &quot;Raven51 AG&quot;,
-    &quot;city&quot;: &quot;Verden/Aller&quot;,
+    &quot;jobId&quot;: &quot;100016311012006&quot;,
+    &quot;title&quot;: &quot;WEG-Buchhalter / Immobilienbuchhalter (m/w/d) in München&quot;,
+    &quot;company&quot;: &quot;Mvh Immobilienverwaltung&quot;,
+    &quot;city&quot;: &quot;Berlin&quot;,
     &quot;employmentType&quot;: &quot;Vollzeit&quot;,
-    &quot;datePosted&quot;: &quot;2026-11-18&quot;,
-    &quot;validThrough&quot;: &quot;2027-01-10&quot;,
-    &quot;salaryMin&quot;: 47000,
-    &quot;salaryMax&quot;: 65000,
-    &quot;url&quot;: &quot;https://jobs.meinestadt.de/verden-aller/premium?id=100016125636006&quot;
+    &quot;datePosted&quot;: &quot;2026-12-14&quot;,
+    &quot;validThrough&quot;: &quot;2027-01-29&quot;,
+    &quot;salaryMin&quot;: 36482,
+    &quot;salaryMax&quot;: 46090,
+    &quot;url&quot;: &quot;https://jobs.meinestadt.de/berlin/premium?id=100016311012006&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

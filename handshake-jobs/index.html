@@ -26,24 +26,24 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/handshake-jobs</code
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>jobId</code></td><td>Job ID</td><td>text</td><td>7788a34b-f112-467a-ba9a-b8245f8fccfb</td></tr>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td></td></tr>
-<tr><td><code>department</code></td><td>Department</td><td>text</td><td>HAI Delivery Ops</td></tr>
+<tr><td><code>jobId</code></td><td>Job ID</td><td>text</td><td>c1dd3fbd-bf0b-45d1-ba27-c15b12269e10</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Account Manager, EMEA</td></tr>
+<tr><td><code>department</code></td><td>Department</td><td>text</td><td>Careers</td></tr>
 <tr><td><code>employmentType</code></td><td>Employment Type</td><td>text</td><td>FullTime</td></tr>
-<tr><td><code>workplaceType</code></td><td>Workplace Type</td><td>text</td><td>Remote</td></tr>
-<tr><td><code>location</code></td><td>Location</td><td>text</td><td>Remote (USA)</td></tr>
+<tr><td><code>workplaceType</code></td><td>Workplace Type</td><td>text</td><td>Hybrid</td></tr>
+<tr><td><code>location</code></td><td>Location</td><td>text</td><td>London, UK</td></tr>
 <tr><td><code>isRemote</code></td><td>Remote</td><td>true/false</td><td>true</td></tr>
-<tr><td><code>publishedAt</code></td><td>Published</td><td>date</td><td>2026-10-05T06:00:45.181+00:00</td></tr>
-<tr><td><code>compensationSummary</code></td><td>Compensation</td><td>text</td><td>$32 - $95 per hour</td></tr>
-<tr><td><code>compensationMin</code></td><td>Pay Min</td><td>number</td><td>32</td></tr>
-<tr><td><code>compensationMax</code></td><td>Pay Max</td><td>number</td><td>95</td></tr>
-<tr><td><code>compensationCurrency</code></td><td>Currency</td><td>text</td><td>USD</td></tr>
-<tr><td><code>description</code></td><td>Description</td><td>text</td><td></td></tr>
-<tr><td><code>url</code></td><td>Job URL</td><td>URL</td><td>https://jobs.ashbyhq.com/handshake/7788a34b-f112-467a-ba9a-b8245f8f...</td></tr>
-<tr><td><code>applyUrl</code></td><td>Apply URL</td><td>URL</td><td>https://jobs.ashbyhq.com/handshake/7788a34b-f112-467a-ba9a-b8245f8f...</td></tr>
-<tr><td><code>team</code></td><td></td><td>text</td><td>Delivery Operations</td></tr>
-<tr><td><code>jobBoardGrouping</code></td><td></td><td>text</td><td>Business Operations &amp; Finance</td></tr>
-<tr><td><code>locations</code></td><td></td><td>list</td><td>[&quot;Remote (USA)&quot;]</td></tr>
+<tr><td><code>publishedAt</code></td><td>Published</td><td>date</td><td>2026-12-01T16:23:16.557+00:00</td></tr>
+<tr><td><code>compensationSummary</code></td><td>Compensation</td><td>text</td><td>£75K - £95K • Offers Equity</td></tr>
+<tr><td><code>compensationMin</code></td><td>Pay Min</td><td>number</td><td>75000</td></tr>
+<tr><td><code>compensationMax</code></td><td>Pay Max</td><td>number</td><td>95000</td></tr>
+<tr><td><code>compensationCurrency</code></td><td>Currency</td><td>text</td><td>GBP</td></tr>
+<tr><td><code>description</code></td><td>Description</td><td>text</td><td>ABOUT HANDSHAKE Handshake was founded on a simple belief: everyone ...</td></tr>
+<tr><td><code>url</code></td><td>Job URL</td><td>URL</td><td>https://jobs.ashbyhq.com/handshake/c1dd3fbd-bf0b-45d1-ba27-c15b1226...</td></tr>
+<tr><td><code>applyUrl</code></td><td>Apply URL</td><td>URL</td><td>https://jobs.ashbyhq.com/handshake/c1dd3fbd-bf0b-45d1-ba27-c15b1226...</td></tr>
+<tr><td><code>team</code></td><td></td><td>text</td><td>Careers Account Management</td></tr>
+<tr><td><code>jobBoardGrouping</code></td><td></td><td>text</td><td>Sales</td></tr>
+<tr><td><code>locations</code></td><td></td><td>list</td><td>[&quot;London, UK&quot;]</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -67,10 +67,31 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/handshake-jobs</code
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
+    &quot;jobId&quot;: &quot;c1dd3fbd-bf0b-45d1-ba27-c15b12269e10&quot;,
+    &quot;title&quot;: &quot;Account Manager, EMEA&quot;,
+    &quot;department&quot;: &quot;Careers&quot;,
+    &quot;team&quot;: &quot;Careers Account Management&quot;,
+    &quot;jobBoardGrouping&quot;: &quot;Sales&quot;,
+    &quot;employmentType&quot;: &quot;FullTime&quot;,
+    &quot;workplaceType&quot;: &quot;Hybrid&quot;,
+    &quot;location&quot;: &quot;London, UK&quot;,
+    &quot;locations&quot;: [
+      &quot;London, UK&quot;
+    ],
+    &quot;isRemote&quot;: true,
+    &quot;publishedAt&quot;: &quot;2026-12-01T16:23:16.557+00:00&quot;,
+    &quot;compensationSummary&quot;: &quot;£75K - £95K • Offers Equity&quot;,
+    &quot;compensationMin&quot;: 75000,
+    &quot;compensationMax&quot;: 95000,
+    &quot;compensationCurrency&quot;: &quot;GBP&quot;,
+    &quot;description&quot;: &quot;ABOUT HANDSHAKE Handshake was founded on a simple belief: everyone deserves a path to a great career, regardless of where they went to sc...&quot;,
+    &quot;url&quot;: &quot;https://jobs.ashbyhq.com/handshake/c1dd3fbd-bf0b-45d1-ba27-c15b12269e10&quot;,
+    &quot;applyUrl&quot;: &quot;https://jobs.ashbyhq.com/handshake/c1dd3fbd-bf0b-45d1-ba27-c15b12269e10/application&quot;
+  },
+  {
     &quot;jobId&quot;: &quot;7788a34b-f112-467a-ba9a-b8245f8fccfb&quot;,
-    &quot;department&quot;: &quot;HAI Delivery Ops&quot;,
     &quot;team&quot;: &quot;Delivery Operations&quot;,
-    &quot;jobBoardGrouping&quot;: &quot;Business Operations &amp; Finance&quot;,
+    &quot;jobBoardGrouping&quot;: &quot;Business Operations&quot;,
     &quot;employmentType&quot;: &quot;FullTime&quot;,
     &quot;workplaceType&quot;: &quot;Remote&quot;,
     &quot;location&quot;: &quot;Remote (USA)&quot;,
@@ -85,26 +106,6 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/handshake-jobs</code
     &quot;compensationCurrency&quot;: &quot;USD&quot;,
     &quot;url&quot;: &quot;https://jobs.ashbyhq.com/handshake/7788a34b-f112-467a-ba9a-b8245f8fccfb&quot;,
     &quot;applyUrl&quot;: &quot;https://jobs.ashbyhq.com/handshake/7788a34b-f112-467a-ba9a-b8245f8fccfb/application&quot;
-  },
-  {
-    &quot;jobId&quot;: &quot;87c44874-6f3d-4814-8721-f214ea5eceed&quot;,
-    &quot;department&quot;: &quot;General &amp; Administrative&quot;,
-    &quot;team&quot;: &quot;General &amp; Administrative&quot;,
-    &quot;employmentType&quot;: &quot;Contract&quot;,
-    &quot;workplaceType&quot;: &quot;Remote&quot;,
-    &quot;location&quot;: &quot;Remote (USA)&quot;,
-    &quot;locations&quot;: [
-      &quot;Remote (USA)&quot;
-    ],
-    &quot;isRemote&quot;: true,
-    &quot;publishedAt&quot;: &quot;2026-09-05T02:58:22.287+00:00&quot;,
-    &quot;compensationSummary&quot;: &quot;$65 - $158 per hour&quot;,
-    &quot;compensationMin&quot;: 65,
-    &quot;compensationMax&quot;: 158,
-    &quot;compensationCurrency&quot;: &quot;USD&quot;,
-    &quot;description&quot;: &quot;Please note: We are not currently hiring candidates based in California for this role. ABOUT HANDSHAKE Handshake was founded on a simple...&quot;,
-    &quot;url&quot;: &quot;https://jobs.ashbyhq.com/handshake/87c44874-6f3d-4814-8721-f214ea5eceed&quot;,
-    &quot;applyUrl&quot;: &quot;https://jobs.ashbyhq.com/handshake/87c44874-6f3d-4814-8721-f214ea5eceed/application&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

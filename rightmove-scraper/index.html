@@ -26,22 +26,22 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rightmove-scraper</c
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>propertyId</code></td><td>Property ID</td><td>text</td><td>95549274</td></tr>
-<tr><td><code>displayAddress</code></td><td>Address</td><td>text</td><td>Eccles New Road, Salford</td></tr>
-<tr><td><code>priceText</code></td><td>Price</td><td>text</td><td>£130,000</td></tr>
-<tr><td><code>price</code></td><td>Price (number)</td><td>number</td><td>130000</td></tr>
+<tr><td><code>propertyId</code></td><td>Property ID</td><td>text</td><td>95870379</td></tr>
+<tr><td><code>displayAddress</code></td><td>Address</td><td>text</td><td>Houldsworth Street, Reddish, Stockport, Greater Manchester, SK5</td></tr>
+<tr><td><code>priceText</code></td><td>Price</td><td>text</td><td>£150,000</td></tr>
+<tr><td><code>price</code></td><td>Price (number)</td><td>number</td><td>150000</td></tr>
 <tr><td><code>currency</code></td><td>Currency</td><td>text</td><td>GBP</td></tr>
-<tr><td><code>bedrooms</code></td><td>Bedrooms</td><td>number</td><td>2</td></tr>
-<tr><td><code>bathrooms</code></td><td>Bathrooms</td><td>number</td><td>1</td></tr>
+<tr><td><code>bedrooms</code></td><td>Bedrooms</td><td>number</td><td>1</td></tr>
+<tr><td><code>bathrooms</code></td><td>Bathrooms</td><td>number</td><td>2</td></tr>
 <tr><td><code>propertyType</code></td><td>Type</td><td>text</td><td>Flat</td></tr>
 <tr><td><code>propertySubType</code></td><td>Sub type</td><td>text</td><td>Flat</td></tr>
-<tr><td><code>agent</code></td><td>Agent branch</td><td>text</td><td>Keenans Estate Agents, Swinton</td></tr>
-<tr><td><code>addedOrReduced</code></td><td>Added or reduced</td><td>text</td><td>Added yesterday</td></tr>
+<tr><td><code>agent</code></td><td>Agent branch</td><td>text</td><td>Bridgfords, Stockport</td></tr>
+<tr><td><code>addedOrReduced</code></td><td>Added or reduced</td><td>text</td><td>Added on 26/11/2026</td></tr>
 <tr><td><code>image</code></td><td>Photo</td><td>image URL</td><td>https://media.rightmove.co.uk:443/dir/crop/10:9-16:9/property-photo...</td></tr>
-<tr><td><code>url</code></td><td>Listing</td><td>URL</td><td>https://www.rightmove.co.uk/properties/95549274</td></tr>
-<tr><td><code>updatedAt</code></td><td></td><td>text</td><td>2026-11-17T09:58:04Z</td></tr>
-<tr><td><code>latitude</code></td><td></td><td>number</td><td>53.483566</td></tr>
-<tr><td><code>longitude</code></td><td></td><td>number</td><td>-2.315018</td></tr>
+<tr><td><code>url</code></td><td>Listing</td><td>URL</td><td>https://www.rightmove.co.uk/properties/95870379</td></tr>
+<tr><td><code>updatedAt</code></td><td></td><td>text</td><td>2026-11-26T10:26:03Z</td></tr>
+<tr><td><code>latitude</code></td><td></td><td>number</td><td>53.43987</td></tr>
+<tr><td><code>longitude</code></td><td></td><td>number</td><td>-2.16525</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -71,42 +71,42 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rightmove-scraper</c
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;propertyId&quot;: 95549274,
-    &quot;price&quot;: 130000,
-    &quot;priceText&quot;: &quot;£130,000&quot;,
+    &quot;propertyId&quot;: 95870379,
+    &quot;price&quot;: 150000,
+    &quot;priceText&quot;: &quot;£150,000&quot;,
     &quot;currency&quot;: &quot;GBP&quot;,
-    &quot;displayAddress&quot;: &quot;Eccles New Road, Salford&quot;,
-    &quot;bedrooms&quot;: 2,
-    &quot;bathrooms&quot;: 1,
+    &quot;displayAddress&quot;: &quot;Houldsworth Street, Reddish, Stockport, Greater Manchester, SK5&quot;,
+    &quot;bedrooms&quot;: 1,
+    &quot;bathrooms&quot;: 2,
     &quot;propertyType&quot;: &quot;Flat&quot;,
     &quot;propertySubType&quot;: &quot;Flat&quot;,
-    &quot;agent&quot;: &quot;Keenans Estate Agents, Swinton&quot;,
-    &quot;addedOrReduced&quot;: &quot;Added yesterday&quot;,
-    &quot;updatedAt&quot;: &quot;2026-11-17T09:58:04Z&quot;,
-    &quot;latitude&quot;: 53.483566,
-    &quot;longitude&quot;: -2.315018,
-    &quot;image&quot;: &quot;https://media.rightmove.co.uk:443/dir/crop/10:9-16:9/property-photo/906ca4c21/95549274/906ca4c2183f7dc7d03a264d57667834_max_476x317.png&quot;,
-    &quot;url&quot;: &quot;https://www.rightmove.co.uk/properties/95549274&quot;
+    &quot;agent&quot;: &quot;Bridgfords, Stockport&quot;,
+    &quot;addedOrReduced&quot;: &quot;Added on 26/11/2026&quot;,
+    &quot;updatedAt&quot;: &quot;2026-11-26T10:26:03Z&quot;,
+    &quot;latitude&quot;: 53.43987,
+    &quot;longitude&quot;: -2.16525,
+    &quot;image&quot;: &quot;https://media.rightmove.co.uk:443/dir/crop/10:9-16:9/property-photo/1a90deeb9/95870379/1a90deeb96660b011b7381ce04d03f54_max_476x317.jpeg&quot;,
+    &quot;url&quot;: &quot;https://www.rightmove.co.uk/properties/95870379&quot;
   },
   {
-    &quot;propertyId&quot;: 94405431,
+    &quot;propertyId&quot;: 174820148,
     &quot;price&quot;: 3500000,
     &quot;priceText&quot;: &quot;£3,500,000&quot;,
     &quot;priceQualifier&quot;: &quot;Guide Price&quot;,
     &quot;currency&quot;: &quot;GBP&quot;,
-    &quot;displayAddress&quot;: &quot;Great Bridgewater Street, Manchester&quot;,
+    &quot;displayAddress&quot;: &quot;Viadux, Albion Street, Manchester, Greater Manchester, M1&quot;,
     &quot;bedrooms&quot;: 3,
-    &quot;bathrooms&quot;: 2,
+    &quot;bathrooms&quot;: 4,
     &quot;propertyType&quot;: &quot;Flat&quot;,
     &quot;propertySubType&quot;: &quot;Penthouse&quot;,
     &quot;size&quot;: &quot;3,237 sq. ft.&quot;,
-    &quot;agent&quot;: &quot;TK Property Group Ltd, Covering Manchester&quot;,
-    &quot;addedOrReduced&quot;: &quot;Added on 16/10/2026&quot;,
-    &quot;updatedAt&quot;: &quot;2026-10-16T15:50:09Z&quot;,
-    &quot;latitude&quot;: 53.47515,
-    &quot;longitude&quot;: -2.2472,
-    &quot;image&quot;: &quot;https://media.rightmove.co.uk:443/dir/crop/10:9-16:9/property-photo/f0df498af/94405431/f0df498af54aa93ae9fc46fd0c87a10e_max_476x317.png&quot;,
-    &quot;url&quot;: &quot;https://www.rightmove.co.uk/properties/94405431&quot;
+    &quot;agent&quot;: &quot;Savills New Homes, New Homes North West&quot;,
+    &quot;addedOrReduced&quot;: &quot;Added on 23/04/2026&quot;,
+    &quot;updatedAt&quot;: &quot;2026-04-23T09:48:08Z&quot;,
+    &quot;latitude&quot;: 53.475501,
+    &quot;longitude&quot;: -2.249348,
+    &quot;image&quot;: &quot;https://media.rightmove.co.uk:443/dir/crop/10:9-16:9/property-photo/0adb135bd/174820148/0adb135bda6e15161c8869d8255c648a_max_476x317.jpeg&quot;,
+    &quot;url&quot;: &quot;https://www.rightmove.co.uk/properties/174820148&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
