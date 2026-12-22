@@ -30,18 +30,18 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/djinni-co-job-scrape
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>jobId</code></td><td>Job ID</td><td>text</td><td>859044</td></tr>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td></td></tr>
-<tr><td><code>companyName</code></td><td>Company</td><td>text</td><td>SoftBee</td></tr>
+<tr><td><code>jobId</code></td><td>Job ID</td><td>text</td><td>862732</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Python Software Engineer with Data Engineering</td></tr>
+<tr><td><code>companyName</code></td><td>Company</td><td>text</td><td>GlobalLogic</td></tr>
 <tr><td><code>category</code></td><td>Category</td><td>text</td><td>Python</td></tr>
 <tr><td><code>employmentType</code></td><td>Employment Type</td><td>text</td><td>FULL_TIME</td></tr>
 <tr><td><code>salaryMin</code></td><td>Salary Min USD/mo</td><td>number</td><td></td></tr>
 <tr><td><code>salaryMax</code></td><td>Salary Max USD/mo</td><td>number</td><td></td></tr>
 <tr><td><code>experienceMonths</code></td><td>Experience Months</td><td>number</td><td>36</td></tr>
-<tr><td><code>location</code></td><td>Location</td><td>text</td><td>Worldwide</td></tr>
-<tr><td><code>datePosted</code></td><td>Date Posted</td><td>date</td><td>2026-11-19</td></tr>
-<tr><td><code>jobUrl</code></td><td>Job URL</td><td>URL</td><td></td></tr>
-<tr><td><code>description</code></td><td>Description</td><td>text</td><td>Rate: Up to $25/hour Employment: Full-time or part time &gt;25h/week D...</td></tr>
+<tr><td><code>location</code></td><td>Location</td><td>text</td><td>UA</td></tr>
+<tr><td><code>datePosted</code></td><td>Date Posted</td><td>date</td><td>2026-12-16</td></tr>
+<tr><td><code>jobUrl</code></td><td>Job URL</td><td>URL</td><td>https://djinni.co/jobs/862732-python-software-engineer-with-data-en...</td></tr>
+<tr><td><code>description</code></td><td>Description</td><td>text</td><td>Project Description Our client is a Tier-1 Automotive company from ...</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -65,23 +65,28 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/djinni-co-job-scrape
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;jobId&quot;: &quot;859044&quot;,
-    &quot;companyName&quot;: &quot;SoftBee&quot;,
+    &quot;jobId&quot;: &quot;862732&quot;,
+    &quot;title&quot;: &quot;Python Software Engineer with Data Engineering&quot;,
+    &quot;companyName&quot;: &quot;GlobalLogic&quot;,
     &quot;category&quot;: &quot;Python&quot;,
     &quot;employmentType&quot;: &quot;FULL_TIME&quot;,
     &quot;experienceMonths&quot;: 36,
-    &quot;location&quot;: &quot;Worldwide&quot;,
-    &quot;datePosted&quot;: &quot;2026-11-19&quot;,
-    &quot;description&quot;: &quot;Rate: Up to $25/hour Employment: Full-time or part time &gt;25h/week Duration: 6-8 months Start: In 2-3 weeks We are looking for a Python De...&quot;
+    &quot;location&quot;: &quot;UA&quot;,
+    &quot;datePosted&quot;: &quot;2026-12-16&quot;,
+    &quot;jobUrl&quot;: &quot;https://djinni.co/jobs/862732-python-software-engineer-with-data-engineerin/&quot;,
+    &quot;description&quot;: &quot;Project Description Our client is a Tier-1 Automotive company from Europe, developing full-stack software solutions that include algorith...&quot;
   },
   {
-    &quot;jobId&quot;: &quot;859039&quot;,
-    &quot;companyName&quot;: &quot;Fundomate Technologies Inc.&quot;,
+    &quot;jobId&quot;: &quot;861794&quot;,
+    &quot;title&quot;: &quot;Senior Python Software Engineer&quot;,
+    &quot;companyName&quot;: &quot;N-iX&quot;,
     &quot;category&quot;: &quot;Python&quot;,
     &quot;employmentType&quot;: &quot;FULL_TIME&quot;,
-    &quot;experienceMonths&quot;: 24,
-    &quot;location&quot;: &quot;UA&quot;,
-    &quot;datePosted&quot;: &quot;2026-11-19&quot;
+    &quot;experienceMonths&quot;: 60,
+    &quot;location&quot;: &quot;Ivano-Frankivsk, Ukraine&quot;,
+    &quot;datePosted&quot;: &quot;2026-12-16&quot;,
+    &quot;jobUrl&quot;: &quot;https://djinni.co/jobs/861794-senior-python-software-engineer/&quot;,
+    &quot;description&quot;: &quot;N-iX is looking for Senior Python Software Engineer to join the team. Our client is a cybersecurity intelligence company. Their core prod...&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -174,7 +179,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/djinni-co-job-scraper&quot;)
 <ul>
 <li><a href="/linkedin-jobs-scraper/">LinkedIn Jobs Scraper</a>: LinkedIn jobs scraper for the public job search, no login: title, company, place, date posted, salary as sh...</li>
 <li><a href="/seek-scraper/">Seek Scraper</a>: Seek scraper for job ads on seek.com.au and seek.co.nz, no login: title, company, place, salary with min, m...</li>
-<li><a href="/magneto365-scraper/">Magneto365 Scraper</a>: Magneto365 scraper for job postings in Colombia: title, company, city, monthly salary range in COP, contrac...</li>
+<li><a href="/all-jobs-scraper/">All Jobs Scraper</a>: All jobs scraper: one run over the job boards we read for a country, or over company career sites on Greenh...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

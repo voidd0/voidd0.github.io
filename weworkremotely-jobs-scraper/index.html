@@ -26,15 +26,15 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/weworkremotely-jobs-
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>jobId</code></td><td>Job ID</td><td>text</td><td>beyondtrust-lead-to-cash-business-partner</td></tr>
-<tr><td><code>title</code></td><td>Job Title</td><td>text</td><td>Lead-to-Cash Business Partner</td></tr>
-<tr><td><code>company</code></td><td>Company</td><td>text</td><td>BeyondTrust</td></tr>
+<tr><td><code>jobId</code></td><td>Job ID</td><td>text</td><td>ignition-inc-msp-mac-help-desk-guru-work-from-home</td></tr>
+<tr><td><code>title</code></td><td>Job Title</td><td>text</td><td>MSP Mac Help Desk Guru (work from home)</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Ignition, Inc.</td></tr>
 <tr><td><code>category</code></td><td>Category</td><td>text</td><td>Devops Sysadmin</td></tr>
 <tr><td><code>jobType</code></td><td>Job Type</td><td>text</td><td>Full-Time</td></tr>
 <tr><td><code>region</code></td><td>Region</td><td>text</td><td>Anywhere in the World</td></tr>
-<tr><td><code>salary</code></td><td>Salary</td><td>text</td><td></td></tr>
-<tr><td><code>postedDate</code></td><td>Posted Date</td><td>date</td><td>2026-11-20</td></tr>
-<tr><td><code>url</code></td><td>Job URL</td><td>URL</td><td>https://weworkremotely.com/remote-jobs/beyondtrust-lead-to-cash-bus...</td></tr>
+<tr><td><code>salary</code></td><td>Salary</td><td>text</td><td>$50,000</td></tr>
+<tr><td><code>postedDate</code></td><td>Posted Date</td><td>date</td><td>2026-10-27</td></tr>
+<tr><td><code>url</code></td><td>Job URL</td><td>URL</td><td>https://weworkremotely.com/remote-jobs/ignition-inc-msp-mac-help-de...</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -58,25 +58,25 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/weworkremotely-jobs-
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;jobId&quot;: &quot;beyondtrust-lead-to-cash-business-partner&quot;,
-    &quot;title&quot;: &quot;Lead-to-Cash Business Partner&quot;,
-    &quot;company&quot;: &quot;BeyondTrust&quot;,
+    &quot;jobId&quot;: &quot;ignition-inc-msp-mac-help-desk-guru-work-from-home&quot;,
+    &quot;title&quot;: &quot;MSP Mac Help Desk Guru (work from home)&quot;,
+    &quot;company&quot;: &quot;Ignition, Inc.&quot;,
     &quot;category&quot;: &quot;Devops Sysadmin&quot;,
     &quot;jobType&quot;: &quot;Full-Time&quot;,
     &quot;region&quot;: &quot;Anywhere in the World&quot;,
-    &quot;postedDate&quot;: &quot;2026-11-20&quot;,
-    &quot;url&quot;: &quot;https://weworkremotely.com/remote-jobs/beyondtrust-lead-to-cash-business-partner&quot;
+    &quot;salary&quot;: &quot;$50,000&quot;,
+    &quot;postedDate&quot;: &quot;2026-10-27&quot;,
+    &quot;url&quot;: &quot;https://weworkremotely.com/remote-jobs/ignition-inc-msp-mac-help-desk-guru-work-from-home?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=rem...&quot;
   },
   {
-    &quot;jobId&quot;: &quot;wrike-senior-customer-success-manager&quot;,
-    &quot;title&quot;: &quot;Senior Customer Success Manager&quot;,
-    &quot;company&quot;: &quot;Wrike&quot;,
-    &quot;category&quot;: &quot;Customer Support&quot;,
+    &quot;jobId&quot;: &quot;the-nielsen-company-it-support-specialist-ii&quot;,
+    &quot;title&quot;: &quot;IT Support Specialist II&quot;,
+    &quot;company&quot;: &quot;The Nielsen Company&quot;,
+    &quot;category&quot;: &quot;Devops Sysadmin&quot;,
     &quot;jobType&quot;: &quot;Full-Time&quot;,
-    &quot;region&quot;: &quot;Anywhere in the World&quot;,
-    &quot;salary&quot;: &quot;$100K&quot;,
-    &quot;postedDate&quot;: &quot;2026-11-20&quot;,
-    &quot;url&quot;: &quot;https://weworkremotely.com/remote-jobs/wrike-senior-customer-success-manager&quot;
+    &quot;region&quot;: &quot;USA Only&quot;,
+    &quot;postedDate&quot;: &quot;2026-12-19&quot;,
+    &quot;url&quot;: &quot;https://weworkremotely.com/remote-jobs/the-nielsen-company-it-support-specialist-ii?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=remote-de...&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -176,7 +176,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/weworkremotely-jobs-scraper&quot;
 <ul>
 <li><a href="/linkedin-jobs-scraper/">LinkedIn Jobs Scraper</a>: LinkedIn jobs scraper for the public job search, no login: title, company, place, date posted, salary as sh...</li>
 <li><a href="/seek-scraper/">Seek Scraper</a>: Seek scraper for job ads on seek.com.au and seek.co.nz, no login: title, company, place, salary with min, m...</li>
-<li><a href="/magneto365-scraper/">Magneto365 Scraper</a>: Magneto365 scraper for job postings in Colombia: title, company, city, monthly salary range in COP, contrac...</li>
+<li><a href="/all-jobs-scraper/">All Jobs Scraper</a>: All jobs scraper: one run over the job boards we read for a country, or over company career sites on Greenh...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

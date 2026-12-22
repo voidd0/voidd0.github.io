@@ -44,13 +44,13 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/forexfactory-economi
 <h2>Input example</h2>
 <p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
 <pre><code>{
-  &quot;dateFrom&quot;: &quot;2026-11-10&quot;,
-  &quot;dateTo&quot;: &quot;2026-11-16&quot;,
+  &quot;period&quot;: &quot;this_week&quot;,
   &quot;maxItems&quot;: 20
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
+<tr><td><code>period</code></td><td>string</td><td>Which days to read when Start Date and End Date are empty.</td></tr>
 <tr><td><code>dateFrom</code></td><td>string</td><td>First date to include, in YYYY-MM-DD format (e.g. 2026-11-10).</td></tr>
 <tr><td><code>dateTo</code></td><td>string</td><td>Last date to include, in YYYY-MM-DD format (e.g. 2026-11-16).</td></tr>
 <tr><td><code>currencies</code></td><td>array</td><td>Return only events for these currency codes (e.g. USD, EUR, GBP).</td></tr>
@@ -85,7 +85,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/forexfactory-economi
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;dateFrom&#x27;: &#x27;2026-11-10&#x27;, &#x27;dateTo&#x27;: &#x27;2026-11-16&#x27;, &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;period&#x27;: &#x27;this_week&#x27;, &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/forexfactory-economic-calendar&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -96,8 +96,7 @@ for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
 const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
 
 const input = {
-  &quot;dateFrom&quot;: &quot;2026-11-10&quot;,
-  &quot;dateTo&quot;: &quot;2026-11-16&quot;,
+  &quot;period&quot;: &quot;this_week&quot;,
   &quot;maxItems&quot;: 20
 };
 
@@ -108,7 +107,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~forexfactory-economic-calendar/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;dateFrom&quot;: &quot;2026-11-10&quot;, &quot;dateTo&quot;: &quot;2026-11-16&quot;, &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;period&quot;: &quot;this_week&quot;, &quot;maxItems&quot;: 20}&#x27;
 </code></pre><p>Ready-to-run example scripts: <a href="https://github.com/voidd0/forexfactory-economic-calendar">example repository on GitHub</a>.</p>
 <h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
@@ -129,7 +128,7 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/forexfactory-economic-calendar&quot;)
 
-run_input = {&#x27;dateFrom&#x27;: &#x27;2026-11-10&#x27;, &#x27;dateTo&#x27;: &#x27;2026-11-16&#x27;, &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;period&#x27;: &#x27;this_week&#x27;, &#x27;maxItems&#x27;: 20}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
