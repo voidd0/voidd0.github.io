@@ -68,8 +68,8 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/poland-jobs-feed</co
 <tr><td><code>salaryOnly</code></td><td>boolean</td><td>Only jobs that show a salary range: each board&#x27;s own With salary filter, and RocketJobs.pl jobs without a salary left out.</td></tr>
 <tr><td><code>includeDetails</code></td><td>boolean</td><td>Pracuj.pl jobs get their category, skills and gross or net from the job&#x27;s own page: one more request per Pracuj.pl job, so slower.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
-<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same State key, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
-<tr><td><code>stateKey</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same Feed name, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
+<tr><td><code>feedName</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
 </tbody>
 </table>
 <h2>Output sample</h2>
@@ -216,8 +216,8 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/poland-jobs-feed&quot;)
 <h2>Related guides</h2>
 <ul>
 <li><a href="/linkedin-jobs-scraper/">LinkedIn Jobs Scraper</a>: LinkedIn jobs scraper for the public job search, no login: title, company, place, date posted, salary as sh...</li>
-<li><a href="/seek-scraper/">Seek Scraper</a>: Seek scraper for job ads on seek.com.au and seek.co.nz, no login: title, company, place, salary with min, m...</li>
 <li><a href="/all-jobs-scraper/">All Jobs Scraper</a>: All jobs scraper: one run over the job boards we read for a country, or over company career sites on Greenh...</li>
+<li><a href="/india-jobs-feed/">India Jobs Feed</a>: India jobs feed: one scraper run over Instahyre, Apna.co, Hirist, IIMJobs and Internshala.</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
