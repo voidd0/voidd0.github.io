@@ -26,19 +26,19 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/ashby-public-jobs</c
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>company</code></td><td>Company</td><td>text</td><td>linear</td></tr>
-<tr><td><code>jobId</code></td><td>Job Id</td><td>text</td><td>d3bc1ced-3ce4-4086-a050-555055dbb1ff</td></tr>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Senior / Staff Fullstack Engineer</td></tr>
-<tr><td><code>location</code></td><td>Location</td><td>text</td><td>Europe</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>notion</td></tr>
+<tr><td><code>jobId</code></td><td>Job Id</td><td>text</td><td>939da8ac-3f55-4e23-8b13-ed4867a8f4e0</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Head of Global Security Assurance</td></tr>
+<tr><td><code>location</code></td><td>Location</td><td>text</td><td>San Francisco, California</td></tr>
 <tr><td><code>employmentType</code></td><td>Employment Type</td><td>text</td><td>FullTime</td></tr>
-<tr><td><code>team</code></td><td>Team</td><td>text</td><td>Engineering</td></tr>
-<tr><td><code>department</code></td><td>Department</td><td>text</td><td>Product</td></tr>
-<tr><td><code>applyUrl</code></td><td>Apply Url</td><td>URL</td><td>https://jobs.ashbyhq.com/linear/d3bc1ced-3ce4-4086-a050-555055dbb1ff</td></tr>
-<tr><td><code>publishedAt</code></td><td>Published At</td><td>date</td><td>2021-04-27T20:13:45.158+00:00</td></tr>
+<tr><td><code>team</code></td><td>Team</td><td>text</td><td>Security</td></tr>
+<tr><td><code>department</code></td><td>Department</td><td>text</td><td>Security</td></tr>
+<tr><td><code>applyUrl</code></td><td>Apply Url</td><td>URL</td><td>https://jobs.ashbyhq.com/notion/939da8ac-3f55-4e23-8b13-ed4867a8f4e0</td></tr>
+<tr><td><code>publishedAt</code></td><td>Published At</td><td>date</td><td>2026-11-25T20:53:40.125+00:00</td></tr>
 <tr><td><code>updatedAt</code></td><td>Updated At</td><td>text</td><td></td></tr>
 <tr><td><code>isRemote</code></td><td>Is Remote</td><td>true/false</td><td>true</td></tr>
 <tr><td><code>descriptionPlain</code></td><td>Description Plain</td><td>text</td><td></td></tr>
-<tr><td><code>snapshotAt</code></td><td></td><td>text</td><td>2026-11-20T04:25:53+00:00</td></tr>
+<tr><td><code>snapshotAt</code></td><td></td><td>text</td><td>2026-12-22T04:41:17+00:00</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -60,36 +60,35 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/ashby-public-jobs</c
 <p>Saved inputs on Apify: run one as it is, or copy it and change the values.</p>
 <ul>
 <li><a href="https://apify.com/v0iddo/ashby-public-jobs/examples/ashby-jobs-linear-posthog-replit">Open jobs at Linear, PostHog and Replit on Ashby</a></li>
-<li><a href="https://apify.com/v0iddo/ashby-public-jobs/examples/ashby-jobs-notion-ramp">Open jobs at Notion and Ramp on Ashby</a></li>
 </ul>
 <h2>Output sample</h2>
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;company&quot;: &quot;linear&quot;,
-    &quot;jobId&quot;: &quot;d3bc1ced-3ce4-4086-a050-555055dbb1ff&quot;,
-    &quot;title&quot;: &quot;Senior / Staff Fullstack Engineer&quot;,
-    &quot;location&quot;: &quot;Europe&quot;,
+    &quot;company&quot;: &quot;notion&quot;,
+    &quot;jobId&quot;: &quot;939da8ac-3f55-4e23-8b13-ed4867a8f4e0&quot;,
+    &quot;title&quot;: &quot;Head of Global Security Assurance&quot;,
+    &quot;location&quot;: &quot;San Francisco, California&quot;,
     &quot;employmentType&quot;: &quot;FullTime&quot;,
-    &quot;team&quot;: &quot;Engineering&quot;,
-    &quot;department&quot;: &quot;Product&quot;,
-    &quot;applyUrl&quot;: &quot;https://jobs.ashbyhq.com/linear/d3bc1ced-3ce4-4086-a050-555055dbb1ff&quot;,
-    &quot;publishedAt&quot;: &quot;2021-04-27T20:13:45.158+00:00&quot;,
+    &quot;team&quot;: &quot;Security&quot;,
+    &quot;department&quot;: &quot;Security&quot;,
+    &quot;applyUrl&quot;: &quot;https://jobs.ashbyhq.com/notion/939da8ac-3f55-4e23-8b13-ed4867a8f4e0&quot;,
+    &quot;publishedAt&quot;: &quot;2026-11-25T20:53:40.125+00:00&quot;,
     &quot;isRemote&quot;: true,
-    &quot;snapshotAt&quot;: &quot;2026-11-20T04:25:53+00:00&quot;
+    &quot;snapshotAt&quot;: &quot;2026-12-22T04:41:17+00:00&quot;
   },
   {
-    &quot;company&quot;: &quot;linear&quot;,
-    &quot;jobId&quot;: &quot;cd5ae036-0223-427a-b038-ba16ef9dcb32&quot;,
-    &quot;title&quot;: &quot;Senior / Staff Fullstack Engineer&quot;,
-    &quot;location&quot;: &quot;North America&quot;,
+    &quot;company&quot;: &quot;notion&quot;,
+    &quot;jobId&quot;: &quot;1fc309c8-da20-4ff2-84c7-8b863ece2b0a&quot;,
+    &quot;title&quot;: &quot;Software Engineer, Developer Platform&quot;,
+    &quot;location&quot;: &quot;San Francisco, California&quot;,
     &quot;employmentType&quot;: &quot;FullTime&quot;,
     &quot;team&quot;: &quot;Engineering&quot;,
-    &quot;department&quot;: &quot;Product&quot;,
-    &quot;applyUrl&quot;: &quot;https://jobs.ashbyhq.com/linear/cd5ae036-0223-427a-b038-ba16ef9dcb32&quot;,
-    &quot;publishedAt&quot;: &quot;2021-08-18T20:48:26.891+00:00&quot;,
+    &quot;department&quot;: &quot;Engineering&quot;,
+    &quot;applyUrl&quot;: &quot;https://jobs.ashbyhq.com/notion/1fc309c8-da20-4ff2-84c7-8b863ece2b0a&quot;,
+    &quot;publishedAt&quot;: &quot;2026-08-24T14:44:49.699+00:00&quot;,
     &quot;isRemote&quot;: true,
-    &quot;snapshotAt&quot;: &quot;2026-11-20T04:25:53+00:00&quot;
+    &quot;snapshotAt&quot;: &quot;2026-12-22T04:41:17+00:00&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

@@ -31,7 +31,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/bulk-file-downloader
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>fileUrl</code></td><td>File</td><td>URL</td><td>https://api.apify.com/v2/key-value-stores/l39wY6PlJRvZ3RDhI/records...</td></tr>
+<tr><td><code>fileUrl</code></td><td>File</td><td>URL</td><td>https://api.apify.com/v2/key-value-stores/WMTDPdBdIIr8yyUwG/records...</td></tr>
 <tr><td><code>fileName</code></td><td>Name</td><td>text</td><td>Trinidad_and_Tobago_hummingbirds_composite.jpg</td></tr>
 <tr><td><code>fileType</code></td><td>Type</td><td>text</td><td>image</td></tr>
 <tr><td><code>fileBytes</code></td><td>Bytes</td><td>number</td><td>292246</td></tr>
@@ -47,7 +47,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/bulk-file-downloader
 <tr><td><code>contentType</code></td><td></td><td>text</td><td>image/jpeg</td></tr>
 <tr><td><code>sha256</code></td><td></td><td>text</td><td>82cafb5947635e2a5d5244de379932a7697c3aeb0e66bec7ea9e5fde9f78d303</td></tr>
 <tr><td><code>chargeUnits</code></td><td></td><td>number</td><td>1</td></tr>
-<tr><td><code>downloadedAt</code></td><td></td><td>text</td><td>2026-11-25T04:27:03Z</td></tr>
+<tr><td><code>downloadedAt</code></td><td></td><td>text</td><td>2026-12-25T04:50:00Z</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -83,6 +83,8 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/bulk-file-downloader
 <p>Saved inputs on Apify: run one as it is, or copy it and change the values.</p>
 <ul>
 <li><a href="https://apify.com/v0iddo/bulk-file-downloader/examples/download-all-pdfs-from-a-page">Download every PDF linked from a web page: IRS forms</a></li>
+<li><a href="https://apify.com/v0iddo/bulk-file-downloader/examples/download-images-from-urls">Download images from a list of image links</a></li>
+<li><a href="https://apify.com/v0iddo/bulk-file-downloader/examples/download-all-images-from-a-web-page">Download all images from a web page: hummingbird article</a></li>
 </ul>
 <h2>Output sample</h2>
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
@@ -100,9 +102,9 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/bulk-file-downloader
     &quot;sha256&quot;: &quot;82cafb5947635e2a5d5244de379932a7697c3aeb0e66bec7ea9e5fde9f78d303&quot;,
     &quot;imageWidth&quot;: 1280,
     &quot;imageHeight&quot;: 1280,
-    &quot;fileUrl&quot;: &quot;https://api.apify.com/v2/key-value-stores/l39wY6PlJRvZ3RDhI/records/000001-Trinidad_and_Tobago_hummingbirds_composite.jpg?signature=oOVah...&quot;,
+    &quot;fileUrl&quot;: &quot;https://api.apify.com/v2/key-value-stores/WMTDPdBdIIr8yyUwG/records/000001-Trinidad_and_Tobago_hummingbirds_composite.jpg?signature=114Wc...&quot;,
     &quot;chargeUnits&quot;: 1,
-    &quot;downloadedAt&quot;: &quot;2026-11-25T04:27:03Z&quot;
+    &quot;downloadedAt&quot;: &quot;2026-12-25T04:50:00Z&quot;
   },
   {
     &quot;kind&quot;: &quot;file&quot;,
@@ -117,9 +119,9 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/bulk-file-downloader
     &quot;sha256&quot;: &quot;095fb188212ac25419535feb7aee7a6a7b2d58270ae42a168abf9942d1b44315&quot;,
     &quot;imageWidth&quot;: 100,
     &quot;imageHeight&quot;: 100,
-    &quot;fileUrl&quot;: &quot;https://api.apify.com/v2/key-value-stores/l39wY6PlJRvZ3RDhI/records/000002-enwiki-25.svg?signature=1gIUSR1jcr9Z8qnZyEZb9&quot;,
+    &quot;fileUrl&quot;: &quot;https://api.apify.com/v2/key-value-stores/WMTDPdBdIIr8yyUwG/records/000002-enwiki-25.svg?signature=RuuXauPUDlawQ3UsQY1M&quot;,
     &quot;chargeUnits&quot;: 1,
-    &quot;downloadedAt&quot;: &quot;2026-11-25T04:27:03Z&quot;
+    &quot;downloadedAt&quot;: &quot;2026-12-25T04:50:00Z&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

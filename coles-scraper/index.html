@@ -11,7 +11,7 @@
 <meta property="og:description" content="Coles scraper for Coles Australia: price, was price, unit price, specials, stock, aisle. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
 <meta property="og:url" content="https://voidd0.github.io/coles-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Coles Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include productId, name, brand, size, price, wasPrice, unitPrice, unitMeasure, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Coles Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/coles-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.00 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. Higher Apify plans pay less per result, down to $0.70 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Coles Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include productId, name, brand, size, price, wasPrice, unitPrice, unitMeasure, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Coles Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/coles-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.75 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. Higher Apify plans pay less per result, down to $0.525 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
@@ -53,7 +53,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/coles-scraper</code>
 <tr><td><code>isNew</code></td><td></td><td>true/false</td><td>false</td></tr>
 <tr><td><code>unitPriceText</code></td><td></td><td>text</td><td>$0.65/ 100g</td></tr>
 <tr><td><code>soldByWeight</code></td><td></td><td>true/false</td><td>false</td></tr>
-<tr><td><code>availableQuantity</code></td><td></td><td>number</td><td>772</td></tr>
+<tr><td><code>availableQuantity</code></td><td></td><td>number</td><td>127</td></tr>
 <tr><td><code>retailLimit</code></td><td></td><td>number</td><td>20</td></tr>
 <tr><td><code>promotionalLimit</code></td><td></td><td>number</td><td>12</td></tr>
 <tr><td><code>department</code></td><td></td><td>text</td><td>Dairy, Eggs &amp; Fridge</td></tr>
@@ -114,7 +114,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/coles-scraper</code>
     &quot;unitPriceText&quot;: &quot;$0.65/ 100g&quot;,
     &quot;soldByWeight&quot;: false,
     &quot;available&quot;: true,
-    &quot;availableQuantity&quot;: 772,
+    &quot;availableQuantity&quot;: 127,
     &quot;retailLimit&quot;: 20,
     &quot;promotionalLimit&quot;: 12,
     &quot;department&quot;: &quot;Dairy, Eggs &amp; Fridge&quot;,
@@ -128,11 +128,11 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/coles-scraper</code>
     &quot;source&quot;: &quot;dairy-eggs-fridge/yoghurt&quot;,
     &quot;page&quot;: 1,
     &quot;position&quot;: 2,
-    &quot;productId&quot;: &quot;3305810&quot;,
-    &quot;name&quot;: &quot;Greek Style Yoghurt Pouch Mango&quot;,
+    &quot;productId&quot;: &quot;6600689&quot;,
+    &quot;name&quot;: &quot;No Added Sugar Kids Yogurt Pouch Strawberry&quot;,
     &quot;brand&quot;: &quot;Farmers Union&quot;,
     &quot;size&quot;: &quot;130g&quot;,
-    &quot;description&quot;: &quot;FARMERS UNION GREEK YOGHURT POUCH 130G:MANGO:.:130 GRAM&quot;,
+    &quot;description&quot;: &quot;FARMERS UNION NAS KIDS YOGURT POUCH STRAWBERRY 130G&quot;,
     &quot;price&quot;: 2.9,
     &quot;currency&quot;: &quot;AUD&quot;,
     &quot;onSpecial&quot;: true,
@@ -140,20 +140,21 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/coles-scraper</code>
     &quot;specialType&quot;: &quot;MULTI_SAVE&quot;,
     &quot;offerText&quot;: &quot;Pick any 5 for $9&quot;,
     &quot;multibuyQuantity&quot;: 5,
+    &quot;multibuyPrice&quot;: 1.8,
     &quot;isNew&quot;: false,
     &quot;unitPrice&quot;: 2.23,
     &quot;unitMeasure&quot;: &quot;100g&quot;,
     &quot;unitPriceText&quot;: &quot;$2.23/ 100g&quot;,
     &quot;soldByWeight&quot;: false,
     &quot;available&quot;: true,
-    &quot;availableQuantity&quot;: 1554,
+    &quot;availableQuantity&quot;: 474,
     &quot;retailLimit&quot;: 20,
     &quot;promotionalLimit&quot;: 12,
     &quot;department&quot;: &quot;Dairy, Eggs &amp; Fridge&quot;,
     &quot;category&quot;: &quot;Yoghurt&quot;,
     &quot;aisle&quot;: &quot;Pouch&quot;,
-    &quot;image&quot;: &quot;https://cdn.productimages.coles.com.au/productimages/3/3305810.jpg&quot;,
-    &quot;url&quot;: &quot;https://www.coles.com.au/product/farmers-union-greek-style-yoghurt-pouch-mango-130g-3305810&quot;,
+    &quot;image&quot;: &quot;https://cdn.productimages.coles.com.au/productimages/6/6600689.jpg&quot;,
+    &quot;url&quot;: &quot;https://www.coles.com.au/product/farmers-union-no-added-sugar-kids-yogurt-pouch-strawberry-130g-6600689&quot;,
     &quot;chargeUnits&quot;: 1
   }
 ]</code></pre>
@@ -223,7 +224,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/coles-scraper&quot;)
 </code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
 <code>v0iddo/coles-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
 <h2>Price</h2>
-<p>$1.00 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. Higher Apify plans pay less per result, down to $0.70 per 1,000. See the <a href="https://apify.com/v0iddo/coles-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<p>$0.75 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. Higher Apify plans pay less per result, down to $0.525 per 1,000. See the <a href="https://apify.com/v0iddo/coles-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
 <li>Reads Coles&#x27; public department, category and specials pages. Its search box is closed to automated access in robots.txt, so search words are matched to Coles category names and the matching...</li>
@@ -239,7 +240,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/coles-scraper&quot;)
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
 <h3>How much does it cost?</h3>
-<p>$1.00 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. Higher Apify plans pay less per result, down to $0.70 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<p>$0.75 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. Higher Apify plans pay less per result, down to $0.525 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
 <h3>How do I limit the number of results?</h3>
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>

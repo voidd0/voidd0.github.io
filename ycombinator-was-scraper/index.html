@@ -26,25 +26,25 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/ycombinator-was-scra
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>jobId</code></td><td>Job ID</td><td>text</td><td>66541</td></tr>
-<tr><td><code>jobTitle</code></td><td>Job Title</td><td>text</td><td>Senior Software engineer</td></tr>
-<tr><td><code>jobUrl</code></td><td>Job URL</td><td>URL</td><td>https://www.ycombinator.com/companies/andromeda-surgical/jobs/0NF6I...</td></tr>
-<tr><td><code>companyName</code></td><td>Company</td><td>text</td><td>Andromeda Surgical</td></tr>
-<tr><td><code>ycBatch</code></td><td>YC Batch</td><td>text</td><td>S23</td></tr>
-<tr><td><code>salaryRange</code></td><td>Salary Range</td><td>text</td><td>$150K - $250K</td></tr>
-<tr><td><code>equityRange</code></td><td>Equity Range</td><td>text</td><td>0.10% - 0.50%</td></tr>
-<tr><td><code>location</code></td><td>Location</td><td>text</td><td>South San Francisco, CA, US</td></tr>
+<tr><td><code>jobId</code></td><td>Job ID</td><td>text</td><td>15822</td></tr>
+<tr><td><code>jobTitle</code></td><td>Job Title</td><td>text</td><td>Compiler Engineer (Rust)</td></tr>
+<tr><td><code>jobUrl</code></td><td>Job URL</td><td>URL</td><td>https://www.ycombinator.com/companies/wasmer/jobs/YbPs8x9eR-compile...</td></tr>
+<tr><td><code>companyName</code></td><td>Company</td><td>text</td><td>Wasmer</td></tr>
+<tr><td><code>ycBatch</code></td><td>YC Batch</td><td>text</td><td>S19</td></tr>
+<tr><td><code>salaryRange</code></td><td>Salary Range</td><td>text</td><td></td></tr>
+<tr><td><code>equityRange</code></td><td>Equity Range</td><td>text</td><td>0.25% - 0.50%</td></tr>
+<tr><td><code>location</code></td><td>Location</td><td>text</td><td>Remote / Remote</td></tr>
 <tr><td><code>visaSponsorship</code></td><td>Visa Sponsorship</td><td>text</td><td>Will sponsor</td></tr>
-<tr><td><code>skills</code></td><td>Skills</td><td>list</td><td></td></tr>
-<tr><td><code>remoteOk</code></td><td>Remote OK</td><td>true/false</td><td>false</td></tr>
-<tr><td><code>minExperience</code></td><td>Min Experience</td><td>text</td><td>3+ years</td></tr>
-<tr><td><code>companyUrl</code></td><td></td><td>text</td><td>https://www.ycombinator.com/companies/andromeda-surgical</td></tr>
-<tr><td><code>companyOneLiner</code></td><td></td><td>text</td><td>Autonomous surgical robots</td></tr>
+<tr><td><code>skills</code></td><td>Skills</td><td>list</td><td>[&quot;Rust&quot;]</td></tr>
+<tr><td><code>remoteOk</code></td><td>Remote OK</td><td>true/false</td><td>true</td></tr>
+<tr><td><code>minExperience</code></td><td>Min Experience</td><td>text</td><td>6+ years</td></tr>
+<tr><td><code>companyUrl</code></td><td></td><td>text</td><td>https://www.ycombinator.com/companies/wasmer</td></tr>
+<tr><td><code>companyOneLiner</code></td><td></td><td>text</td><td>The Operating System for Edge Computing</td></tr>
 <tr><td><code>jobType</code></td><td></td><td>text</td><td>Full-time</td></tr>
 <tr><td><code>role</code></td><td></td><td>text</td><td>Engineering</td></tr>
-<tr><td><code>roleType</code></td><td></td><td>text</td><td>Backend</td></tr>
-<tr><td><code>lastActive</code></td><td></td><td>text</td><td>about 7 hours</td></tr>
-<tr><td><code>companyLogoUrl</code></td><td></td><td>text</td><td>https://bookface-images.s3.amazonaws.com/small_logos/ad29152e507992...</td></tr>
+<tr><td><code>roleType</code></td><td></td><td>text</td><td>Embedded systems</td></tr>
+<tr><td><code>lastActive</code></td><td></td><td>text</td><td>13 days</td></tr>
+<tr><td><code>companyLogoUrl</code></td><td></td><td>text</td><td>https://bookface-images.s3.amazonaws.com/small_logos/fe488b892d7189...</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -69,45 +69,48 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/ycombinator-was-scra
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;jobId&quot;: &quot;66541&quot;,
-    &quot;jobTitle&quot;: &quot;Senior Software engineer&quot;,
-    &quot;jobUrl&quot;: &quot;https://www.ycombinator.com/companies/andromeda-surgical/jobs/0NF6Ie3-senior-software-engineer&quot;,
-    &quot;companyName&quot;: &quot;Andromeda Surgical&quot;,
-    &quot;companyUrl&quot;: &quot;https://www.ycombinator.com/companies/andromeda-surgical&quot;,
-    &quot;ycBatch&quot;: &quot;S23&quot;,
-    &quot;companyOneLiner&quot;: &quot;Autonomous surgical robots&quot;,
+    &quot;jobId&quot;: &quot;15822&quot;,
+    &quot;jobTitle&quot;: &quot;Compiler Engineer (Rust)&quot;,
+    &quot;jobUrl&quot;: &quot;https://www.ycombinator.com/companies/wasmer/jobs/YbPs8x9eR-compiler-engineer-rust&quot;,
+    &quot;companyName&quot;: &quot;Wasmer&quot;,
+    &quot;companyUrl&quot;: &quot;https://www.ycombinator.com/companies/wasmer&quot;,
+    &quot;ycBatch&quot;: &quot;S19&quot;,
+    &quot;companyOneLiner&quot;: &quot;The Operating System for Edge Computing&quot;,
+    &quot;jobType&quot;: &quot;Full-time&quot;,
+    &quot;role&quot;: &quot;Engineering&quot;,
+    &quot;roleType&quot;: &quot;Embedded systems&quot;,
+    &quot;location&quot;: &quot;Remote / Remote&quot;,
+    &quot;equityRange&quot;: &quot;0.25% - 0.50%&quot;,
+    &quot;minExperience&quot;: &quot;6+ years&quot;,
+    &quot;visaSponsorship&quot;: &quot;Will sponsor&quot;,
+    &quot;skills&quot;: [
+      &quot;Rust&quot;
+    ],
+    &quot;remoteOk&quot;: true,
+    &quot;lastActive&quot;: &quot;13 days&quot;,
+    &quot;companyLogoUrl&quot;: &quot;https://bookface-images.s3.amazonaws.com/small_logos/fe488b892d71890ae82f8d4a1420433b33d6b741.png&quot;
+  },
+  {
+    &quot;jobId&quot;: &quot;79259&quot;,
+    &quot;jobTitle&quot;: &quot;Senior Platform Engineer [US]&quot;,
+    &quot;jobUrl&quot;: &quot;https://www.ycombinator.com/companies/omnistrate/jobs/L0WAiFF-senior-platform-engineer-us&quot;,
+    &quot;companyName&quot;: &quot;Omnistrate&quot;,
+    &quot;companyUrl&quot;: &quot;https://www.ycombinator.com/companies/omnistrate&quot;,
+    &quot;ycBatch&quot;: &quot;W23&quot;,
+    &quot;companyOneLiner&quot;: &quot;Build your control plane to deploy your product in your customer VPC…&quot;,
     &quot;jobType&quot;: &quot;Full-time&quot;,
     &quot;role&quot;: &quot;Engineering&quot;,
     &quot;roleType&quot;: &quot;Backend&quot;,
-    &quot;location&quot;: &quot;South San Francisco, CA, US&quot;,
-    &quot;salaryRange&quot;: &quot;$150K - $250K&quot;,
-    &quot;equityRange&quot;: &quot;0.10% - 0.50%&quot;,
-    &quot;minExperience&quot;: &quot;3+ years&quot;,
-    &quot;visaSponsorship&quot;: &quot;Will sponsor&quot;,
-    &quot;remoteOk&quot;: false,
-    &quot;lastActive&quot;: &quot;about 7 hours&quot;,
-    &quot;companyLogoUrl&quot;: &quot;https://bookface-images.s3.amazonaws.com/small_logos/ad29152e507992c17de56b3d0a62d1fd6769fd3b.png&quot;
-  },
-  {
-    &quot;jobId&quot;: &quot;41302&quot;,
-    &quot;jobTitle&quot;: &quot;Product Engineer, Post Batch&quot;,
-    &quot;jobUrl&quot;: &quot;https://www.ycombinator.com/companies/y-combinator/jobs/fK75gxxbq-product-engineer-post-batch&quot;,
-    &quot;companyName&quot;: &quot;Y Combinator&quot;,
-    &quot;companyUrl&quot;: &quot;https://www.ycombinator.com/companies/y-combinator&quot;,
-    &quot;companyOneLiner&quot;: &quot;Make something people want.&quot;,
-    &quot;jobType&quot;: &quot;Full-time&quot;,
-    &quot;role&quot;: &quot;Engineering&quot;,
-    &quot;roleType&quot;: &quot;Full stack&quot;,
-    &quot;location&quot;: &quot;San Francisco, CA&quot;,
-    &quot;salaryRange&quot;: &quot;$250K - $550K&quot;,
-    &quot;minExperience&quot;: &quot;3+ years&quot;,
+    &quot;location&quot;: &quot;US / Remote (US)&quot;,
+    &quot;salaryRange&quot;: &quot;$150K - $200K&quot;,
+    &quot;minExperience&quot;: &quot;6+ years&quot;,
     &quot;visaSponsorship&quot;: &quot;US citizen/visa only&quot;,
     &quot;skills&quot;: [
-      &quot;Amazon Web Services (AWS)&quot;
+      &quot;Go&quot;
     ],
-    &quot;remoteOk&quot;: false,
-    &quot;lastActive&quot;: &quot;about 7 hours&quot;,
-    &quot;companyLogoUrl&quot;: &quot;https://bookface-images.s3.amazonaws.com/small_logos/2db694dd7905db37d037821a2fdaf9fa0708a964.png&quot;
+    &quot;remoteOk&quot;: true,
+    &quot;lastActive&quot;: &quot;13 days&quot;,
+    &quot;companyLogoUrl&quot;: &quot;https://bookface-images.s3.amazonaws.com/small_logos/428feb2a5e495458be88abd1793ebca289d4798b.png&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

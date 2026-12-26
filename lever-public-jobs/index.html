@@ -26,24 +26,26 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/lever-public-jobs</c
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>company</code></td><td>Company</td><td>text</td><td>spotify</td></tr>
-<tr><td><code>jobId</code></td><td>Job Id</td><td>text</td><td>2a55d6c9-c564-443a-be3e-a3851db5a93b</td></tr>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Account Executive - Commercial, Spotify Technology</td></tr>
-<tr><td><code>team</code></td><td>Team</td><td>text</td><td>Platform</td></tr>
-<tr><td><code>department</code></td><td>Department</td><td>text</td><td>Operations and Business Support</td></tr>
-<tr><td><code>location</code></td><td>Location</td><td>text</td><td>New York, NY</td></tr>
-<tr><td><code>allLocations</code></td><td>All Locations</td><td>list</td><td>[&quot;New York, NY&quot;]</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>veeva</td></tr>
+<tr><td><code>jobId</code></td><td>Job Id</td><td>text</td><td>9ac55b31-df46-4acb-b305-2c0b7ed56027</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Account Director</td></tr>
+<tr><td><code>team</code></td><td>Team</td><td>text</td><td>Digital Events</td></tr>
+<tr><td><code>department</code></td><td>Department</td><td>text</td><td>Professional Services</td></tr>
+<tr><td><code>location</code></td><td>Location</td><td>text</td><td>New Jersey - Lyndhurst</td></tr>
+<tr><td><code>allLocations</code></td><td>All Locations</td><td>list</td><td>[&quot;New Jersey - Lyndhurst&quot;]</td></tr>
 <tr><td><code>country</code></td><td>Country</td><td>text</td><td>US</td></tr>
-<tr><td><code>workplaceType</code></td><td>Workplace Type</td><td>text</td><td>hybrid</td></tr>
-<tr><td><code>commitment</code></td><td>Commitment</td><td>text</td><td>Permanent</td></tr>
-<tr><td><code>createdAtMs</code></td><td>Created At Ms</td><td>number</td><td>1792767640768</td></tr>
-<tr><td><code>createdAt</code></td><td>Created At</td><td>date</td><td>2026-10-23T15:00:40.768000+00:00</td></tr>
-<tr><td><code>url</code></td><td></td><td>text</td><td>https://jobs.lever.co/spotify/2a55d6c9-c564-443a-be3e-a3851db5a93b</td></tr>
-<tr><td><code>applyUrl</code></td><td></td><td>text</td><td>https://jobs.lever.co/spotify/2a55d6c9-c564-443a-be3e-a3851db5a93b/...</td></tr>
-<tr><td><code>role</code></td><td></td><td>text</td><td>sales</td></tr>
-<tr><td><code>descriptionPlain</code></td><td></td><td>text</td><td>Spotify Technology is our business-to-business software team, helpi...</td></tr>
-<tr><td><code>additionalPlain</code></td><td></td><td>text</td><td>The United States base range for this position is $87,069-$124,385 ...</td></tr>
-<tr><td><code>descriptionLength</code></td><td></td><td>number</td><td>1125</td></tr>
+<tr><td><code>workplaceType</code></td><td>Workplace Type</td><td>text</td><td>onsite</td></tr>
+<tr><td><code>commitment</code></td><td>Commitment</td><td>text</td><td>Full-Time</td></tr>
+<tr><td><code>createdAtMs</code></td><td>Created At Ms</td><td>number</td><td>1764950728481</td></tr>
+<tr><td><code>createdAt</code></td><td>Created At</td><td>date</td><td>2025-12-05T16:05:28.481000+00:00</td></tr>
+<tr><td><code>url</code></td><td></td><td>text</td><td>https://jobs.lever.co/veeva/9ac55b31-df46-4acb-b305-2c0b7ed56027</td></tr>
+<tr><td><code>applyUrl</code></td><td></td><td>text</td><td>https://jobs.lever.co/veeva/9ac55b31-df46-4acb-b305-2c0b7ed56027/apply</td></tr>
+<tr><td><code>descriptionPlain</code></td><td></td><td>text</td><td>Veeva Systems is a mission-driven organization and pioneer in indus...</td></tr>
+<tr><td><code>additionalPlain</code></td><td></td><td>text</td><td>#LI-MidSenior
+
+
+Veeva’s headquarters is located in the San Francisc...</td></tr>
+<tr><td><code>descriptionLength</code></td><td></td><td>number</td><td>1414</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -73,48 +75,46 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/lever-public-jobs</c
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;company&quot;: &quot;spotify&quot;,
-    &quot;jobId&quot;: &quot;2a55d6c9-c564-443a-be3e-a3851db5a93b&quot;,
-    &quot;title&quot;: &quot;Account Executive - Commercial, Spotify Technology&quot;,
-    &quot;team&quot;: &quot;Platform&quot;,
-    &quot;department&quot;: &quot;Operations and Business Support&quot;,
-    &quot;location&quot;: &quot;New York, NY&quot;,
+    &quot;company&quot;: &quot;veeva&quot;,
+    &quot;jobId&quot;: &quot;9ac55b31-df46-4acb-b305-2c0b7ed56027&quot;,
+    &quot;title&quot;: &quot;Account Director&quot;,
+    &quot;team&quot;: &quot;Digital Events&quot;,
+    &quot;department&quot;: &quot;Professional Services&quot;,
+    &quot;location&quot;: &quot;New Jersey - Lyndhurst&quot;,
     &quot;allLocations&quot;: [
-      &quot;New York, NY&quot;
+      &quot;New Jersey - Lyndhurst&quot;
     ],
     &quot;country&quot;: &quot;US&quot;,
-    &quot;workplaceType&quot;: &quot;hybrid&quot;,
-    &quot;commitment&quot;: &quot;Permanent&quot;,
-    &quot;createdAtMs&quot;: 1792767640768,
-    &quot;createdAt&quot;: &quot;2026-10-23T15:00:40.768000+00:00&quot;,
-    &quot;url&quot;: &quot;https://jobs.lever.co/spotify/2a55d6c9-c564-443a-be3e-a3851db5a93b&quot;,
-    &quot;applyUrl&quot;: &quot;https://jobs.lever.co/spotify/2a55d6c9-c564-443a-be3e-a3851db5a93b/apply&quot;,
-    &quot;role&quot;: &quot;sales&quot;,
-    &quot;descriptionPlain&quot;: &quot;Spotify Technology is our business-to-business software team, helping organizations improve how they build and deliver software. Our prod...&quot;,
-    &quot;additionalPlain&quot;: &quot;The United States base range for this position is $87,069-$124,385 plus equity. The benefits available for this position include health i...&quot;,
-    &quot;descriptionLength&quot;: 1125
+    &quot;workplaceType&quot;: &quot;onsite&quot;,
+    &quot;commitment&quot;: &quot;Full-Time&quot;,
+    &quot;createdAtMs&quot;: 1764950728481,
+    &quot;createdAt&quot;: &quot;2025-12-05T16:05:28.481000+00:00&quot;,
+    &quot;url&quot;: &quot;https://jobs.lever.co/veeva/9ac55b31-df46-4acb-b305-2c0b7ed56027&quot;,
+    &quot;applyUrl&quot;: &quot;https://jobs.lever.co/veeva/9ac55b31-df46-4acb-b305-2c0b7ed56027/apply&quot;,
+    &quot;descriptionPlain&quot;: &quot;Veeva Systems is a mission-driven organization and pioneer in industry cloud, helping life sciences companies bring therapies to patients...&quot;,
+    &quot;additionalPlain&quot;: &quot;#LI-MidSenior\n\n\nVeeva’s headquarters is located in the San Francisco Bay Area with offices in more than 15 countries around the world....&quot;,
+    &quot;descriptionLength&quot;: 1414
   },
   {
-    &quot;company&quot;: &quot;spotify&quot;,
-    &quot;jobId&quot;: &quot;2d67c471-9015-41c0-a041-b982ec4a14fd&quot;,
-    &quot;title&quot;: &quot;Account Executive - Commercial, Spotify Technology&quot;,
-    &quot;team&quot;: &quot;Platform&quot;,
-    &quot;department&quot;: &quot;Operations and Business Support&quot;,
-    &quot;location&quot;: &quot;London&quot;,
+    &quot;company&quot;: &quot;veeva&quot;,
+    &quot;jobId&quot;: &quot;10e38cd6-8edf-4019-8f66-8a94eb1ff26a&quot;,
+    &quot;title&quot;: &quot;Account Partner&quot;,
+    &quot;team&quot;: &quot;Commercial - EU&quot;,
+    &quot;department&quot;: &quot;Sales&quot;,
+    &quot;location&quot;: &quot;France - Paris&quot;,
     &quot;allLocations&quot;: [
-      &quot;London&quot;
+      &quot;France - Paris&quot;
     ],
-    &quot;country&quot;: &quot;GB&quot;,
-    &quot;workplaceType&quot;: &quot;hybrid&quot;,
-    &quot;commitment&quot;: &quot;Permanent&quot;,
-    &quot;createdAtMs&quot;: 1792792277203,
-    &quot;createdAt&quot;: &quot;2026-10-23T21:51:17.203000+00:00&quot;,
-    &quot;url&quot;: &quot;https://jobs.lever.co/spotify/2d67c471-9015-41c0-a041-b982ec4a14fd&quot;,
-    &quot;applyUrl&quot;: &quot;https://jobs.lever.co/spotify/2d67c471-9015-41c0-a041-b982ec4a14fd/apply&quot;,
-    &quot;role&quot;: &quot;sales&quot;,
-    &quot;descriptionPlain&quot;: &quot;Spotify Technology is our business-to-business software team, helping organizations improve how they build and deliver software. Our prod...&quot;,
-    &quot;additionalPlain&quot;: &quot;-\n&quot;,
-    &quot;descriptionLength&quot;: 1125
+    &quot;country&quot;: &quot;FR&quot;,
+    &quot;workplaceType&quot;: &quot;remote&quot;,
+    &quot;commitment&quot;: &quot;Full-Time&quot;,
+    &quot;createdAtMs&quot;: 1784729886911,
+    &quot;createdAt&quot;: &quot;2026-07-22T14:18:06.911000+00:00&quot;,
+    &quot;url&quot;: &quot;https://jobs.lever.co/veeva/10e38cd6-8edf-4019-8f66-8a94eb1ff26a&quot;,
+    &quot;applyUrl&quot;: &quot;https://jobs.lever.co/veeva/10e38cd6-8edf-4019-8f66-8a94eb1ff26a/apply&quot;,
+    &quot;descriptionPlain&quot;: &quot;Veeva Systems is a mission-driven organization and pioneer in industry cloud, helping life sciences companies bring therapies to patients...&quot;,
+    &quot;additionalPlain&quot;: &quot;#RemoteFrance\n#LI-Associate\n\n\nVeeva’s headquarters is located in the San Francisco Bay Area with offices in more than 15 countries around...&quot;,
+    &quot;descriptionLength&quot;: 1172
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

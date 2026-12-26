@@ -26,21 +26,24 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/remote-jobs-scraper<
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Research Engineer Privacy and Anonymization</td></tr>
-<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Pragmatike</td></tr>
-<tr><td><code>location</code></td><td>Location</td><td>text</td><td></td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Customer Reliability Engineer</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Vultr</td></tr>
+<tr><td><code>location</code></td><td>Location</td><td>text</td><td>US Only</td></tr>
 <tr><td><code>salaryMin</code></td><td>Salary from</td><td>number</td><td></td></tr>
 <tr><td><code>salaryMax</code></td><td>Salary to</td><td>number</td><td></td></tr>
 <tr><td><code>salaryCurrency</code></td><td>Currency</td><td>text</td><td></td></tr>
 <tr><td><code>sourceName</code></td><td>Board</td><td>text</td><td>Remote OK</td></tr>
-<tr><td><code>publishedAt</code></td><td>Posted</td><td>date</td><td>2026-11-12T16:00:38Z</td></tr>
-<tr><td><code>url</code></td><td>Job</td><td>URL</td><td>https://remoteok.com/remote-jobs/remote-research-engineer-privacy-a...</td></tr>
+<tr><td><code>publishedAt</code></td><td>Posted</td><td>date</td><td>2026-12-24T04:00:21Z</td></tr>
+<tr><td><code>url</code></td><td>Job</td><td>URL</td><td>https://remoteok.com/remote-jobs/remote-customer-reliability-engine...</td></tr>
 <tr><td><code>source</code></td><td></td><td>text</td><td>remoteok</td></tr>
-<tr><td><code>jobId</code></td><td></td><td>text</td><td>1137792</td></tr>
+<tr><td><code>jobId</code></td><td></td><td>text</td><td>1139500</td></tr>
+<tr><td><code>worldwide</code></td><td></td><td>true/false</td><td>false</td></tr>
 <tr><td><code>remote</code></td><td></td><td>true/false</td><td>true</td></tr>
-<tr><td><code>tags</code></td><td></td><td>list</td><td>[&quot;design&quot;, &quot;embedded&quot;, &quot;infosec&quot;]</td></tr>
-<tr><td><code>descriptionText</code></td><td></td><td>text</td><td>Location: San Francisco or Singapore (on-site), or remote (Singapor...</td></tr>
-<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-11-20T04:53:03Z</td></tr>
+<tr><td><code>tags</code></td><td></td><td>list</td><td>[&quot;programming&quot;]</td></tr>
+<tr><td><code>descriptionText</code></td><td></td><td>text</td><td>Who We Are
+
+Vultr is on a mission to make high-performance cloud in...</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-25T04:37:46Z</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -80,35 +83,36 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/remote-jobs-scraper<
   {
     &quot;source&quot;: &quot;remoteok&quot;,
     &quot;sourceName&quot;: &quot;Remote OK&quot;,
-    &quot;jobId&quot;: &quot;1137792&quot;,
-    &quot;title&quot;: &quot;Research Engineer Privacy and Anonymization&quot;,
-    &quot;company&quot;: &quot;Pragmatike&quot;,
+    &quot;jobId&quot;: &quot;1139500&quot;,
+    &quot;title&quot;: &quot;Customer Reliability Engineer&quot;,
+    &quot;company&quot;: &quot;Vultr&quot;,
+    &quot;location&quot;: &quot;US Only&quot;,
+    &quot;worldwide&quot;: false,
     &quot;remote&quot;: true,
     &quot;tags&quot;: [
-      &quot;design&quot;,
-      &quot;embedded&quot;,
-      &quot;infosec&quot;
+      &quot;programming&quot;
     ],
-    &quot;publishedAt&quot;: &quot;2026-11-12T16:00:38Z&quot;,
-    &quot;descriptionText&quot;: &quot;Location: San Francisco or Singapore (on-site), or remote (Singapore or US Pacific time zones)\nStart Date: ASAP\nLanguages: English\nTeam:...&quot;,
-    &quot;url&quot;: &quot;https://remoteok.com/remote-jobs/remote-research-engineer-privacy-and-anonymization-pragmatike-1137792&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-20T04:53:03Z&quot;
+    &quot;publishedAt&quot;: &quot;2026-12-24T04:00:21Z&quot;,
+    &quot;descriptionText&quot;: &quot;Who We Are\n\nVultr is on a mission to make high-performance cloud infrastructure easy to use, affordable, and locally accessible for enter...&quot;,
+    &quot;url&quot;: &quot;https://remoteok.com/remote-jobs/remote-customer-reliability-engineer-vultr-1139500&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-25T04:37:46Z&quot;
   },
   {
     &quot;source&quot;: &quot;remoteok&quot;,
     &quot;sourceName&quot;: &quot;Remote OK&quot;,
-    &quot;jobId&quot;: &quot;1137714&quot;,
-    &quot;title&quot;: &quot;Data Engineer&quot;,
-    &quot;company&quot;: &quot;Addepto&quot;,
+    &quot;jobId&quot;: &quot;1139498&quot;,
+    &quot;title&quot;: &quot;Senior Customer Reliability Engineer&quot;,
+    &quot;company&quot;: &quot;Vultr&quot;,
+    &quot;location&quot;: &quot;US Only&quot;,
+    &quot;worldwide&quot;: false,
     &quot;remote&quot;: true,
     &quot;tags&quot;: [
-      &quot;design&quot;,
-      &quot;saas&quot;,
-      &quot;salesforce&quot;
+      &quot;programming&quot;
     ],
-    &quot;publishedAt&quot;: &quot;2026-11-10T16:00:04Z&quot;,
-    &quot;url&quot;: &quot;https://remoteok.com/remote-jobs/remote-data-engineer-addepto-1137714&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-20T04:53:03Z&quot;
+    &quot;publishedAt&quot;: &quot;2026-12-24T03:20:21Z&quot;,
+    &quot;descriptionText&quot;: &quot;Who We Are\n\nVultr is on a mission to make high-performance cloud infrastructure easy to use, affordable, and locally accessible for enter...&quot;,
+    &quot;url&quot;: &quot;https://remoteok.com/remote-jobs/remote-senior-customer-reliability-engineer-vultr-1139498&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-25T04:37:46Z&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

@@ -26,24 +26,24 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/openfda-drug-recalls
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>recallNumber</code></td><td>Recall Number</td><td>text</td><td>D-0145-2027</td></tr>
-<tr><td><code>eventId</code></td><td>Event Id</td><td>text</td><td>100168</td></tr>
+<tr><td><code>recallNumber</code></td><td>Recall Number</td><td>text</td><td>D-0225-2027</td></tr>
+<tr><td><code>eventId</code></td><td>Event Id</td><td>text</td><td>100335</td></tr>
 <tr><td><code>status</code></td><td>Status</td><td>text</td><td>Ongoing</td></tr>
 <tr><td><code>classification</code></td><td>Classification</td><td>text</td><td>Class II</td></tr>
 <tr><td><code>productType</code></td><td>Product Type</td><td>text</td><td>Drugs</td></tr>
-<tr><td><code>recallingFirm</code></td><td>Recalling Firm</td><td>text</td><td>Victory Medical Center Pharmacy</td></tr>
-<tr><td><code>firmAddress</code></td><td>Firm Address</td><td>text</td><td>4303 Victory Dr, Austin, TX, 78704-7507, United States</td></tr>
-<tr><td><code>productDescription</code></td><td>Product Description</td><td>text</td><td>THYMOSIN ALPHA-1 (MDV) 3MG/ML **5ML**, VMC, Victory Medical Center ...</td></tr>
-<tr><td><code>productQuantity</code></td><td>Product Quantity</td><td>text</td><td>201 vials</td></tr>
-<tr><td><code>reasonForRecall</code></td><td>Reason For Recall</td><td>text</td><td>Lack of Processing Controls</td></tr>
+<tr><td><code>recallingFirm</code></td><td>Recalling Firm</td><td>text</td><td>EPM Packaging, Inc.</td></tr>
+<tr><td><code>firmAddress</code></td><td>Firm Address</td><td>text</td><td>210 E 4th St, Lexington, NE, 68850-2105, United States</td></tr>
+<tr><td><code>productDescription</code></td><td>Product Description</td><td>text</td><td>Cefdinir 300MG, capsules, 20-count bottle (NDC 67296-1216-2), Rx on...</td></tr>
+<tr><td><code>productQuantity</code></td><td>Product Quantity</td><td>text</td><td></td></tr>
+<tr><td><code>reasonForRecall</code></td><td>Reason For Recall</td><td>text</td><td>CGMP Deviations</td></tr>
 <tr><td><code>voluntaryMandated</code></td><td>Voluntary Mandated</td><td>text</td><td>Voluntary: Firm initiated</td></tr>
-<tr><td><code>initialFirmNotification</code></td><td>Initial Firm Notification</td><td>text</td><td>Letter</td></tr>
-<tr><td><code>distributionPattern</code></td><td></td><td>text</td><td>CO, FL, TX</td></tr>
-<tr><td><code>codeInfo</code></td><td></td><td>text</td><td>Lot, expiry:  Lot  2033588 , exp 11/3/2026;  Lot  2044847 , exp 11/...</td></tr>
-<tr><td><code>recallInitiationDate</code></td><td></td><td>text</td><td>20261019</td></tr>
-<tr><td><code>reportDate</code></td><td></td><td>text</td><td>20261111</td></tr>
-<tr><td><code>centerClassificationDate</code></td><td></td><td>text</td><td>20261030</td></tr>
-<tr><td><code>fdaUrl</code></td><td></td><td>text</td><td>https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=D-014...</td></tr>
+<tr><td><code>initialFirmNotification</code></td><td>Initial Firm Notification</td><td>text</td><td>Telephone</td></tr>
+<tr><td><code>distributionPattern</code></td><td></td><td>text</td><td>US Nationwide</td></tr>
+<tr><td><code>codeInfo</code></td><td></td><td>text</td><td>Lot N24131X1 (Exp. 11/30/2026)</td></tr>
+<tr><td><code>recallInitiationDate</code></td><td></td><td>text</td><td>20261110</td></tr>
+<tr><td><code>reportDate</code></td><td></td><td>text</td><td>20261216</td></tr>
+<tr><td><code>centerClassificationDate</code></td><td></td><td>text</td><td>20261209</td></tr>
+<tr><td><code>fdaUrl</code></td><td></td><td>text</td><td>https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=D-022...</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -73,44 +73,42 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/openfda-drug-recalls
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;recallNumber&quot;: &quot;D-0145-2027&quot;,
-    &quot;eventId&quot;: &quot;100168&quot;,
+    &quot;recallNumber&quot;: &quot;D-0225-2027&quot;,
+    &quot;eventId&quot;: &quot;100335&quot;,
     &quot;status&quot;: &quot;Ongoing&quot;,
     &quot;classification&quot;: &quot;Class II&quot;,
     &quot;productType&quot;: &quot;Drugs&quot;,
-    &quot;recallingFirm&quot;: &quot;Victory Medical Center Pharmacy&quot;,
-    &quot;firmAddress&quot;: &quot;4303 Victory Dr, Austin, TX, 78704-7507, United States&quot;,
-    &quot;productDescription&quot;: &quot;THYMOSIN ALPHA-1 (MDV) 3MG/ML **5ML**, VMC, Victory Medical Center Pharmacy, Austin, Texas&quot;,
-    &quot;productQuantity&quot;: &quot;201 vials&quot;,
-    &quot;reasonForRecall&quot;: &quot;Lack of Processing Controls&quot;,
+    &quot;recallingFirm&quot;: &quot;EPM Packaging, Inc.&quot;,
+    &quot;firmAddress&quot;: &quot;210 E 4th St, Lexington, NE, 68850-2105, United States&quot;,
+    &quot;productDescription&quot;: &quot;Cefdinir 300MG, capsules, 20-count bottle (NDC 67296-1216-2), Rx only, Manufactured by: Rising Health LLC, Saddlebrook NJ, 07663; Distrib...&quot;,
+    &quot;reasonForRecall&quot;: &quot;CGMP Deviations&quot;,
     &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
-    &quot;initialFirmNotification&quot;: &quot;Letter&quot;,
-    &quot;distributionPattern&quot;: &quot;CO, FL, TX&quot;,
-    &quot;codeInfo&quot;: &quot;Lot, expiry:  Lot  2033588 , exp 11/3/2026;  Lot  2044847 , exp 11/13/2026&quot;,
-    &quot;recallInitiationDate&quot;: &quot;20261019&quot;,
-    &quot;reportDate&quot;: &quot;20261111&quot;,
-    &quot;centerClassificationDate&quot;: &quot;20261030&quot;,
-    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=D-0145-2027&quot;
+    &quot;initialFirmNotification&quot;: &quot;Telephone&quot;,
+    &quot;distributionPattern&quot;: &quot;US Nationwide&quot;,
+    &quot;codeInfo&quot;: &quot;Lot N24131X1 (Exp. 11/30/2026)&quot;,
+    &quot;recallInitiationDate&quot;: &quot;20261110&quot;,
+    &quot;reportDate&quot;: &quot;20261216&quot;,
+    &quot;centerClassificationDate&quot;: &quot;20261209&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=D-0225-2027&quot;
   },
   {
-    &quot;recallNumber&quot;: &quot;D-0122-2027&quot;,
-    &quot;eventId&quot;: &quot;100168&quot;,
+    &quot;recallNumber&quot;: &quot;D-0213-2027&quot;,
+    &quot;eventId&quot;: &quot;100335&quot;,
     &quot;status&quot;: &quot;Ongoing&quot;,
     &quot;classification&quot;: &quot;Class II&quot;,
     &quot;productType&quot;: &quot;Drugs&quot;,
-    &quot;recallingFirm&quot;: &quot;Victory Medical Center Pharmacy&quot;,
-    &quot;firmAddress&quot;: &quot;4303 Victory Dr, Austin, TX, 78704-7507, United States&quot;,
-    &quot;productDescription&quot;: &quot;CAGRILINTIDE/GLYCINE/B12 (MDV) 3.75/5/1MG/ML **1ML**, VMC, Victory Medical Center Pharmacy, Austin, Texas&quot;,
-    &quot;productQuantity&quot;: &quot;75 vials&quot;,
-    &quot;reasonForRecall&quot;: &quot;Lack of Processing Controls&quot;,
+    &quot;recallingFirm&quot;: &quot;EPM Packaging, Inc.&quot;,
+    &quot;firmAddress&quot;: &quot;210 E 4th St, Lexington, NE, 68850-2105, United States&quot;,
+    &quot;productDescription&quot;: &quot;Cefdinir, 300 mg capsules, 20 count, Rx only, Manufactured by: Alkem Laboratories Ltd, Mumbai, India; Distributed by: Northwind Pharmaceu...&quot;,
+    &quot;reasonForRecall&quot;: &quot;CGMP Deviations&quot;,
     &quot;voluntaryMandated&quot;: &quot;Voluntary: Firm initiated&quot;,
-    &quot;initialFirmNotification&quot;: &quot;Letter&quot;,
-    &quot;distributionPattern&quot;: &quot;CO, FL, TX&quot;,
-    &quot;codeInfo&quot;: &quot;Lot, expiry:  Lot  2021027 , exp 10/19/2026&quot;,
-    &quot;recallInitiationDate&quot;: &quot;20261019&quot;,
-    &quot;reportDate&quot;: &quot;20261111&quot;,
-    &quot;centerClassificationDate&quot;: &quot;20261030&quot;,
-    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=D-0122-2027&quot;
+    &quot;initialFirmNotification&quot;: &quot;Telephone&quot;,
+    &quot;distributionPattern&quot;: &quot;US Nationwide&quot;,
+    &quot;codeInfo&quot;: &quot;Lot: E122042507, Exp Date: 11/30/2026&quot;,
+    &quot;recallInitiationDate&quot;: &quot;20261110&quot;,
+    &quot;reportDate&quot;: &quot;20261216&quot;,
+    &quot;centerClassificationDate&quot;: &quot;20261209&quot;,
+    &quot;fdaUrl&quot;: &quot;https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=D-0213-2027&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

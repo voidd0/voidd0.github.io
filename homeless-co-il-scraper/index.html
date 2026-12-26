@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Homeless.co.il Scraper: Israel Homes for Sale and Rent | vøiddo</title>
-<meta name="description" content="Homeless.co.il scraper for Israeli property ads: homes to buy or rent and commercial property, from owners... Python, JavaScript and cURL code, sample output and price per...">
+<title>Homeless Scraper: Homeless.co.il Israel Real Estate Listings | vøiddo</title>
+<meta name="description" content="Homeless.co.il scraper for Israel real estate ads: homes to buy or rent and commercial property, from owner... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/homeless-co-il-scraper/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Homeless.co.il Scraper: Israel Homes for Sale and Rent | vøiddo">
-<meta property="og:description" content="Homeless.co.il scraper for Israeli property ads: homes to buy or rent and commercial property, from owners... Python, JavaScript and cURL code, sample output and price per...">
+<meta property="og:title" content="Homeless Scraper: Homeless.co.il Israel Real Estate Listings | vøiddo">
+<meta property="og:description" content="Homeless.co.il scraper for Israel real estate ads: homes to buy or rent and commercial property, from owner... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/homeless-co-il-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Homeless.co.il Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include propertyType, price, rooms, city, neighborhood, street, areaM2, listedBy, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Homeless.co.il Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/homeless-co-il-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$3.82 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $2.674 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Homeless Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include propertyType, price, rooms, city, neighborhood, street, areaM2, listedBy, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Homeless Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/homeless-co-il-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$3.82 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $2.674 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Real estate listings</nav>
-<h1>Homeless.co.il Scraper: how to get Israel Homes for Sale and Rent as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Homeless.co.il scraper for Israeli property ads: homes to buy or rent and commercial property, from owners and agencies, with price, rooms, floor, area, city, neighborhood, street, features, entry date, photos and agency descriptions. This guide shows the output fields, a working input, and
+<h1>Homeless Scraper: how to get Homeless.co.il Israel Real Estate Listings as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Homeless.co.il scraper for Israel real estate ads: homes to buy or rent and commercial property, from owners and agencies, with price, rooms, floor, area, city, neighborhood, street, features, entry date, photos and agency descriptions. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/homeless-co-il-scraper</code> on Apify.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/homeless-co-il-scraper">Open Homeless.co.il Scraper on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/homeless-co-il-scraper">Open Homeless Scraper on Apify</a></p>
 <h2>What data you get</h2>
 <p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
 <table>
@@ -257,9 +257,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/homeless-co-il-scraper&quot;)
 <li>With Ad pages on (the default) each row adds the area in square meters, floor of floors, the features the advertiser ticked (as the site words them in Hebrew, plus flags for elevator, balcony...</li>
 </ul>
 <h2>FAQ</h2>
-<h3>What data does the Homeless.co.il Scraper return?</h3>
+<h3>What data does the Homeless Scraper return?</h3>
 <p>Each result is one row in an Apify dataset. Fields include propertyType, price, rooms, city, neighborhood, street, areaM2, listedBy, and more. The table above shows every field with an example value.</p>
-<h3>How do I use the Homeless.co.il Scraper from Python?</h3>
+<h3>How do I use the Homeless Scraper from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/homeless-co-il-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
@@ -269,7 +269,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/homeless-co-il-scraper&quot;)
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
 <p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/homeless-co-il-scraper">Open Homeless.co.il Scraper on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/homeless-co-il-scraper">Open Homeless Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
 <li><a href="/zillow-scraper/">Zillow Scraper</a>: Zillow scraper for homes for sale, rentals and recently sold properties from search results: price, address...</li>

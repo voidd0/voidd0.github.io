@@ -11,7 +11,7 @@
 <meta property="og:description" content="On page SEO audit for any public web pages: title, meta description, headings, canonical, indexability, str... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/seo-audit/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the SEO audit tool return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include url, statusCode, score, indexable, title, titleLength, metaDescriptionLength, h1Count, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the SEO audit tool from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/seo-audit with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$6.80 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $4.76 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the SEO audit tool return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include url, statusCode, score, indexable, title, titleLength, metaDescriptionLength, h1Count, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the SEO audit tool from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/seo-audit with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$4.25 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $2.975 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
@@ -39,7 +39,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/seo-audit</code> on 
 <tr><td><code>titleLength</code></td><td>Title length</td><td>number</td><td>21</td></tr>
 <tr><td><code>metaDescriptionLength</code></td><td>Description length</td><td>number</td><td>52</td></tr>
 <tr><td><code>h1Count</code></td><td>H1 headings</td><td>number</td><td>5</td></tr>
-<tr><td><code>wordCount</code></td><td>Words</td><td>number</td><td>994</td></tr>
+<tr><td><code>wordCount</code></td><td>Words</td><td>number</td><td>996</td></tr>
 <tr><td><code>imagesMissingAlt</code></td><td>Images without alt</td><td>number</td><td>0</td></tr>
 <tr><td><code>internalLinks</code></td><td>Internal links</td><td>number</td><td>64</td></tr>
 <tr><td><code>externalLinks</code></td><td>External links</td><td>number</td><td>63</td></tr>
@@ -49,7 +49,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/seo-audit</code> on 
 <tr><td><code>redirected</code></td><td></td><td>true/false</td><td>false</td></tr>
 <tr><td><code>https</code></td><td></td><td>true/false</td><td>true</td></tr>
 <tr><td><code>contentType</code></td><td></td><td>text</td><td>text/html</td></tr>
-<tr><td><code>pageSizeBytes</code></td><td></td><td>number</td><td>52415</td></tr>
+<tr><td><code>pageSizeBytes</code></td><td></td><td>number</td><td>52404</td></tr>
 <tr><td><code>metaDescription</code></td><td></td><td>text</td><td>The official home of the Python Programming Language</td></tr>
 <tr><td><code>h1</code></td><td></td><td>text</td><td>Functions Defined</td></tr>
 <tr><td><code>h2Count</code></td><td></td><td>number</td><td>9</td></tr>
@@ -98,7 +98,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/seo-audit</code> on 
     &quot;redirected&quot;: false,
     &quot;https&quot;: true,
     &quot;contentType&quot;: &quot;text/html&quot;,
-    &quot;pageSizeBytes&quot;: 52415,
+    &quot;pageSizeBytes&quot;: 52404,
     &quot;score&quot;: 86,
     &quot;indexable&quot;: true,
     &quot;title&quot;: &quot;Welcome to Python.org&quot;,
@@ -108,7 +108,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/seo-audit</code> on 
     &quot;h1&quot;: &quot;Functions Defined&quot;,
     &quot;h1Count&quot;: 5,
     &quot;h2Count&quot;: 9,
-    &quot;wordCount&quot;: 994,
+    &quot;wordCount&quot;: 996,
     &quot;lang&quot;: &quot;en&quot;,
     &quot;hreflangCount&quot;: 0,
     &quot;imagesCount&quot;: 1,
@@ -152,7 +152,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/seo-audit</code> on 
     &quot;redirected&quot;: true,
     &quot;https&quot;: true,
     &quot;contentType&quot;: &quot;text/html&quot;,
-    &quot;pageSizeBytes&quot;: 49873,
+    &quot;pageSizeBytes&quot;: 49952,
     &quot;score&quot;: 82,
     &quot;indexable&quot;: true,
     &quot;title&quot;: &quot;Python Software Foundation&quot;,
@@ -162,7 +162,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/seo-audit</code> on 
     &quot;h1&quot;: &quot;The Python Software Foundation is the charitable organization behind the Python programming language.&quot;,
     &quot;h1Count&quot;: 5,
     &quot;h2Count&quot;: 6,
-    &quot;wordCount&quot;: 614,
+    &quot;wordCount&quot;: 616,
     &quot;lang&quot;: &quot;en&quot;,
     &quot;hreflangCount&quot;: 0,
     &quot;imagesCount&quot;: 1,
@@ -277,7 +277,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/seo-audit&quot;)
 </code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
 <code>v0iddo/seo-audit</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
 <h2>Price</h2>
-<p>$6.80 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $4.76 per 1,000. See the <a href="https://apify.com/v0iddo/seo-audit/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<p>$4.25 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $2.975 per 1,000. See the <a href="https://apify.com/v0iddo/seo-audit/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
 <li>One row per audited page. At most 500 listed addresses, at most 200 pages per site and 5000 pages per run. With Pages per site at 1 only the pages you list are read.</li>
@@ -293,7 +293,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/seo-audit&quot;)
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
 <h3>How much does it cost?</h3>
-<p>$6.80 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $4.76 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<p>$4.25 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $2.975 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
 <h3>How do I limit the number of results?</h3>
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>

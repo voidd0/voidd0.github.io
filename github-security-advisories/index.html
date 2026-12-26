@@ -26,22 +26,22 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/github-security-advi
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>ghsaId</code></td><td>Ghsa Id</td><td>text</td><td>GHSA-mc8w-wjhw-45x5</td></tr>
-<tr><td><code>summary</code></td><td>Summary</td><td>text</td><td>Etherpad: Pre-auth arbitrary file read</td></tr>
-<tr><td><code>description</code></td><td>Description</td><td>text</td><td>### Summary
+<tr><td><code>ghsaId</code></td><td>Ghsa Id</td><td>text</td><td>GHSA-5948-5q78-cvg6</td></tr>
+<tr><td><code>summary</code></td><td>Summary</td><td>text</td><td>pretalx: Stored Cross-Site Scripting in Organiser Backend</td></tr>
+<tr><td><code>description</code></td><td>Description</td><td>text</td><td>## Summary
 
-An unauthenticated path‑traversal / arbitrary file rea...</td></tr>
-<tr><td><code>severity</code></td><td>Severity</td><td>text</td><td>CRITICAL</td></tr>
+Several stored cross-site scripting (XSS) issues let on...</td></tr>
+<tr><td><code>severity</code></td><td>Severity</td><td>text</td><td>HIGH</td></tr>
 <tr><td><code>classification</code></td><td>Classification</td><td>text</td><td>GENERAL</td></tr>
-<tr><td><code>publishedAt</code></td><td>Published At</td><td>date</td><td>2026-11-20T00:23:45Z</td></tr>
-<tr><td><code>updatedAt</code></td><td>Updated At</td><td>date</td><td>2026-11-20T00:30:07Z</td></tr>
+<tr><td><code>publishedAt</code></td><td>Published At</td><td>date</td><td>2026-12-18T17:39:45Z</td></tr>
+<tr><td><code>updatedAt</code></td><td>Updated At</td><td>date</td><td>2026-12-18T17:45:05Z</td></tr>
 <tr><td><code>withdrawnAt</code></td><td>Withdrawn At</td><td>text</td><td></td></tr>
-<tr><td><code>url</code></td><td>Url</td><td>URL</td><td>https://github.com/advisories/GHSA-mc8w-wjhw-45x5</td></tr>
-<tr><td><code>cves</code></td><td>Cves</td><td>list</td><td>[&quot;CVE-2026-114516&quot;]</td></tr>
-<tr><td><code>references</code></td><td>References</td><td>list</td><td>[&quot;https://github.com/ether/etherpad/security/advisories/GHSA-mc8w-w...</td></tr>
-<tr><td><code>cwes</code></td><td>Cwes</td><td>list</td><td>[{&quot;cweId&quot;: &quot;CWE-200&quot;, &quot;name&quot;: null}, {&quot;cweId&quot;: &quot;CWE-22&quot;, &quot;name&quot;: nu...</td></tr>
-<tr><td><code>ecosystem</code></td><td></td><td>text</td><td>NPM</td></tr>
-<tr><td><code>affected</code></td><td></td><td>list</td><td>[{&quot;package&quot;: &quot;ep_etherpad-lite&quot;, &quot;vulnerableRange&quot;: &quot;&gt;= 1.8.14, &lt; 3...</td></tr>
+<tr><td><code>url</code></td><td>Url</td><td>URL</td><td>https://github.com/advisories/GHSA-5948-5q78-cvg6</td></tr>
+<tr><td><code>cves</code></td><td>Cves</td><td>list</td><td></td></tr>
+<tr><td><code>references</code></td><td>References</td><td>list</td><td>[&quot;https://github.com/pretalx/pretalx/security/advisories/GHSA-5948-...</td></tr>
+<tr><td><code>cwes</code></td><td>Cwes</td><td>list</td><td>[{&quot;cweId&quot;: &quot;CWE-434&quot;, &quot;name&quot;: null}, {&quot;cweId&quot;: &quot;CWE-79&quot;, &quot;name&quot;: nu...</td></tr>
+<tr><td><code>ecosystem</code></td><td></td><td>text</td><td>PIP</td></tr>
+<tr><td><code>affected</code></td><td></td><td>list</td><td>[{&quot;package&quot;: &quot;pretalx&quot;, &quot;vulnerableRange&quot;: &quot;&lt; 2026.2.0&quot;, &quot;firstPatc...</td></tr>
 <tr><td><code>source</code></td><td></td><td>text</td><td>osv.dev</td></tr>
 </tbody>
 </table>
@@ -72,75 +72,68 @@ An unauthenticated path‑traversal / arbitrary file rea...</td></tr>
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;ghsaId&quot;: &quot;GHSA-mc8w-wjhw-45x5&quot;,
-    &quot;summary&quot;: &quot;Etherpad: Pre-auth arbitrary file read&quot;,
-    &quot;description&quot;: &quot;### Summary\n\nAn unauthenticated path‑traversal / arbitrary file read vulnerability in Etherpad&#x27;s /static/* handler allows any remote, una...&quot;,
-    &quot;severity&quot;: &quot;CRITICAL&quot;,
+    &quot;ghsaId&quot;: &quot;GHSA-5948-5q78-cvg6&quot;,
+    &quot;summary&quot;: &quot;pretalx: Stored Cross-Site Scripting in Organiser Backend&quot;,
+    &quot;description&quot;: &quot;## Summary\n\nSeveral stored cross-site scripting (XSS) issues let one pretalx user execute JavaScript in the browser of another user viewi...&quot;,
+    &quot;severity&quot;: &quot;HIGH&quot;,
     &quot;classification&quot;: &quot;GENERAL&quot;,
-    &quot;publishedAt&quot;: &quot;2026-11-20T00:23:45Z&quot;,
-    &quot;updatedAt&quot;: &quot;2026-11-20T00:30:07Z&quot;,
-    &quot;url&quot;: &quot;https://github.com/advisories/GHSA-mc8w-wjhw-45x5&quot;,
-    &quot;cves&quot;: [
-      &quot;CVE-2026-114516&quot;
-    ],
+    &quot;publishedAt&quot;: &quot;2026-12-18T17:39:45Z&quot;,
+    &quot;updatedAt&quot;: &quot;2026-12-18T17:45:05Z&quot;,
+    &quot;url&quot;: &quot;https://github.com/advisories/GHSA-5948-5q78-cvg6&quot;,
     &quot;references&quot;: [
-      &quot;https://github.com/ether/etherpad/security/advisories/GHSA-mc8w-wjhw-45x5&quot;,
-      &quot;https://github.com/ether/etherpad/pull/8081&quot;,
-      &quot;https://github.com/ether/etherpad/commit/9c8d16d50e2fdfd9693ab35c43280410cb4db2fc&quot;
+      &quot;https://github.com/pretalx/pretalx/security/advisories/GHSA-5948-5q78-cvg6&quot;,
+      &quot;https://github.com/pretalx/pretalx/commit/26421ef5e0f65ba9878d3065c87779ed94ad256d&quot;,
+      &quot;https://github.com/pretalx/pretalx/commit/828d31a6f99c2060f17e47d5d2cc219938f00ac1&quot;
     ],
     &quot;cwes&quot;: [
       {
-        &quot;cweId&quot;: &quot;CWE-200&quot;,
+        &quot;cweId&quot;: &quot;CWE-434&quot;,
         &quot;name&quot;: null
       },
       {
-        &quot;cweId&quot;: &quot;CWE-22&quot;,
-        &quot;name&quot;: null
-      },
-      {
-        &quot;cweId&quot;: &quot;CWE-306&quot;,
-        &quot;name&quot;: null
-      }
-    ],
-    &quot;ecosystem&quot;: &quot;NPM&quot;,
-    &quot;affected&quot;: [
-      {
-        &quot;package&quot;: &quot;ep_etherpad-lite&quot;,
-        &quot;vulnerableRange&quot;: &quot;&gt;= 1.8.14, &lt; 3.3.3&quot;,
-        &quot;firstPatchedVersion&quot;: &quot;3.3.3&quot;
-      }
-    ],
-    &quot;source&quot;: &quot;osv.dev&quot;
-  },
-  {
-    &quot;ghsaId&quot;: &quot;GHSA-9x8x-crjq-g64h&quot;,
-    &quot;summary&quot;: &quot;Jupyter MCP Server: Browser DNS rebinding can hijack the Jupyter backend through management routes&quot;,
-    &quot;description&quot;: &quot;Standalone `streamable-http` mode in `datalayer/jupyter-mcp-server` rejects forged `Host` and `Origin` headers on `/mcp`, but custom mana...&quot;,
-    &quot;severity&quot;: &quot;CRITICAL&quot;,
-    &quot;classification&quot;: &quot;GENERAL&quot;,
-    &quot;publishedAt&quot;: &quot;2026-11-20T00:12:51Z&quot;,
-    &quot;updatedAt&quot;: &quot;2026-11-20T00:30:06Z&quot;,
-    &quot;url&quot;: &quot;https://github.com/advisories/GHSA-9x8x-crjq-g64h&quot;,
-    &quot;cves&quot;: [
-      &quot;CVE-2026-77359&quot;
-    ],
-    &quot;references&quot;: [
-      &quot;https://github.com/datalayer/jupyter-mcp-server/security/advisories/GHSA-9x8x-crjq-g64h&quot;,
-      &quot;https://nvd.nist.gov/vuln/detail/CVE-2026-77359&quot;,
-      &quot;https://github.com/datalayer/jupyter-mcp-server/pull/262&quot;
-    ],
-    &quot;cwes&quot;: [
-      {
-        &quot;cweId&quot;: &quot;CWE-350&quot;,
+        &quot;cweId&quot;: &quot;CWE-79&quot;,
         &quot;name&quot;: null
       }
     ],
     &quot;ecosystem&quot;: &quot;PIP&quot;,
     &quot;affected&quot;: [
       {
-        &quot;package&quot;: &quot;jupyter-mcp-server&quot;,
-        &quot;vulnerableRange&quot;: &quot;&lt;= 1.0.2&quot;,
-        &quot;firstPatchedVersion&quot;: &quot;1.0.3&quot;
+        &quot;package&quot;: &quot;pretalx&quot;,
+        &quot;vulnerableRange&quot;: &quot;&lt; 2026.2.0&quot;,
+        &quot;firstPatchedVersion&quot;: &quot;2026.2.0&quot;
+      }
+    ],
+    &quot;source&quot;: &quot;osv.dev&quot;
+  },
+  {
+    &quot;ghsaId&quot;: &quot;GHSA-qc22-rmgc-vg94&quot;,
+    &quot;summary&quot;: &quot;MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write&quot;,
+    &quot;description&quot;: &quot;Originally reported by @aws-sec-vdp at https://github.com/Project-MONAI/MONAI/security/advisories/GHSA-cxx7-378q-5622\n\nSolved here (https...&quot;,
+    &quot;severity&quot;: &quot;CRITICAL&quot;,
+    &quot;classification&quot;: &quot;GENERAL&quot;,
+    &quot;publishedAt&quot;: &quot;2026-12-16T21:47:55Z&quot;,
+    &quot;updatedAt&quot;: &quot;2026-12-17T00:45:27Z&quot;,
+    &quot;url&quot;: &quot;https://github.com/advisories/GHSA-qc22-rmgc-vg94&quot;,
+    &quot;cves&quot;: [
+      &quot;CVE-2026-133968&quot;
+    ],
+    &quot;references&quot;: [
+      &quot;https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94&quot;,
+      &quot;https://nvd.nist.gov/vuln/detail/CVE-2026-133968&quot;,
+      &quot;https://github.com/Project-MONAI/MONAILabel/pull/1915&quot;
+    ],
+    &quot;cwes&quot;: [
+      {
+        &quot;cweId&quot;: &quot;CWE-22&quot;,
+        &quot;name&quot;: null
+      }
+    ],
+    &quot;ecosystem&quot;: &quot;PIP&quot;,
+    &quot;affected&quot;: [
+      {
+        &quot;package&quot;: &quot;monailabel&quot;,
+        &quot;vulnerableRange&quot;: &quot;&lt; 0.8.6&quot;,
+        &quot;firstPatchedVersion&quot;: &quot;0.8.6&quot;
       }
     ],
     &quot;source&quot;: &quot;osv.dev&quot;
