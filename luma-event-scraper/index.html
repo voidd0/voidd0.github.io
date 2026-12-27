@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luma Event Scraper: Events, Dates, Venues and Ticket Prices | vøiddo</title>
-<meta name="description" content="Luma event scraper for public event listings from luma.com city and calendar pages. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
+<meta name="description" content="Luma event scraper for every public event around a city, not only the 20 on its page. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
 <link rel="canonical" href="https://voidd0.github.io/luma-event-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Luma Event Scraper: Events, Dates, Venues and Ticket Prices | vøiddo">
-<meta property="og:description" content="Luma event scraper for public event listings from luma.com city and calendar pages. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
+<meta property="og:description" content="Luma event scraper for every public event around a city, not only the 20 on its page. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
 <meta property="og:url" content="https://voidd0.github.io/luma-event-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Luma Event Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include name, startDate, endDate, locationType, city, fullAddress, latitude, longitude, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Luma Event Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/luma-event-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$2.38 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.666 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Luma Event Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include name, startDate, endDate, city, fullAddress, organizerName, price, priceCurrency, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Luma Event Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/luma-event-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$2.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.40 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Files, media and automation</nav>
 <h1>Luma Event Scraper: how to get Events, Dates, Venues and Ticket Prices as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Luma event scraper for public event listings from luma.com city and calendar pages. This guide shows the output fields, a working input, and
+<p class="lead">Luma event scraper for every public event around a city, not only the 20 on its page. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/luma-event-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/luma-event-scraper">Open Luma Event Scraper on Apify</a></p>
 <h2>More on voiddo.com</h2>
@@ -30,69 +30,120 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/luma-event-scraper</
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>name</code></td><td>Event Name</td><td>text</td><td>Singles Mixer</td></tr>
-<tr><td><code>startDate</code></td><td>Start Date</td><td>date</td><td>2026-12-05T20:00:00.000-05:00</td></tr>
-<tr><td><code>endDate</code></td><td>End Date</td><td>date</td><td>2026-12-06T00:00:00.000-05:00</td></tr>
-<tr><td><code>locationType</code></td><td>Location Type</td><td>text</td><td>offline</td></tr>
-<tr><td><code>city</code></td><td>City</td><td>text</td><td>Queens</td></tr>
-<tr><td><code>fullAddress</code></td><td>Full Address</td><td>text</td><td>Elm Roastery, 83-30A Broadway, Elmhurst, NY 11373, USA</td></tr>
-<tr><td><code>latitude</code></td><td>Latitude</td><td>number</td><td>40.7403757</td></tr>
-<tr><td><code>longitude</code></td><td>Longitude</td><td>number</td><td>-73.8792728</td></tr>
+<tr><td><code>name</code></td><td>Event Name</td><td>text</td><td></td></tr>
+<tr><td><code>startDate</code></td><td>Start Date</td><td>date</td><td>2026-12-23T18:00:00.000-05:00</td></tr>
+<tr><td><code>endDate</code></td><td>End Date</td><td>date</td><td>2026-12-23T21:00:00.000-05:00</td></tr>
+<tr><td><code>city</code></td><td>City</td><td>text</td><td>New York</td></tr>
+<tr><td><code>fullAddress</code></td><td>Full Address</td><td>text</td><td>Corgi Cafe, 121 E 27th St, New York, NY 10016, USA</td></tr>
+<tr><td><code>organizerName</code></td><td>Organizer</td><td>text</td><td></td></tr>
 <tr><td><code>price</code></td><td>Ticket Price</td><td>number</td><td>0</td></tr>
-<tr><td><code>priceCurrency</code></td><td>Currency</td><td>text</td><td>USD</td></tr>
-<tr><td><code>soldOut</code></td><td>Sold Out</td><td>true/false</td><td>true</td></tr>
-<tr><td><code>url</code></td><td>Event URL</td><td>URL</td><td>https://luma.com/lmnccohc</td></tr>
-<tr><td><code>pageUrl</code></td><td>Luma Page</td><td>URL</td><td>https://luma.com/nyc</td></tr>
+<tr><td><code>priceCurrency</code></td><td>Currency</td><td>text</td><td></td></tr>
+<tr><td><code>isFree</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>guestCount</code></td><td>Guests</td><td>number</td><td>0</td></tr>
+<tr><td><code>soldOut</code></td><td>Sold Out</td><td>true/false</td><td>false</td></tr>
+<tr><td><code>url</code></td><td>Event URL</td><td>URL</td><td>https://luma.com/9xpwpruz</td></tr>
+<tr><td><code>pageUrl</code></td><td>Luma Page</td><td>URL</td><td>https://luma.com/genai-ny</td></tr>
+<tr><td><code>eventId</code></td><td></td><td>text</td><td>evt-CB4spOsd28ItJzE</td></tr>
+<tr><td><code>timezone</code></td><td></td><td>text</td><td>America/New_York</td></tr>
+<tr><td><code>locationType</code></td><td></td><td>text</td><td>offline</td></tr>
+<tr><td><code>venueName</code></td><td></td><td>text</td><td>Corgi Cafe</td></tr>
+<tr><td><code>region</code></td><td></td><td>text</td><td>New York</td></tr>
+<tr><td><code>country</code></td><td></td><td>text</td><td>United States</td></tr>
+<tr><td><code>countryCode</code></td><td></td><td>text</td><td>US</td></tr>
+<tr><td><code>latitude</code></td><td></td><td>number</td><td>40.742401099999995</td></tr>
+<tr><td><code>longitude</code></td><td></td><td>number</td><td>-73.983429</td></tr>
+<tr><td><code>maxPrice</code></td><td></td><td>number</td><td>0</td></tr>
+<tr><td><code>registrationStatus</code></td><td></td><td>text</td><td>waitlist</td></tr>
+<tr><td><code>requiresApproval</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>spotsLeft</code></td><td></td><td>number</td><td>0</td></tr>
+<tr><td><code>ticketCount</code></td><td></td><td>number</td><td>0</td></tr>
+<tr><td><code>imageUrl</code></td><td></td><td>text</td><td>https://images.lumacdn.com/uploads/id/154b4fad-2855-4d86-a37d-1cc9b...</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
 <p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
 <pre><code>{
-  &quot;pageUrls&quot;: [
-    &quot;https://luma.com/nyc&quot;,
-    &quot;https://luma.com/sf&quot;
+  &quot;cities&quot;: [
+    &quot;New York&quot;,
+    &quot;San Francisco&quot;
   ],
   &quot;maxItems&quot;: 20
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>pageUrls</code></td><td>array</td><td>luma.com city or calendar pages to scrape, such as https://luma.com/nyc or https://luma.com/sf (lu.ma links work too).</td></tr>
-<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>cities</code></td><td>array</td><td>City names such as New York, London or Tokyo (the 87 cities Luma has a page for), or any point as latitude,longitude such as 53.80,-1.55.</td></tr>
+<tr><td><code>keywords</code></td><td>array</td><td>Optional, such as hackathon or founder dinner.</td></tr>
+<tr><td><code>categories</code></td><td>array</td><td>Optional. Luma&#x27;s own categories.</td></tr>
+<tr><td><code>pageUrls</code></td><td>array</td><td>Optional. luma.com or lu.ma links: a city (https://luma.com/nyc), an organizer&#x27;s calendar (https://luma.com/genai-ny), a category (https://luma.com/tech) or a single e...</td></tr>
+<tr><td><code>dateFrom</code></td><td>string</td><td>Optional. A day as YYYY-MM-DD, or today, tomorrow or 7 days (that many days from now).</td></tr>
+<tr><td><code>dateTo</code></td><td>string</td><td>Optional. The last day, written the same way.</td></tr>
+<tr><td><code>eventType</code></td><td>string</td><td>City and category listings hold in-person events; online events come from calendars and event links.</td></tr>
+<tr><td><code>maxPrice</code></td><td>number</td><td>Optional, in the event&#x27;s own currency.</td></tr>
+<tr><td><code>availableOnly</code></td><td>boolean</td><td>Leaves out sold-out events and those with a waitlist.</td></tr>
+<tr><td><code>minGuests</code></td><td>integer</td><td>Optional. Only events with at least this many guests shown.</td></tr>
+<tr><td><code>excludeKeywords</code></td><td>array</td><td>Optional. Events with one of these in the name or organizer are left out.</td></tr>
+<tr><td><code>radiusKm</code></td><td>integer</td><td>Optional. Only events this near the city or point you gave.</td></tr>
+<tr><td><code>includeSimilar</code></td><td>boolean</td><td>With search words: also keeps what Luma&#x27;s own search finds similar.</td></tr>
+<tr><td><code>period</code></td><td>string</td><td>Past events are listed on calendar links only.</td></tr>
 </tbody>
 </table>
 <h2>Output sample</h2>
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;name&quot;: &quot;Singles Mixer&quot;,
-    &quot;startDate&quot;: &quot;2026-12-05T20:00:00.000-05:00&quot;,
-    &quot;endDate&quot;: &quot;2026-12-06T00:00:00.000-05:00&quot;,
+    &quot;eventId&quot;: &quot;evt-CB4spOsd28ItJzE&quot;,
+    &quot;url&quot;: &quot;https://luma.com/9xpwpruz&quot;,
+    &quot;startDate&quot;: &quot;2026-12-23T18:00:00.000-05:00&quot;,
+    &quot;endDate&quot;: &quot;2026-12-23T21:00:00.000-05:00&quot;,
+    &quot;timezone&quot;: &quot;America/New_York&quot;,
     &quot;locationType&quot;: &quot;offline&quot;,
-    &quot;city&quot;: &quot;Queens&quot;,
-    &quot;fullAddress&quot;: &quot;Elm Roastery, 83-30A Broadway, Elmhurst, NY 11373, USA&quot;,
-    &quot;latitude&quot;: 40.7403757,
-    &quot;longitude&quot;: -73.8792728,
+    &quot;venueName&quot;: &quot;Corgi Cafe&quot;,
+    &quot;fullAddress&quot;: &quot;Corgi Cafe, 121 E 27th St, New York, NY 10016, USA&quot;,
+    &quot;city&quot;: &quot;New York&quot;,
+    &quot;region&quot;: &quot;New York&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;countryCode&quot;: &quot;US&quot;,
+    &quot;latitude&quot;: 40.742401099999995,
+    &quot;longitude&quot;: -73.983429,
     &quot;price&quot;: 0,
-    &quot;priceCurrency&quot;: &quot;USD&quot;,
-    &quot;soldOut&quot;: true,
-    &quot;url&quot;: &quot;https://luma.com/lmnccohc&quot;,
-    &quot;pageUrl&quot;: &quot;https://luma.com/nyc&quot;
+    &quot;maxPrice&quot;: 0,
+    &quot;isFree&quot;: true,
+    &quot;soldOut&quot;: false,
+    &quot;registrationStatus&quot;: &quot;waitlist&quot;,
+    &quot;requiresApproval&quot;: true,
+    &quot;spotsLeft&quot;: 0,
+    &quot;guestCount&quot;: 0,
+    &quot;ticketCount&quot;: 0,
+    &quot;imageUrl&quot;: &quot;https://images.lumacdn.com/uploads/id/154b4fad-2855-4d86-a37d-1cc9bda2816b.png&quot;,
+    &quot;pageUrl&quot;: &quot;https://luma.com/genai-ny&quot;
   },
   {
-    &quot;name&quot;: &quot;La Cultura Shop: NYC&#x27;s Biggest All Latino Holiday Mercado&quot;,
-    &quot;startDate&quot;: &quot;2026-12-06T11:00:00.000-05:00&quot;,
-    &quot;endDate&quot;: &quot;2026-12-06T17:30:00.000-05:00&quot;,
+    &quot;eventId&quot;: &quot;evt-Cjcb1VBZFLOSxRH&quot;,
+    &quot;url&quot;: &quot;https://luma.com/xf8gzed0&quot;,
+    &quot;startDate&quot;: &quot;2026-12-22T19:00:00.000-05:00&quot;,
+    &quot;endDate&quot;: &quot;2026-12-22T21:00:00.000-05:00&quot;,
+    &quot;timezone&quot;: &quot;America/New_York&quot;,
     &quot;locationType&quot;: &quot;offline&quot;,
-    &quot;city&quot;: &quot;Kings County&quot;,
-    &quot;fullAddress&quot;: &quot;155 Water St, Brooklyn, NY 11201, USA&quot;,
-    &quot;latitude&quot;: 40.7032769,
-    &quot;longitude&quot;: -73.98781,
-    &quot;price&quot;: 13.5,
-    &quot;priceCurrency&quot;: &quot;USD&quot;,
+    &quot;venueName&quot;: &quot;The Winslow&quot;,
+    &quot;fullAddress&quot;: &quot;The Winslow, 243 E 14th St, New York, NY 10003, USA&quot;,
+    &quot;city&quot;: &quot;New York&quot;,
+    &quot;region&quot;: &quot;New York&quot;,
+    &quot;country&quot;: &quot;United States&quot;,
+    &quot;countryCode&quot;: &quot;US&quot;,
+    &quot;latitude&quot;: 40.7327741,
+    &quot;longitude&quot;: -73.98522969999999,
+    &quot;price&quot;: 0,
+    &quot;maxPrice&quot;: 0,
+    &quot;isFree&quot;: true,
     &quot;soldOut&quot;: false,
-    &quot;url&quot;: &quot;https://luma.com/culturashop2&quot;,
-    &quot;pageUrl&quot;: &quot;https://luma.com/nyc&quot;
+    &quot;registrationStatus&quot;: &quot;waitlist&quot;,
+    &quot;requiresApproval&quot;: true,
+    &quot;spotsLeft&quot;: 0,
+    &quot;guestCount&quot;: 103,
+    &quot;ticketCount&quot;: 103,
+    &quot;imageUrl&quot;: &quot;https://images.lumacdn.com/uploads/3b/0764b7eb-c0c8-4fee-9c24-0f5ae929a344.png&quot;,
+    &quot;pageUrl&quot;: &quot;https://luma.com/genai-ny&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -102,7 +153,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/luma-event-scraper</
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;pageUrls&#x27;: [&#x27;https://luma.com/nyc&#x27;, &#x27;https://luma.com/sf&#x27;], &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;cities&#x27;: [&#x27;New York&#x27;, &#x27;San Francisco&#x27;], &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/luma-event-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -113,9 +164,9 @@ for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
 const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
 
 const input = {
-  &quot;pageUrls&quot;: [
-    &quot;https://luma.com/nyc&quot;,
-    &quot;https://luma.com/sf&quot;
+  &quot;cities&quot;: [
+    &quot;New York&quot;,
+    &quot;San Francisco&quot;
   ],
   &quot;maxItems&quot;: 20
 };
@@ -127,7 +178,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~luma-event-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;pageUrls&quot;: [&quot;https://luma.com/nyc&quot;, &quot;https://luma.com/sf&quot;], &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;cities&quot;: [&quot;New York&quot;, &quot;San Francisco&quot;], &quot;maxItems&quot;: 20}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -147,7 +198,7 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/luma-event-scraper&quot;)
 
-run_input = {&#x27;pageUrls&#x27;: [&#x27;https://luma.com/nyc&#x27;, &#x27;https://luma.com/sf&#x27;], &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;cities&#x27;: [&#x27;New York&#x27;, &#x27;San Francisco&#x27;], &#x27;maxItems&#x27;: 20}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -161,23 +212,23 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/luma-event-scraper&quot;)
 </code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
 <code>v0iddo/luma-event-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
 <h2>Price</h2>
-<p>$2.38 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.666 per 1,000. See the <a href="https://apify.com/v0iddo/luma-event-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<p>$2.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.40 per 1,000. See the <a href="https://apify.com/v0iddo/luma-event-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>Each luma.com city or calendar page returns up to 20 upcoming events. Add multiple page URLs to collect more results; each row names the page it came from.</li>
-<li>Ticket price is the first public offer price shown on the listing. Exact venue address may be hidden for some events until RSVP.</li>
-<li>Events with location type &#x27;online&#x27; typically have no GPS coordinates.</li>
-<li>The discover page https://luma.com/discover is read as the city pages it lists, city by city in its order, until the row limit.</li>
+<li>A city gives the events of its Luma page first, then all other public events around it by start time. On 26 December 2026 the New York page held 43 events and 739 were open in and around the city.</li>
+<li>Search words must be in the event&#x27;s name, organizer or place. Luma&#x27;s own search also gives similar events: turn on Also similar events to keep them.</li>
+<li>Prices are the cheapest and the dearest ticket the listing shows. The exact address of some events is shown to guests only; those rows have the city and an approximate point.</li>
+<li>Organizer links are those of the organizer&#x27;s public Luma calendar. Guest lists and private hosts&#x27; links are not returned, and mail addresses and phone numbers in texts are removed.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Luma Event Scraper return?</h3>
-<p>Each result is one row in an Apify dataset. Fields include name, startDate, endDate, locationType, city, fullAddress, latitude, longitude, and more. The table above shows every field with an example value.</p>
+<p>Each result is one row in an Apify dataset. Fields include name, startDate, endDate, city, fullAddress, organizerName, price, priceCurrency, and more. The table above shows every field with an example value.</p>
 <h3>How do I use the Luma Event Scraper from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/luma-event-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
 <h3>How much does it cost?</h3>
-<p>$2.38 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.666 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<p>$2.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.40 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
 <h3>How do I limit the number of results?</h3>
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>

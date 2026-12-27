@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Internshala Scraper: Internships, Stipends and Fresher Jobs | vøiddo</title>
-<meta name="description" content="Internshala scraper for internships and fresher jobs on internshala.com: title, company, location, stipend,... Python, JavaScript and cURL code, sample output and price...">
+<meta name="description" content="Internshala scraper for internships and fresher jobs in India: title, company, city, stipend or salary as n... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/internshala-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Internshala Scraper: Internships, Stipends and Fresher Jobs | vøiddo">
-<meta property="og:description" content="Internshala scraper for internships and fresher jobs on internshala.com: title, company, location, stipend,... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:description" content="Internshala scraper for internships and fresher jobs in India: title, company, city, stipend or salary as n... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/internshala-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Internshala Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, company, location, workFromHome, stipend, duration, listingType, postedOn, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Internshala Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/internshala-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.26 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.182 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Internshala Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, company, location, workFromHome, stipend, salary, duration, skills, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Internshala Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/internshala-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.26 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.182 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
 <h1>Internshala Scraper: how to get Internships, Stipends and Fresher Jobs as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Internshala scraper for internships and fresher jobs on internshala.com: title, company, location, stipend, duration, work from home flag, and direct URL. This guide shows the output fields, a working input, and
+<p class="lead">Internshala scraper for internships and fresher jobs in India: title, company, city, stipend or salary as numbers, skills, posting date, deadline, applicants, openings, perks and description. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/internshala-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/internshala-scraper">Open Internshala Scraper on Apify</a></p>
 <h2>What data you get</h2>
@@ -26,58 +26,114 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/internshala-scraper<
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Internet Of Things (IoT)</td></tr>
-<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Chota Kissan Robotics</td></tr>
-<tr><td><code>location</code></td><td>Location</td><td>text</td><td>Bangalore</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td></td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Gateway Software Solutions</td></tr>
+<tr><td><code>location</code></td><td>Location</td><td>text</td><td>Chennai, Coimbatore, Erode, Karur, Madurai, Dindigul, Pollachi, Nam...</td></tr>
 <tr><td><code>workFromHome</code></td><td>Work From Home</td><td>true/false</td><td>false</td></tr>
-<tr><td><code>stipend</code></td><td>Stipend</td><td>text</td><td>₹ 7,500 - 21,500 /month</td></tr>
-<tr><td><code>duration</code></td><td>Duration</td><td>text</td><td>3 Months</td></tr>
+<tr><td><code>stipend</code></td><td>Stipend</td><td>text</td><td>₹ 11,000 - 14,000 /month</td></tr>
+<tr><td><code>salary</code></td><td>Salary</td><td>text</td><td></td></tr>
+<tr><td><code>duration</code></td><td>Duration</td><td>text</td><td>6 Months</td></tr>
+<tr><td><code>skills</code></td><td>Skills</td><td>list</td><td>[&quot;Data Analysis&quot;, &quot;Deep Learning&quot;, &quot;Machine Learning&quot;]</td></tr>
 <tr><td><code>listingType</code></td><td>Listing Type</td><td>text</td><td>internship</td></tr>
-<tr><td><code>postedOn</code></td><td>Posted On</td><td>text</td><td>2 days ago</td></tr>
-<tr><td><code>url</code></td><td>URL</td><td>URL</td><td>https://internshala.com/internship/detail/internet-of-things-iot-in...</td></tr>
+<tr><td><code>postedAt</code></td><td>Posted</td><td>date</td><td>2026-12-26T07:01:29Z</td></tr>
+<tr><td><code>applyBy</code></td><td>Apply By</td><td>text</td><td>2027-01-25</td></tr>
+<tr><td><code>applicants</code></td><td>Applicants</td><td>number</td><td>46</td></tr>
+<tr><td><code>openings</code></td><td>Openings</td><td>number</td><td>20</td></tr>
+<tr><td><code>url</code></td><td>URL</td><td>URL</td><td></td></tr>
+<tr><td><code>jobId</code></td><td></td><td>number</td><td>3360081</td></tr>
+<tr><td><code>companyLogo</code></td><td></td><td>text</td><td>https://internshala-uploads.internshala.com/google_logo%2F5e2fdd744...</td></tr>
+<tr><td><code>payMin</code></td><td></td><td>number</td><td>11000</td></tr>
+<tr><td><code>payMax</code></td><td></td><td>number</td><td>14000</td></tr>
+<tr><td><code>payCurrency</code></td><td></td><td>text</td><td>INR</td></tr>
+<tr><td><code>payPeriod</code></td><td></td><td>text</td><td>month</td></tr>
+<tr><td><code>partTime</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>postedOn</code></td><td></td><td>text</td><td>Today</td></tr>
+<tr><td><code>startDate</code></td><td></td><td>text</td><td>Immediately</td></tr>
+<tr><td><code>applicantsPerOpening</code></td><td></td><td>number</td><td>2.3</td></tr>
+<tr><td><code>perks</code></td><td></td><td>list</td><td>[&quot;Certificate&quot;, &quot;Letter of recommendation&quot;, &quot;Flexible work hours&quot;]</td></tr>
+<tr><td><code>whoCanApply</code></td><td></td><td>text</td><td>Only those candidates can apply who:
+1. are available for full time...</td></tr>
+<tr><td><code>payNotes</code></td><td></td><td>text</td><td>Stipend Structure:
+Fixed pay: ₹ 7,500 - 9,500 /month
+Incentive pay:...</td></tr>
+<tr><td><code>aboutCompany</code></td><td></td><td>text</td><td>Gateway Software Solutions (G3S) is a Coimbatore-based software dev...</td></tr>
+<tr><td><code>companyWebsite</code></td><td></td><td>text</td><td>http://www.gatewaysoftwaresolutions.com</td></tr>
+<tr><td><code>companyUrl</code></td><td></td><td>text</td><td>https://internshala.com/company/gateway-software-solutions-1501846592</td></tr>
+<tr><td><code>companyHiringSince</code></td><td></td><td>text</td><td>October 2017</td></tr>
+<tr><td><code>companyJobsPosted</code></td><td></td><td>number</td><td>409</td></tr>
+<tr><td><code>companyHires</code></td><td></td><td>number</td><td>61</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
 <p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
 <pre><code>{
-  &quot;startUrls&quot;: [
-    &quot;https://internshala.com/internships/computer-science-internship/&quot;
+  &quot;searchTerms&quot;: [
+    &quot;python&quot;
   ],
-  &quot;maxPages&quot;: 1,
+  &quot;includeDetails&quot;: true,
   &quot;maxItems&quot;: 20
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>startUrls</code></td><td>array</td><td>internshala.com internship or job listing pages.</td></tr>
-<tr><td><code>maxPages</code></td><td>integer</td><td>Number of listing pages to read per URL (about 50 listings each), up to 200.</td></tr>
-<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>searchTerms</code></td><td>array</td><td>Roles or skills such as python, digital marketing or graphic design.</td></tr>
+<tr><td><code>listingType</code></td><td>string</td><td>Which listings to read. Empty means internships.</td></tr>
+<tr><td><code>locations</code></td><td>array</td><td>Optional. Cities in India such as Mumbai, Bangalore or Delhi.</td></tr>
+<tr><td><code>category</code></td><td>string</td><td>Optional. A category of internshala.com such as web development, finance or marketing.</td></tr>
+<tr><td><code>workFromHome</code></td><td>boolean</td><td>Only remote listings.</td></tr>
+<tr><td><code>partTime</code></td><td>boolean</td><td>Only listings marked Part time.</td></tr>
+<tr><td><code>withJobOffer</code></td><td>boolean</td><td>Only internships that promise a job offer afterwards.</td></tr>
+<tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional. 1 keeps listings of the last day, 7 of the last week.</td></tr>
+<tr><td><code>minStipend</code></td><td>integer</td><td>Optional, for internships.</td></tr>
+<tr><td><code>minSalary</code></td><td>integer</td><td>Optional, for jobs. Jobs without a figure are left out.</td></tr>
+<tr><td><code>maxDurationMonths</code></td><td>integer</td><td>Optional, for internships.</td></tr>
+<tr><td><code>noExperience</code></td><td>boolean</td><td>For jobs. Only those that ask for no experience.</td></tr>
+<tr><td><code>skills</code></td><td>array</td><td>Optional. Only listings that name at least one of these skills.</td></tr>
+<tr><td><code>excludeKeywords</code></td><td>array</td><td>Optional. Listings with one of these words in the title, company or skills are skipped.</td></tr>
 </tbody>
 </table>
 <h2>Output sample</h2>
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;title&quot;: &quot;Internet Of Things (IoT)&quot;,
-    &quot;company&quot;: &quot;Chota Kissan Robotics&quot;,
-    &quot;location&quot;: &quot;Bangalore&quot;,
+    &quot;jobId&quot;: 3360081,
+    &quot;company&quot;: &quot;Gateway Software Solutions&quot;,
+    &quot;companyLogo&quot;: &quot;https://internshala-uploads.internshala.com/google_logo%2F5e2fdd74471b71580195188.png.webp&quot;,
+    &quot;location&quot;: &quot;Chennai, Coimbatore, Erode, Karur, Madurai, Dindigul, Pollachi, Namakkal, Theni, Chengalpattu, Tiruppur, Kanchipuram, Avadi, Palakkad, Salem&quot;,
     &quot;workFromHome&quot;: false,
-    &quot;stipend&quot;: &quot;₹ 7,500 - 21,500 /month&quot;,
-    &quot;duration&quot;: &quot;3 Months&quot;,
+    &quot;stipend&quot;: &quot;₹ 11,000 - 14,000 /month&quot;,
+    &quot;payMin&quot;: 11000,
+    &quot;payMax&quot;: 14000,
+    &quot;payCurrency&quot;: &quot;INR&quot;,
+    &quot;payPeriod&quot;: &quot;month&quot;,
+    &quot;duration&quot;: &quot;6 Months&quot;,
+    &quot;skills&quot;: [
+      &quot;Data Analysis&quot;,
+      &quot;Deep Learning&quot;,
+      &quot;Machine Learning&quot;
+    ],
+    &quot;partTime&quot;: false,
     &quot;listingType&quot;: &quot;internship&quot;,
-    &quot;postedOn&quot;: &quot;2 days ago&quot;,
-    &quot;url&quot;: &quot;https://internshala.com/internship/detail/internet-of-things-iot-internship-in-bangalore-at-chota-kissan-robotics1795509779&quot;
-  },
-  {
-    &quot;title&quot;: &quot;Web Designing&quot;,
-    &quot;company&quot;: &quot;ViralChilly&quot;,
-    &quot;location&quot;: &quot;Jaipur&quot;,
-    &quot;workFromHome&quot;: false,
-    &quot;stipend&quot;: &quot;₹ 5,000 - 7,000 /month&quot;,
-    &quot;duration&quot;: &quot;4 Months&quot;,
-    &quot;listingType&quot;: &quot;internship&quot;,
-    &quot;postedOn&quot;: &quot;1 week ago&quot;,
-    &quot;url&quot;: &quot;https://internshala.com/internship/detail/web-designing-internship-in-jaipur-at-viralchilly1795003741&quot;
+    &quot;postedAt&quot;: &quot;2026-12-26T07:01:29Z&quot;,
+    &quot;postedOn&quot;: &quot;Today&quot;,
+    &quot;startDate&quot;: &quot;Immediately&quot;,
+    &quot;applyBy&quot;: &quot;2027-01-25&quot;,
+    &quot;openings&quot;: 20,
+    &quot;applicants&quot;: 46,
+    &quot;applicantsPerOpening&quot;: 2.3,
+    &quot;perks&quot;: [
+      &quot;Certificate&quot;,
+      &quot;Letter of recommendation&quot;,
+      &quot;Flexible work hours&quot;
+    ],
+    &quot;whoCanApply&quot;: &quot;Only those candidates can apply who:\n1. are available for full time (in-office) internship\n2. can start the internship between 26th Dec&#x27;2...&quot;,
+    &quot;payNotes&quot;: &quot;Stipend Structure:\nFixed pay: ₹ 7,500 - 9,500 /month\nIncentive pay: ₹ 3,500 - 4,500 /month&quot;,
+    &quot;aboutCompany&quot;: &quot;Gateway Software Solutions (G3S) is a Coimbatore-based software development and ISO 9001:2015 certified delivery partner of Hewlett Packa...&quot;,
+    &quot;companyWebsite&quot;: &quot;http://www.gatewaysoftwaresolutions.com&quot;,
+    &quot;companyUrl&quot;: &quot;https://internshala.com/company/gateway-software-solutions-1501846592&quot;,
+    &quot;companyHiringSince&quot;: &quot;October 2017&quot;,
+    &quot;companyJobsPosted&quot;: 409,
+    &quot;companyHires&quot;: 61
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -87,9 +143,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/internshala-scraper<
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;startUrls&#x27;: [&#x27;https://internshala.com/internships/computer-science-internship/&#x27;],
- &#x27;maxPages&#x27;: 1,
- &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;searchTerms&#x27;: [&#x27;python&#x27;], &#x27;includeDetails&#x27;: True, &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/internshala-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -100,10 +154,10 @@ for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
 const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
 
 const input = {
-  &quot;startUrls&quot;: [
-    &quot;https://internshala.com/internships/computer-science-internship/&quot;
+  &quot;searchTerms&quot;: [
+    &quot;python&quot;
   ],
-  &quot;maxPages&quot;: 1,
+  &quot;includeDetails&quot;: true,
   &quot;maxItems&quot;: 20
 };
 
@@ -114,7 +168,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~internshala-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;startUrls&quot;: [&quot;https://internshala.com/internships/computer-science-internship/&quot;], &quot;maxPages&quot;: 1, &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;searchTerms&quot;: [&quot;python&quot;], &quot;includeDetails&quot;: true, &quot;maxItems&quot;: 20}&#x27;
 </code></pre><p>Ready-to-run example scripts: <a href="https://github.com/voidd0/internshala-scraper">example repository on GitHub</a>.</p>
 <h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
@@ -135,9 +189,7 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/internshala-scraper&quot;)
 
-run_input = {&#x27;startUrls&#x27;: [&#x27;https://internshala.com/internships/computer-science-internship/&#x27;],
- &#x27;maxPages&#x27;: 1,
- &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;searchTerms&#x27;: [&#x27;python&#x27;], &#x27;includeDetails&#x27;: True, &#x27;maxItems&#x27;: 20}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -154,14 +206,14 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/internshala-scraper&quot;)
 <p>$0.26 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.182 per 1,000. See the <a href="https://apify.com/v0iddo/internshala-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>Each listing page returns about 50 results. Apply filters on internshala.com (category, city, work-from-home) before copying the URL as input.</li>
-<li>Pagination appends /page-N/ to the base URL; raise maxPages (up to 200) to collect more per URL.</li>
-<li>Stipend and duration come from listing cards and may be absent on some entries.</li>
-<li>Not affiliated with Internshala.</li>
+<li>One search runs per search word and city. A category is used when no search words are given; one the site does not know is searched as words. A city the site does not know is skipped and named in...</li>
+<li>stipend and salary are the site&#x27;s own words; payMin, payMax and payPeriod are the same pay as numbers in INR. Unpaid and performance based listings have no numbers.</li>
+<li>Filters by stipend, salary, duration, experience, part time, job offer and posting age look at each listing. A listing that does not show the value is left out. The stipend and duration filters do...</li>
+<li>applicants, openings, applyBy, perks and the description need the listing&#x27;s own page (Open each listing). E-mail addresses and phone numbers are removed from texts.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Internshala Scraper return?</h3>
-<p>Each result is one row in an Apify dataset. Fields include title, company, location, workFromHome, stipend, duration, listingType, postedOn, and more. The table above shows every field with an example value.</p>
+<p>Each result is one row in an Apify dataset. Fields include title, company, location, workFromHome, stipend, salary, duration, skills, and more. The table above shows every field with an example value.</p>
 <h3>How do I use the Internshala Scraper from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/internshala-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>

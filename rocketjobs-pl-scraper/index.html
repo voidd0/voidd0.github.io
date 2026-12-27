@@ -26,19 +26,17 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rocketjobs-pl-scrape
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td>Job Title</td><td>text</td><td>Orange B2B - przedstawiciel Handlowy</td></tr>
-<tr><td><code>companyName</code></td><td>Company</td><td>text</td><td>Orange partner - Impro Sp.k</td></tr>
+<tr><td><code>title</code></td><td>Job Title</td><td>text</td><td>Przedstawiciel handlowy</td></tr>
+<tr><td><code>companyName</code></td><td>Company</td><td>text</td><td>Manpower</td></tr>
 <tr><td><code>category</code></td><td>Category</td><td>text</td><td>sales</td></tr>
-<tr><td><code>locationCity</code></td><td>City</td><td>text</td><td>Kalisz</td></tr>
+<tr><td><code>locationCity</code></td><td>City</td><td>text</td><td>Mielec</td></tr>
 <tr><td><code>workMode</code></td><td>Work Mode</td><td>text</td><td></td></tr>
-<tr><td><code>contractTypes</code></td><td>Contract Types</td><td>list</td><td>[&quot;CONTRACTOR&quot;]</td></tr>
-<tr><td><code>salaryMin</code></td><td>Salary Min</td><td>number</td><td>7000</td></tr>
-<tr><td><code>salaryMax</code></td><td>Salary Max</td><td>number</td><td>20000</td></tr>
-<tr><td><code>publishedAt</code></td><td>Published</td><td>date</td><td>2026-11-26</td></tr>
-<tr><td><code>expiresAt</code></td><td>Expires</td><td>date</td><td>2027-01-18</td></tr>
-<tr><td><code>url</code></td><td>Offer URL</td><td>URL</td><td>https://rocketjobs.pl/oferta-pracy/orange-partner---impro-sp-k-oran...</td></tr>
-<tr><td><code>salaryCurrency</code></td><td></td><td>text</td><td>PLN</td></tr>
-<tr><td><code>salaryPeriod</code></td><td></td><td>text</td><td>month</td></tr>
+<tr><td><code>contractTypes</code></td><td>Contract Types</td><td>list</td><td>[&quot;FULL_TIME&quot;]</td></tr>
+<tr><td><code>salaryMin</code></td><td>Salary Min</td><td>number</td><td></td></tr>
+<tr><td><code>salaryMax</code></td><td>Salary Max</td><td>number</td><td></td></tr>
+<tr><td><code>publishedAt</code></td><td>Published</td><td>date</td><td>2026-12-02</td></tr>
+<tr><td><code>expiresAt</code></td><td>Expires</td><td>date</td><td>2027-03-02</td></tr>
+<tr><td><code>url</code></td><td>Offer URL</td><td>URL</td><td>https://rocketjobs.pl/oferta-pracy/manpower-przedstawiciel-handlowy...</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -64,36 +62,33 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rocketjobs-pl-scrape
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;title&quot;: &quot;Orange B2B - przedstawiciel Handlowy&quot;,
-    &quot;companyName&quot;: &quot;Orange partner - Impro Sp.k&quot;,
+    &quot;title&quot;: &quot;Przedstawiciel handlowy&quot;,
+    &quot;companyName&quot;: &quot;Manpower&quot;,
     &quot;category&quot;: &quot;sales&quot;,
-    &quot;locationCity&quot;: &quot;Kalisz&quot;,
+    &quot;locationCity&quot;: &quot;Mielec&quot;,
     &quot;contractTypes&quot;: [
+      &quot;FULL_TIME&quot;
+    ],
+    &quot;publishedAt&quot;: &quot;2026-12-02&quot;,
+    &quot;expiresAt&quot;: &quot;2027-03-02&quot;,
+    &quot;url&quot;: &quot;https://rocketjobs.pl/oferta-pracy/manpower-przedstawiciel-handlowy-mielec-sales-inne-c73a048f&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Specjalista / Specjalistka ds. sprzedaży usług HR&quot;,
+    &quot;companyName&quot;: &quot;Level Work&quot;,
+    &quot;category&quot;: &quot;sales&quot;,
+    &quot;locationCity&quot;: &quot;Warszawa&quot;,
+    &quot;contractTypes&quot;: [
+      &quot;FULL_TIME&quot;,
       &quot;CONTRACTOR&quot;
     ],
     &quot;salaryMin&quot;: 7000,
-    &quot;salaryMax&quot;: 20000,
+    &quot;salaryMax&quot;: 10000,
     &quot;salaryCurrency&quot;: &quot;PLN&quot;,
     &quot;salaryPeriod&quot;: &quot;month&quot;,
-    &quot;publishedAt&quot;: &quot;2026-11-26&quot;,
-    &quot;expiresAt&quot;: &quot;2027-01-18&quot;,
-    &quot;url&quot;: &quot;https://rocketjobs.pl/oferta-pracy/orange-partner---impro-sp-k-orange-b2b---przedstawiciel-handlowy-kalisz-sales-it-i-telekomunikacja&quot;
-  },
-  {
-    &quot;title&quot;: &quot;Orange - przedstawiciel Handlowy D2D - B2C&quot;,
-    &quot;companyName&quot;: &quot;Orange partner - Impro Sp.k&quot;,
-    &quot;category&quot;: &quot;sales&quot;,
-    &quot;locationCity&quot;: &quot;Kalisz&quot;,
-    &quot;contractTypes&quot;: [
-      &quot;CONTRACTOR&quot;
-    ],
-    &quot;salaryMin&quot;: 6000,
-    &quot;salaryMax&quot;: 18000,
-    &quot;salaryCurrency&quot;: &quot;PLN&quot;,
-    &quot;salaryPeriod&quot;: &quot;month&quot;,
-    &quot;publishedAt&quot;: &quot;2026-11-26&quot;,
-    &quot;expiresAt&quot;: &quot;2027-01-18&quot;,
-    &quot;url&quot;: &quot;https://rocketjobs.pl/oferta-pracy/orange-partner---impro-sp-k-orange---przedstawiciel-handlowy-d2d---b2c-kalisz-sales-it-i-telekomunikacja&quot;
+    &quot;publishedAt&quot;: &quot;2026-12-10&quot;,
+    &quot;expiresAt&quot;: &quot;2027-03-31&quot;,
+    &quot;url&quot;: &quot;https://rocketjobs.pl/oferta-pracy/level-work-specjalista-specjalistka-ds-sprzedazy-uslug-hr-warszawa-sales-uslugi-profesjonalne-583b187e&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Y Combinator Work at a Startup Jobs Scraper: Jobs, Salary and Equity | vøiddo</title>
-<meta name="description" content="Ycombinator was scraper for the Work at a Startup jobs board. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
+<meta name="description" content="Y Combinator jobs scraper for every open job at YC startups that are hiring. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
 <link rel="canonical" href="https://voidd0.github.io/ycombinator-was-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Y Combinator Work at a Startup Jobs Scraper: Jobs, Salary and Equity | vøiddo">
-<meta property="og:description" content="Ycombinator was scraper for the Work at a Startup jobs board. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
+<meta property="og:description" content="Y Combinator jobs scraper for every open job at YC startups that are hiring. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
 <meta property="og:url" content="https://voidd0.github.io/ycombinator-was-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Y Combinator Work at a Startup Jobs Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include jobId, jobTitle, jobUrl, companyName, ycBatch, salaryRange, equityRange, location, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Y Combinator Work at a Startup Jobs Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/ycombinator-was-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$2.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.40 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Y Combinator Work at a Startup Jobs Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include jobTitle, companyName, ycBatch, location, salaryRange, equityRange, minExperience, visaSponsorship, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Y Combinator Work at a Startup Jobs Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/ycombinator-was-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.35 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
 <h1>Y Combinator Work at a Startup Jobs Scraper: how to get Jobs, Salary and Equity as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Ycombinator was scraper for the Work at a Startup jobs board. This guide shows the output fields, a working input, and
+<p class="lead">Y Combinator jobs scraper for every open job at YC startups that are hiring. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/ycombinator-was-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/ycombinator-was-scraper">Open Y Combinator Work at a Startup Jobs Scraper on Apify</a></p>
 <h2>What data you get</h2>
@@ -26,91 +26,125 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/ycombinator-was-scra
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>jobId</code></td><td>Job ID</td><td>text</td><td>15822</td></tr>
-<tr><td><code>jobTitle</code></td><td>Job Title</td><td>text</td><td>Compiler Engineer (Rust)</td></tr>
-<tr><td><code>jobUrl</code></td><td>Job URL</td><td>URL</td><td>https://www.ycombinator.com/companies/wasmer/jobs/YbPs8x9eR-compile...</td></tr>
-<tr><td><code>companyName</code></td><td>Company</td><td>text</td><td>Wasmer</td></tr>
-<tr><td><code>ycBatch</code></td><td>YC Batch</td><td>text</td><td>S19</td></tr>
-<tr><td><code>salaryRange</code></td><td>Salary Range</td><td>text</td><td></td></tr>
-<tr><td><code>equityRange</code></td><td>Equity Range</td><td>text</td><td>0.25% - 0.50%</td></tr>
-<tr><td><code>location</code></td><td>Location</td><td>text</td><td>Remote / Remote</td></tr>
-<tr><td><code>visaSponsorship</code></td><td>Visa Sponsorship</td><td>text</td><td>Will sponsor</td></tr>
-<tr><td><code>skills</code></td><td>Skills</td><td>list</td><td>[&quot;Rust&quot;]</td></tr>
-<tr><td><code>remoteOk</code></td><td>Remote OK</td><td>true/false</td><td>true</td></tr>
-<tr><td><code>minExperience</code></td><td>Min Experience</td><td>text</td><td>6+ years</td></tr>
-<tr><td><code>companyUrl</code></td><td></td><td>text</td><td>https://www.ycombinator.com/companies/wasmer</td></tr>
-<tr><td><code>companyOneLiner</code></td><td></td><td>text</td><td>The Operating System for Edge Computing</td></tr>
-<tr><td><code>jobType</code></td><td></td><td>text</td><td>Full-time</td></tr>
+<tr><td><code>jobTitle</code></td><td>Job</td><td>text</td><td>Engineering Intern</td></tr>
+<tr><td><code>companyName</code></td><td>Company</td><td>text</td><td>Mayter</td></tr>
+<tr><td><code>ycBatch</code></td><td>YC batch</td><td>text</td><td>W27</td></tr>
+<tr><td><code>location</code></td><td>Location</td><td>text</td><td>San Francisco, CA, US</td></tr>
+<tr><td><code>salaryRange</code></td><td>Salary</td><td>text</td><td></td></tr>
+<tr><td><code>equityRange</code></td><td>Equity</td><td>text</td><td></td></tr>
+<tr><td><code>minExperience</code></td><td>Experience</td><td>text</td><td></td></tr>
+<tr><td><code>visaSponsorship</code></td><td>Visa</td><td>text</td><td>US citizenship/visa not required</td></tr>
+<tr><td><code>remoteOk</code></td><td>Remote</td><td>true/false</td><td>false</td></tr>
+<tr><td><code>postedAgo</code></td><td>Posted</td><td>text</td><td>10 days</td></tr>
+<tr><td><code>companyTeamSize</code></td><td>Company size</td><td>number</td><td>2</td></tr>
+<tr><td><code>jobUrl</code></td><td>Job link</td><td>URL</td><td>https://www.ycombinator.com/companies/mayter/jobs/D9dVVPR-engineeri...</td></tr>
+<tr><td><code>jobId</code></td><td></td><td>text</td><td>131421</td></tr>
+<tr><td><code>companyUrl</code></td><td></td><td>text</td><td>https://www.ycombinator.com/companies/mayter</td></tr>
+<tr><td><code>companyOneLiner</code></td><td></td><td>text</td><td>Robot-powered mechanic shops</td></tr>
+<tr><td><code>jobType</code></td><td></td><td>text</td><td>Internship</td></tr>
 <tr><td><code>role</code></td><td></td><td>text</td><td>Engineering</td></tr>
-<tr><td><code>roleType</code></td><td></td><td>text</td><td>Embedded systems</td></tr>
-<tr><td><code>lastActive</code></td><td></td><td>text</td><td>13 days</td></tr>
-<tr><td><code>companyLogoUrl</code></td><td></td><td>text</td><td>https://bookface-images.s3.amazonaws.com/small_logos/fe488b892d7189...</td></tr>
+<tr><td><code>roleType</code></td><td></td><td>text</td><td>Mechanical</td></tr>
+<tr><td><code>skills</code></td><td></td><td>list</td><td>[&quot;Arduino&quot;, &quot;Raspberry Pi&quot;, &quot;CAD Design&quot;]</td></tr>
+<tr><td><code>postedDaysAgo</code></td><td></td><td>number</td><td>10</td></tr>
+<tr><td><code>companyIndustries</code></td><td></td><td>list</td><td>[&quot;Industrials&quot;, &quot;Automotive&quot;]</td></tr>
+<tr><td><code>companyTags</code></td><td></td><td>list</td><td>[&quot;Robotics&quot;, &quot;Automotive&quot;]</td></tr>
+<tr><td><code>companyLocation</code></td><td></td><td>text</td><td>San Francisco, CA, USA</td></tr>
+<tr><td><code>companyLogoUrl</code></td><td></td><td>text</td><td>https://bookface-images.s3.amazonaws.com/small_logos/45d730e4a8d2bd...</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
 <p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
 <pre><code>{
   &quot;keywords&quot;: [
-    &quot;engineer&quot;,
-    &quot;designer&quot;
+    &quot;engineer&quot;
+  ],
+  &quot;locations&quot;: [
+    &quot;San Francisco&quot;
   ],
   &quot;maxItems&quot;: 20
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>keywords</code></td><td>array</td><td>Search keywords such as &#x27;engineer&#x27;, &#x27;product manager&#x27;, or &#x27;designer&#x27;.</td></tr>
-<tr><td><code>remoteOnly</code></td><td>boolean</td><td>When enabled, only remote-eligible jobs are returned.</td></tr>
-<tr><td><code>ycBatch</code></td><td>string</td><td>Filter results to a single YC batch, for example W24 or S23.</td></tr>
-<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>keywords</code></td><td>array</td><td>Optional. Jobs whose title, role or skills hold all words of at least one entry, such as backend engineer, product designer or python.</td></tr>
+<tr><td><code>excludeKeywords</code></td><td>array</td><td>Optional. Jobs whose title holds one of these are skipped, such as senior or intern.</td></tr>
+<tr><td><code>jobRoles</code></td><td>array</td><td>Optional. The job families YC uses.</td></tr>
+<tr><td><code>jobTypes</code></td><td>array</td><td>Optional: Full-time, Internship, Contract or Co-founder.</td></tr>
+<tr><td><code>locations</code></td><td>array</td><td>Optional, such as San Francisco, New York, United States, India, London or Europe.</td></tr>
+<tr><td><code>remoteOnly</code></td><td>boolean</td><td>Only jobs whose place says remote.</td></tr>
+<tr><td><code>visaSponsorshipOnly</code></td><td>boolean</td><td>Only jobs marked Will sponsor.</td></tr>
+<tr><td><code>salaryOnly</code></td><td>boolean</td><td>Leaves out jobs without a salary.</td></tr>
+<tr><td><code>minSalary</code></td><td>integer</td><td>Optional. Compared with the top of the range, in the currency of the job.</td></tr>
+<tr><td><code>maxExperienceYears</code></td><td>integer</td><td>Optional. Leaves out jobs that ask for more years.</td></tr>
+<tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional, such as 7 or 30.</td></tr>
+<tr><td><code>batches</code></td><td>array</td><td>Optional. Winter 2024 or W24, Spring 2025 or X25, Summer 2023 or S23, Fall 2024 or F24.</td></tr>
+<tr><td><code>industries</code></td><td>array</td><td>Optional, as YC names them: B2B, Fintech, Healthcare, Consumer, or a tag such as Robotics or Developer Tools.</td></tr>
+<tr><td><code>minTeamSize</code></td><td>integer</td><td>Optional. People at the company.</td></tr>
 </tbody>
 </table>
 <h2>Output sample</h2>
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;jobId&quot;: &quot;15822&quot;,
-    &quot;jobTitle&quot;: &quot;Compiler Engineer (Rust)&quot;,
-    &quot;jobUrl&quot;: &quot;https://www.ycombinator.com/companies/wasmer/jobs/YbPs8x9eR-compiler-engineer-rust&quot;,
-    &quot;companyName&quot;: &quot;Wasmer&quot;,
-    &quot;companyUrl&quot;: &quot;https://www.ycombinator.com/companies/wasmer&quot;,
-    &quot;ycBatch&quot;: &quot;S19&quot;,
-    &quot;companyOneLiner&quot;: &quot;The Operating System for Edge Computing&quot;,
-    &quot;jobType&quot;: &quot;Full-time&quot;,
+    &quot;jobId&quot;: &quot;131421&quot;,
+    &quot;jobTitle&quot;: &quot;Engineering Intern&quot;,
+    &quot;jobUrl&quot;: &quot;https://www.ycombinator.com/companies/mayter/jobs/D9dVVPR-engineering-intern&quot;,
+    &quot;companyName&quot;: &quot;Mayter&quot;,
+    &quot;companyUrl&quot;: &quot;https://www.ycombinator.com/companies/mayter&quot;,
+    &quot;ycBatch&quot;: &quot;W27&quot;,
+    &quot;companyOneLiner&quot;: &quot;Robot-powered mechanic shops&quot;,
+    &quot;jobType&quot;: &quot;Internship&quot;,
     &quot;role&quot;: &quot;Engineering&quot;,
-    &quot;roleType&quot;: &quot;Embedded systems&quot;,
-    &quot;location&quot;: &quot;Remote / Remote&quot;,
-    &quot;equityRange&quot;: &quot;0.25% - 0.50%&quot;,
-    &quot;minExperience&quot;: &quot;6+ years&quot;,
-    &quot;visaSponsorship&quot;: &quot;Will sponsor&quot;,
+    &quot;roleType&quot;: &quot;Mechanical&quot;,
+    &quot;location&quot;: &quot;San Francisco, CA, US&quot;,
+    &quot;remoteOk&quot;: false,
+    &quot;visaSponsorship&quot;: &quot;US citizenship/visa not required&quot;,
     &quot;skills&quot;: [
-      &quot;Rust&quot;
+      &quot;Arduino&quot;,
+      &quot;Raspberry Pi&quot;,
+      &quot;CAD Design&quot;
     ],
-    &quot;remoteOk&quot;: true,
-    &quot;lastActive&quot;: &quot;13 days&quot;,
-    &quot;companyLogoUrl&quot;: &quot;https://bookface-images.s3.amazonaws.com/small_logos/fe488b892d71890ae82f8d4a1420433b33d6b741.png&quot;
+    &quot;postedAgo&quot;: &quot;10 days&quot;,
+    &quot;postedDaysAgo&quot;: 10,
+    &quot;companyTeamSize&quot;: 2,
+    &quot;companyIndustries&quot;: [
+      &quot;Industrials&quot;,
+      &quot;Automotive&quot;
+    ],
+    &quot;companyTags&quot;: [
+      &quot;Robotics&quot;,
+      &quot;Automotive&quot;
+    ],
+    &quot;companyLocation&quot;: &quot;San Francisco, CA, USA&quot;,
+    &quot;companyLogoUrl&quot;: &quot;https://bookface-images.s3.amazonaws.com/small_logos/45d730e4a8d2bd6b2b44c24d463bc27a332ad5bc.png&quot;
   },
   {
-    &quot;jobId&quot;: &quot;79259&quot;,
-    &quot;jobTitle&quot;: &quot;Senior Platform Engineer [US]&quot;,
-    &quot;jobUrl&quot;: &quot;https://www.ycombinator.com/companies/omnistrate/jobs/L0WAiFF-senior-platform-engineer-us&quot;,
-    &quot;companyName&quot;: &quot;Omnistrate&quot;,
-    &quot;companyUrl&quot;: &quot;https://www.ycombinator.com/companies/omnistrate&quot;,
-    &quot;ycBatch&quot;: &quot;W23&quot;,
-    &quot;companyOneLiner&quot;: &quot;Build your control plane to deploy your product in your customer VPC…&quot;,
-    &quot;jobType&quot;: &quot;Full-time&quot;,
+    &quot;jobId&quot;: &quot;131422&quot;,
+    &quot;jobTitle&quot;: &quot;Robotics Intern&quot;,
+    &quot;jobUrl&quot;: &quot;https://www.ycombinator.com/companies/mayter/jobs/FxXiV34-robotics-intern&quot;,
+    &quot;companyName&quot;: &quot;Mayter&quot;,
+    &quot;companyUrl&quot;: &quot;https://www.ycombinator.com/companies/mayter&quot;,
+    &quot;ycBatch&quot;: &quot;W27&quot;,
+    &quot;companyOneLiner&quot;: &quot;Robot-powered mechanic shops&quot;,
+    &quot;jobType&quot;: &quot;Internship&quot;,
     &quot;role&quot;: &quot;Engineering&quot;,
-    &quot;roleType&quot;: &quot;Backend&quot;,
-    &quot;location&quot;: &quot;US / Remote (US)&quot;,
-    &quot;salaryRange&quot;: &quot;$150K - $200K&quot;,
-    &quot;minExperience&quot;: &quot;6+ years&quot;,
-    &quot;visaSponsorship&quot;: &quot;US citizen/visa only&quot;,
-    &quot;skills&quot;: [
-      &quot;Go&quot;
+    &quot;roleType&quot;: &quot;Robotics&quot;,
+    &quot;location&quot;: &quot;San Francisco, CA, US&quot;,
+    &quot;remoteOk&quot;: false,
+    &quot;visaSponsorship&quot;: &quot;US citizenship/visa not required&quot;,
+    &quot;postedAgo&quot;: &quot;10 days&quot;,
+    &quot;postedDaysAgo&quot;: 10,
+    &quot;companyTeamSize&quot;: 2,
+    &quot;companyIndustries&quot;: [
+      &quot;Industrials&quot;,
+      &quot;Automotive&quot;
     ],
-    &quot;remoteOk&quot;: true,
-    &quot;lastActive&quot;: &quot;13 days&quot;,
-    &quot;companyLogoUrl&quot;: &quot;https://bookface-images.s3.amazonaws.com/small_logos/428feb2a5e495458be88abd1793ebca289d4798b.png&quot;
+    &quot;companyTags&quot;: [
+      &quot;Robotics&quot;,
+      &quot;Automotive&quot;
+    ],
+    &quot;companyLocation&quot;: &quot;San Francisco, CA, USA&quot;,
+    &quot;companyLogoUrl&quot;: &quot;https://bookface-images.s3.amazonaws.com/small_logos/45d730e4a8d2bd6b2b44c24d463bc27a332ad5bc.png&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -120,7 +154,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/ycombinator-was-scra
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;keywords&#x27;: [&#x27;engineer&#x27;, &#x27;designer&#x27;], &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;keywords&#x27;: [&#x27;engineer&#x27;], &#x27;locations&#x27;: [&#x27;San Francisco&#x27;], &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/ycombinator-was-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -132,8 +166,10 @@ const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
 
 const input = {
   &quot;keywords&quot;: [
-    &quot;engineer&quot;,
-    &quot;designer&quot;
+    &quot;engineer&quot;
+  ],
+  &quot;locations&quot;: [
+    &quot;San Francisco&quot;
   ],
   &quot;maxItems&quot;: 20
 };
@@ -145,7 +181,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~ycombinator-was-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;keywords&quot;: [&quot;engineer&quot;, &quot;designer&quot;], &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;keywords&quot;: [&quot;engineer&quot;], &quot;locations&quot;: [&quot;San Francisco&quot;], &quot;maxItems&quot;: 20}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -165,7 +201,7 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/ycombinator-was-scraper&quot;)
 
-run_input = {&#x27;keywords&#x27;: [&#x27;engineer&#x27;, &#x27;designer&#x27;], &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;keywords&#x27;: [&#x27;engineer&#x27;], &#x27;locations&#x27;: [&#x27;San Francisco&#x27;], &#x27;maxItems&#x27;: 20}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -179,23 +215,23 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/ycombinator-was-scraper&quot;)
 </code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
 <code>v0iddo/ycombinator-was-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
 <h2>Price</h2>
-<p>$2.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.40 per 1,000. See the <a href="https://apify.com/v0iddo/ycombinator-was-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<p>$0.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.35 per 1,000. See the <a href="https://apify.com/v0iddo/ycombinator-was-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>Each keyword triggers one request to ycombinator.com/jobs; each page returns roughly 20 listings. Use multiple keywords to widen coverage, up to 20 keywords per run.</li>
-<li>The YC batch filter and remote filter are applied after the page is fetched; they do not change which listings the site returns.</li>
-<li>Salary and equity data are included only when the company provides them in the listing.</li>
-<li>Not affiliated with Y Combinator.</li>
+<li>On 26 December 2026 the board held 6,360 open jobs at 1,379 companies. A run without filters reads the companies of the newest batches first and stops when the results are full; all jobs take...</li>
+<li>Company filters (batch, industry, size, names) are applied before a page is read, so they make a run faster. A rare job title without them can mean reading every company, 3 to 5 minutes: set...</li>
+<li>Which companies are hiring comes from the open YC company data set of the yc oss project on GitHub, renewed every day. The jobs are read live from the company pages.</li>
+<li>The age of a job is what YC shows: days up to a month, then months or years. postedDaysAgo is that text counted in days.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Y Combinator Work at a Startup Jobs Scraper return?</h3>
-<p>Each result is one row in an Apify dataset. Fields include jobId, jobTitle, jobUrl, companyName, ycBatch, salaryRange, equityRange, location, and more. The table above shows every field with an example value.</p>
+<p>Each result is one row in an Apify dataset. Fields include jobTitle, companyName, ycBatch, location, salaryRange, equityRange, minExperience, visaSponsorship, and more. The table above shows every field with an example value.</p>
 <h3>How do I use the Y Combinator Work at a Startup Jobs Scraper from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/ycombinator-was-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
 <h3>How much does it cost?</h3>
-<p>$2.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.40 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<p>$0.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.35 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
 <h3>How do I limit the number of results?</h3>
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>

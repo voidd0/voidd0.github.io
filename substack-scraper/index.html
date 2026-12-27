@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Substack Posts Scraper: Archive, Reactions, Comments | vøiddo</title>
-<meta name="description" content="Collect the posts of any Substack publication: title, subtitle, date, link, paywall flag, reactions, commen... Python, JavaScript and cURL code, sample output and price...">
+<title>Substack Scraper: Archive Posts, Reactions, Comments | vøiddo</title>
+<meta name="description" content="Substack scraper for the posts of any publication: title, subtitle, date, link, paywall flag, reactions, co... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/substack-scraper/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Substack Posts Scraper: Archive, Reactions, Comments | vøiddo">
-<meta property="og:description" content="Collect the posts of any Substack publication: title, subtitle, date, link, paywall flag, reactions, commen... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:title" content="Substack Scraper: Archive Posts, Reactions, Comments | vøiddo">
+<meta property="og:description" content="Substack scraper for the posts of any publication: title, subtitle, date, link, paywall flag, reactions, co... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/substack-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Substack Posts Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, subtitle, date, audience, reactions, comments, wordCount, section, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Substack Posts Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/substack-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Substack Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, subtitle, date, audience, reactions, comments, wordCount, section, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Substack Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/substack-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Social media and publishing</nav>
-<h1>Substack Posts Scraper: how to get Archive, Reactions, Comments as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Collect the posts of any Substack publication: title, subtitle, date, link, paywall flag, reactions, comments, word count and section. This guide shows the output fields, a working input, and
+<h1>Substack Scraper: how to get Archive Posts, Reactions, Comments as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Substack scraper for the posts of any publication: title, subtitle, date, link, paywall flag, reactions, comments, word count and section. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/substack-scraper</code> on Apify.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/substack-scraper">Open Substack Posts Scraper on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/substack-scraper">Open Substack Scraper on Apify</a></p>
 <h2>More on voiddo.com</h2>
 <ul>
 <li>Measured guide: <a href="https://voiddo.com/blog/substack-api-python?src=gh-guides">Substack API in Python: every post of a newsletter with the archive cursor</a></li>
@@ -179,9 +179,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/substack-scraper&quot;)
 <li>With post text switched on, each post costs one more request, so the run is slower. For paid posts only the public preview that a visitor sees is returned, and bodyIsPreview is true.</li>
 </ul>
 <h2>FAQ</h2>
-<h3>What data does the Substack Posts Scraper return?</h3>
+<h3>What data does the Substack Scraper return?</h3>
 <p>Each result is one row in an Apify dataset. Fields include title, subtitle, date, audience, reactions, comments, wordCount, section, and more. The table above shows every field with an example value.</p>
-<h3>How do I use the Substack Posts Scraper from Python?</h3>
+<h3>How do I use the Substack Scraper from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/substack-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
@@ -191,7 +191,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/substack-scraper&quot;)
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
 <p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/substack-scraper">Open Substack Posts Scraper on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/substack-scraper">Open Substack Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
 <li><a href="/tiktok-transcript-scraper/">TikTok Transcript Scraper</a>: TikTok transcript scraper: the speech of public videos as text, by link or for the latest videos of an acco...</li>

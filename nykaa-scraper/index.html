@@ -26,21 +26,20 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/nykaa-scraper</code>
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>productId</code></td><td>Product ID</td><td>text</td><td>745370</td></tr>
-<tr><td><code>name</code></td><td>Name</td><td>text</td><td>Swiss Beauty Liquid Eyeliner - Jet Black</td></tr>
-<tr><td><code>brand</code></td><td>Brand</td><td>text</td><td>Swiss Beauty</td></tr>
-<tr><td><code>category</code></td><td>Category</td><td>text</td><td>Makeup / Eyes / Eyeliner</td></tr>
-<tr><td><code>price</code></td><td>Price (INR)</td><td>number</td><td>160</td></tr>
-<tr><td><code>mrp</code></td><td>MRP (INR)</td><td>number</td><td>229</td></tr>
-<tr><td><code>discountPercent</code></td><td>Discount %</td><td>number</td><td>30</td></tr>
-<tr><td><code>rating</code></td><td>Rating</td><td>number</td><td>4.3</td></tr>
-<tr><td><code>ratingCount</code></td><td>Reviews</td><td>number</td><td>12108</td></tr>
+<tr><td><code>productId</code></td><td>Product ID</td><td>text</td><td>30895441</td></tr>
+<tr><td><code>name</code></td><td>Name</td><td>text</td><td>Simply Nam The Ultimate Mascara Duo</td></tr>
+<tr><td><code>brand</code></td><td>Brand</td><td>text</td><td>Simply Nam</td></tr>
+<tr><td><code>category</code></td><td>Category</td><td>text</td><td>Makeup / Eyes / Mascara</td></tr>
+<tr><td><code>price</code></td><td>Price (INR)</td><td>number</td><td>1169</td></tr>
+<tr><td><code>mrp</code></td><td>MRP (INR)</td><td>number</td><td>1299</td></tr>
+<tr><td><code>discountPercent</code></td><td>Discount %</td><td>number</td><td>10</td></tr>
+<tr><td><code>rating</code></td><td>Rating</td><td>number</td><td>5</td></tr>
+<tr><td><code>ratingCount</code></td><td>Reviews</td><td>number</td><td>4</td></tr>
 <tr><td><code>inStock</code></td><td>In Stock</td><td>true/false</td><td>true</td></tr>
 <tr><td><code>imageUrl</code></td><td>Image</td><td>image URL</td><td>https://images-static.nykaa.com/media/catalog/product/tr:w-220,h-22...</td></tr>
-<tr><td><code>productUrl</code></td><td>Product URL</td><td>URL</td><td>https://www.nykaa.com/swiss-beauty-bold-eyes-liquid-eyeliner-black/...</td></tr>
+<tr><td><code>productUrl</code></td><td>Product URL</td><td>URL</td><td>https://www.nykaa.com/simply-nam-the-ultimate-mascara-duo/p/30895441</td></tr>
 <tr><td><code>categoryUrl</code></td><td></td><td>text</td><td>https://www.nykaa.com/makeup/eyes/c/14</td></tr>
-<tr><td><code>offer</code></td><td></td><td>text</td><td>Get Complimentary Product</td></tr>
-<tr><td><code>packSize</code></td><td></td><td>text</td><td>4ml</td></tr>
+<tr><td><code>packSize</code></td><td></td><td>text</td><td>2.8ml</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -66,20 +65,19 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/nykaa-scraper</code>
 <pre><code>[
   {
     &quot;categoryUrl&quot;: &quot;https://www.nykaa.com/makeup/eyes/c/14&quot;,
-    &quot;productId&quot;: &quot;745370&quot;,
-    &quot;name&quot;: &quot;Swiss Beauty Liquid Eyeliner - Jet Black&quot;,
-    &quot;brand&quot;: &quot;Swiss Beauty&quot;,
-    &quot;category&quot;: &quot;Makeup / Eyes / Eyeliner&quot;,
-    &quot;price&quot;: 160,
-    &quot;mrp&quot;: 229,
-    &quot;discountPercent&quot;: 30,
-    &quot;rating&quot;: 4.3,
-    &quot;ratingCount&quot;: 12108,
+    &quot;productId&quot;: &quot;30895441&quot;,
+    &quot;name&quot;: &quot;Simply Nam The Ultimate Mascara Duo&quot;,
+    &quot;brand&quot;: &quot;Simply Nam&quot;,
+    &quot;category&quot;: &quot;Makeup / Eyes / Mascara&quot;,
+    &quot;price&quot;: 1169,
+    &quot;mrp&quot;: 1299,
+    &quot;discountPercent&quot;: 10,
+    &quot;rating&quot;: 5,
+    &quot;ratingCount&quot;: 4,
     &quot;inStock&quot;: true,
-    &quot;offer&quot;: &quot;Get Complimentary Product&quot;,
-    &quot;packSize&quot;: &quot;4ml&quot;,
-    &quot;imageUrl&quot;: &quot;https://images-static.nykaa.com/media/catalog/product/tr:w-220,h-220,cm-pad_resize/f/7/f732ecb8904325004038_1.jpg&quot;,
-    &quot;productUrl&quot;: &quot;https://www.nykaa.com/swiss-beauty-bold-eyes-liquid-eyeliner-black/p/745370&quot;
+    &quot;packSize&quot;: &quot;2.8ml&quot;,
+    &quot;imageUrl&quot;: &quot;https://images-static.nykaa.com/media/catalog/product/tr:w-220,h-220,cm-pad_resize/4/f/4f38792788792213364_1.jpg&quot;,
+    &quot;productUrl&quot;: &quot;https://www.nykaa.com/simply-nam-the-ultimate-mascara-duo/p/30895441&quot;
   },
   {
     &quot;categoryUrl&quot;: &quot;https://www.nykaa.com/makeup/eyes/c/14&quot;,
@@ -87,13 +85,12 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/nykaa-scraper</code>
     &quot;name&quot;: &quot;Insight Cosmetics No Smudge Eyeliner&quot;,
     &quot;brand&quot;: &quot;Insight Cosmetics&quot;,
     &quot;category&quot;: &quot;Makeup / Eyes / Eyeliner&quot;,
-    &quot;price&quot;: 95,
+    &quot;price&quot;: 86,
     &quot;mrp&quot;: 95,
-    &quot;discountPercent&quot;: 0,
+    &quot;discountPercent&quot;: 10,
     &quot;rating&quot;: 4.3,
-    &quot;ratingCount&quot;: 8518,
+    &quot;ratingCount&quot;: 9510,
     &quot;inStock&quot;: true,
-    &quot;offer&quot;: &quot;Enjoy Complimentary Gift&quot;,
     &quot;packSize&quot;: &quot;4g&quot;,
     &quot;imageUrl&quot;: &quot;https://images-static.nykaa.com/media/catalog/product/tr:w-220,h-220,cm-pad_resize/8/c/8cecfd88904207513849_1.jpg&quot;,
     &quot;productUrl&quot;: &quot;https://www.nykaa.com/insight-cosmetics-no-smudge-eyeliner/p/15708797&quot;

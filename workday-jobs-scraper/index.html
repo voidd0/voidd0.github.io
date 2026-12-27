@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Workday Jobs Scraper: Salary, Dates, Remote as JSON/CSV | vøiddo</title>
-<meta name="description" content="Workday jobs scraper for every open job on any Workday careers site (myworkdayjobs.com): title, location, c... Python, JavaScript and cURL code, sample output and price...">
+<title>Workday Jobs Scraper: Any Company by Name, Salary, New Jobs | vøiddo</title>
+<meta name="description" content="Workday jobs scraper for any company on Workday (myworkdayjobs.com): give a name or a link, or search 2,600... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/workday-jobs-scraper/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Workday Jobs Scraper: Salary, Dates, Remote as JSON/CSV | vøiddo">
-<meta property="og:description" content="Workday jobs scraper for every open job on any Workday careers site (myworkdayjobs.com): title, location, c... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:title" content="Workday Jobs Scraper: Any Company by Name, Salary, New Jobs | vøiddo">
+<meta property="og:description" content="Workday jobs scraper for any company on Workday (myworkdayjobs.com): give a name or a link, or search 2,600... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/workday-jobs-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Workday Jobs Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include ats, company, title, location, country, remote, workplaceType, employmentType, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Workday Jobs Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/workday-jobs-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.90 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.63 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Workday Jobs Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, companyName, location, country, workplaceType, employmentType, salaryMin, salaryMax, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Workday Jobs Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/workday-jobs-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.90 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.63 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
-<h1>Workday Jobs Scraper: how to get Salary, Dates, Remote as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Workday jobs scraper for every open job on any Workday careers site (myworkdayjobs.com): title, location, country, remote or on site, employment type, real posting date, pay range where the posting states it, and the description as plain text. This guide shows the output fields, a working input, and
+<h1>Workday Jobs Scraper: how to get Any Company by Name, Salary, New Jobs as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Workday jobs scraper for any company on Workday (myworkdayjobs.com): give a name or a link, or search 2,600 companies at once. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/workday-jobs-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/workday-jobs-scraper">Open Workday Jobs Scraper on Apify</a></p>
 <h2>More on voiddo.com</h2>
@@ -32,46 +32,54 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/workday-jobs-scraper
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>ats</code></td><td>System</td><td>text</td><td>workday</td></tr>
-<tr><td><code>company</code></td><td>Company</td><td>text</td><td>nvidia</td></tr>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Applied Deep Learning Algorithm Intern - Autonomous Driving, 2027</td></tr>
-<tr><td><code>location</code></td><td>Location</td><td>text</td><td>China, Beijing; China, Shanghai</td></tr>
-<tr><td><code>country</code></td><td>Country</td><td>text</td><td>CN</td></tr>
-<tr><td><code>remote</code></td><td>Remote</td><td>true/false</td><td></td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Product RMA Manager - NVIDIA Networking</td></tr>
+<tr><td><code>companyName</code></td><td>Company</td><td>text</td><td>NVIDIA</td></tr>
+<tr><td><code>location</code></td><td>Location</td><td>text</td><td>Israel, Yokneam</td></tr>
+<tr><td><code>country</code></td><td>Country</td><td>text</td><td>IL</td></tr>
 <tr><td><code>workplaceType</code></td><td>Workplace</td><td>text</td><td></td></tr>
 <tr><td><code>employmentType</code></td><td>Employment</td><td>text</td><td>full_time</td></tr>
-<tr><td><code>postedAt</code></td><td>Posted</td><td>date</td><td>2026-12-04</td></tr>
-<tr><td><code>salaryMin</code></td><td>Pay from</td><td>number</td><td></td></tr>
-<tr><td><code>salaryMax</code></td><td>Pay to</td><td>number</td><td></td></tr>
+<tr><td><code>salaryMin</code></td><td>Pay From</td><td>number</td><td></td></tr>
+<tr><td><code>salaryMax</code></td><td>Pay To</td><td>number</td><td></td></tr>
 <tr><td><code>salaryCurrency</code></td><td>Currency</td><td>text</td><td></td></tr>
-<tr><td><code>url</code></td><td>Link</td><td>URL</td><td>https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/C...</td></tr>
-<tr><td><code>jobId</code></td><td></td><td>text</td><td>JR2030779-1</td></tr>
-<tr><td><code>applyUrl</code></td><td></td><td>text</td><td>https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/C...</td></tr>
-<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-04T06:54:58Z</td></tr>
+<tr><td><code>postedAt</code></td><td>Posted</td><td>date</td><td>2026-12-26</td></tr>
+<tr><td><code>url</code></td><td>Job URL</td><td>URL</td><td>https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/I...</td></tr>
+<tr><td><code>ats</code></td><td></td><td>text</td><td>workday</td></tr>
+<tr><td><code>company</code></td><td></td><td>text</td><td>nvidia</td></tr>
+<tr><td><code>hiringEntity</code></td><td></td><td>text</td><td>Mellanox Technologies, Ltd.</td></tr>
+<tr><td><code>jobId</code></td><td></td><td>text</td><td>JR2031867</td></tr>
+<tr><td><code>locations</code></td><td></td><td>list</td><td>[&quot;Israel, Yokneam&quot;]</td></tr>
+<tr><td><code>validThrough</code></td><td></td><td>text</td><td>2027-04-30</td></tr>
+<tr><td><code>careersSite</code></td><td></td><td>text</td><td>https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite</td></tr>
+<tr><td><code>descriptionText</code></td><td></td><td>text</td><td>NVIDIA Networking has continuously reinvented high-speed networking...</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-27T00:32:09Z</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
 <p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
 <pre><code>{
   &quot;companies&quot;: [
-    &quot;https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite&quot;,
-    &quot;https://salesforce.wd12.myworkdayjobs.com/External_Career_Site&quot;
+    &quot;Salesforce&quot;,
+    &quot;Adobe&quot;
   ],
-  &quot;includeDescription&quot;: true,
-  &quot;maxItems&quot;: 50,
-  &quot;maxJobsPerCompany&quot;: 25
+  &quot;maxItems&quot;: 20
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>companies</code></td><td>array</td><td>One careers site link per line, at most 200.</td></tr>
-<tr><td><code>titleKeywords</code></td><td>array</td><td>Optional. Only postings whose title contains at least one of these words or phrases are returned.</td></tr>
-<tr><td><code>locationContains</code></td><td>string</td><td>Optional text such as Berlin, Remote, Canada or US.</td></tr>
-<tr><td><code>remoteOnly</code></td><td>boolean</td><td>Return only postings that are marked remote or say remote in their location.</td></tr>
-<tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional. 0 or empty means no date limit.</td></tr>
-<tr><td><code>includeDescription</code></td><td>boolean</td><td>Add the job description as plain text, with the exact posting date, the country, the workplace and the pay range.</td></tr>
-<tr><td><code>maxJobsPerCompany</code></td><td>integer</td><td>Optional. Stop reading a company after this many matching postings and go on to the next one, so a large employer first in the list does not fill the whole run.</td></tr>
-<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>companies</code></td><td>array</td><td>Company names such as NVIDIA or Bank of America, or links to their Workday careers sites or to single jobs.</td></tr>
+<tr><td><code>keywords</code></td><td>array</td><td>Optional. One search per line, such as data engineer.</td></tr>
+<tr><td><code>titleKeywords</code></td><td>array</td><td>Optional. Keep a job only when its title contains one of these.</td></tr>
+<tr><td><code>excludeTitleWords</code></td><td>array</td><td>Optional. Leave out jobs with one of these in the title, for example intern.</td></tr>
+<tr><td><code>locations</code></td><td>array</td><td>Optional. Cities, states or countries such as London, Texas or Germany.</td></tr>
+<tr><td><code>remoteOnly</code></td><td>boolean</td><td>Only jobs marked remote or listed in a remote location.</td></tr>
+<tr><td><code>jobCategories</code></td><td>array</td><td>Optional. A word of the category names the careers site uses, such as engineering, sales or nursing.</td></tr>
+<tr><td><code>timeType</code></td><td>string</td><td>Which jobs to keep.</td></tr>
+<tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional. Only jobs posted in the last so many days.</td></tr>
+<tr><td><code>salaryOnly</code></td><td>boolean</td><td>Only postings that state a pay range or rate.</td></tr>
+<tr><td><code>includeDescription</code></td><td>boolean</td><td>Opens each posting: description, exact date, country, workplace, employer and pay range.</td></tr>
+<tr><td><code>descriptionFormat</code></td><td>string</td><td>How the description is returned.</td></tr>
+<tr><td><code>maxJobsPerCompany</code></td><td>integer</td><td>Optional. The most jobs from one company.</td></tr>
+<tr><td><code>maxCompanies</code></td><td>integer</td><td>For a search over all companies, the ones with the most jobs first.</td></tr>
 </tbody>
 </table>
 <h2>Ready-made examples</h2>
@@ -85,30 +93,48 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/workday-jobs-scraper
   {
     &quot;ats&quot;: &quot;workday&quot;,
     &quot;company&quot;: &quot;nvidia&quot;,
-    &quot;jobId&quot;: &quot;JR2030779-1&quot;,
-    &quot;title&quot;: &quot;Applied Deep Learning Algorithm Intern - Autonomous Driving, 2027&quot;,
-    &quot;location&quot;: &quot;China, Beijing; China, Shanghai&quot;,
-    &quot;country&quot;: &quot;CN&quot;,
+    &quot;companyName&quot;: &quot;NVIDIA&quot;,
+    &quot;hiringEntity&quot;: &quot;Mellanox Technologies, Ltd.&quot;,
+    &quot;jobId&quot;: &quot;JR2031867&quot;,
+    &quot;title&quot;: &quot;Product RMA Manager - NVIDIA Networking&quot;,
+    &quot;location&quot;: &quot;Israel, Yokneam&quot;,
+    &quot;locations&quot;: [
+      &quot;Israel, Yokneam&quot;
+    ],
+    &quot;country&quot;: &quot;IL&quot;,
     &quot;employmentType&quot;: &quot;full_time&quot;,
-    &quot;postedAt&quot;: &quot;2026-12-04&quot;,
-    &quot;url&quot;: &quot;https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/China-Beijing/Applied-Deep-Learning-Algorithm-Intern---Autonomous-Drivi...&quot;,
-    &quot;applyUrl&quot;: &quot;https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/China-Beijing/Applied-Deep-Learning-Algorithm-Intern---Autonomous-Drivi...&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-12-04T06:54:58Z&quot;
+    &quot;postedAt&quot;: &quot;2026-12-26&quot;,
+    &quot;validThrough&quot;: &quot;2027-04-30&quot;,
+    &quot;url&quot;: &quot;https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/Israel-Yokneam/Product-RMA-Manager---NVIDIA-Networking_JR2031867&quot;,
+    &quot;careersSite&quot;: &quot;https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite&quot;,
+    &quot;descriptionText&quot;: &quot;NVIDIA Networking has continuously reinvented high-speed networking for more than two decades. Our Ethernet and InfiniBand technologies p...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-27T00:32:09Z&quot;
   },
   {
     &quot;ats&quot;: &quot;workday&quot;,
     &quot;company&quot;: &quot;nvidia&quot;,
-    &quot;jobId&quot;: &quot;JR2026305&quot;,
-    &quot;title&quot;: &quot;Engineering Manager, Reliability Engineering Flywheel - EDA Infrastructure&quot;,
-    &quot;location&quot;: &quot;US, WA, Redmond; US, TX, Remote; US, WA, Remote; US, CA, Remote; US, MA, Remote&quot;,
+    &quot;companyName&quot;: &quot;NVIDIA&quot;,
+    &quot;hiringEntity&quot;: &quot;NVIDIA USA&quot;,
+    &quot;jobId&quot;: &quot;JR2028417-1&quot;,
+    &quot;title&quot;: &quot;Senior System Software Engineer - Security&quot;,
+    &quot;location&quot;: &quot;US, CA, Santa Clara; US, NC, Remote; US, TX, Remote; US, IL, Remote; US, CA, Remote&quot;,
+    &quot;locations&quot;: [
+      &quot;US, CA, Santa Clara&quot;,
+      &quot;US, NC, Remote&quot;,
+      &quot;US, TX, Remote&quot;
+    ],
     &quot;country&quot;: &quot;US&quot;,
     &quot;remote&quot;: true,
     &quot;employmentType&quot;: &quot;full_time&quot;,
-    &quot;postedAt&quot;: &quot;2026-12-03&quot;,
-    &quot;url&quot;: &quot;https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-WA-Redmond/Engineering-Manager--Reliability-Engineering-Flywheel---E...&quot;,
-    &quot;applyUrl&quot;: &quot;https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-WA-Redmond/Engineering-Manager--Reliability-Engineering-Flywheel---E...&quot;,
-    &quot;descriptionText&quot;: &quot;NVIDIA’s EDA Infrastructure organization builds and operates the systems that support chip development. We are looking for an engineering...&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-12-04T06:54:59Z&quot;
+    &quot;postedAt&quot;: &quot;2026-12-25&quot;,
+    &quot;salaryMin&quot;: 157500,
+    &quot;salaryMax&quot;: 299000,
+    &quot;salaryCurrency&quot;: &quot;USD&quot;,
+    &quot;salaryInterval&quot;: &quot;year&quot;,
+    &quot;url&quot;: &quot;https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-System-Software-Engineer---Security_JR2028417-1&quot;,
+    &quot;careersSite&quot;: &quot;https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite&quot;,
+    &quot;descriptionText&quot;: &quot;NVIDIA’s invention of the GPU in 1999 sparked the growth of the PC gaming market, redefined modern computer graphics, and revolutionized...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-27T00:32:09Z&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -118,11 +144,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/workday-jobs-scraper
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;companies&#x27;: [&#x27;https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite&#x27;,
-               &#x27;https://salesforce.wd12.myworkdayjobs.com/External_Career_Site&#x27;],
- &#x27;includeDescription&#x27;: True,
- &#x27;maxItems&#x27;: 50,
- &#x27;maxJobsPerCompany&#x27;: 25}
+run_input = {&#x27;companies&#x27;: [&#x27;Salesforce&#x27;, &#x27;Adobe&#x27;], &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/workday-jobs-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -134,12 +156,10 @@ const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
 
 const input = {
   &quot;companies&quot;: [
-    &quot;https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite&quot;,
-    &quot;https://salesforce.wd12.myworkdayjobs.com/External_Career_Site&quot;
+    &quot;Salesforce&quot;,
+    &quot;Adobe&quot;
   ],
-  &quot;includeDescription&quot;: true,
-  &quot;maxItems&quot;: 50,
-  &quot;maxJobsPerCompany&quot;: 25
+  &quot;maxItems&quot;: 20
 };
 
 const run = await client.actor(&#x27;v0iddo/workday-jobs-scraper&#x27;).call(input);
@@ -149,7 +169,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~workday-jobs-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;companies&quot;: [&quot;https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite&quot;, &quot;https://salesforce.wd12.myworkdayjobs.com/External_Career_Site&quot;], &quot;includeDescription&quot;: true, &quot;maxItems&quot;: 50, &quot;maxJobsPerCompany&quot;: 25}&#x27;
+  -d &#x27;{&quot;companies&quot;: [&quot;Salesforce&quot;, &quot;Adobe&quot;], &quot;maxItems&quot;: 20}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -169,11 +189,7 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/workday-jobs-scraper&quot;)
 
-run_input = {&#x27;companies&#x27;: [&#x27;https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite&#x27;,
-               &#x27;https://salesforce.wd12.myworkdayjobs.com/External_Career_Site&#x27;],
- &#x27;includeDescription&#x27;: True,
- &#x27;maxItems&#x27;: 50,
- &#x27;maxJobsPerCompany&#x27;: 25}
+run_input = {&#x27;companies&#x27;: [&#x27;Salesforce&#x27;, &#x27;Adobe&#x27;], &#x27;maxItems&#x27;: 20}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -190,14 +206,14 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/workday-jobs-scraper&quot;)
 <p>$0.90 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.63 per 1,000. See the <a href="https://apify.com/v0iddo/workday-jobs-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>Paste the link of the company&#x27;s Workday job search page, the address on myworkdayjobs.com or myworkdaysite.com. Up to 200 sites per run; the company field is the Workday tenant name (for example...</li>
-<li>Every job of a site comes back, also past the 2,000 that one Workday list shows: a bigger site (NVIDIA has about 2,800) is read again one filter value at a time, such as a job category or a...</li>
-<li>Workday&#x27;s search pages say only Posted Today or Posted 3 Days Ago. With description text on, each posting is read once more and Posted is its exact start date; with it off, the relative day is...</li>
-<li>Postings listed in several locations carry every location, joined by a semicolon, and the country of the first. Remote is true when the posting is marked remote or names a remote location.</li>
+<li>Company names are looked up in a built in list of 2,656 companies and 4,300 careers sites. A company that is not in it works by the link of its careers page on myworkdayjobs.com or...</li>
+<li>Several companies share the rows of a run evenly, and a company with fewer jobs leaves its share to the others.</li>
+<li>A search over all companies starts with those that have the most jobs and reads 300 of them unless you set Companies to search. It ends early when the run has its rows.</li>
+<li>Every job of a site comes back, also past the 2,000 that one Workday list shows: a bigger site is read again one filter value at a time.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Workday Jobs Scraper return?</h3>
-<p>Each result is one row in an Apify dataset. Fields include ats, company, title, location, country, remote, workplaceType, employmentType, and more. The table above shows every field with an example value.</p>
+<p>Each result is one row in an Apify dataset. Fields include title, companyName, location, country, workplaceType, employmentType, salaryMin, salaryMax, and more. The table above shows every field with an example value.</p>
 <h3>How do I use the Workday Jobs Scraper from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/workday-jobs-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>

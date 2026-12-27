@@ -30,24 +30,25 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/poland-jobs-feed</co
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td></td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Starszy Programista Fullstack (Python + React) - K/M</td></tr>
 <tr><td><code>company</code></td><td>Company</td><td>text</td><td>ASTEK Polska</td></tr>
 <tr><td><code>city</code></td><td>City</td><td>text</td><td>Warszawa</td></tr>
 <tr><td><code>source</code></td><td>Board</td><td>text</td><td>pracuj.pl</td></tr>
-<tr><td><code>salaryMin</code></td><td>Salary from</td><td>number</td><td>17500</td></tr>
-<tr><td><code>salaryMax</code></td><td>Salary to</td><td>number</td><td>26040</td></tr>
+<tr><td><code>salaryMin</code></td><td>Salary from</td><td>number</td><td>160</td></tr>
+<tr><td><code>salaryMax</code></td><td>Salary to</td><td>number</td><td>180</td></tr>
 <tr><td><code>salaryCurrency</code></td><td>Currency</td><td>text</td><td>PLN</td></tr>
-<tr><td><code>salaryInterval</code></td><td>Per</td><td>text</td><td>month</td></tr>
-<tr><td><code>contractTypes</code></td><td>Contracts</td><td>list</td><td>[&quot;employment contract&quot;, &quot;B2B&quot;]</td></tr>
+<tr><td><code>salaryInterval</code></td><td>Per</td><td>text</td><td>hour</td></tr>
+<tr><td><code>contractTypes</code></td><td>Contracts</td><td>list</td><td>[&quot;B2B&quot;]</td></tr>
 <tr><td><code>seniority</code></td><td>Seniority</td><td>list</td><td>[&quot;senior&quot;]</td></tr>
 <tr><td><code>workModes</code></td><td>Work mode</td><td>list</td><td>[&quot;hybrid&quot;]</td></tr>
-<tr><td><code>postedAt</code></td><td>Published</td><td>date</td><td>2026-11-25T16:19:00Z</td></tr>
-<tr><td><code>url</code></td><td>Job</td><td>URL</td><td></td></tr>
-<tr><td><code>feedId</code></td><td></td><td>text</td><td>d8e27a5edd6d0ba8</td></tr>
-<tr><td><code>sourceId</code></td><td></td><td>text</td><td>1005214185</td></tr>
+<tr><td><code>postedAt</code></td><td>Published</td><td>date</td><td>2026-12-25T16:03:00Z</td></tr>
+<tr><td><code>url</code></td><td>Job</td><td>URL</td><td>https://www.pracuj.pl/praca/starszy-programista-fullstack-python-%2...</td></tr>
+<tr><td><code>feedId</code></td><td></td><td>text</td><td>5fa2e221b654dab0</td></tr>
+<tr><td><code>sourceId</code></td><td></td><td>text</td><td>1005270226</td></tr>
 <tr><td><code>locations</code></td><td></td><td>list</td><td>[&quot;Warszawa&quot;]</td></tr>
-<tr><td><code>expiresAt</code></td><td></td><td>text</td><td>2026-12-10T22:59:59Z</td></tr>
-<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-11-26T08:44:40Z</td></tr>
+<tr><td><code>salaryType</code></td><td></td><td>text</td><td>net plus VAT</td></tr>
+<tr><td><code>expiresAt</code></td><td></td><td>text</td><td>2027-01-09T22:59:59Z</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-26T04:32:32Z</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -76,9 +77,10 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/poland-jobs-feed</co
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;feedId&quot;: &quot;d8e27a5edd6d0ba8&quot;,
+    &quot;feedId&quot;: &quot;5fa2e221b654dab0&quot;,
     &quot;source&quot;: &quot;pracuj.pl&quot;,
-    &quot;sourceId&quot;: &quot;1005214185&quot;,
+    &quot;sourceId&quot;: &quot;1005270226&quot;,
+    &quot;title&quot;: &quot;Starszy Programista Fullstack (Python + React) - K/M&quot;,
     &quot;company&quot;: &quot;ASTEK Polska&quot;,
     &quot;city&quot;: &quot;Warszawa&quot;,
     &quot;locations&quot;: [
@@ -91,22 +93,24 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/poland-jobs-feed</co
       &quot;senior&quot;
     ],
     &quot;contractTypes&quot;: [
-      &quot;employment contract&quot;,
       &quot;B2B&quot;
     ],
-    &quot;salaryMin&quot;: 17500,
-    &quot;salaryMax&quot;: 26040,
+    &quot;salaryMin&quot;: 160,
+    &quot;salaryMax&quot;: 180,
     &quot;salaryCurrency&quot;: &quot;PLN&quot;,
-    &quot;salaryInterval&quot;: &quot;month&quot;,
-    &quot;postedAt&quot;: &quot;2026-11-25T16:19:00Z&quot;,
-    &quot;expiresAt&quot;: &quot;2026-12-10T22:59:59Z&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-26T08:44:40Z&quot;
+    &quot;salaryInterval&quot;: &quot;hour&quot;,
+    &quot;salaryType&quot;: &quot;net plus VAT&quot;,
+    &quot;postedAt&quot;: &quot;2026-12-25T16:03:00Z&quot;,
+    &quot;expiresAt&quot;: &quot;2027-01-09T22:59:59Z&quot;,
+    &quot;url&quot;: &quot;https://www.pracuj.pl/praca/starszy-programista-fullstack-python-%2b-react-k-m-warszawa,oferta,1005270226&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-26T04:32:32Z&quot;
   },
   {
-    &quot;feedId&quot;: &quot;0bf31f2077cab100&quot;,
+    &quot;feedId&quot;: &quot;1ce9d1d1640916b5&quot;,
     &quot;source&quot;: &quot;justjoin.it&quot;,
-    &quot;sourceId&quot;: &quot;3d1b7256-86a4-486d-b561-8a6fb81fb7de&quot;,
-    &quot;company&quot;: &quot;JellyLabs Tech&quot;,
+    &quot;sourceId&quot;: &quot;3588d8bf-ae4b-4bda-8cd6-65cd2b721045&quot;,
+    &quot;title&quot;: &quot;Advent Geneva Engineer&quot;,
+    &quot;company&quot;: &quot;EPAM Systems&quot;,
     &quot;city&quot;: &quot;Warszawa&quot;,
     &quot;locations&quot;: [
       &quot;Warszawa&quot;
@@ -117,12 +121,16 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/poland-jobs-feed</co
     &quot;seniority&quot;: [
       &quot;senior&quot;
     ],
-    &quot;contractTypes&quot;: [
-      &quot;B2B&quot;
+    &quot;skills&quot;: [
+      &quot;SS&amp;C Advent Geneva&quot;,
+      &quot;SQL&quot;,
+      &quot;Investment Accounting&quot;
     ],
-    &quot;postedAt&quot;: &quot;2026-11-26T08:27:31Z&quot;,
-    &quot;expiresAt&quot;: &quot;2027-02-24T08:23:03Z&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-26T08:44:40Z&quot;
+    &quot;category&quot;: &quot;Other&quot;,
+    &quot;postedAt&quot;: &quot;2026-12-24T18:05:26Z&quot;,
+    &quot;expiresAt&quot;: &quot;2026-12-31T22:59:59Z&quot;,
+    &quot;url&quot;: &quot;https://justjoin.it/job-offer/epam-systems-advent-geneva-engineer-warszawa-other&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-26T04:32:29Z&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

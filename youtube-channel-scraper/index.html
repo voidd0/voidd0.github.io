@@ -3,48 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YouTube Channel Scraper: Videos, Shorts, Live, Subscribers | vøiddo</title>
-<meta name="description" content="YouTube channel scraper for public channels and playlists, no login or cookies: one row for each channel (s... Python, JavaScript and cURL code, sample output and price...">
+<title>YouTube Channel Scraper and Outlier Finder: Videos, Subscribers | vøiddo</title>
+<meta name="description" content="YouTube channel scraper and outlier finder for public channels and playlists, no login or cookies: each cha... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/youtube-channel-scraper/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="YouTube Channel Scraper: Videos, Shorts, Live, Subscribers | vøiddo">
-<meta property="og:description" content="YouTube channel scraper for public channels and playlists, no login or cookies: one row for each channel (s... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:title" content="YouTube Channel Scraper and Outlier Finder: Videos, Subscribers | vøiddo">
+<meta property="og:description" content="YouTube channel scraper and outlier finder for public channels and playlists, no login or cookies: each cha... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/youtube-channel-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the YouTube Channel Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include type, title, channelName, subscribers, views, publishedText, duration, videosCount, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the YouTube Channel Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/youtube-channel-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the YouTube Channel Scraper and Outlier Finder return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include type, title, channelName, subscribers, views, outlierScore, viewsPerDay, publishedText, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the YouTube Channel Scraper and Outlier Finder from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/youtube-channel-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Social media and publishing</nav>
-<h1>YouTube Channel Scraper: how to get Videos, Shorts, Live, Subscribers as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">YouTube channel scraper for public channels and playlists, no login or cookies: one row for each channel (subscribers, videos, views, country, links) and its videos, Shorts or live streams, newest, popular or oldest first. This guide shows the output fields, a working input, and
+<h1>YouTube Channel Scraper and Outlier Finder: how to get Videos, Subscribers as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">YouTube channel scraper and outlier finder for public channels and playlists, no login or cookies: each channel&#x27;s videos, Shorts or live streams with views, an outlier score against the channel&#x27;s median and views per day, plus channel rows (subscribers, country, links). This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/youtube-channel-scraper</code> on Apify.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/youtube-channel-scraper">Open YouTube Channel Scraper on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/youtube-channel-scraper">Open YouTube Channel Scraper and Outlier Finder on Apify</a></p>
 <h2>What data you get</h2>
 <p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
 <tr><td><code>type</code></td><td>Type</td><td>text</td><td>video</td></tr>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Same tool, different purpose: how web data can do good</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>I Built a LinkedIn Lead Scraper with Claude Code + Apify</td></tr>
 <tr><td><code>channelName</code></td><td>Channel</td><td>text</td><td>Apify</td></tr>
-<tr><td><code>subscribers</code></td><td>Subscribers</td><td>number</td><td>48800</td></tr>
-<tr><td><code>views</code></td><td>Views</td><td>number</td><td>219</td></tr>
-<tr><td><code>publishedText</code></td><td>Posted</td><td>text</td><td>19 hours ago</td></tr>
-<tr><td><code>duration</code></td><td>Duration</td><td>text</td><td>2:19</td></tr>
+<tr><td><code>subscribers</code></td><td>Subscribers</td><td>number</td><td>51400</td></tr>
+<tr><td><code>views</code></td><td>Views</td><td>number</td><td>3900</td></tr>
+<tr><td><code>outlierScore</code></td><td>Outlier score</td><td>number</td><td>5.87</td></tr>
+<tr><td><code>viewsPerDay</code></td><td>Views per day</td><td>number</td><td>65</td></tr>
+<tr><td><code>publishedText</code></td><td>Posted</td><td>text</td><td>2 months ago</td></tr>
+<tr><td><code>duration</code></td><td>Duration</td><td>text</td><td>5:02</td></tr>
 <tr><td><code>videosCount</code></td><td>Videos on the channel</td><td>number</td><td></td></tr>
 <tr><td><code>country</code></td><td>Country</td><td>text</td><td></td></tr>
-<tr><td><code>url</code></td><td>Link</td><td>URL</td><td>https://www.youtube.com/watch?v=vUxke1RaW_s</td></tr>
-<tr><td><code>id</code></td><td></td><td>text</td><td>vUxke1RaW_s</td></tr>
+<tr><td><code>url</code></td><td>Link</td><td>URL</td><td>https://www.youtube.com/watch?v=e6My6S_QFJk</td></tr>
+<tr><td><code>id</code></td><td></td><td>text</td><td>e6My6S_QFJk</td></tr>
 <tr><td><code>channelId</code></td><td></td><td>text</td><td>UCTgwcoeGGKmZ3zzCXN2qo_A</td></tr>
 <tr><td><code>channelUrl</code></td><td></td><td>text</td><td>https://www.youtube.com/@Apify</td></tr>
-<tr><td><code>durationSeconds</code></td><td></td><td>number</td><td>139</td></tr>
+<tr><td><code>channelMedianViews</code></td><td></td><td>number</td><td>664</td></tr>
+<tr><td><code>durationSeconds</code></td><td></td><td>number</td><td>302</td></tr>
 <tr><td><code>isShort</code></td><td></td><td>true/false</td><td>false</td></tr>
 <tr><td><code>isLive</code></td><td></td><td>true/false</td><td>false</td></tr>
-<tr><td><code>thumbnailUrl</code></td><td></td><td>text</td><td>https://i.ytimg.com/vi/vUxke1RaW_s/hqdefault.jpg</td></tr>
+<tr><td><code>thumbnailUrl</code></td><td></td><td>text</td><td>https://i.ytimg.com/vi/e6My6S_QFJk/hqdefault.jpg</td></tr>
 <tr><td><code>source</code></td><td></td><td>text</td><td>@Apify</td></tr>
-<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-15T13:20:39Z</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-26T07:13:30Z</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -66,6 +69,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/youtube-channel-scra
 <tr><td><code>channelSort</code></td><td>string</td><td>The order of a channel&#x27;s videos, as the channel page sorts them.</td></tr>
 <tr><td><code>channelDetails</code></td><td>boolean</td><td>Also give one row for each channel: subscribers, total views, video count, country, joined date, links and the full description.</td></tr>
 <tr><td><code>postedAfter</code></td><td>string</td><td>Optional. A date (2026-12-01) or a time back from now (7 days, 3 months): older videos are left out.</td></tr>
+<tr><td><code>minOutlierScore</code></td><td>number</td><td>Optional. Keep only videos that beat their channel: 3 keeps a video with three times or more the median views of the channel&#x27;s 30 newest uploads (the outlier score).</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 <tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input already returned, so a scheduled run gives each new row once.</td></tr>
 </tbody>
@@ -75,41 +79,47 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/youtube-channel-scra
 <pre><code>[
   {
     &quot;type&quot;: &quot;video&quot;,
-    &quot;id&quot;: &quot;vUxke1RaW_s&quot;,
-    &quot;url&quot;: &quot;https://www.youtube.com/watch?v=vUxke1RaW_s&quot;,
-    &quot;title&quot;: &quot;Same tool, different purpose: how web data can do good&quot;,
+    &quot;id&quot;: &quot;e6My6S_QFJk&quot;,
+    &quot;url&quot;: &quot;https://www.youtube.com/watch?v=e6My6S_QFJk&quot;,
+    &quot;title&quot;: &quot;I Built a LinkedIn Lead Scraper with Claude Code + Apify&quot;,
     &quot;channelName&quot;: &quot;Apify&quot;,
     &quot;channelId&quot;: &quot;UCTgwcoeGGKmZ3zzCXN2qo_A&quot;,
     &quot;channelUrl&quot;: &quot;https://www.youtube.com/@Apify&quot;,
-    &quot;subscribers&quot;: 48800,
-    &quot;views&quot;: 219,
-    &quot;publishedText&quot;: &quot;19 hours ago&quot;,
-    &quot;duration&quot;: &quot;2:19&quot;,
-    &quot;durationSeconds&quot;: 139,
+    &quot;subscribers&quot;: 51400,
+    &quot;views&quot;: 3900,
+    &quot;outlierScore&quot;: 5.87,
+    &quot;channelMedianViews&quot;: 664,
+    &quot;viewsPerDay&quot;: 65,
+    &quot;publishedText&quot;: &quot;2 months ago&quot;,
+    &quot;duration&quot;: &quot;5:02&quot;,
+    &quot;durationSeconds&quot;: 302,
     &quot;isShort&quot;: false,
     &quot;isLive&quot;: false,
-    &quot;thumbnailUrl&quot;: &quot;https://i.ytimg.com/vi/vUxke1RaW_s/hqdefault.jpg&quot;,
+    &quot;thumbnailUrl&quot;: &quot;https://i.ytimg.com/vi/e6My6S_QFJk/hqdefault.jpg&quot;,
     &quot;source&quot;: &quot;@Apify&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-12-15T13:20:39Z&quot;
+    &quot;scrapedAt&quot;: &quot;2026-12-26T07:13:30Z&quot;
   },
   {
     &quot;type&quot;: &quot;video&quot;,
-    &quot;id&quot;: &quot;7RMi_WyK9vY&quot;,
-    &quot;url&quot;: &quot;https://www.youtube.com/watch?v=7RMi_WyK9vY&quot;,
-    &quot;title&quot;: &quot;There’s an Actor for That. Now What? | Run by Apify 2026&quot;,
+    &quot;id&quot;: &quot;SRMUijiQ9Mo&quot;,
+    &quot;url&quot;: &quot;https://www.youtube.com/watch?v=SRMUijiQ9Mo&quot;,
+    &quot;title&quot;: &quot;Apify Plugin for ChatGPT &amp; Codex: Build a Shopping Assistant&quot;,
     &quot;channelName&quot;: &quot;Apify&quot;,
     &quot;channelId&quot;: &quot;UCTgwcoeGGKmZ3zzCXN2qo_A&quot;,
     &quot;channelUrl&quot;: &quot;https://www.youtube.com/@Apify&quot;,
-    &quot;subscribers&quot;: 48800,
-    &quot;views&quot;: 195,
-    &quot;publishedText&quot;: &quot;1 day ago&quot;,
-    &quot;duration&quot;: &quot;19:29&quot;,
-    &quot;durationSeconds&quot;: 1169,
+    &quot;subscribers&quot;: 51400,
+    &quot;views&quot;: 2600,
+    &quot;outlierScore&quot;: 3.92,
+    &quot;channelMedianViews&quot;: 664,
+    &quot;viewsPerDay&quot;: 43,
+    &quot;publishedText&quot;: &quot;2 months ago&quot;,
+    &quot;duration&quot;: &quot;9:52&quot;,
+    &quot;durationSeconds&quot;: 592,
     &quot;isShort&quot;: false,
     &quot;isLive&quot;: false,
-    &quot;thumbnailUrl&quot;: &quot;https://i.ytimg.com/vi/7RMi_WyK9vY/hqdefault.jpg&quot;,
+    &quot;thumbnailUrl&quot;: &quot;https://i.ytimg.com/vi/SRMUijiQ9Mo/hqdefault.jpg&quot;,
     &quot;source&quot;: &quot;@Apify&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-12-15T13:20:39Z&quot;
+    &quot;scrapedAt&quot;: &quot;2026-12-26T07:13:30Z&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -184,12 +194,12 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/youtube-channel-scraper&quot;)
 <li>Each channel and each playlist is one source; videos are unique by ID across the run. A channel gives its Videos, Shorts or Live tab newest first, most popular first or oldest first. Videos per...</li>
 <li>A video row has the title, views, the age YouTube shows (4 days ago), duration, thumbnail and the channel with its subscribers. A Short has no duration in the list. Views are the number the list...</li>
 <li>Channel details add one row a channel: subscribers, total views, video count, country, joined date, links and the full description, as the channel&#x27;s about panel shows them.</li>
-<li>Counts YouTube shows rounded (1.2M views, 46.5K subscribers) are read as 1200000 and 46500.</li>
+<li>Each video gets an outlier score: its views against the median views of the channel&#x27;s 30 newest uploads of the same tab, read in the same run (3.5 = three and a half times the channel&#x27;s normal)...</li>
 </ul>
 <h2>FAQ</h2>
-<h3>What data does the YouTube Channel Scraper return?</h3>
-<p>Each result is one row in an Apify dataset. Fields include type, title, channelName, subscribers, views, publishedText, duration, videosCount, and more. The table above shows every field with an example value.</p>
-<h3>How do I use the YouTube Channel Scraper from Python?</h3>
+<h3>What data does the YouTube Channel Scraper and Outlier Finder return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include type, title, channelName, subscribers, views, outlierScore, viewsPerDay, publishedText, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the YouTube Channel Scraper and Outlier Finder from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/youtube-channel-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
@@ -199,7 +209,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/youtube-channel-scraper&quot;)
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
 <p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/youtube-channel-scraper">Open YouTube Channel Scraper on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/youtube-channel-scraper">Open YouTube Channel Scraper and Outlier Finder on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
 <li><a href="/tiktok-transcript-scraper/">TikTok Transcript Scraper</a>: TikTok transcript scraper: the speech of public videos as text, by link or for the latest videos of an acco...</li>

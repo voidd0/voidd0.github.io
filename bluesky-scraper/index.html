@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bluesky Scraper: Posts with Like, Repost and Reply Counts | vøiddo</title>
-<meta name="description" content="Scrape public Bluesky accounts: posts with text, like count, repost count, reply count, language, media fla... Python, JavaScript and cURL code, sample output and price...">
+<meta name="description" content="Bluesky scraper without login: posts of accounts and custom feeds, posts that hold your words, all replies... Python, JavaScript and cURL code, sample output and price per...">
 <link rel="canonical" href="https://voidd0.github.io/bluesky-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Bluesky Scraper: Posts with Like, Repost and Reply Counts | vøiddo">
-<meta property="og:description" content="Scrape public Bluesky accounts: posts with text, like count, repost count, reply count, language, media fla... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:description" content="Bluesky scraper without login: posts of accounts and custom feeds, posts that hold your words, all replies... Python, JavaScript and cURL code, sample output and price per...">
 <meta property="og:url" content="https://voidd0.github.io/bluesky-scraper/">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Bluesky Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include postUri, url, handle, did, text, likeCount, repostCount, replyCount, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Bluesky Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/bluesky-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.72 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.504 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
@@ -18,7 +18,7 @@
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Social media and publishing</nav>
 <h1>Bluesky Scraper: how to get Posts with Like, Repost and Reply Counts as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Scrape public Bluesky accounts: posts with text, like count, repost count, reply count, language, media flag, and timestamp. This guide shows the output fields, a working input, and
+<p class="lead">Bluesky scraper without login: posts of accounts and custom feeds, posts that hold your words, all replies to a post, its quotes, and profiles with followers and bio. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/bluesky-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/bluesky-scraper">Open Bluesky Scraper on Apify</a></p>
 <h2>What data you get</h2>
@@ -26,17 +26,21 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/bluesky-scraper</cod
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>postUri</code></td><td>Post URI</td><td>text</td><td>at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n2ozugncr22j</td></tr>
-<tr><td><code>url</code></td><td>Post URL</td><td>URL</td><td>https://bsky.app/profile/bsky.app/post/3n2ozugncr22j</td></tr>
+<tr><td><code>postUri</code></td><td>Post URI</td><td>text</td><td>at://did:plc:zzmeflm2wzrrgcaam6bw3kaf/app.bsky.feed.post/3mz4dqqlm5m2t</td></tr>
+<tr><td><code>url</code></td><td>Post URL</td><td>URL</td><td>https://bsky.app/profile/skywalker.thereforeiam.eu/post/3mz4dqqlm5m2t</td></tr>
 <tr><td><code>handle</code></td><td>Handle</td><td>text</td><td></td></tr>
-<tr><td><code>did</code></td><td>DID</td><td>text</td><td>did:plc:z72i7hdynmk6r22z27h6tvur</td></tr>
-<tr><td><code>text</code></td><td>Post Text</td><td>text</td><td>View counts-now available in beta-appear on posts from Nov 18 and l...</td></tr>
-<tr><td><code>likeCount</code></td><td>Likes</td><td>number</td><td>709</td></tr>
-<tr><td><code>repostCount</code></td><td>Reposts</td><td>number</td><td>50</td></tr>
-<tr><td><code>replyCount</code></td><td>Replies</td><td>number</td><td>79</td></tr>
-<tr><td><code>indexedAt</code></td><td>Indexed At</td><td>date</td><td>2026-11-19T21:39:03.262Z</td></tr>
+<tr><td><code>did</code></td><td>DID</td><td>text</td><td>did:plc:zzmeflm2wzrrgcaam6bw3kaf</td></tr>
+<tr><td><code>text</code></td><td>Post Text</td><td>text</td><td>Do third party clients have access to this moderation inbox, so peo...</td></tr>
+<tr><td><code>likeCount</code></td><td>Likes</td><td>number</td><td>20</td></tr>
+<tr><td><code>repostCount</code></td><td>Reposts</td><td>number</td><td>1</td></tr>
+<tr><td><code>replyCount</code></td><td>Replies</td><td>number</td><td>3</td></tr>
+<tr><td><code>quoteCount</code></td><td>Quotes</td><td>number</td><td>0</td></tr>
+<tr><td><code>indexedAt</code></td><td>Indexed At</td><td>date</td><td>2026-10-30T17:50:10.079Z</td></tr>
 <tr><td><code>hasMedia</code></td><td>Has Media</td><td>true/false</td><td>false</td></tr>
 <tr><td><code>lang</code></td><td>Language</td><td>text</td><td>en</td></tr>
+<tr><td><code>source</code></td><td>Source</td><td>text</td><td>https://bsky.app/profile/bsky.app/post/3mz4cvlf7z22v</td></tr>
+<tr><td><code>isReply</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>replyTo</code></td><td></td><td>text</td><td>https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/post/3mz4...</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -51,37 +55,47 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/bluesky-scraper</cod
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>handles</code></td><td>array</td><td>One or more Bluesky handles to scrape, for example bsky.app or username.bsky.social, or their profile links such as https://bsky.app/profile/bsky.app.</td></tr>
-<tr><td><code>postsPerHandle</code></td><td>integer</td><td>Maximum number of posts to collect per handle (up to 500).</td></tr>
+<tr><td><code>handles</code></td><td>array</td><td>Accounts such as bsky.app or username.bsky.social, profile links such as https://bsky.app/profile/bsky.app, links of custom feeds (https://bsky.app/profile/bsky.app/fe...</td></tr>
+<tr><td><code>searchWords</code></td><td>array</td><td>Alone: posts that hold the word, newest first, from the public feeds about it, for example bitcoin or climate.</td></tr>
+<tr><td><code>postsPerHandle</code></td><td>integer</td><td>Most rows from each account, feed, post link or word (up to 500).</td></tr>
+<tr><td><code>rows</code></td><td>string</td><td>Posts gives the public posts of each source.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input already returned, so a scheduled run gives each new row once.</td></tr>
 </tbody>
 </table>
 <h2>Output sample</h2>
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;postUri&quot;: &quot;at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n2ozugncr22j&quot;,
-    &quot;url&quot;: &quot;https://bsky.app/profile/bsky.app/post/3n2ozugncr22j&quot;,
-    &quot;did&quot;: &quot;did:plc:z72i7hdynmk6r22z27h6tvur&quot;,
-    &quot;text&quot;: &quot;View counts-now available in beta-appear on posts from Nov 18 and later with 100+ views. Again, they only appear on your own posts, and o...&quot;,
-    &quot;likeCount&quot;: 709,
-    &quot;repostCount&quot;: 50,
-    &quot;replyCount&quot;: 79,
-    &quot;indexedAt&quot;: &quot;2026-11-19T21:39:03.262Z&quot;,
+    &quot;postUri&quot;: &quot;at://did:plc:zzmeflm2wzrrgcaam6bw3kaf/app.bsky.feed.post/3mz4dqqlm5m2t&quot;,
+    &quot;url&quot;: &quot;https://bsky.app/profile/skywalker.thereforeiam.eu/post/3mz4dqqlm5m2t&quot;,
+    &quot;did&quot;: &quot;did:plc:zzmeflm2wzrrgcaam6bw3kaf&quot;,
+    &quot;text&quot;: &quot;Do third party clients have access to this moderation inbox, so people using third party clients can see this too? If so, is there a page...&quot;,
+    &quot;likeCount&quot;: 20,
+    &quot;repostCount&quot;: 1,
+    &quot;replyCount&quot;: 3,
+    &quot;quoteCount&quot;: 0,
+    &quot;indexedAt&quot;: &quot;2026-10-30T17:50:10.079Z&quot;,
     &quot;hasMedia&quot;: false,
-    &quot;lang&quot;: &quot;en&quot;
+    &quot;lang&quot;: &quot;en&quot;,
+    &quot;isReply&quot;: true,
+    &quot;replyTo&quot;: &quot;https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/post/3mz4cvlf7z22v&quot;,
+    &quot;source&quot;: &quot;https://bsky.app/profile/bsky.app/post/3mz4cvlf7z22v&quot;
   },
   {
-    &quot;postUri&quot;: &quot;at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n2opitysuc2j&quot;,
-    &quot;url&quot;: &quot;https://bsky.app/profile/bsky.app/post/3n2opitysuc2j&quot;,
-    &quot;did&quot;: &quot;did:plc:z72i7hdynmk6r22z27h6tvur&quot;,
-    &quot;text&quot;: &quot;We’ve also made it easier to share posts from Bluesky. When you tap the arrow icon on mobile, you’ll now have the option of sharing direc...&quot;,
-    &quot;likeCount&quot;: 1048,
-    &quot;repostCount&quot;: 88,
-    &quot;replyCount&quot;: 46,
-    &quot;indexedAt&quot;: &quot;2026-11-19T18:33:38.544Z&quot;,
-    &quot;hasMedia&quot;: true,
-    &quot;lang&quot;: &quot;en&quot;
+    &quot;postUri&quot;: &quot;at://did:plc:zki354q6v5eul5qi44uu7wm2/app.bsky.feed.post/3mz4g2du54c23&quot;,
+    &quot;url&quot;: &quot;https://bsky.app/profile/milanyankees.bsky.social/post/3mz4g2du54c23&quot;,
+    &quot;did&quot;: &quot;did:plc:zki354q6v5eul5qi44uu7wm2&quot;,
+    &quot;likeCount&quot;: 1,
+    &quot;repostCount&quot;: 0,
+    &quot;replyCount&quot;: 1,
+    &quot;quoteCount&quot;: 0,
+    &quot;indexedAt&quot;: &quot;2026-10-30T18:31:19.770Z&quot;,
+    &quot;hasMedia&quot;: false,
+    &quot;lang&quot;: &quot;en&quot;,
+    &quot;isReply&quot;: true,
+    &quot;replyTo&quot;: &quot;https://bsky.app/profile/did:plc:zzmeflm2wzrrgcaam6bw3kaf/post/3mz4dqqlm5m2t&quot;,
+    &quot;source&quot;: &quot;https://bsky.app/profile/bsky.app/post/3mz4cvlf7z22v&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -154,9 +168,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/bluesky-scraper&quot;)
 <h2>Good to know</h2>
 <ul>
 <li>Only public Bluesky accounts are supported. The AT Protocol public API at public.api.bsky.app requires no login or API key.</li>
-<li>Keyword and hashtag search is not available: the Bluesky search endpoint is closed to automated access in the site robots.txt.</li>
-<li>Every row is a post of an account you entered: reposts of other accounts are left out.</li>
-<li>Set Rows to profiles for one row per account instead of its posts: followers, follows, post count, bio, lists, feeds, starter packs, verified and joined date. Up to 25 accounts are read in one...</li>
+<li>Words are not a search of the whole network, which Bluesky keeps for signed in users. The Actor finds up to 6 public feeds about your word, reads their newest posts and gives only the posts that...</li>
+<li>Replies and Quotes need post links. Replies gives the whole thread under the post, answers to answers too.</li>
+<li>Reposts are left out of an account&#x27;s posts, and a post found in two sources is given once.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Bluesky Scraper return?</h3>

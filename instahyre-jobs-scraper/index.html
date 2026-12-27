@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instahyre Jobs Scraper: India Jobs, Skills as JSON/CSV | vøiddo</title>
-<meta name="description" content="Instahyre jobs scraper for India: title, company, locations, skills, experience in years, posting date, emp... Python, JavaScript and cURL code, sample output and price...">
+<meta name="description" content="Instahyre jobs scraper for India: title, company, skills, locations, experience in years, posting date, des... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/instahyre-jobs-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Instahyre Jobs Scraper: India Jobs, Skills as JSON/CSV | vøiddo">
-<meta property="og:description" content="Instahyre jobs scraper for India: title, company, locations, skills, experience in years, posting date, emp... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:description" content="Instahyre jobs scraper for India: title, company, skills, locations, experience in years, posting date, des... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/instahyre-jobs-scraper/">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Instahyre Jobs Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, company, location, experienceMin, experienceMax, skills, companyEmployees, postedDate, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Instahyre Jobs Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/instahyre-jobs-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.82 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.574 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
@@ -18,7 +18,7 @@
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
 <h1>Instahyre Jobs Scraper: how to get India Jobs, Skills as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Instahyre jobs scraper for India: title, company, locations, skills, experience in years, posting date, employment type, the description, and the employer&#x27;s size, founding year, tagline and website. This guide shows the output fields, a working input, and
+<p class="lead">Instahyre jobs scraper for India: title, company, skills, locations, experience in years, posting date, description, apply link, job function and employer website. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/instahyre-jobs-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/instahyre-jobs-scraper">Open Instahyre Jobs Scraper on Apify</a></p>
 <h2>More on voiddo.com</h2>
@@ -31,32 +31,27 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/instahyre-jobs-scrap
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Python Developer</td></tr>
-<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Nineleaps</td></tr>
-<tr><td><code>location</code></td><td>Location</td><td>text</td><td>Bangalore</td></tr>
-<tr><td><code>experienceMin</code></td><td>Experience from</td><td>number</td><td>6</td></tr>
-<tr><td><code>experienceMax</code></td><td>Experience to</td><td>number</td><td>8</td></tr>
-<tr><td><code>skills</code></td><td>Skills</td><td>list</td><td>[&quot;Python&quot;]</td></tr>
-<tr><td><code>companyEmployees</code></td><td>Employees</td><td>text</td><td>200-500</td></tr>
-<tr><td><code>postedDate</code></td><td>Posted</td><td>date</td><td>2026-09-04</td></tr>
-<tr><td><code>url</code></td><td>Posting</td><td>URL</td><td>https://www.instahyre.com/job-441980-python-developer-at-nineleaps-...</td></tr>
-<tr><td><code>jobId</code></td><td></td><td>number</td><td>441980</td></tr>
-<tr><td><code>searchTerm</code></td><td></td><td>text</td><td>python</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Data Analyst</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Danfoss</td></tr>
+<tr><td><code>location</code></td><td>Location</td><td>text</td><td>Kanchipuram</td></tr>
+<tr><td><code>experienceMin</code></td><td>Experience from</td><td>number</td><td></td></tr>
+<tr><td><code>experienceMax</code></td><td>Experience to</td><td>number</td><td></td></tr>
+<tr><td><code>skills</code></td><td>Skills</td><td>list</td><td>[&quot;Databricks&quot;, &quot;Power BI&quot;, &quot;PySpark&quot;]</td></tr>
+<tr><td><code>companyEmployees</code></td><td>Employees</td><td>text</td><td>1000+</td></tr>
+<tr><td><code>postedDate</code></td><td>Posted</td><td>date</td><td>2026-12-23</td></tr>
+<tr><td><code>url</code></td><td>Posting</td><td>URL</td><td>https://www.instahyre.com/job-649952-data-analyst-at-danfoss-kanchi...</td></tr>
+<tr><td><code>jobId</code></td><td></td><td>number</td><td>649952</td></tr>
+<tr><td><code>searchTerm</code></td><td></td><td>text</td><td>data analyst</td></tr>
 <tr><td><code>internship</code></td><td></td><td>true/false</td><td>false</td></tr>
-<tr><td><code>companyId</code></td><td></td><td>number</td><td>5003</td></tr>
-<tr><td><code>companyTagline</code></td><td></td><td>text</td><td>We build high performance solutions</td></tr>
-<tr><td><code>companyFounded</code></td><td></td><td>number</td><td>2014</td></tr>
-<tr><td><code>companyAbout</code></td><td></td><td>text</td><td>Nineleaps develops web, mobile, big data, and analytics application...</td></tr>
-<tr><td><code>companyLogo</code></td><td></td><td>text</td><td>https://media.instahyre.com/images/profile/base/employer/5003/dcac7...</td></tr>
-<tr><td><code>companyWebsite</code></td><td></td><td>text</td><td>https://www.nineleaps.com/</td></tr>
-<tr><td><code>locations</code></td><td></td><td>list</td><td>[&quot;Bangalore&quot;]</td></tr>
+<tr><td><code>companyId</code></td><td></td><td>number</td><td>47865</td></tr>
+<tr><td><code>companyTagline</code></td><td></td><td>text</td><td>We engineer tomorrow to build a better future</td></tr>
+<tr><td><code>companyFounded</code></td><td></td><td>number</td><td>1933</td></tr>
+<tr><td><code>companyAbout</code></td><td></td><td>text</td><td>Danfoss develops engineering solutions for refrigeration, heating, ...</td></tr>
+<tr><td><code>companyLogo</code></td><td></td><td>text</td><td>https://media.instahyre.com/images/profile/base/employer/47865/598c...</td></tr>
+<tr><td><code>locations</code></td><td></td><td>list</td><td>[&quot;Kanchipuram&quot;]</td></tr>
 <tr><td><code>remote</code></td><td></td><td>true/false</td><td>false</td></tr>
-<tr><td><code>regions</code></td><td></td><td>list</td><td>[&quot;Karnataka&quot;]</td></tr>
-<tr><td><code>country</code></td><td></td><td>text</td><td>India</td></tr>
-<tr><td><code>experienceText</code></td><td></td><td>text</td><td>6-8 Years</td></tr>
-<tr><td><code>employmentType</code></td><td></td><td>text</td><td>FULL_TIME</td></tr>
-<tr><td><code>descriptionText</code></td><td></td><td>text</td><td>We are looking for an experienced Python Developer to design, devel...</td></tr>
-<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-11-26T04:28:04Z</td></tr>
+<tr><td><code>applyUrl</code></td><td></td><td>text</td><td>https://jobs.danfoss.com/job/-/1380789057/</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-26T09:45:59Z</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -82,9 +77,12 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/instahyre-jobs-scrap
 <tr><td><code>experienceLevel</code></td><td>string</td><td>Optional. Instahyre&#x27;s own level of the posting.</td></tr>
 <tr><td><code>jobType</code></td><td>string</td><td>Full time jobs, internships, or both.</td></tr>
 <tr><td><code>companySize</code></td><td>string</td><td>Optional. Instahyre&#x27;s size group of the employer.</td></tr>
+<tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional. Only jobs posted in this many days, such as 7.</td></tr>
+<tr><td><code>remoteOnly</code></td><td>boolean</td><td>Only jobs Instahyre lists as Work From Home.</td></tr>
+<tr><td><code>excludeKeywords</code></td><td>array</td><td>Optional words such as intern, sales or a company name.</td></tr>
+<tr><td><code>excludeAgencyJobs</code></td><td>boolean</td><td>Jobs a staffing firm posted for the employer are left out.</td></tr>
 <tr><td><code>includeDetails</code></td><td>boolean</td><td>Open each posting&#x27;s page for the description, posting date, experience range, employment type, region and the employer&#x27;s website.</td></tr>
 <tr><td><code>maxPages</code></td><td>integer</td><td>Optional. Each search stops after this many Instahyre result pages of 20 postings (500 pages, the 10,000 postings a search shows, is the most).</td></tr>
-<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
 <h2>Ready-made examples</h2>
@@ -97,73 +95,58 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/instahyre-jobs-scrap
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;jobId&quot;: 441980,
-    &quot;searchTerm&quot;: &quot;python&quot;,
-    &quot;title&quot;: &quot;Python Developer&quot;,
+    &quot;jobId&quot;: 649952,
+    &quot;searchTerm&quot;: &quot;data analyst&quot;,
+    &quot;title&quot;: &quot;Data Analyst&quot;,
     &quot;internship&quot;: false,
-    &quot;company&quot;: &quot;Nineleaps&quot;,
-    &quot;companyId&quot;: 5003,
-    &quot;companyTagline&quot;: &quot;We build high performance solutions&quot;,
-    &quot;companyFounded&quot;: 2014,
-    &quot;companyEmployees&quot;: &quot;200-500&quot;,
-    &quot;companyAbout&quot;: &quot;Nineleaps develops web, mobile, big data, and analytics applications, helping startups and large companies address complex technical chal...&quot;,
-    &quot;companyLogo&quot;: &quot;https://media.instahyre.com/images/profile/base/employer/5003/dcac758458/nineleaps.webp&quot;,
-    &quot;companyWebsite&quot;: &quot;https://www.nineleaps.com/&quot;,
+    &quot;company&quot;: &quot;Danfoss&quot;,
+    &quot;companyId&quot;: 47865,
+    &quot;companyTagline&quot;: &quot;We engineer tomorrow to build a better future&quot;,
+    &quot;companyFounded&quot;: 1933,
+    &quot;companyEmployees&quot;: &quot;1000+&quot;,
+    &quot;companyAbout&quot;: &quot;Danfoss develops engineering solutions for refrigeration, heating, motor control and renewable energy, helping customers reduce energy us...&quot;,
+    &quot;companyLogo&quot;: &quot;https://media.instahyre.com/images/profile/base/employer/47865/598c6aecbe/1631312575515.webp&quot;,
     &quot;locations&quot;: [
-      &quot;Bangalore&quot;
+      &quot;Kanchipuram&quot;
     ],
-    &quot;location&quot;: &quot;Bangalore&quot;,
+    &quot;location&quot;: &quot;Kanchipuram&quot;,
     &quot;remote&quot;: false,
-    &quot;regions&quot;: [
-      &quot;Karnataka&quot;
-    ],
-    &quot;country&quot;: &quot;India&quot;,
     &quot;skills&quot;: [
-      &quot;Python&quot;
+      &quot;Databricks&quot;,
+      &quot;Power BI&quot;,
+      &quot;PySpark&quot;
     ],
-    &quot;experienceMin&quot;: 6,
-    &quot;experienceMax&quot;: 8,
-    &quot;experienceText&quot;: &quot;6-8 Years&quot;,
-    &quot;employmentType&quot;: &quot;FULL_TIME&quot;,
-    &quot;postedDate&quot;: &quot;2026-09-04&quot;,
-    &quot;descriptionText&quot;: &quot;We are looking for an experienced Python Developer to design, develop, and maintain scalable backend applications and APIs.\n\nResponsibili...&quot;,
-    &quot;url&quot;: &quot;https://www.instahyre.com/job-441980-python-developer-at-nineleaps-2-bangalore/&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-26T04:28:04Z&quot;
+    &quot;applyUrl&quot;: &quot;https://jobs.danfoss.com/job/-/1380789057/&quot;,
+    &quot;postedDate&quot;: &quot;2026-12-23&quot;,
+    &quot;url&quot;: &quot;https://www.instahyre.com/job-649952-data-analyst-at-danfoss-kanchipuram/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-26T09:45:59Z&quot;
   },
   {
-    &quot;jobId&quot;: 447614,
-    &quot;searchTerm&quot;: &quot;python&quot;,
-    &quot;title&quot;: &quot;Python Developer&quot;,
+    &quot;jobId&quot;: 648889,
+    &quot;searchTerm&quot;: &quot;data analyst&quot;,
+    &quot;title&quot;: &quot;Data Analyst&quot;,
     &quot;internship&quot;: false,
-    &quot;company&quot;: &quot;TopDoc&quot;,
-    &quot;companyId&quot;: 50756,
-    &quot;companyTagline&quot;: &quot;A leading technology-enabled healthcare platform&quot;,
-    &quot;companyFounded&quot;: 2000,
-    &quot;companyEmployees&quot;: &quot;0-10&quot;,
-    &quot;companyAbout&quot;: &quot;TopDoc offers a healthcare platform that helps patients book appointments, coordinate insurance, access medical records and arrange home-...&quot;,
-    &quot;companyLogo&quot;: &quot;https://media.instahyre.com/images/profile/base/employer/50756/0f0a558f79/Screenshot_2025-04-22_at_6.05.54PM.webp&quot;,
-    &quot;companyWebsite&quot;: &quot;https://topdoc.com/&quot;,
+    &quot;company&quot;: &quot;EXL&quot;,
+    &quot;companyId&quot;: 4894,
+    &quot;companyTagline&quot;: &quot;We make sense of data to drive your business forward&quot;,
+    &quot;companyFounded&quot;: 1999,
+    &quot;companyEmployees&quot;: &quot;1000+&quot;,
+    &quot;companyAbout&quot;: &quot;EXL provides data analytics, digital services, and operations management to help businesses improve decisions, efficiency, and customer r...&quot;,
+    &quot;companyLogo&quot;: &quot;https://media.instahyre.com/images/profile/base/employer/4894/64812f4a4e/exl_service_logo.webp&quot;,
     &quot;locations&quot;: [
-      &quot;Bangalore&quot;
+      &quot;Gurgaon&quot;
     ],
-    &quot;location&quot;: &quot;Bangalore&quot;,
+    &quot;location&quot;: &quot;Gurgaon&quot;,
     &quot;remote&quot;: false,
-    &quot;regions&quot;: [
-      &quot;Karnataka&quot;
-    ],
-    &quot;country&quot;: &quot;India&quot;,
     &quot;skills&quot;: [
-      &quot;founding engineer&quot;,
-      &quot;Fullstack&quot;
+      &quot;Machine Learning&quot;,
+      &quot;Python&quot;,
+      &quot;SQL&quot;
     ],
-    &quot;experienceMin&quot;: 4,
-    &quot;experienceMax&quot;: 8,
-    &quot;experienceText&quot;: &quot;4-8 Years&quot;,
-    &quot;employmentType&quot;: &quot;FULL_TIME&quot;,
-    &quot;postedDate&quot;: &quot;2026-10-21&quot;,
-    &quot;descriptionText&quot;: &quot;We are looking for a hands-on Python Developer with strong backend development skills and a keen interest in Artificial Intelligence to j...&quot;,
-    &quot;url&quot;: &quot;https://www.instahyre.com/job-447614-python-developer-at-topdoc-bangalore/&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-26T04:28:05Z&quot;
+    &quot;applyUrl&quot;: &quot;https://fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/job/23709&quot;,
+    &quot;postedDate&quot;: &quot;2026-12-23&quot;,
+    &quot;url&quot;: &quot;https://www.instahyre.com/job-648889-data-analyst-at-exl-gurgaon/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-26T09:46:01Z&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -248,7 +231,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/instahyre-jobs-scraper&quot;)
 <li>One search runs per skill or title; postings are unique by ID across the whole run. Instahyre ranks a search by how well postings match, so the first rows fit best and a long run reaches looser...</li>
 <li>A search shows at most 10,000 postings. For a broader list, split it by location, job function or company.</li>
 <li>experienceMin and experienceMax are the years the posting asks for (from its page); companyEmployees is Instahyre&#x27;s size band of the employer, such as 50-200.</li>
-<li>Locations, job functions and companies are checked against Instahyre&#x27;s own lists; the run names the ones it does not know in the log and goes on with the others.</li>
+<li>Posted in the last days reads each search through its first 2,000 postings and leaves older jobs out, so a broad word such as python can hold more new jobs further down: add a location or a job...</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Instahyre Jobs Scraper return?</h3>

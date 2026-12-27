@@ -54,7 +54,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/djinni-co-job-scrape
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>primaryKeyword</code></td><td>string</td><td>Tech specialty to search for, e.g. Python, DevOps, React, Java, QA.</td></tr>
+<tr><td><code>primaryKeyword</code></td><td>string</td><td>A Djinni category such as Python, DevOps, Java or QA, or any words, such as kubernetes or data analyst: these are searched in the text of the jobs.</td></tr>
 <tr><td><code>expLevel</code></td><td>string</td><td>Filter by years of experience: no_exp, 1y, 2y, 3y, or 5y.</td></tr>
 <tr><td><code>englishLevel</code></td><td>string</td><td>Filter by minimum English level.</td></tr>
 <tr><td><code>maxPages</code></td><td>integer</td><td>Number of listing pages to read (up to 15 jobs each).</td></tr>
@@ -157,7 +157,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/djinni-co-job-scraper&quot;)
 <h2>Good to know</h2>
 <ul>
 <li>Covers djinni.co, a Ukrainian IT job board focused on remote-first tech vacancies for Ukraine and Europe. The site lists over 5000 open positions.</li>
-<li>Each listing page returns up to 15 jobs. Increase maxPages to collect more results. Popular keywords such as Python or React return hundreds of listings.</li>
+<li>Each listing page returns up to 15 jobs. Increase maxPages to collect more results. Popular categories such as Python return hundreds of listings.</li>
 <li>Salary fields are populated only when the employer disclosed a range; many listings omit salary.</li>
 <li>Not affiliated with Djinni.</li>
 </ul>
