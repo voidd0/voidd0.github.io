@@ -26,9 +26,9 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/india-jobs-feed</cod
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Python Developer</td></tr>
-<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Nineleaps</td></tr>
-<tr><td><code>city</code></td><td>City</td><td>text</td><td>Bangalore</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Python</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Persistent Systems</td></tr>
+<tr><td><code>city</code></td><td>City</td><td>text</td><td>Pune</td></tr>
 <tr><td><code>source</code></td><td>Board</td><td>text</td><td>instahyre.com</td></tr>
 <tr><td><code>salaryMin</code></td><td>Salary from</td><td>number</td><td></td></tr>
 <tr><td><code>salaryMax</code></td><td>Salary to</td><td>number</td><td></td></tr>
@@ -38,13 +38,13 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/india-jobs-feed</cod
 <tr><td><code>experienceMax</code></td><td>Experience to</td><td>number</td><td></td></tr>
 <tr><td><code>remote</code></td><td>Remote</td><td>true/false</td><td>false</td></tr>
 <tr><td><code>postedAt</code></td><td>Posted</td><td>date</td><td></td></tr>
-<tr><td><code>url</code></td><td>Job</td><td>URL</td><td>https://www.instahyre.com/job-441980-python-developer-at-nineleaps-...</td></tr>
-<tr><td><code>feedId</code></td><td></td><td>text</td><td>b8a3e8d019e2f6a1</td></tr>
-<tr><td><code>sourceId</code></td><td></td><td>text</td><td>441980</td></tr>
-<tr><td><code>locations</code></td><td></td><td>list</td><td>[&quot;Bangalore&quot;]</td></tr>
+<tr><td><code>url</code></td><td>Job</td><td>URL</td><td>https://www.instahyre.com/job-646164-python-at-persistent-systems-p...</td></tr>
+<tr><td><code>feedId</code></td><td></td><td>text</td><td>3d6872655c42239f</td></tr>
+<tr><td><code>sourceId</code></td><td></td><td>text</td><td>646164</td></tr>
+<tr><td><code>locations</code></td><td></td><td>list</td><td>[&quot;Pune&quot;]</td></tr>
 <tr><td><code>internship</code></td><td></td><td>true/false</td><td>false</td></tr>
-<tr><td><code>skills</code></td><td></td><td>list</td><td>[&quot;Python&quot;]</td></tr>
-<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-11-27T04:59:03Z</td></tr>
+<tr><td><code>skills</code></td><td></td><td>list</td><td>[&quot;Go&quot;, &quot;Python&quot;]</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-23T04:30:28Z</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -72,42 +72,43 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/india-jobs-feed</cod
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;feedId&quot;: &quot;b8a3e8d019e2f6a1&quot;,
+    &quot;feedId&quot;: &quot;3d6872655c42239f&quot;,
     &quot;source&quot;: &quot;instahyre.com&quot;,
-    &quot;sourceId&quot;: &quot;441980&quot;,
-    &quot;title&quot;: &quot;Python Developer&quot;,
-    &quot;company&quot;: &quot;Nineleaps&quot;,
-    &quot;city&quot;: &quot;Bangalore&quot;,
+    &quot;sourceId&quot;: &quot;646164&quot;,
+    &quot;title&quot;: &quot;Python&quot;,
+    &quot;company&quot;: &quot;Persistent Systems&quot;,
+    &quot;city&quot;: &quot;Pune&quot;,
     &quot;locations&quot;: [
-      &quot;Bangalore&quot;
+      &quot;Pune&quot;
     ],
     &quot;remote&quot;: false,
     &quot;internship&quot;: false,
     &quot;skills&quot;: [
+      &quot;Go&quot;,
       &quot;Python&quot;
     ],
-    &quot;url&quot;: &quot;https://www.instahyre.com/job-441980-python-developer-at-nineleaps-2-bangalore/&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-27T04:59:03Z&quot;
+    &quot;url&quot;: &quot;https://www.instahyre.com/job-646164-python-at-persistent-systems-pune/&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-23T04:30:28Z&quot;
   },
   {
-    &quot;feedId&quot;: &quot;6ca397b18fe53fe2&quot;,
+    &quot;feedId&quot;: &quot;02d21c4e51037934&quot;,
     &quot;source&quot;: &quot;apna.co&quot;,
-    &quot;sourceId&quot;: &quot;30646209&quot;,
-    &quot;title&quot;: &quot;Placement Officer&quot;,
-    &quot;company&quot;: &quot;Jobs Hub Hr&quot;,
-    &quot;city&quot;: &quot;Bengaluru&quot;,
+    &quot;sourceId&quot;: &quot;135949910&quot;,
+    &quot;title&quot;: &quot;Web Developer&quot;,
+    &quot;company&quot;: &quot;Vyacomm Media&quot;,
+    &quot;city&quot;: &quot;Pune&quot;,
     &quot;locations&quot;: [
-      &quot;Bengaluru&quot;
+      &quot;Pune&quot;
     ],
     &quot;remote&quot;: false,
     &quot;internship&quot;: false,
     &quot;experienceMin&quot;: 2,
-    &quot;salaryMin&quot;: 30000,
+    &quot;salaryMin&quot;: 25000,
     &quot;salaryMax&quot;: 30000,
     &quot;salaryCurrency&quot;: &quot;INR&quot;,
     &quot;salaryPeriod&quot;: &quot;month&quot;,
-    &quot;url&quot;: &quot;https://apna.co/job/bengaluru-bangalore/placement-officer-30646209&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-27T04:59:03Z&quot;
+    &quot;url&quot;: &quot;https://apna.co/job/pune-region/web-developer-135949910&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-23T04:30:28Z&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alibaba Scraper: JSON/CSV via API and Python | vøiddo</title>
-<meta name="description" content="Alibaba scraper for Alibaba.com product offers by keyword: price range, minimum order, image and link, and... Python, JavaScript and cURL code, sample output and price per...">
+<meta name="description" content="Alibaba scraper for Alibaba.com product offers by keyword: price tiers, minimum order, units sold, rating,... Python, JavaScript and cURL code, sample output and price per...">
 <link rel="canonical" href="https://voidd0.github.io/alibaba-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Alibaba Scraper: JSON/CSV via API and Python | vøiddo">
-<meta property="og:description" content="Alibaba scraper for Alibaba.com product offers by keyword: price range, minimum order, image and link, and... Python, JavaScript and cURL code, sample output and price per...">
+<meta property="og:description" content="Alibaba scraper for Alibaba.com product offers by keyword: price tiers, minimum order, units sold, rating,... Python, JavaScript and cURL code, sample output and price per...">
 <meta property="og:url" content="https://voidd0.github.io/alibaba-scraper/">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Alibaba Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include productId, image, title, priceMin, priceMax, currency, minOrder, minOrderUnit, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Alibaba Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/alibaba-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.75 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.525 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
@@ -18,7 +18,7 @@
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / E-commerce, prices and app stores</nav>
 <h1>Alibaba Scraper: how to get the data as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Alibaba scraper for Alibaba.com product offers by keyword: price range, minimum order, image and link, and the supplier&#x27;s name, country, years on Alibaba, rating and reviews. This guide shows the output fields, a working input, and
+<p class="lead">Alibaba scraper for Alibaba.com product offers by keyword: price tiers, minimum order, units sold, rating, certifications, lead time and attributes, with the supplier&#x27;s name, country, years, Verified badge and response time. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/alibaba-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/alibaba-scraper">Open Alibaba Scraper on Apify</a></p>
 <h2>More on voiddo.com</h2>
@@ -30,29 +30,43 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/alibaba-scraper</cod
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>productId</code></td><td>Product ID</td><td>text</td><td>1601356499273</td></tr>
-<tr><td><code>image</code></td><td>Image</td><td>image URL</td><td>https://s.alicdn.com/@sc04/kf/He19cc81c05eb4402be4ecab1a5b35b76g.jpg</td></tr>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>5V COB LED Strip 320LED/s 5m TV Backlight 3000K 4000K 6000K CE Rohs...</td></tr>
-<tr><td><code>priceMin</code></td><td>Price from</td><td>number</td><td>0.42</td></tr>
-<tr><td><code>priceMax</code></td><td>Price to</td><td>number</td><td>0.59</td></tr>
+<tr><td><code>productId</code></td><td>Product ID</td><td>text</td><td>1601575990834</td></tr>
+<tr><td><code>image</code></td><td>Image</td><td>image URL</td><td>https://s.alicdn.com/@sc04/kf/H8558eeb6d63d4ecead803d26c23ae91bm.jpg</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>100% Cotton 4.1oz Denim Fabric Factory Price 32S Twill Woven Denim ...</td></tr>
+<tr><td><code>priceMin</code></td><td>Price from</td><td>number</td><td>2.19</td></tr>
+<tr><td><code>priceMax</code></td><td>Price to</td><td>number</td><td>2.19</td></tr>
 <tr><td><code>currency</code></td><td>Currency</td><td>text</td><td>USD</td></tr>
-<tr><td><code>minOrder</code></td><td>Min order</td><td>number</td><td>5</td></tr>
-<tr><td><code>minOrderUnit</code></td><td>Unit</td><td>text</td><td>meters</td></tr>
-<tr><td><code>sold</code></td><td>Sold</td><td>number</td><td></td></tr>
-<tr><td><code>supplierName</code></td><td>Supplier</td><td>text</td><td>Shenzhen Chengjie Lighting Co., Ltd.</td></tr>
+<tr><td><code>minOrder</code></td><td>Min order</td><td>number</td><td>1</td></tr>
+<tr><td><code>minOrderUnit</code></td><td>Unit</td><td>text</td><td>piece</td></tr>
+<tr><td><code>sold</code></td><td>Sold</td><td>number</td><td>4</td></tr>
+<tr><td><code>supplierName</code></td><td>Supplier</td><td>text</td><td>Foshan Hongxing Textile Co., Ltd.</td></tr>
 <tr><td><code>supplierCountry</code></td><td>Country</td><td>text</td><td>China</td></tr>
-<tr><td><code>verifiedSupplier</code></td><td>Verified supplier</td><td>true/false</td><td></td></tr>
+<tr><td><code>verifiedSupplier</code></td><td>Verified supplier</td><td>true/false</td><td>false</td></tr>
 <tr><td><code>tradeAssurance</code></td><td>Trade Assurance</td><td>true/false</td><td>false</td></tr>
-<tr><td><code>supplierReviews</code></td><td>Supplier reviews</td><td>number</td><td>476</td></tr>
-<tr><td><code>url</code></td><td>Product URL</td><td>URL</td><td>https://www.alibaba.com/product-detail/5V-COB-LED-Strip-320LED-s_16...</td></tr>
-<tr><td><code>searchTerm</code></td><td></td><td>text</td><td>led strip lights</td></tr>
+<tr><td><code>supplierReviews</code></td><td>Supplier reviews</td><td>number</td><td>44</td></tr>
+<tr><td><code>productRating</code></td><td>Product rating</td><td>number</td><td>5</td></tr>
+<tr><td><code>leadTimeDays</code></td><td>Lead time, days</td><td>number</td><td>7</td></tr>
+<tr><td><code>category</code></td><td>Category</td><td>text</td><td>Fabric &amp; Textile Raw Material &gt; Fabric &gt; Denim Fabric</td></tr>
+<tr><td><code>url</code></td><td>Product URL</td><td>URL</td><td>https://www.alibaba.com/product-detail/100-Cotton-4-1oz-Denim-Fabri...</td></tr>
+<tr><td><code>searchTerm</code></td><td></td><td>text</td><td>cotton fabric</td></tr>
 <tr><td><code>page</code></td><td></td><td>number</td><td>1</td></tr>
 <tr><td><code>position</code></td><td></td><td>number</td><td>1</td></tr>
-<tr><td><code>priceText</code></td><td></td><td>text</td><td>$0.42-0.59</td></tr>
-<tr><td><code>minOrderText</code></td><td></td><td>text</td><td>5 meters</td></tr>
-<tr><td><code>supplierRating</code></td><td></td><td>number</td><td>4.6</td></tr>
+<tr><td><code>priceText</code></td><td></td><td>text</td><td>$2.19</td></tr>
+<tr><td><code>minOrderText</code></td><td></td><td>text</td><td>1 piece</td></tr>
+<tr><td><code>quantityPrices</code></td><td></td><td>list</td><td>[{&quot;minQuantity&quot;: 1, &quot;maxQuantity&quot;: 99, &quot;price&quot;: 2.19, &quot;unit&quot;: &quot;piec...</td></tr>
+<tr><td><code>soldText</code></td><td></td><td>text</td><td>4 sold</td></tr>
+<tr><td><code>supplierRating</code></td><td></td><td>number</td><td>4.8</td></tr>
 <tr><td><code>supplierCountryCode</code></td><td></td><td>text</td><td>CN</td></tr>
-<tr><td><code>supplierYears</code></td><td></td><td>number</td><td>3</td></tr>
+<tr><td><code>supplierYears</code></td><td></td><td>number</td><td>2</td></tr>
+<tr><td><code>goldSupplier</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>productReviews</code></td><td></td><td>number</td><td>3</td></tr>
+<tr><td><code>supplierType</code></td><td></td><td>text</td><td>Manufacturer</td></tr>
+<tr><td><code>responseTime</code></td><td></td><td>text</td><td>within 5h</td></tr>
+<tr><td><code>onTimeDeliveryRate</code></td><td></td><td>number</td><td>100</td></tr>
+<tr><td><code>samplePrice</code></td><td></td><td>number</td><td>1.5</td></tr>
+<tr><td><code>modelNumber</code></td><td></td><td>text</td><td>PC3217 Series</td></tr>
+<tr><td><code>placeOfOrigin</code></td><td></td><td>text</td><td>Jiangsu, China</td></tr>
+<tr><td><code>attributes</code></td><td></td><td>list</td><td>[{&quot;name&quot;: &quot;Feature&quot;, &quot;value&quot;: &quot;Anti Pill, Breathable, Shrink-Resist...</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -74,13 +88,13 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/alibaba-scraper</cod
 <tr><td><code>maxPrice</code></td><td>number</td><td>Keep offers with a price at or under this one (their lowest tier).</td></tr>
 <tr><td><code>maxMOQ</code></td><td>integer</td><td>Keep offers whose minimum order is this many units or fewer.</td></tr>
 <tr><td><code>supplierCountries</code></td><td>array</td><td>Keep suppliers from these countries: names or codes, for example China, Vietnam, IN, Hong Kong.</td></tr>
-<tr><td><code>verifiedSupplier</code></td><td>boolean</td><td>Keep offers of suppliers with Alibaba&#x27;s verified badge.</td></tr>
+<tr><td><code>verifiedSupplier</code></td><td>boolean</td><td>Keep offers of suppliers with Alibaba&#x27;s Verified badge, read from each offer&#x27;s own page.</td></tr>
 <tr><td><code>tradeAssurance</code></td><td>boolean</td><td>Keep offers of suppliers that take Trade Assurance orders.</td></tr>
 <tr><td><code>minSupplierRating</code></td><td>string</td><td>Keep suppliers rated at least this (out of 5).</td></tr>
-<tr><td><code>minSold</code></td><td>integer</td><td>Keep offers that show at least this many units sold.</td></tr>
-<tr><td><code>certifications</code></td><td>array</td><td>Keep offers with any of these certifications, for example CE, RoHS, FCC.</td></tr>
+<tr><td><code>minSold</code></td><td>integer</td><td>Keep offers that show at least this many units sold on their own page.</td></tr>
+<tr><td><code>certifications</code></td><td>array</td><td>Keep offers with any of these certifications on their own page, for example CE, RoHS, FCC.</td></tr>
+<tr><td><code>offerPages</code></td><td>boolean</td><td>Adds units sold, price tiers, product rating, certifications, the Verified badge, lead time, sample price, category, brand and attributes for the first 48 offers of a...</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
-<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input already returned, so a scheduled run gives each new row once.</td></tr>
 </tbody>
 </table>
 <h2>Ready-made examples</h2>
@@ -94,50 +108,75 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/alibaba-scraper</cod
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;searchTerm&quot;: &quot;led strip lights&quot;,
+    &quot;searchTerm&quot;: &quot;cotton fabric&quot;,
     &quot;page&quot;: 1,
     &quot;position&quot;: 1,
-    &quot;productId&quot;: &quot;1601356499273&quot;,
-    &quot;title&quot;: &quot;5V COB LED Strip 320LED/s 5m TV Backlight 3000K 4000K 6000K CE Rohs FCC Certified Landscape Lighting Flexible Strip Light&quot;,
-    &quot;priceMin&quot;: 0.42,
-    &quot;priceMax&quot;: 0.59,
+    &quot;productId&quot;: &quot;1601575990834&quot;,
+    &quot;title&quot;: &quot;100% Cotton 4.1oz Denim Fabric Factory Price 32S Twill Woven Denim Fabric for Garment Shirt Plain Style Yarn Dyed Cotton Denim&quot;,
+    &quot;priceMin&quot;: 2.19,
+    &quot;priceMax&quot;: 2.19,
     &quot;currency&quot;: &quot;USD&quot;,
-    &quot;priceText&quot;: &quot;$0.42-0.59&quot;,
-    &quot;minOrder&quot;: 5,
-    &quot;minOrderUnit&quot;: &quot;meters&quot;,
-    &quot;minOrderText&quot;: &quot;5 meters&quot;,
-    &quot;supplierRating&quot;: 4.6,
-    &quot;supplierReviews&quot;: 476,
-    &quot;supplierName&quot;: &quot;Shenzhen Chengjie Lighting Co., Ltd.&quot;,
+    &quot;priceText&quot;: &quot;$2.19&quot;,
+    &quot;minOrder&quot;: 1,
+    &quot;minOrderUnit&quot;: &quot;piece&quot;,
+    &quot;minOrderText&quot;: &quot;1 piece&quot;,
+    &quot;quantityPrices&quot;: [
+      {
+        &quot;minQuantity&quot;: 1,
+        &quot;maxQuantity&quot;: 99,
+        &quot;price&quot;: 2.19,
+        &quot;unit&quot;: &quot;piece&quot;
+      },
+      {
+        &quot;minQuantity&quot;: 100,
+        &quot;maxQuantity&quot;: 999,
+        &quot;price&quot;: 2.14,
+        &quot;unit&quot;: &quot;piece&quot;
+      },
+      {
+        &quot;minQuantity&quot;: 1000,
+        &quot;maxQuantity&quot;: 9999,
+        &quot;price&quot;: 2.09,
+        &quot;unit&quot;: &quot;piece&quot;
+      }
+    ],
+    &quot;sold&quot;: 4,
+    &quot;soldText&quot;: &quot;4 sold&quot;,
+    &quot;productRating&quot;: 5,
+    &quot;supplierRating&quot;: 4.8,
+    &quot;supplierReviews&quot;: 44,
+    &quot;supplierName&quot;: &quot;Foshan Hongxing Textile Co., Ltd.&quot;,
     &quot;supplierCountry&quot;: &quot;China&quot;,
     &quot;supplierCountryCode&quot;: &quot;CN&quot;,
-    &quot;supplierYears&quot;: 3,
+    &quot;supplierYears&quot;: 2,
+    &quot;goldSupplier&quot;: true,
+    &quot;verifiedSupplier&quot;: false,
     &quot;tradeAssurance&quot;: false,
-    &quot;image&quot;: &quot;https://s.alicdn.com/@sc04/kf/He19cc81c05eb4402be4ecab1a5b35b76g.jpg&quot;,
-    &quot;url&quot;: &quot;https://www.alibaba.com/product-detail/5V-COB-LED-Strip-320LED-s_1601356499273.html?selectedCarrierCode=SEMI_MANAGED_STANDARD%40%40STANDA...&quot;
-  },
-  {
-    &quot;searchTerm&quot;: &quot;led strip lights&quot;,
-    &quot;page&quot;: 1,
-    &quot;position&quot;: 2,
-    &quot;productId&quot;: &quot;1600891006286&quot;,
-    &quot;title&quot;: &quot;0.5-5M 1Set LED Colorful Light Strip 60LEDs/M 2835 RGB USB 5V Mini LED Controller 3 17 24 44 Key Remote Blue Tooth APP Control&quot;,
-    &quot;priceMin&quot;: 1.03,
-    &quot;priceMax&quot;: 4.73,
-    &quot;currency&quot;: &quot;USD&quot;,
-    &quot;priceText&quot;: &quot;$1.03-4.73&quot;,
-    &quot;minOrder&quot;: 2,
-    &quot;minOrderUnit&quot;: &quot;sets&quot;,
-    &quot;minOrderText&quot;: &quot;2 sets&quot;,
-    &quot;supplierRating&quot;: 4.6,
-    &quot;supplierReviews&quot;: 105,
-    &quot;supplierName&quot;: &quot;Shenzhen Chuhong Trading Co., Ltd.&quot;,
-    &quot;supplierCountry&quot;: &quot;China&quot;,
-    &quot;supplierCountryCode&quot;: &quot;CN&quot;,
-    &quot;supplierYears&quot;: 6,
-    &quot;tradeAssurance&quot;: false,
-    &quot;image&quot;: &quot;https://s.alicdn.com/@sc04/kf/Ha800f16382bb4a93b8befae8e8df4150C.jpg&quot;,
-    &quot;url&quot;: &quot;https://www.alibaba.com/product-detail/0-5-5M-1Set-LED-Colorful_1600891006286.html?priceId=b2f5fbae6b70499fac85fc531d5f420b&quot;
+    &quot;image&quot;: &quot;https://s.alicdn.com/@sc04/kf/H8558eeb6d63d4ecead803d26c23ae91bm.jpg&quot;,
+    &quot;url&quot;: &quot;https://www.alibaba.com/product-detail/100-Cotton-4-1oz-Denim-Fabric_1601575990834.html&quot;,
+    &quot;productReviews&quot;: 3,
+    &quot;supplierType&quot;: &quot;Manufacturer&quot;,
+    &quot;responseTime&quot;: &quot;within 5h&quot;,
+    &quot;onTimeDeliveryRate&quot;: 100,
+    &quot;leadTimeDays&quot;: 7,
+    &quot;samplePrice&quot;: 1.5,
+    &quot;category&quot;: &quot;Fabric &amp; Textile Raw Material &gt; Fabric &gt; Denim Fabric&quot;,
+    &quot;modelNumber&quot;: &quot;PC3217 Series&quot;,
+    &quot;placeOfOrigin&quot;: &quot;Jiangsu, China&quot;,
+    &quot;attributes&quot;: [
+      {
+        &quot;name&quot;: &quot;Feature&quot;,
+        &quot;value&quot;: &quot;Anti Pill, Breathable, Shrink-Resistant, No Stretch, Anti-Static&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Pattern&quot;,
+        &quot;value&quot;: &quot;Yarn Dyed&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Use&quot;,
+        &quot;value&quot;: &quot;Baby &amp; Kids, T-Shirt, Shoes, Uniform, Jeans, Apparel-shirts &amp; Blouses&quot;
+      }
+    ]
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -213,7 +252,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/alibaba-scraper&quot;)
 <li>Reads Alibaba&#x27;s public keyword pages (alibaba.com/wholesale/...). Its search box pages, where Alibaba filters and sorts on its side, are closed to automated access in robots.txt, so the filters...</li>
 <li>The link of a filtered alibaba.com search brings its filters along: price, minimum order, supplier country, Trade Assurance, Verified Supplier and product certification are read from the link and...</li>
 <li>Most product keywords have a page. When one has none, the run tries the plural once and logs the keyword if that has none either.</li>
-<li>Prices are as shown to a visitor of the English site, usually in US dollars; quantityPrices lists the price per quantity tier when the page shows tiers.</li>
+<li>Prices are as shown to a visitor of the English site, usually in US dollars; quantityPrices lists the price per quantity tier for offers priced by tier (others show one price range).</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Alibaba Scraper return?</h3>
@@ -231,9 +270,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/alibaba-scraper&quot;)
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/alibaba-scraper">Open Alibaba Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/ricardo-scraper/">Ricardo Scraper</a>: Ricardo scraper for Swiss marketplace listings: title, price in CHF, current bid, bids, buy now price, end...</li>
-<li><a href="/amazon-product-scraper/">Amazon Product Scraper</a>: Scrape Amazon product pages from ASINs or links: title, brand, price, rating, stock, images, sales rank.</li>
+<li><a href="/amazon-product-scraper/">Amazon Product Scraper</a>: Scrape product pages of Amazon.com and 4 more Amazon stores (Brazil, Australia, Japan, Singapore) from ASIN...</li>
 <li><a href="/tiktok-shop-product-scraper/">TikTok Shop Scraper</a>: TikTok Shop product scraper for product pages in the United States from product links or IDs: title, price,...</li>
+<li><a href="/aliexpress-scraper/">AliExpress Scraper</a>: AliExpress scraper for search results as product rows: product ID, title, sale price, discount, original pr...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

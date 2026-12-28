@@ -62,7 +62,7 @@ Compañía multinacional especializada en soluciones de ...</td></tr>
     &quot;contador&quot;
   ],
   &quot;location&quot;: &quot;Bogotá&quot;,
-  &quot;includeDetails&quot;: false,
+  &quot;includeDetails&quot;: true,
   &quot;maxItems&quot;: 20
 }</code></pre>
 <table>
@@ -142,7 +142,7 @@ client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
 run_input = {&#x27;keywords&#x27;: [&#x27;contador&#x27;],
  &#x27;location&#x27;: &#x27;Bogotá&#x27;,
- &#x27;includeDetails&#x27;: False,
+ &#x27;includeDetails&#x27;: True,
  &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/elempleo-scraper&quot;).call(run_input=run_input)
@@ -158,7 +158,7 @@ const input = {
     &quot;contador&quot;
   ],
   &quot;location&quot;: &quot;Bogotá&quot;,
-  &quot;includeDetails&quot;: false,
+  &quot;includeDetails&quot;: true,
   &quot;maxItems&quot;: 20
 };
 
@@ -169,7 +169,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~elempleo-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;keywords&quot;: [&quot;contador&quot;], &quot;location&quot;: &quot;Bogotá&quot;, &quot;includeDetails&quot;: false, &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;keywords&quot;: [&quot;contador&quot;], &quot;location&quot;: &quot;Bogotá&quot;, &quot;includeDetails&quot;: true, &quot;maxItems&quot;: 20}&#x27;
 </code></pre><p>Ready-to-run example scripts: <a href="https://github.com/voidd0/elempleo-scraper">example repository on GitHub</a>.</p>
 <h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
@@ -192,7 +192,7 @@ tool = ApifyActorsTool(&quot;v0iddo/elempleo-scraper&quot;)
 
 run_input = {&#x27;keywords&#x27;: [&#x27;contador&#x27;],
  &#x27;location&#x27;: &#x27;Bogotá&#x27;,
- &#x27;includeDetails&#x27;: False,
+ &#x27;includeDetails&#x27;: True,
  &#x27;maxItems&#x27;: 20}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
@@ -212,7 +212,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/elempleo-scraper&quot;)
 <ul>
 <li>One search runs per search term, in the city you chose or in all of Colombia. Pasted search URLs are read as they are, without their filter parameters. Postings are unique by ID across the whole...</li>
 <li>salaryText is the salary as the posting shows it: elempleo shows a band in millions of pesos a month (&quot;$2,5 a $3 millones&quot;). salaryMin and salaryMax are that band in COP (2500000 and 3000000)...</li>
-<li>description is the text the search page shows (up to about 2,000 characters); with posting details on it is the posting&#x27;s full text. datePosted, validThrough, employmentType (the posting&#x27;s...</li>
+<li>description is the text the search page shows (up to about 2,000 characters); with posting details on it is the posting&#x27;s full text. validThrough, employmentType (the posting&#x27;s schema.org value)...</li>
 <li>confidentialEmployer is true when elempleo hides the employer (&quot;Empresa confidencial&quot;). An employer listed under a private person&#x27;s name is left empty.</li>
 </ul>
 <h2>FAQ</h2>

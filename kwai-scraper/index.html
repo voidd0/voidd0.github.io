@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kwai Scraper: Videos, Views, Likes and Creator Stats | vøiddo</title>
+<title>Kwai Scraper: JSON/CSV via API and Python | vøiddo</title>
 <meta name="description" content="Kwai scraper for public videos and creators: caption, hashtags, views, likes, comment and share counts, dur... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/kwai-scraper/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Kwai Scraper: Videos, Views, Likes and Creator Stats | vøiddo">
+<meta property="og:title" content="Kwai Scraper: JSON/CSV via API and Python | vøiddo">
 <meta property="og:description" content="Kwai scraper for public videos and creators: caption, hashtags, views, likes, comment and share counts, dur... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/kwai-scraper/">
 <link rel="stylesheet" href="/style.css">
@@ -17,7 +17,7 @@
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Social media and publishing</nav>
-<h1>Kwai Scraper: how to get Videos, Views, Likes and Creator Stats as JSON/CSV (API, Python, no code)</h1>
+<h1>Kwai Scraper: how to get the data as JSON/CSV (API, Python, no code)</h1>
 <p class="lead">Kwai scraper for public videos and creators: caption, hashtags, views, likes, comment and share counts, duration, posted date, thumbnail and music, with the creator&#x27;s followers, total likes, video count and bio. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/kwai-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/kwai-scraper">Open Kwai Scraper on Apify</a></p>
@@ -66,8 +66,8 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/kwai-scraper</code> 
 <tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional. Only videos posted in the last N days.</td></tr>
 <tr><td><code>includePlaylists</code></td><td>boolean</td><td>Videos of a creator past the 20 newest: the videos of each of its playlists, one page per playlist.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
-<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same State key, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
-<tr><td><code>stateKey</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same Feed name, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
+<tr><td><code>feedName</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
 </tbody>
 </table>
 <h2>Output sample</h2>

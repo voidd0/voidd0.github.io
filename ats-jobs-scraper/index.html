@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Greenhouse, Lever, Workday and Ashby jobs scraper: job postings | vøiddo</title>
-<meta name="description" content="ATS jobs scraper for career site jobs from 11 systems: Greenhouse, Lever, Workday, Ashby, SmartRecruiters,... Python, JavaScript and cURL code, sample output and price per...">
+<meta name="description" content="ATS jobs scraper for career site jobs. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
 <link rel="canonical" href="https://voidd0.github.io/ats-jobs-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Greenhouse, Lever, Workday and Ashby jobs scraper: job postings | vøiddo">
-<meta property="og:description" content="ATS jobs scraper for career site jobs from 11 systems: Greenhouse, Lever, Workday, Ashby, SmartRecruiters,... Python, JavaScript and cURL code, sample output and price per...">
+<meta property="og:description" content="ATS jobs scraper for career site jobs. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
 <meta property="og:url" content="https://voidd0.github.io/ats-jobs-scraper/">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Greenhouse, Lever, Workday and Ashby jobs scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include ats, company, title, department, location, remote, workplaceType, employmentType, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Greenhouse, Lever, Workday and Ashby jobs scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/ats-jobs-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$3.00 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. Higher Apify plans pay less per result, down to $2.10 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
@@ -18,7 +18,7 @@
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
 <h1>Greenhouse, Lever, Workday and Ashby jobs scraper: how to get job postings as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">ATS jobs scraper for career site jobs from 11 systems: Greenhouse, Lever, Workday, Ashby, SmartRecruiters, Workable and more. This guide shows the output fields, a working input, and
+<p class="lead">ATS jobs scraper for career site jobs. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/ats-jobs-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/ats-jobs-scraper">Open Greenhouse, Lever, Workday and Ashby jobs scraper on Apify</a></p>
 <h2>More on voiddo.com</h2>
@@ -57,27 +57,29 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/ats-jobs-scraper</co
 <h2>Input example</h2>
 <p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
 <pre><code>{
-  &quot;companies&quot;: [
-    &quot;https://job-boards.greenhouse.io/discord&quot;,
-    &quot;https://jobs.lever.co/spotify&quot;,
-    &quot;https://apply.workable.com/huggingface&quot;
+  &quot;titleKeywords&quot;: [
+    &quot;data engineer&quot;
   ],
   &quot;includeDescription&quot;: true,
-  &quot;maxItems&quot;: 50,
-  &quot;maxJobsPerCompany&quot;: 20
+  &quot;maxItems&quot;: 50
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>companies</code></td><td>array</td><td>One company per line, at most 200.</td></tr>
-<tr><td><code>titleKeywords</code></td><td>array</td><td>Optional. Only postings whose title contains at least one of these words or phrases are returned.</td></tr>
-<tr><td><code>locationContains</code></td><td>string</td><td>Optional text such as Berlin, Remote, Canada or US.</td></tr>
-<tr><td><code>remoteOnly</code></td><td>boolean</td><td>Return only postings that are marked remote or say remote in their location.</td></tr>
-<tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional. 0 or empty means no date limit.</td></tr>
+<tr><td><code>titleKeywords</code></td><td>array</td><td>Words or phrases a job title must contain, one per line; any one is enough.</td></tr>
+<tr><td><code>excludeKeywords</code></td><td>array</td><td>Optional. Jobs whose title contains one of these words are left out, for example senior or intern.</td></tr>
+<tr><td><code>locations</code></td><td>array</td><td>Optional. Countries, states, cities or Remote, one per line; any one is enough.</td></tr>
+<tr><td><code>workplaceTypes</code></td><td>array</td><td>Optional. Jobs whose posting does not say how the work is done are left out when you choose here.</td></tr>
+<tr><td><code>employmentTypes</code></td><td>array</td><td>Optional. Greenhouse postings do not name one, so they are left out when you choose here.</td></tr>
+<tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional. 1 keeps the jobs of the last 24 hours, 7 the last week.</td></tr>
+<tr><td><code>minSalary</code></td><td>integer</td><td>Optional, such as 120000.</td></tr>
+<tr><td><code>hasSalary</code></td><td>boolean</td><td>Leave out jobs without a published pay range.</td></tr>
+<tr><td><code>descriptionSearch</code></td><td>array</td><td>Optional. Only jobs whose title or description contains one of these, for example Kubernetes or visa sponsorship.</td></tr>
+<tr><td><code>companies</code></td><td>array</td><td>Optional. One company per line, at most 200: a careers page link such as https://job-boards.greenhouse.io/discord, https://jobs.lever.co/spotify, https://jobs.ashbyhq....</td></tr>
+<tr><td><code>ats</code></td><td>array</td><td>Optional. Only jobs from these systems.</td></tr>
+<tr><td><code>maxJobsPerCompany</code></td><td>integer</td><td>Optional. So that one large employer does not fill the run.</td></tr>
 <tr><td><code>includeDescription</code></td><td>boolean</td><td>Add the job description as plain text.</td></tr>
-<tr><td><code>maxJobsPerCompany</code></td><td>integer</td><td>Optional. Stop reading a company after this many matching postings and go on to the next one, so a large employer first in the list does not fill the whole run.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
-<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input already returned, so a scheduled run gives each new row once.</td></tr>
 </tbody>
 </table>
 <h2>Ready-made examples</h2>
@@ -132,12 +134,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/ats-jobs-scraper</co
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;companies&#x27;: [&#x27;https://job-boards.greenhouse.io/discord&#x27;,
-               &#x27;https://jobs.lever.co/spotify&#x27;,
-               &#x27;https://apply.workable.com/huggingface&#x27;],
- &#x27;includeDescription&#x27;: True,
- &#x27;maxItems&#x27;: 50,
- &#x27;maxJobsPerCompany&#x27;: 20}
+run_input = {&#x27;titleKeywords&#x27;: [&#x27;data engineer&#x27;], &#x27;includeDescription&#x27;: True, &#x27;maxItems&#x27;: 50}
 
 run = client.actor(&quot;v0iddo/ats-jobs-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -148,14 +145,11 @@ for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
 const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
 
 const input = {
-  &quot;companies&quot;: [
-    &quot;https://job-boards.greenhouse.io/discord&quot;,
-    &quot;https://jobs.lever.co/spotify&quot;,
-    &quot;https://apply.workable.com/huggingface&quot;
+  &quot;titleKeywords&quot;: [
+    &quot;data engineer&quot;
   ],
   &quot;includeDescription&quot;: true,
-  &quot;maxItems&quot;: 50,
-  &quot;maxJobsPerCompany&quot;: 20
+  &quot;maxItems&quot;: 50
 };
 
 const run = await client.actor(&#x27;v0iddo/ats-jobs-scraper&#x27;).call(input);
@@ -165,7 +159,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~ats-jobs-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;companies&quot;: [&quot;https://job-boards.greenhouse.io/discord&quot;, &quot;https://jobs.lever.co/spotify&quot;, &quot;https://apply.workable.com/huggingface&quot;], &quot;includeDescription&quot;: true, &quot;maxItems&quot;: 50, &quot;maxJobsPerCompany&quot;: 20}&#x27;
+  -d &#x27;{&quot;titleKeywords&quot;: [&quot;data engineer&quot;], &quot;includeDescription&quot;: true, &quot;maxItems&quot;: 50}&#x27;
 </code></pre><p>Ready-to-run example scripts: <a href="https://github.com/voidd0/greenhouse-lever-workday-jobs-api">example repository on GitHub</a>.</p>
 <h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
@@ -186,12 +180,7 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/ats-jobs-scraper&quot;)
 
-run_input = {&#x27;companies&#x27;: [&#x27;https://job-boards.greenhouse.io/discord&#x27;,
-               &#x27;https://jobs.lever.co/spotify&#x27;,
-               &#x27;https://apply.workable.com/huggingface&#x27;],
- &#x27;includeDescription&#x27;: True,
- &#x27;maxItems&#x27;: 50,
- &#x27;maxJobsPerCompany&#x27;: 20}
+run_input = {&#x27;titleKeywords&#x27;: [&#x27;data engineer&#x27;], &#x27;includeDescription&#x27;: True, &#x27;maxItems&#x27;: 50}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -208,10 +197,10 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/ats-jobs-scraper&quot;)
 <p>$3.00 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. Higher Apify plans pay less per result, down to $2.10 per 1,000. See the <a href="https://apify.com/v0iddo/ats-jobs-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>Give up to 200 companies: careers page links, company domains (ramp.com), company names (Hugging Face) or board names (greenhouse:stripe). A domain is read through its careers page, which names...</li>
+<li>Without companies, a run searches 9,149 public job boards on Greenhouse, Lever and Ashby and Workable&#x27;s job search. The list of boards and the words of their job titles are renewed every two...</li>
+<li>Give up to 200 companies to read only those: careers page links, company domains (ramp.com), company names (Hugging Face) or board names (greenhouse:stripe). A domain is read through its careers...</li>
+<li>Rows come in the order the boards answer, not by date. For a daily feed set Posted within days to 1 or turn on Only new results.</li>
 <li>Supported: Greenhouse, Lever (also the EU instance), Workday, Workable, Ashby, SmartRecruiters, Teamtailor, Pinpoint, Recruitee, Personio and BambooHR.</li>
-<li>Input names of the popular career site job listing actors work here as they are: timeRange, limit, titleSearch, titleExclusionSearch, locationSearch, locationExclusionSearch, descriptionSearch...</li>
-<li>Every row has the same fields for every system. A field the source does not publish is empty. Company is the board name (for example discord); Company name, website and logo are filled where the...</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Greenhouse, Lever, Workday and Ashby jobs scraper return?</h3>

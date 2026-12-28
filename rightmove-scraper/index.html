@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rightmove Scraper: UK Property for Sale and to Rent | vøiddo</title>
-<meta name="description" content="Rightmove scraper for property listings for sale or to rent across the UK: price, address, bedrooms, bathro... Python, JavaScript and cURL code, sample output and price...">
+<title>Rightmove Scraper: UK Homes for Sale, Rent and Sold Prices | vøiddo</title>
+<meta name="description" content="Rightmove scraper for UK homes for sale, to rent, new homes and sold house prices. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
 <link rel="canonical" href="https://voidd0.github.io/rightmove-scraper/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Rightmove Scraper: UK Property for Sale and to Rent | vøiddo">
-<meta property="og:description" content="Rightmove scraper for property listings for sale or to rent across the UK: price, address, bedrooms, bathro... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:title" content="Rightmove Scraper: UK Homes for Sale, Rent and Sold Prices | vøiddo">
+<meta property="og:description" content="Rightmove scraper for UK homes for sale, to rent, new homes and sold house prices. Python, JavaScript and cURL code, sample output and price per 1,000 results.">
 <meta property="og:url" content="https://voidd0.github.io/rightmove-scraper/">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Rightmove Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include propertyId, displayAddress, priceText, price, currency, bedrooms, bathrooms, propertyType, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Rightmove Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/rightmove-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.70 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
@@ -17,8 +17,8 @@
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Real estate listings</nav>
-<h1>Rightmove Scraper: how to get UK Property for Sale and to Rent as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Rightmove scraper for property listings for sale or to rent across the UK: price, address, bedrooms, bathrooms, property type, estate agent branch, added or reduced date, coordinates, photo and link. This guide shows the output fields, a working input, and
+<h1>Rightmove Scraper: how to get UK Homes for Sale, Rent and Sold Prices as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Rightmove scraper for UK homes for sale, to rent, new homes and sold house prices. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/rightmove-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/rightmove-scraper">Open Rightmove Scraper on Apify</a></p>
 <h2>What data you get</h2>
@@ -26,29 +26,51 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rightmove-scraper</c
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>propertyId</code></td><td>Property ID</td><td>text</td><td>95870379</td></tr>
-<tr><td><code>displayAddress</code></td><td>Address</td><td>text</td><td>Houldsworth Street, Reddish, Stockport, Greater Manchester, SK5</td></tr>
-<tr><td><code>priceText</code></td><td>Price</td><td>text</td><td>£150,000</td></tr>
-<tr><td><code>price</code></td><td>Price (number)</td><td>number</td><td>150000</td></tr>
+<tr><td><code>propertyId</code></td><td>Property ID</td><td>text</td><td>93418686</td></tr>
+<tr><td><code>displayAddress</code></td><td>Address</td><td>text</td><td>Lumina Village, Old Trafford, Manchester, M16</td></tr>
+<tr><td><code>priceText</code></td><td>Price</td><td>text</td><td>£176,800</td></tr>
+<tr><td><code>price</code></td><td>Price (number)</td><td>number</td><td>176800</td></tr>
 <tr><td><code>currency</code></td><td>Currency</td><td>text</td><td>GBP</td></tr>
-<tr><td><code>bedrooms</code></td><td>Bedrooms</td><td>number</td><td>1</td></tr>
-<tr><td><code>bathrooms</code></td><td>Bathrooms</td><td>number</td><td>2</td></tr>
-<tr><td><code>propertyType</code></td><td>Type</td><td>text</td><td>Flat</td></tr>
-<tr><td><code>propertySubType</code></td><td>Sub type</td><td>text</td><td>Flat</td></tr>
-<tr><td><code>agent</code></td><td>Agent branch</td><td>text</td><td>Bridgfords, Stockport</td></tr>
-<tr><td><code>addedOrReduced</code></td><td>Added or reduced</td><td>text</td><td>Added on 26/11/2026</td></tr>
+<tr><td><code>bedrooms</code></td><td>Bedrooms</td><td>number</td><td>3</td></tr>
+<tr><td><code>bathrooms</code></td><td>Bathrooms</td><td>number</td><td>3</td></tr>
+<tr><td><code>propertyType</code></td><td>Type</td><td>text</td><td>House</td></tr>
+<tr><td><code>propertySubType</code></td><td>Sub type</td><td>text</td><td>Town House</td></tr>
+<tr><td><code>tenure</code></td><td>Tenure</td><td>text</td><td>LEASEHOLD</td></tr>
+<tr><td><code>status</code></td><td>Status</td><td>text</td><td></td></tr>
+<tr><td><code>agent</code></td><td>Agent branch</td><td>text</td><td>Bridgfords, Chorlton</td></tr>
+<tr><td><code>addedOrReduced</code></td><td>Added or reduced</td><td>text</td><td>Reduced yesterday</td></tr>
+<tr><td><code>soldDate</code></td><td>Sold on</td><td>date</td><td></td></tr>
 <tr><td><code>image</code></td><td>Photo</td><td>image URL</td><td>https://media.rightmove.co.uk:443/dir/crop/10:9-16:9/property-photo...</td></tr>
-<tr><td><code>url</code></td><td>Listing</td><td>URL</td><td>https://www.rightmove.co.uk/properties/95870379</td></tr>
-<tr><td><code>updatedAt</code></td><td></td><td>text</td><td>2026-11-26T10:26:03Z</td></tr>
-<tr><td><code>latitude</code></td><td></td><td>number</td><td>53.43987</td></tr>
-<tr><td><code>longitude</code></td><td></td><td>number</td><td>-2.16525</td></tr>
+<tr><td><code>url</code></td><td>Listing</td><td>URL</td><td>https://www.rightmove.co.uk/properties/93418686</td></tr>
+<tr><td><code>channel</code></td><td></td><td>text</td><td>buy</td></tr>
+<tr><td><code>priceQualifier</code></td><td></td><td>text</td><td>Guide Price</td></tr>
+<tr><td><code>summary</code></td><td></td><td>text</td><td>60% Shared Ownership Property. A vibrant new neighbourhood. A styli...</td></tr>
+<tr><td><code>keyFeatures</code></td><td></td><td>list</td><td>[&quot;Shared Ownership up to 75% Available&quot;, &quot;One Parking Sport Availab...</td></tr>
+<tr><td><code>isNewHome</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>isAuction</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>agentUrl</code></td><td></td><td>text</td><td>https://www.rightmove.co.uk/estate-agents/agent/Bridgfords/Chorlton...</td></tr>
+<tr><td><code>firstListedAt</code></td><td></td><td>text</td><td>2026-09-22T09:35:32Z</td></tr>
+<tr><td><code>updatedAt</code></td><td></td><td>text</td><td>2026-12-26T01:41:01Z</td></tr>
+<tr><td><code>latitude</code></td><td></td><td>number</td><td>53.457269</td></tr>
+<tr><td><code>longitude</code></td><td></td><td>number</td><td>-2.287341</td></tr>
+<tr><td><code>images</code></td><td></td><td>list</td><td>[&quot;https://media.rightmove.co.uk/property-photo/d75deb860/93418686/d...</td></tr>
+<tr><td><code>description</code></td><td></td><td>text</td><td>60% Shared Ownership Property. A vibrant new neighbourhood. A styli...</td></tr>
+<tr><td><code>postcode</code></td><td></td><td>text</td><td>M16 0PX</td></tr>
+<tr><td><code>councilTaxBand</code></td><td></td><td>text</td><td>C</td></tr>
+<tr><td><code>serviceChargePerYear</code></td><td></td><td>number</td><td>379</td></tr>
+<tr><td><code>parking</code></td><td></td><td>list</td><td>[&quot;Yes&quot;]</td></tr>
+<tr><td><code>nearestStations</code></td><td></td><td>list</td><td>[{&quot;name&quot;: &quot;Old Trafford Tram Stop&quot;, &quot;miles&quot;: 0.11}, {&quot;name&quot;: &quot;Traff...</td></tr>
+<tr><td><code>floorplans</code></td><td></td><td>list</td><td>[&quot;https://media.rightmove.co.uk/property-floorplan/9621b977b/934186...</td></tr>
+<tr><td><code>agentCompany</code></td><td></td><td>text</td><td>Countrywide UK Sales - Connells</td></tr>
+<tr><td><code>agentAddress</code></td><td></td><td>text</td><td>561 Barlow Moor Road, Chorlton, Manchester, M21 8AN</td></tr>
+<tr><td><code>searchUrl</code></td><td></td><td>text</td><td>https://www.rightmove.co.uk/property-for-sale/find.html?locationIde...</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
 <p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
 <pre><code>{
-  &quot;searchUrls&quot;: [
-    &quot;https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=REGION%5E904&quot;
+  &quot;locations&quot;: [
+    &quot;Manchester&quot;
   ],
   &quot;channel&quot;: &quot;buy&quot;,
   &quot;maxItems&quot;: 20
@@ -56,10 +78,20 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rightmove-scraper</c
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>locations</code></td><td>array</td><td>Towns, cities, postcode areas or stations such as Manchester, SW1A or Leeds Station, or the location identifier from a Rightmove search URL such as REGION^904.</td></tr>
-<tr><td><code>channel</code></td><td>string</td><td>Properties for sale or to rent.</td></tr>
-<tr><td><code>searchUrls</code></td><td>array</td><td>Search result pages copied from your browser, for example https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=REGION%5E87490 .</td></tr>
-<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>locations</code></td><td>array</td><td>Towns, cities, counties, postcodes, postcode areas or stations such as Leeds, Kent, SW11, M4 5GD or Leeds Station.</td></tr>
+<tr><td><code>channel</code></td><td>string</td><td>Applies to the locations above.</td></tr>
+<tr><td><code>searchUrls</code></td><td>array</td><td>Optional. Search result pages, property pages, sold price pages or an estate agent&#x27;s page, copied from your browser.</td></tr>
+<tr><td><code>minPrice</code></td><td>integer</td><td>Optional. For rentals per calendar month.</td></tr>
+<tr><td><code>maxPrice</code></td><td>integer</td><td>Optional. For rentals per calendar month.</td></tr>
+<tr><td><code>minBedrooms</code></td><td>integer</td><td>Optional.</td></tr>
+<tr><td><code>maxBedrooms</code></td><td>integer</td><td>Optional. 0 finds studios only.</td></tr>
+<tr><td><code>propertyTypes</code></td><td>array</td><td>Optional. Empty: all types.</td></tr>
+<tr><td><code>radius</code></td><td>string</td><td>For the locations above: also homes this far outside the place.</td></tr>
+<tr><td><code>maxDaysSinceAdded</code></td><td>string</td><td>Homes added or reduced lately.</td></tr>
+<tr><td><code>keywords</code></td><td>array</td><td>Optional, such as balcony or annexe.</td></tr>
+<tr><td><code>excludeKeywords</code></td><td>array</td><td>Optional. Leaves out homes with one of these in the address, summary, key features or, with full details, the description.</td></tr>
+<tr><td><code>mustHave</code></td><td>array</td><td>Optional. Only homes with all of these.</td></tr>
+<tr><td><code>dontShow</code></td><td>array</td><td>Optional. Kinds of homes to leave out.</td></tr>
 </tbody>
 </table>
 <h2>Ready-made examples</h2>
@@ -71,42 +103,67 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rightmove-scraper</c
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;propertyId&quot;: 95870379,
-    &quot;price&quot;: 150000,
-    &quot;priceText&quot;: &quot;£150,000&quot;,
-    &quot;currency&quot;: &quot;GBP&quot;,
-    &quot;displayAddress&quot;: &quot;Houldsworth Street, Reddish, Stockport, Greater Manchester, SK5&quot;,
-    &quot;bedrooms&quot;: 1,
-    &quot;bathrooms&quot;: 2,
-    &quot;propertyType&quot;: &quot;Flat&quot;,
-    &quot;propertySubType&quot;: &quot;Flat&quot;,
-    &quot;agent&quot;: &quot;Bridgfords, Stockport&quot;,
-    &quot;addedOrReduced&quot;: &quot;Added on 26/11/2026&quot;,
-    &quot;updatedAt&quot;: &quot;2026-11-26T10:26:03Z&quot;,
-    &quot;latitude&quot;: 53.43987,
-    &quot;longitude&quot;: -2.16525,
-    &quot;image&quot;: &quot;https://media.rightmove.co.uk:443/dir/crop/10:9-16:9/property-photo/1a90deeb9/95870379/1a90deeb96660b011b7381ce04d03f54_max_476x317.jpeg&quot;,
-    &quot;url&quot;: &quot;https://www.rightmove.co.uk/properties/95870379&quot;
-  },
-  {
-    &quot;propertyId&quot;: 174820148,
-    &quot;price&quot;: 3500000,
-    &quot;priceText&quot;: &quot;£3,500,000&quot;,
+    &quot;propertyId&quot;: &quot;93418686&quot;,
+    &quot;channel&quot;: &quot;buy&quot;,
+    &quot;price&quot;: 176800,
+    &quot;priceText&quot;: &quot;£176,800&quot;,
     &quot;priceQualifier&quot;: &quot;Guide Price&quot;,
     &quot;currency&quot;: &quot;GBP&quot;,
-    &quot;displayAddress&quot;: &quot;Viadux, Albion Street, Manchester, Greater Manchester, M1&quot;,
+    &quot;displayAddress&quot;: &quot;Lumina Village, Old Trafford, Manchester, M16&quot;,
     &quot;bedrooms&quot;: 3,
-    &quot;bathrooms&quot;: 4,
-    &quot;propertyType&quot;: &quot;Flat&quot;,
-    &quot;propertySubType&quot;: &quot;Penthouse&quot;,
-    &quot;size&quot;: &quot;3,237 sq. ft.&quot;,
-    &quot;agent&quot;: &quot;Savills New Homes, New Homes North West&quot;,
-    &quot;addedOrReduced&quot;: &quot;Added on 23/04/2026&quot;,
-    &quot;updatedAt&quot;: &quot;2026-04-23T09:48:08Z&quot;,
-    &quot;latitude&quot;: 53.475501,
-    &quot;longitude&quot;: -2.249348,
-    &quot;image&quot;: &quot;https://media.rightmove.co.uk:443/dir/crop/10:9-16:9/property-photo/0adb135bd/174820148/0adb135bda6e15161c8869d8255c648a_max_476x317.jpeg&quot;,
-    &quot;url&quot;: &quot;https://www.rightmove.co.uk/properties/174820148&quot;
+    &quot;bathrooms&quot;: 3,
+    &quot;propertyType&quot;: &quot;House&quot;,
+    &quot;propertySubType&quot;: &quot;Town House&quot;,
+    &quot;tenure&quot;: &quot;LEASEHOLD&quot;,
+    &quot;summary&quot;: &quot;60% Shared Ownership Property. A vibrant new neighbourhood. A stylish new home. A place to belong. Discover Lumina Village, Trafford’s ex...&quot;,
+    &quot;keyFeatures&quot;: [
+      &quot;Shared Ownership up to 75% Available&quot;,
+      &quot;One Parking Sport Available&quot;,
+      &quot;Excellently positioned close to the Metro&quot;
+    ],
+    &quot;isNewHome&quot;: true,
+    &quot;isAuction&quot;: false,
+    &quot;agent&quot;: &quot;Bridgfords, Chorlton&quot;,
+    &quot;agentUrl&quot;: &quot;https://www.rightmove.co.uk/estate-agents/agent/Bridgfords/Chorlton-816.html&quot;,
+    &quot;addedOrReduced&quot;: &quot;Reduced yesterday&quot;,
+    &quot;firstListedAt&quot;: &quot;2026-09-22T09:35:32Z&quot;,
+    &quot;updatedAt&quot;: &quot;2026-12-26T01:41:01Z&quot;,
+    &quot;latitude&quot;: 53.457269,
+    &quot;longitude&quot;: -2.287341,
+    &quot;image&quot;: &quot;https://media.rightmove.co.uk:443/dir/crop/10:9-16:9/property-photo/d75deb860/93418686/d75deb86016a51103caac1ff349a0dd0_max_476x317.jpeg&quot;,
+    &quot;images&quot;: [
+      &quot;https://media.rightmove.co.uk/property-photo/d75deb860/93418686/d75deb86016a51103caac1ff349a0dd0.jpeg&quot;,
+      &quot;https://media.rightmove.co.uk/property-photo/ead31ba4d/93418686/ead31ba4dad5a88a8ef0ec59ae252288.jpeg&quot;,
+      &quot;https://media.rightmove.co.uk/property-photo/71297c24d/93418686/71297c24dc447e3961fb9698e315e7a4.jpeg&quot;
+    ],
+    &quot;description&quot;: &quot;60% Shared Ownership Property. A vibrant new neighbourhood. A stylish new home. A place to belong. Discover Lumina Village, Trafford’s ex...&quot;,
+    &quot;postcode&quot;: &quot;M16 0PX&quot;,
+    &quot;councilTaxBand&quot;: &quot;C&quot;,
+    &quot;serviceChargePerYear&quot;: 379,
+    &quot;parking&quot;: [
+      &quot;Yes&quot;
+    ],
+    &quot;nearestStations&quot;: [
+      {
+        &quot;name&quot;: &quot;Old Trafford Tram Stop&quot;,
+        &quot;miles&quot;: 0.11
+      },
+      {
+        &quot;name&quot;: &quot;Trafford Bar Tram Stop&quot;,
+        &quot;miles&quot;: 0.54
+      },
+      {
+        &quot;name&quot;: &quot;Firswood Tram Stop&quot;,
+        &quot;miles&quot;: 0.55
+      }
+    ],
+    &quot;floorplans&quot;: [
+      &quot;https://media.rightmove.co.uk/property-floorplan/9621b977b/93418686/9621b977be4638f2ba04381906ad3fa7.jpeg&quot;
+    ],
+    &quot;agentCompany&quot;: &quot;Countrywide UK Sales - Connells&quot;,
+    &quot;agentAddress&quot;: &quot;561 Barlow Moor Road, Chorlton, Manchester, M21 8AN&quot;,
+    &quot;url&quot;: &quot;https://www.rightmove.co.uk/properties/93418686&quot;,
+    &quot;searchUrl&quot;: &quot;https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=REGION%5E904&amp;sortType=6&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -116,9 +173,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rightmove-scraper</c
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;searchUrls&#x27;: [&#x27;https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=REGION%5E904&#x27;],
- &#x27;channel&#x27;: &#x27;buy&#x27;,
- &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;locations&#x27;: [&#x27;Manchester&#x27;], &#x27;channel&#x27;: &#x27;buy&#x27;, &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/rightmove-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -129,8 +184,8 @@ for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
 const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
 
 const input = {
-  &quot;searchUrls&quot;: [
-    &quot;https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=REGION%5E904&quot;
+  &quot;locations&quot;: [
+    &quot;Manchester&quot;
   ],
   &quot;channel&quot;: &quot;buy&quot;,
   &quot;maxItems&quot;: 20
@@ -143,7 +198,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~rightmove-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;searchUrls&quot;: [&quot;https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=REGION%5E904&quot;], &quot;channel&quot;: &quot;buy&quot;, &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;locations&quot;: [&quot;Manchester&quot;], &quot;channel&quot;: &quot;buy&quot;, &quot;maxItems&quot;: 20}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -163,9 +218,7 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/rightmove-scraper&quot;)
 
-run_input = {&#x27;searchUrls&#x27;: [&#x27;https://www.rightmove.co.uk/property-for-sale/find.html?locationIdentifier=REGION%5E904&#x27;],
- &#x27;channel&#x27;: &#x27;buy&#x27;,
- &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;locations&#x27;: [&#x27;Manchester&#x27;], &#x27;channel&#x27;: &#x27;buy&#x27;, &#x27;maxItems&#x27;: 20}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -182,10 +235,10 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/rightmove-scraper&quot;)
 <p>$1.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.70 per 1,000. See the <a href="https://apify.com/v0iddo/rightmove-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>Rightmove shows at most 42 pages (about 1,000 listings) per search. For a larger area, search its postcode areas or districts separately.</li>
-<li>Each results page also carries one featured listing; rows are unique by property ID across the whole run.</li>
-<li>Place names are looked up with Rightmove&#x27;s own place search. When that search is closed to automated access, the run says so: paste search URLs or location identifiers such as REGION^904 instead.</li>
-<li>price is the amount in the listing currency. For rentals it is per calendar month (priceFrequency monthly); priceText shows the figure as advertised.</li>
+<li>Rightmove shows about 1,000 homes per search. When you ask for more, the rest of the place is read in price bands; after the first 1,000 the rows are then ordered by band.</li>
+<li>Homes without a public price are only in the first 1,000 of a search.</li>
+<li>price is the amount in the listing currency, per priceFrequency for rentals; pricePerMonth is the monthly figure Rightmove shows. The price filters use the monthly figure.</li>
+<li>Sold house prices are HM Land Registry sales shown by Rightmove: 1,000 per search at most, newest first, with earlier sales of the same home in saleHistory.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Rightmove Scraper return?</h3>
@@ -205,7 +258,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/rightmove-scraper&quot;)
 <ul>
 <li><a href="/zillow-scraper/">Zillow Scraper</a>: Zillow scraper for homes for sale, rentals and recently sold properties from search results: price, address...</li>
 <li><a href="/fotocasa-scraper/">Fotocasa Scraper</a>: Fotocasa scraper for property listings for sale or to rent across Spain: price, price drop, rooms, bathroom...</li>
-<li><a href="/homeless-co-il-scraper/">Homeless Scraper</a>: Homeless.co.il scraper for Israel real estate ads: homes to buy or rent and commercial property, from owner...</li>
+<li><a href="/homeless-co-il-scraper/">Homeless Scraper</a>: Homeless.co.il scraper for Israel real estate, with ad.co.il as a second site (85,000 more ads): homes to b...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
