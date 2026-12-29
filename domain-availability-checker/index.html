@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Domain Availability Checker: Bulk RDAP as JSON/CSV | vøiddo</title>
+<title>Domain Name Checker: JSON/CSV via API and Python | vøiddo</title>
 <meta name="description" content="Domain availability checker for domains in bulk: one row per domain with available or registered, registrar... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/domain-availability-checker/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Domain Availability Checker: Bulk RDAP as JSON/CSV | vøiddo">
+<meta property="og:title" content="Domain Name Checker: JSON/CSV via API and Python | vøiddo">
 <meta property="og:description" content="Domain availability checker for domains in bulk: one row per domain with available or registered, registrar... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/domain-availability-checker/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Domain Availability Checker return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include domain, available, status, registrar, expirationDate, daysToExpiry, registrationDate, note, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Domain Availability Checker from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/domain-availability-checker with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.70 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Domain Name Checker return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include domain, available, status, registrar, expirationDate, daysToExpiry, registrationDate, note, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Domain Name Checker from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/domain-availability-checker with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.70 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Developer data, packages and registries</nav>
-<h1>Domain Availability Checker: how to get Bulk RDAP as JSON/CSV (API, Python, no code)</h1>
+<h1>Domain Name Checker: how to get the data as JSON/CSV (API, Python, no code)</h1>
 <p class="lead">Domain availability checker for domains in bulk: one row per domain with available or registered, registrar, creation and expiry dates and days to expiry, straight from the registry that runs the TLD (RDAP). This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/domain-availability-checker</code> on Apify.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/domain-availability-checker">Open Domain Availability Checker on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/domain-availability-checker">Open Domain Name Checker on Apify</a></p>
 <h2>More on voiddo.com</h2>
 <ul>
 <li>Step by step: <a href="https://voiddo.com/export/domain-availability-checker/?src=gh-guides">https://voiddo.com/export/domain-availability-checker/</a></li>
@@ -36,15 +36,15 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/domain-availability-
 <tr><td><code>status</code></td><td>Status</td><td>text</td><td>registered</td></tr>
 <tr><td><code>registrar</code></td><td>Registrar</td><td>text</td><td>MarkMonitor Inc.</td></tr>
 <tr><td><code>expirationDate</code></td><td>Expires</td><td>date</td><td>2028-09-14T04:00:00Z</td></tr>
-<tr><td><code>daysToExpiry</code></td><td>Days to expiry</td><td>number</td><td>655</td></tr>
+<tr><td><code>daysToExpiry</code></td><td>Days to expiry</td><td>number</td><td>625</td></tr>
 <tr><td><code>registrationDate</code></td><td>Registered</td><td>date</td><td>1997-09-15T04:00:00Z</td></tr>
 <tr><td><code>note</code></td><td>Note</td><td>text</td><td></td></tr>
 <tr><td><code>input</code></td><td></td><td>text</td><td>google.com</td></tr>
 <tr><td><code>tld</code></td><td></td><td>text</td><td>com</td></tr>
-<tr><td><code>ageDays</code></td><td></td><td>number</td><td>10666</td></tr>
+<tr><td><code>ageDays</code></td><td></td><td>number</td><td>10696</td></tr>
 <tr><td><code>domainStatus</code></td><td></td><td>list</td><td>[&quot;client delete prohibited&quot;, &quot;client transfer prohibited&quot;, &quot;client ...</td></tr>
 <tr><td><code>registry</code></td><td></td><td>text</td><td>https://rdap.verisign.com/com/v1/</td></tr>
-<tr><td><code>checkedAt</code></td><td></td><td>text</td><td>2026-11-28T04:29:25+00:00</td></tr>
+<tr><td><code>checkedAt</code></td><td></td><td>text</td><td>2026-12-28T11:22:36+00:00</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -63,7 +63,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/domain-availability-
     &quot;voiddo-availability-sample-7q3.org&quot;,
     &quot;shop.github.com&quot;
   ],
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 1000
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
@@ -89,15 +89,15 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/domain-availability-
     &quot;registrar&quot;: &quot;MarkMonitor Inc.&quot;,
     &quot;registrationDate&quot;: &quot;1997-09-15T04:00:00Z&quot;,
     &quot;expirationDate&quot;: &quot;2028-09-14T04:00:00Z&quot;,
-    &quot;daysToExpiry&quot;: 655,
-    &quot;ageDays&quot;: 10666,
+    &quot;daysToExpiry&quot;: 625,
+    &quot;ageDays&quot;: 10696,
     &quot;domainStatus&quot;: [
       &quot;client delete prohibited&quot;,
       &quot;client transfer prohibited&quot;,
       &quot;client update prohibited&quot;
     ],
     &quot;registry&quot;: &quot;https://rdap.verisign.com/com/v1/&quot;,
-    &quot;checkedAt&quot;: &quot;2026-11-28T04:29:25+00:00&quot;
+    &quot;checkedAt&quot;: &quot;2026-12-28T11:22:36+00:00&quot;
   },
   {
     &quot;input&quot;: &quot;github.com&quot;,
@@ -108,15 +108,15 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/domain-availability-
     &quot;registrar&quot;: &quot;MarkMonitor Inc.&quot;,
     &quot;registrationDate&quot;: &quot;2007-10-09T18:20:50Z&quot;,
     &quot;expirationDate&quot;: &quot;2028-10-09T18:20:50Z&quot;,
-    &quot;daysToExpiry&quot;: 681,
-    &quot;ageDays&quot;: 6989,
+    &quot;daysToExpiry&quot;: 651,
+    &quot;ageDays&quot;: 7019,
     &quot;domainStatus&quot;: [
       &quot;client delete prohibited&quot;,
       &quot;client transfer prohibited&quot;,
       &quot;client update prohibited&quot;
     ],
     &quot;registry&quot;: &quot;https://rdap.verisign.com/com/v1/&quot;,
-    &quot;checkedAt&quot;: &quot;2026-11-28T04:29:25+00:00&quot;
+    &quot;checkedAt&quot;: &quot;2026-12-28T11:22:36+00:00&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -137,7 +137,7 @@ run_input = {&#x27;domains&#x27;: [&#x27;google.com&#x27;,
              &#x27;voiddo-availability-sample-7q3.com&#x27;,
              &#x27;voiddo-availability-sample-7q3.org&#x27;,
              &#x27;shop.github.com&#x27;],
- &#x27;maxItems&#x27;: 20}
+ &#x27;maxItems&#x27;: 1000}
 
 run = client.actor(&quot;v0iddo/domain-availability-checker&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -161,7 +161,7 @@ const input = {
     &quot;voiddo-availability-sample-7q3.org&quot;,
     &quot;shop.github.com&quot;
   ],
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 1000
 };
 
 const run = await client.actor(&#x27;v0iddo/domain-availability-checker&#x27;).call(input);
@@ -171,7 +171,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~domain-availability-checker/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;domains&quot;: [&quot;google.com&quot;, &quot;github.com&quot;, &quot;wikipedia.org&quot;, &quot;python.org&quot;, &quot;mozilla.org&quot;, &quot;voiddo.com&quot;, &quot;bbc.com&quot;, &quot;example.net&quot;, &quot;voiddo-availability-sample-7q3.com&quot;, &quot;voiddo-availability-sample-7q3.org&quot;, &quot;shop.github.com&quot;], &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;domains&quot;: [&quot;google.com&quot;, &quot;github.com&quot;, &quot;wikipedia.org&quot;, &quot;python.org&quot;, &quot;mozilla.org&quot;, &quot;voiddo.com&quot;, &quot;bbc.com&quot;, &quot;example.net&quot;, &quot;voiddo-availability-sample-7q3.com&quot;, &quot;voiddo-availability-sample-7q3.org&quot;, &quot;shop.github.com&quot;], &quot;maxItems&quot;: 1000}&#x27;
 </code></pre><p>Ready-to-run example scripts: <a href="https://github.com/voidd0/domain-availability-checker">example repository on GitHub</a>.</p>
 <h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
@@ -203,7 +203,7 @@ run_input = {&#x27;domains&#x27;: [&#x27;google.com&#x27;,
              &#x27;voiddo-availability-sample-7q3.com&#x27;,
              &#x27;voiddo-availability-sample-7q3.org&#x27;,
              &#x27;shop.github.com&#x27;],
- &#x27;maxItems&#x27;: 20}
+ &#x27;maxItems&#x27;: 1000}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -226,9 +226,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/domain-availability-checker&quot;
 <li>Answered: .com, .net, .org, .app, .dev, .page, .info, .biz, .club, .fr, .nl, .ca, .au and every other extension whose registry runs an open RDAP service. Not answered (status unknown): .io, .de...</li>
 </ul>
 <h2>FAQ</h2>
-<h3>What data does the Domain Availability Checker return?</h3>
+<h3>What data does the Domain Name Checker return?</h3>
 <p>Each result is one row in an Apify dataset. Fields include domain, available, status, registrar, expirationDate, daysToExpiry, registrationDate, note, and more. The table above shows every field with an example value.</p>
-<h3>How do I use the Domain Availability Checker from Python?</h3>
+<h3>How do I use the Domain Name Checker from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/domain-availability-checker</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
@@ -238,10 +238,10 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/domain-availability-checker&quot;
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
 <p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/domain-availability-checker">Open Domain Availability Checker on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/domain-availability-checker">Open Domain Name Checker on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/google-play-scraper/">Google Play Scraper</a>: Google Play scraper for app details: title, developer, rating, ratings count, installs, price, genre, conte...</li>
+<li><a href="/google-play-scraper/">Google Play App Details Scraper</a>: Google Play scraper for app details by package name, link, search word or developer: rating, star counts, e...</li>
 <li><a href="/image-to-text-ocr/">Image to Text OCR</a>: Image to text OCR for photos, screenshots, receipts, signs and scanned pages: the text of each image with i...</li>
 <li><a href="/merge-datasets/">Merge and Dedupe Datasets</a>: Merge datasets from Apify, plus JSON and CSV file links, into one and remove duplicates by chosen fields or...</li>
 </ul>

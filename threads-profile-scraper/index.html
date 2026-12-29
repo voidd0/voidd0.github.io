@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Threads Profile Scraper: Followers, Bio, Links, Posts | vøiddo</title>
-<meta name="description" content="Threads profile scraper for public accounts, no login or cookies: one row for each username with followers,... Python, JavaScript and cURL code, sample output and price...">
+<title>Threads Profile Details Scraper: JSON/CSV via API and Python | vøiddo</title>
+<meta name="description" content="Threads profile scraper for public accounts, no login or cookies: followers, bio, links, verified badge and... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/threads-profile-scraper/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Threads Profile Scraper: Followers, Bio, Links, Posts | vøiddo">
-<meta property="og:description" content="Threads profile scraper for public accounts, no login or cookies: one row for each username with followers,... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:title" content="Threads Profile Details Scraper: JSON/CSV via API and Python | vøiddo">
+<meta property="og:description" content="Threads profile scraper for public accounts, no login or cookies: followers, bio, links, verified badge and... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/threads-profile-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Threads Profile Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include username, fullName, followers, threadsCount, isVerified, avgLikes, engagementRate, lastPostAt, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Threads Profile Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/threads-profile-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.05 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Threads Profile Details Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include username, fullName, followers, threadsCount, isVerified, avgLikes, engagementRate, lastPostAt, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Threads Profile Details Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/threads-profile-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.05 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Social media and publishing</nav>
-<h1>Threads Profile Scraper: how to get Followers, Bio, Links, Posts as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Threads profile scraper for public accounts, no login or cookies: one row for each username with followers, bio, links, verified badge and picture, up to 4 recent posts with likes, replies and reposts, and the average engagement of these posts. This guide shows the output fields, a working input, and
+<h1>Threads Profile Details Scraper: how to get the data as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Threads profile scraper for public accounts, no login or cookies: followers, bio, links, verified badge and average engagement for each username, plus posts as rows: the latest posts of a profile, posts for a word or hashtag and posts by link, with likes, replies, reposts and views. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/threads-profile-scraper</code> on Apify.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/threads-profile-scraper">Open Threads Profile Scraper on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/threads-profile-scraper">Open Threads Profile Details Scraper on Apify</a></p>
 <h2>What data you get</h2>
 <p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
 <table>
@@ -54,12 +54,20 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/threads-profile-scra
     &quot;@natgeo&quot;,
     &quot;@nasa&quot;
   ],
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 1000
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><code>usernames</code></td><td>array</td><td>Threads usernames such as @nasa, or links of Threads or Instagram profiles (the name is the same on both).</td></tr>
+<tr><td><code>profileOutput</code></td><td>string</td><td>One row for the profile, a row for each of its up to 4 latest posts, or both.</td></tr>
+<tr><td><code>keywords</code></td><td>array</td><td>Such as running shoes or #travel.</td></tr>
+<tr><td><code>searchOrder</code></td><td>string</td><td>Which list of the search comes first.</td></tr>
+<tr><td><code>maxPostsPerKeyword</code></td><td>integer</td><td>At most this many posts for each word or hashtag.</td></tr>
+<tr><td><code>postUrls</code></td><td>array</td><td>Links of Threads posts. Each gives one row with its numbers and views.</td></tr>
+<tr><td><code>includeViews</code></td><td>boolean</td><td>Read each post&#x27;s own page for its exact view count, about 3 seconds more for each post.</td></tr>
+<tr><td><code>postedAfter</code></td><td>string</td><td>Only posts newer than a date such as 2026-12-01 or a time back such as 7 days.</td></tr>
+<tr><td><code>minLikes</code></td><td>integer</td><td>Only posts with at least this many likes.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
@@ -134,7 +142,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/threads-profile-scra
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;usernames&#x27;: [&#x27;@nike&#x27;, &#x27;@natgeo&#x27;, &#x27;@nasa&#x27;], &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;usernames&#x27;: [&#x27;@nike&#x27;, &#x27;@natgeo&#x27;, &#x27;@nasa&#x27;], &#x27;maxItems&#x27;: 1000}
 
 run = client.actor(&quot;v0iddo/threads-profile-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -150,7 +158,7 @@ const input = {
     &quot;@natgeo&quot;,
     &quot;@nasa&quot;
   ],
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 1000
 };
 
 const run = await client.actor(&#x27;v0iddo/threads-profile-scraper&#x27;).call(input);
@@ -160,7 +168,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~threads-profile-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;usernames&quot;: [&quot;@nike&quot;, &quot;@natgeo&quot;, &quot;@nasa&quot;], &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;usernames&quot;: [&quot;@nike&quot;, &quot;@natgeo&quot;, &quot;@nasa&quot;], &quot;maxItems&quot;: 1000}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -180,7 +188,7 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/threads-profile-scraper&quot;)
 
-run_input = {&#x27;usernames&#x27;: [&#x27;@nike&#x27;, &#x27;@natgeo&#x27;, &#x27;@nasa&#x27;], &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;usernames&#x27;: [&#x27;@nike&#x27;, &#x27;@natgeo&#x27;, &#x27;@nasa&#x27;], &#x27;maxItems&#x27;: 1000}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -197,15 +205,15 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/threads-profile-scraper&quot;)
 <p>$1.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.05 per 1,000. See the <a href="https://apify.com/v0iddo/threads-profile-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>One username gives one row, about 4 seconds each; a name given twice is read once.</li>
-<li>Threads shows a visitor without login 4 posts of a profile: the newest, and a pinned post on top if the account has one. So a row has at most 4 posts. Older posts, searches, replies of other...</li>
-<li>Average likes and the engagement rate are counted on the account&#x27;s own posts among these 4; reposts of other accounts are listed but not counted.</li>
-<li>A username that does not exist, or that Threads shows only after login, gives no row and costs nothing; the run names it at the end.</li>
+<li>One username gives one row, about 4 seconds each; a name given twice is read once. Posts are in the Posts tab of the output.</li>
+<li>Threads shows a visitor without login 4 posts of a profile: the newest, and a pinned post on top if the account has one. So a profile gives at most 4 posts. Older posts, replies of other people...</li>
+<li>A word or hashtag gives up to about 20 posts from each of three lists of Threads&#x27; search page: top, recent and tags. The lists partly repeat and a post is given once in a run, so about 40 is...</li>
+<li>Views need the post&#x27;s own page, so Add the views of each post takes about 3 seconds more for each post at the same price.</li>
 </ul>
 <h2>FAQ</h2>
-<h3>What data does the Threads Profile Scraper return?</h3>
+<h3>What data does the Threads Profile Details Scraper return?</h3>
 <p>Each result is one row in an Apify dataset. Fields include username, fullName, followers, threadsCount, isVerified, avgLikes, engagementRate, lastPostAt, and more. The table above shows every field with an example value.</p>
-<h3>How do I use the Threads Profile Scraper from Python?</h3>
+<h3>How do I use the Threads Profile Details Scraper from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/threads-profile-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
@@ -215,12 +223,12 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/threads-profile-scraper&quot;)
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
 <p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/threads-profile-scraper">Open Threads Profile Scraper on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/threads-profile-scraper">Open Threads Profile Details Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/tiktok-transcript-scraper/">TikTok Transcript Scraper</a>: TikTok transcript scraper: the speech of public videos as text, by link or for the latest videos of an acco...</li>
-<li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
+<li><a href="/instagram-profile-scraper/">Instagram Profile Scraper</a>: Instagram profile scraper for public accounts, no login or cookies: one row for each username with exact fo...</li>
 <li><a href="/instagram-reels-transcript-scraper/">Instagram Reels Transcript Scraper</a>: Instagram reels transcript scraper: speech to text for public reels and video posts by link, or the latest...</li>
+<li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

@@ -73,7 +73,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/seo-audit</code> on 
     &quot;https://www.joelonsoftware.com/&quot;
   ],
   &quot;maxPagesPerSite&quot;: 5,
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 100
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
@@ -212,7 +212,7 @@ run_input = {&#x27;startUrls&#x27;: [&#x27;https://www.python.org/&#x27;,
                &#x27;https://docs.python.org/3/&#x27;,
                &#x27;https://www.joelonsoftware.com/&#x27;],
  &#x27;maxPagesPerSite&#x27;: 5,
- &#x27;maxItems&#x27;: 20}
+ &#x27;maxItems&#x27;: 100}
 
 run = client.actor(&quot;v0iddo/seo-audit&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -229,7 +229,7 @@ const input = {
     &quot;https://www.joelonsoftware.com/&quot;
   ],
   &quot;maxPagesPerSite&quot;: 5,
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 100
 };
 
 const run = await client.actor(&#x27;v0iddo/seo-audit&#x27;).call(input);
@@ -239,7 +239,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~seo-audit/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;startUrls&quot;: [&quot;https://www.python.org/&quot;, &quot;https://docs.python.org/3/&quot;, &quot;https://www.joelonsoftware.com/&quot;], &quot;maxPagesPerSite&quot;: 5, &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;startUrls&quot;: [&quot;https://www.python.org/&quot;, &quot;https://docs.python.org/3/&quot;, &quot;https://www.joelonsoftware.com/&quot;], &quot;maxPagesPerSite&quot;: 5, &quot;maxItems&quot;: 100}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -263,7 +263,7 @@ run_input = {&#x27;startUrls&#x27;: [&#x27;https://www.python.org/&#x27;,
                &#x27;https://docs.python.org/3/&#x27;,
                &#x27;https://www.joelonsoftware.com/&#x27;],
  &#x27;maxPagesPerSite&#x27;: 5,
- &#x27;maxItems&#x27;: 20}
+ &#x27;maxItems&#x27;: 100}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -302,8 +302,8 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/seo-audit&quot;)
 <h2>Related guides</h2>
 <ul>
 <li><a href="/similarweb-scraper/">Similarweb Scraper</a>: Similarweb scraper for top websites rankings by category: global rank, domain, category, rank change, avera...</li>
-<li><a href="/google-trends-trending-now/">Google Trends Scraper</a>: Google Trends scraper for the Trending Now list, many countries in one run: every trend with the search vol...</li>
-<li><a href="/google-autocomplete-scraper/">Google Autocomplete Scraper</a>: Google Autocomplete scraper for search suggestions of any keyword list, with position and relevance score.</li>
+<li><a href="/google-trends-trending-now/">Google Trending Searches Scraper</a>: Google Trends scraper for the Trending Now list, many countries in one run: every trend with the search vol...</li>
+<li><a href="/google-autocomplete-scraper/">Google Keyword Suggestions Scraper</a>: Google Autocomplete scraper for search suggestions of any keyword list, with position and relevance score.</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

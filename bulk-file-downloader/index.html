@@ -53,18 +53,20 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/bulk-file-downloader
 <h2>Input example</h2>
 <p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
 <pre><code>{
-  &quot;pageUrls&quot;: [
-    &quot;https://en.wikipedia.org/wiki/Hummingbird&quot;
+  &quot;fileUrls&quot;: [
+    &quot;https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf&quot;,
+    &quot;https://images-assets.nasa.gov/image/PIA12235/PIA12235~small.jpg&quot;,
+    &quot;https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg&quot;,
+    &quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv&quot;,
+    &quot;https://www.irs.gov/pub/irs-pdf/fw9.pdf&quot;
   ],
-  &quot;fileTypes&quot;: [
-    &quot;image&quot;
-  ],
-  &quot;maxItems&quot;: 20
+  &quot;maxFilesPerPage&quot;: 200,
+  &quot;maxItems&quot;: 1000
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>fileUrls</code></td><td>array</td><td>Direct links to files of any type (images, video, audio, PDF, documents, archives).</td></tr>
+<tr><td><code>fileUrls</code></td><td>array</td><td>Direct links to files of any type (images, video, audio, PDF, documents, archives), one per line.</td></tr>
 <tr><td><code>pageUrls</code></td><td>array</td><td>Web pages to download files from: the images it shows (the largest size it offers), its video and audio, and the files it links to, filtered by File types.</td></tr>
 <tr><td><code>datasetIds</code></td><td>array</td><td>Datasets of your Apify account whose items hold file links, for example the results of a TikTok, eBay or Shopify scraper: pick them, or give their IDs or names through...</td></tr>
 <tr><td><code>csvUrls</code></td><td>array</td><td>Links to CSV, TSV, JSON or JSON Lines files, or Google Sheets shared with anyone who has the link: the file links in their rows are downloaded like File links.</td></tr>
@@ -131,9 +133,13 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/bulk-file-downloader
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;pageUrls&#x27;: [&#x27;https://en.wikipedia.org/wiki/Hummingbird&#x27;],
- &#x27;fileTypes&#x27;: [&#x27;image&#x27;],
- &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;fileUrls&#x27;: [&#x27;https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf&#x27;,
+              &#x27;https://images-assets.nasa.gov/image/PIA12235/PIA12235~small.jpg&#x27;,
+              &#x27;https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg&#x27;,
+              &#x27;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv&#x27;,
+              &#x27;https://www.irs.gov/pub/irs-pdf/fw9.pdf&#x27;],
+ &#x27;maxFilesPerPage&#x27;: 200,
+ &#x27;maxItems&#x27;: 1000}
 
 run = client.actor(&quot;v0iddo/bulk-file-downloader&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -144,13 +150,15 @@ for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
 const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
 
 const input = {
-  &quot;pageUrls&quot;: [
-    &quot;https://en.wikipedia.org/wiki/Hummingbird&quot;
+  &quot;fileUrls&quot;: [
+    &quot;https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf&quot;,
+    &quot;https://images-assets.nasa.gov/image/PIA12235/PIA12235~small.jpg&quot;,
+    &quot;https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg&quot;,
+    &quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv&quot;,
+    &quot;https://www.irs.gov/pub/irs-pdf/fw9.pdf&quot;
   ],
-  &quot;fileTypes&quot;: [
-    &quot;image&quot;
-  ],
-  &quot;maxItems&quot;: 20
+  &quot;maxFilesPerPage&quot;: 200,
+  &quot;maxItems&quot;: 1000
 };
 
 const run = await client.actor(&#x27;v0iddo/bulk-file-downloader&#x27;).call(input);
@@ -160,7 +168,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~bulk-file-downloader/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;pageUrls&quot;: [&quot;https://en.wikipedia.org/wiki/Hummingbird&quot;], &quot;fileTypes&quot;: [&quot;image&quot;], &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;fileUrls&quot;: [&quot;https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf&quot;, &quot;https://images-assets.nasa.gov/image/PIA12235/PIA12235~small.jpg&quot;, &quot;https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg&quot;, &quot;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv&quot;, &quot;https://www.irs.gov/pub/irs-pdf/fw9.pdf&quot;], &quot;maxFilesPerPage&quot;: 200, &quot;maxItems&quot;: 1000}&#x27;
 </code></pre><p>Ready-to-run example scripts: <a href="https://github.com/voidd0/bulk-file-downloader-and-image-downloader">example repository on GitHub</a>.</p>
 <h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
@@ -181,9 +189,13 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/bulk-file-downloader&quot;)
 
-run_input = {&#x27;pageUrls&#x27;: [&#x27;https://en.wikipedia.org/wiki/Hummingbird&#x27;],
- &#x27;fileTypes&#x27;: [&#x27;image&#x27;],
- &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;fileUrls&#x27;: [&#x27;https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf&#x27;,
+              &#x27;https://images-assets.nasa.gov/image/PIA12235/PIA12235~small.jpg&#x27;,
+              &#x27;https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg&#x27;,
+              &#x27;https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv&#x27;,
+              &#x27;https://www.irs.gov/pub/irs-pdf/fw9.pdf&#x27;],
+ &#x27;maxFilesPerPage&#x27;: 200,
+ &#x27;maxItems&#x27;: 1000}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -221,7 +233,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/bulk-file-downloader&quot;)
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/bulk-file-downloader">Open Bulk file and image downloader on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/website-content-crawler/">Website content crawler</a>: Crawls any public website from a start URL, follows internal links up to a set depth, and extracts title, b...</li>
+<li><a href="/website-content-crawler/">Website content crawler</a>: Website content crawler for any public website: follows links or sitemaps, each page as Markdown and clean...</li>
 <li><a href="/url-screenshot/">Website screenshot API</a>: Capture a public web page as a PNG, JPEG or WEBP image: any viewport size, full page, retina scaling, optio...</li>
 <li><a href="/audio-transcription/">Audio transcription</a>: Audio transcription with Whisper: speech to text from audio and video files and podcast episodes, with time...</li>
 </ul>

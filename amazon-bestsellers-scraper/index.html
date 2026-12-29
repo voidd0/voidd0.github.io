@@ -31,13 +31,16 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/amazon-bestsellers-s
 <tr><td><code>title</code></td><td>Title</td><td>text</td><td>blink plus plan with monthly auto-renewal</td></tr>
 <tr><td><code>price</code></td><td>Price</td><td>number</td><td>11.99</td></tr>
 <tr><td><code>rating</code></td><td>Stars</td><td>number</td><td>4.4</td></tr>
-<tr><td><code>ratingsCount</code></td><td>Ratings</td><td>number</td><td>282981</td></tr>
+<tr><td><code>ratingsCount</code></td><td>Ratings</td><td>number</td><td>283066</td></tr>
 <tr><td><code>category</code></td><td>Category</td><td>text</td><td>Electronics</td></tr>
 <tr><td><code>listType</code></td><td>List</td><td>text</td><td>bestsellers</td></tr>
 <tr><td><code>image</code></td><td>Image</td><td>image URL</td><td>https://images-na.ssl-images-amazon.com/images/I/31YHGbJsldL._AC_UL...</td></tr>
 <tr><td><code>url</code></td><td>Product URL</td><td>URL</td><td>https://www.amazon.com/dp/B08JHCVHTY</td></tr>
+<tr><td><code>offersCount</code></td><td>Offers</td><td>number</td><td></td></tr>
+<tr><td><code>categoryPath</code></td><td>Category path</td><td>text</td><td>Electronics</td></tr>
 <tr><td><code>currency</code></td><td></td><td>text</td><td>USD</td></tr>
 <tr><td><code>categoryUrl</code></td><td></td><td>text</td><td>https://www.amazon.com/gp/bestsellers/electronics</td></tr>
+<tr><td><code>subcategoryLevel</code></td><td></td><td>number</td><td>0</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -46,7 +49,6 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/amazon-bestsellers-s
   &quot;categoryUrls&quot;: [
     &quot;https://www.amazon.com/gp/bestsellers/electronics&quot;
   ],
-  &quot;maxPages&quot;: 1,
   &quot;maxItems&quot;: 20
 }</code></pre>
 <table>
@@ -56,6 +58,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/amazon-bestsellers-s
 <tr><td><code>listType</code></td><td>string</td><td>Which Amazon list to read for every category link.</td></tr>
 <tr><td><code>maxPages</code></td><td>integer</td><td>Page 1 gives ranks 1 to 30 and page 2 gives ranks 51 to 80 with all details.</td></tr>
 <tr><td><code>fillRankGaps</code></td><td>boolean</td><td>Adds the ranks 31 to 50 and 81 to 100.</td></tr>
+<tr><td><code>subcategoryDepth</code></td><td>integer</td><td>0 reads only the links above.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
@@ -76,26 +79,30 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/amazon-bestsellers-s
     &quot;price&quot;: 11.99,
     &quot;currency&quot;: &quot;USD&quot;,
     &quot;rating&quot;: 4.4,
-    &quot;ratingsCount&quot;: 282981,
+    &quot;ratingsCount&quot;: 283066,
     &quot;image&quot;: &quot;https://images-na.ssl-images-amazon.com/images/I/31YHGbJsldL._AC_UL900_SR900,600_.png&quot;,
     &quot;url&quot;: &quot;https://www.amazon.com/dp/B08JHCVHTY&quot;,
     &quot;category&quot;: &quot;Electronics&quot;,
     &quot;categoryUrl&quot;: &quot;https://www.amazon.com/gp/bestsellers/electronics&quot;,
-    &quot;listType&quot;: &quot;bestsellers&quot;
+    &quot;listType&quot;: &quot;bestsellers&quot;,
+    &quot;categoryPath&quot;: &quot;Electronics&quot;,
+    &quot;subcategoryLevel&quot;: 0
   },
   {
     &quot;rank&quot;: 2,
-    &quot;asin&quot;: &quot;B0GJTXVN9Z&quot;,
-    &quot;title&quot;: &quot;Apple AirTag (2nd Generation) - 4 Pack: Tracker for Keychain, Wallet &amp; More | Locator with Sound; Simple One-Tap Setup with iPhone or iPa...&quot;,
-    &quot;price&quot;: 79,
+    &quot;asin&quot;: &quot;B0GJTFXNRX&quot;,
+    &quot;title&quot;: &quot;Apple AirTag (2nd Generation): Tracker for Keychain, Wallet &amp; More | Locator with Sound; Simple One-Tap Setup with iPhone or iPad; Key Fi...&quot;,
+    &quot;price&quot;: 23,
     &quot;currency&quot;: &quot;USD&quot;,
     &quot;rating&quot;: 4.6,
-    &quot;ratingsCount&quot;: 15422,
-    &quot;image&quot;: &quot;https://images-na.ssl-images-amazon.com/images/I/611DjYhflAL._AC_UL900_SR900,600_.jpg&quot;,
-    &quot;url&quot;: &quot;https://www.amazon.com/dp/B0GJTXVN9Z&quot;,
+    &quot;ratingsCount&quot;: 15623,
+    &quot;image&quot;: &quot;https://images-na.ssl-images-amazon.com/images/I/61Qd9Z9caRL._AC_UL900_SR900,600_.jpg&quot;,
+    &quot;url&quot;: &quot;https://www.amazon.com/dp/B0GJTFXNRX&quot;,
     &quot;category&quot;: &quot;Electronics&quot;,
     &quot;categoryUrl&quot;: &quot;https://www.amazon.com/gp/bestsellers/electronics&quot;,
-    &quot;listType&quot;: &quot;bestsellers&quot;
+    &quot;listType&quot;: &quot;bestsellers&quot;,
+    &quot;categoryPath&quot;: &quot;Electronics&quot;,
+    &quot;subcategoryLevel&quot;: 0
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -106,7 +113,6 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/amazon-bestsellers-s
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
 run_input = {&#x27;categoryUrls&#x27;: [&#x27;https://www.amazon.com/gp/bestsellers/electronics&#x27;],
- &#x27;maxPages&#x27;: 1,
  &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/amazon-bestsellers-scraper&quot;).call(run_input=run_input)
@@ -121,7 +127,6 @@ const input = {
   &quot;categoryUrls&quot;: [
     &quot;https://www.amazon.com/gp/bestsellers/electronics&quot;
   ],
-  &quot;maxPages&quot;: 1,
   &quot;maxItems&quot;: 20
 };
 
@@ -132,7 +137,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~amazon-bestsellers-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;categoryUrls&quot;: [&quot;https://www.amazon.com/gp/bestsellers/electronics&quot;], &quot;maxPages&quot;: 1, &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;categoryUrls&quot;: [&quot;https://www.amazon.com/gp/bestsellers/electronics&quot;], &quot;maxItems&quot;: 20}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -153,7 +158,6 @@ client's MCP configuration, then ask for the data in plain words:</p>
 tool = ApifyActorsTool(&quot;v0iddo/amazon-bestsellers-scraper&quot;)
 
 run_input = {&#x27;categoryUrls&#x27;: [&#x27;https://www.amazon.com/gp/bestsellers/electronics&#x27;],
- &#x27;maxPages&#x27;: 1,
  &#x27;maxItems&#x27;: 20}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
@@ -173,8 +177,8 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/amazon-bestsellers-scraper&quot;)
 <ul>
 <li>Covers amazon.com (United States). Amazon prints 30 ranked products per list page, so one list gives ranks 1 to 30 and 51 to 80 with full details; switch on the rank-gap option to also get ranks...</li>
 <li>Pick a category or sub-category link. The all-departments Best Sellers page has no product list.</li>
-<li>Amazon refreshes these lists about every hour, so ranks change between runs.</li>
-<li>Best Sellers and New Releases are offered. Movers and Shakers and Most Wished For are not: Amazon shows them empty to visitors without an account.</li>
+<li>To cover a whole department set the levels of sub-categories: every sub-category list is read after your own links, and categoryPath says where a row belongs. A product ranked in two lists gives a...</li>
+<li>When Amazon shows a product as offers from several sellers, price is the lowest offer it names and offersCount the number of offers.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Amazon Bestsellers Scraper return?</h3>

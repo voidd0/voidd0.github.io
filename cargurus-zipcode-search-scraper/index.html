@@ -66,7 +66,6 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/cargurus-zipcode-sea
   ],
   &quot;zipCode&quot;: &quot;10001&quot;,
   &quot;radiusMiles&quot;: 100,
-  &quot;maxPages&quot;: 1,
   &quot;maxItems&quot;: 20
 }</code></pre>
 <table>
@@ -149,7 +148,6 @@ client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 run_input = {&#x27;searchUrls&#x27;: [&#x27;https://www.cargurus.com/Cars/new/nl-New-Ford-Mustang-d2&#x27;],
  &#x27;zipCode&#x27;: &#x27;10001&#x27;,
  &#x27;radiusMiles&#x27;: 100,
- &#x27;maxPages&#x27;: 1,
  &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/cargurus-zipcode-search-scraper&quot;).call(run_input=run_input)
@@ -166,7 +164,6 @@ const input = {
   ],
   &quot;zipCode&quot;: &quot;10001&quot;,
   &quot;radiusMiles&quot;: 100,
-  &quot;maxPages&quot;: 1,
   &quot;maxItems&quot;: 20
 };
 
@@ -177,7 +174,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~cargurus-zipcode-search-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;searchUrls&quot;: [&quot;https://www.cargurus.com/Cars/new/nl-New-Ford-Mustang-d2&quot;], &quot;zipCode&quot;: &quot;10001&quot;, &quot;radiusMiles&quot;: 100, &quot;maxPages&quot;: 1, &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;searchUrls&quot;: [&quot;https://www.cargurus.com/Cars/new/nl-New-Ford-Mustang-d2&quot;], &quot;zipCode&quot;: &quot;10001&quot;, &quot;radiusMiles&quot;: 100, &quot;maxItems&quot;: 20}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -200,7 +197,6 @@ tool = ApifyActorsTool(&quot;v0iddo/cargurus-zipcode-search-scraper&quot;)
 run_input = {&#x27;searchUrls&#x27;: [&#x27;https://www.cargurus.com/Cars/new/nl-New-Ford-Mustang-d2&#x27;],
  &#x27;zipCode&#x27;: &#x27;10001&#x27;,
  &#x27;radiusMiles&#x27;: 100,
- &#x27;maxPages&#x27;: 1,
  &#x27;maxItems&#x27;: 20}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})

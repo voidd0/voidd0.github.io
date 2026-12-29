@@ -11,14 +11,14 @@
 <meta property="og:description" content="Remote jobs scraper: search 9,000 company career sites (Greenhouse, Lever, Ashby, Workable) and Remote OK,... Python, JavaScript and cURL code, sample output and price per...">
 <meta property="og:url" content="https://voidd0.github.io/remote-jobs-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Remote Jobs Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, company, location, salaryMin, salaryMax, salaryCurrency, sourceName, publishedAt, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Remote Jobs Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/remote-jobs-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.90 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Remote Jobs Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, company, location, salaryMin, salaryMax, salaryCurrency, sourceName, publishedAt, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Remote Jobs Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/remote-jobs-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.70 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
 <h1>Remote Jobs Scraper: how to get remote jobs from RemoteOK, WWR and Jobicy as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Remote jobs scraper: search 9,000 company career sites (Greenhouse, Lever, Ashby, Workable) and Remote OK, We Work Remotely, Jobicy, Working Nomads and Arbeitnow at once. This guide shows the output fields, a working input, and
+<p class="lead">Remote jobs scraper: search 9,000 company career sites (Greenhouse, Lever, Ashby, Workable) and Remote OK, We Work Remotely, Jobicy, Working Nomads, Arbeitnow and Built In at once. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/remote-jobs-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/remote-jobs-scraper">Open Remote Jobs Scraper on Apify</a></p>
 <h2>What data you get</h2>
@@ -54,8 +54,7 @@ Vultr is on a mission to make high-performance cloud in...</td></tr>
     &quot;developer&quot;
   ],
   &quot;postedWithin&quot;: &quot;30days&quot;,
-  &quot;maxItems&quot;: 20,
-  &quot;maxJobsPerBoard&quot;: 5
+  &quot;maxItems&quot;: 20
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
@@ -72,8 +71,8 @@ Vultr is on a mission to make high-performance cloud in...</td></tr>
 <tr><td><code>jobTypes</code></td><td>array</td><td>Only jobs that name one of these types.</td></tr>
 <tr><td><code>minSalaryUsd</code></td><td>integer</td><td>Leaves out jobs whose yearly pay tops out below it.</td></tr>
 <tr><td><code>salaryOnly</code></td><td>boolean</td><td>Only jobs that give a salary: about a quarter on Remote OK, half on Jobicy and a third on company career sites.</td></tr>
+<tr><td><code>excludeHybrid</code></td><td>boolean</td><td>Built In lists some jobs as Remote or Hybrid or In-Office or Remote.</td></tr>
 <tr><td><code>includeDescription</code></td><td>boolean</td><td>Return each job&#x27;s description as plain text.</td></tr>
-<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
 <h2>Ready-made examples</h2>
@@ -126,10 +125,7 @@ Vultr is on a mission to make high-performance cloud in...</td></tr>
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;keywords&#x27;: [&#x27;engineer&#x27;, &#x27;developer&#x27;],
- &#x27;postedWithin&#x27;: &#x27;30days&#x27;,
- &#x27;maxItems&#x27;: 20,
- &#x27;maxJobsPerBoard&#x27;: 5}
+run_input = {&#x27;keywords&#x27;: [&#x27;engineer&#x27;, &#x27;developer&#x27;], &#x27;postedWithin&#x27;: &#x27;30days&#x27;, &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/remote-jobs-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -145,8 +141,7 @@ const input = {
     &quot;developer&quot;
   ],
   &quot;postedWithin&quot;: &quot;30days&quot;,
-  &quot;maxItems&quot;: 20,
-  &quot;maxJobsPerBoard&quot;: 5
+  &quot;maxItems&quot;: 20
 };
 
 const run = await client.actor(&#x27;v0iddo/remote-jobs-scraper&#x27;).call(input);
@@ -156,7 +151,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~remote-jobs-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;keywords&quot;: [&quot;engineer&quot;, &quot;developer&quot;], &quot;postedWithin&quot;: &quot;30days&quot;, &quot;maxItems&quot;: 20, &quot;maxJobsPerBoard&quot;: 5}&#x27;
+  -d &#x27;{&quot;keywords&quot;: [&quot;engineer&quot;, &quot;developer&quot;], &quot;postedWithin&quot;: &quot;30days&quot;, &quot;maxItems&quot;: 20}&#x27;
 </code></pre><p>Ready-to-run example scripts: <a href="https://github.com/voidd0/remote-jobs-scraper">example repository on GitHub</a>.</p>
 <h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
@@ -177,10 +172,7 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/remote-jobs-scraper&quot;)
 
-run_input = {&#x27;keywords&#x27;: [&#x27;engineer&#x27;, &#x27;developer&#x27;],
- &#x27;postedWithin&#x27;: &#x27;30days&#x27;,
- &#x27;maxItems&#x27;: 20,
- &#x27;maxJobsPerBoard&#x27;: 5}
+run_input = {&#x27;keywords&#x27;: [&#x27;engineer&#x27;, &#x27;developer&#x27;], &#x27;postedWithin&#x27;: &#x27;30days&#x27;, &#x27;maxItems&#x27;: 20}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -194,13 +186,13 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/remote-jobs-scraper&quot;)
 </code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
 <code>v0iddo/remote-jobs-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
 <h2>Price</h2>
-<p>$1.90 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. See the <a href="https://apify.com/v0iddo/remote-jobs-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<p>$1.70 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. See the <a href="https://apify.com/v0iddo/remote-jobs-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
+<li>With onlyNew on, a run returns only the jobs no earlier run with the same input, or the same Feed name, returned: each with isNew true and firstSeenAt, the time this run first returned it. Without...</li>
 <li>One run reads every board you chose. Company career sites are 9,149 public Greenhouse, Lever and Ashby job boards and Workable&#x27;s job search: the run opens the ones that had jobs with your search...</li>
 <li>The other boards hold about 4,000 jobs on a normal day: Remote OK&#x27;s 100 newest plus 100 per search term, We Work Remotely&#x27;s main and category feeds, Jobicy&#x27;s last 7 days, Working Nomads&#x27; newest 41...</li>
-<li>Countries of a company career site job come from its place: Austin, TX is United States.</li>
-<li>Rows come board by board in the order of Job boards, newest first within a job board, company by company on career sites. A job with the same company and title as one already returned (the same...</li>
+<li>Built In gives a short summary of each job, not the full text, and no currency with its pay range (salaryCurrency is empty there). workArrangement is Built In&#x27;s own wording (Remote, Remote or...</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Remote Jobs Scraper return?</h3>
@@ -210,7 +202,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/remote-jobs-scraper&quot;)
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
 <h3>How much does it cost?</h3>
-<p>$1.90 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. A new Apify account gets $5 of platform credit every month.</p>
+<p>$1.70 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. A new Apify account gets $5 of platform credit every month.</p>
 <h3>How do I limit the number of results?</h3>
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>

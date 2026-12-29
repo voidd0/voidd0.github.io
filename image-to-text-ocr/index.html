@@ -59,7 +59,7 @@ File Home Insert La...</td></tr>
     &quot;https://upload.wikimedia.org/wikipedia/commons/2/2e/British_Library_business_card.jpg&quot;,
     &quot;https://upload.wikimedia.org/wikipedia/commons/c/c6/2_pages_of_New_England_Primer%2C_1773%2C_with_illus._of_letters_G_through_S%3B_illus._and_text_have_been_hand_colored._LCCN2002708440.jpg&quot;
   ],
-  &quot;maxItems&quot;: 3
+  &quot;maxItems&quot;: 100
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
@@ -128,7 +128,7 @@ client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 run_input = {&#x27;imageUrls&#x27;: [&#x27;https://upload.wikimedia.org/wikipedia/commons/f/f4/LibreOffice_7.2.4.1_Writer_screenshot.png&#x27;,
                &#x27;https://upload.wikimedia.org/wikipedia/commons/2/2e/British_Library_business_card.jpg&#x27;,
                &#x27;https://upload.wikimedia.org/wikipedia/commons/c/c6/2_pages_of_New_England_Primer%2C_1773%2C_with_illus._of_letters_G_through_S%3B_illus._and_text_have_been_hand_colored._LCCN2002708440.jpg&#x27;],
- &#x27;maxItems&#x27;: 3}
+ &#x27;maxItems&#x27;: 100}
 
 run = client.actor(&quot;v0iddo/image-to-text-ocr&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -144,7 +144,7 @@ const input = {
     &quot;https://upload.wikimedia.org/wikipedia/commons/2/2e/British_Library_business_card.jpg&quot;,
     &quot;https://upload.wikimedia.org/wikipedia/commons/c/c6/2_pages_of_New_England_Primer%2C_1773%2C_with_illus._of_letters_G_through_S%3B_illus._and_text_have_been_hand_colored._LCCN2002708440.jpg&quot;
   ],
-  &quot;maxItems&quot;: 3
+  &quot;maxItems&quot;: 100
 };
 
 const run = await client.actor(&#x27;v0iddo/image-to-text-ocr&#x27;).call(input);
@@ -154,7 +154,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~image-to-text-ocr/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;imageUrls&quot;: [&quot;https://upload.wikimedia.org/wikipedia/commons/f/f4/LibreOffice_7.2.4.1_Writer_screenshot.png&quot;, &quot;https://upload.wikimedia.org/wikipedia/commons/2/2e/British_Library_business_card.jpg&quot;, &quot;https://upload.wikimedia.org/wikipedia/commons/c/c6/2_pages_of_New_England_Primer%2C_1773%2C_with_illus._of_letters_G_through_S%3B_illus._and_text_have_been_hand_colored._LCCN2002708440.jpg&quot;], &quot;maxItems&quot;: 3}&#x27;
+  -d &#x27;{&quot;imageUrls&quot;: [&quot;https://upload.wikimedia.org/wikipedia/commons/f/f4/LibreOffice_7.2.4.1_Writer_screenshot.png&quot;, &quot;https://upload.wikimedia.org/wikipedia/commons/2/2e/British_Library_business_card.jpg&quot;, &quot;https://upload.wikimedia.org/wikipedia/commons/c/c6/2_pages_of_New_England_Primer%2C_1773%2C_with_illus._of_letters_G_through_S%3B_illus._and_text_have_been_hand_colored._LCCN2002708440.jpg&quot;], &quot;maxItems&quot;: 100}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -177,7 +177,7 @@ tool = ApifyActorsTool(&quot;v0iddo/image-to-text-ocr&quot;)
 run_input = {&#x27;imageUrls&#x27;: [&#x27;https://upload.wikimedia.org/wikipedia/commons/f/f4/LibreOffice_7.2.4.1_Writer_screenshot.png&#x27;,
                &#x27;https://upload.wikimedia.org/wikipedia/commons/2/2e/British_Library_business_card.jpg&#x27;,
                &#x27;https://upload.wikimedia.org/wikipedia/commons/c/c6/2_pages_of_New_England_Primer%2C_1773%2C_with_illus._of_letters_G_through_S%3B_illus._and_text_have_been_hand_colored._LCCN2002708440.jpg&#x27;],
- &#x27;maxItems&#x27;: 3}
+ &#x27;maxItems&#x27;: 100}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -215,9 +215,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/image-to-text-ocr&quot;)
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/image-to-text-ocr">Open Image to Text OCR on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/google-play-scraper/">Google Play Scraper</a>: Google Play scraper for app details: title, developer, rating, ratings count, installs, price, genre, conte...</li>
+<li><a href="/google-play-scraper/">Google Play App Details Scraper</a>: Google Play scraper for app details by package name, link, search word or developer: rating, star counts, e...</li>
 <li><a href="/merge-datasets/">Merge and Dedupe Datasets</a>: Merge datasets from Apify, plus JSON and CSV file links, into one and remove duplicates by chosen fields or...</li>
-<li><a href="/domain-availability-checker/">Domain Availability Checker</a>: Domain availability checker for domains in bulk: one row per domain with available or registered, registrar...</li>
+<li><a href="/domain-availability-checker/">Domain Name Checker</a>: Domain availability checker for domains in bulk: one row per domain with available or registered, registrar...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

@@ -82,7 +82,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/yahoo-finance-scrape
     &quot;BTC-USD&quot;,
     &quot;EURUSD=X&quot;
   ],
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 100
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
@@ -202,7 +202,7 @@ run_input = {&#x27;tickers&#x27;: [&#x27;AAPL&#x27;,
              &#x27;^GSPC&#x27;,
              &#x27;BTC-USD&#x27;,
              &#x27;EURUSD=X&#x27;],
- &#x27;maxItems&#x27;: 20}
+ &#x27;maxItems&#x27;: 100}
 
 run = client.actor(&quot;v0iddo/yahoo-finance-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -227,7 +227,7 @@ const input = {
     &quot;BTC-USD&quot;,
     &quot;EURUSD=X&quot;
   ],
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 100
 };
 
 const run = await client.actor(&#x27;v0iddo/yahoo-finance-scraper&#x27;).call(input);
@@ -237,7 +237,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~yahoo-finance-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;tickers&quot;: [&quot;AAPL&quot;, &quot;MSFT&quot;, &quot;NVDA&quot;, &quot;AMZN&quot;, &quot;GOOGL&quot;, &quot;META&quot;, &quot;TSLA&quot;, &quot;SPY&quot;, &quot;QQQ&quot;, &quot;^GSPC&quot;, &quot;BTC-USD&quot;, &quot;EURUSD=X&quot;], &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;tickers&quot;: [&quot;AAPL&quot;, &quot;MSFT&quot;, &quot;NVDA&quot;, &quot;AMZN&quot;, &quot;GOOGL&quot;, &quot;META&quot;, &quot;TSLA&quot;, &quot;SPY&quot;, &quot;QQQ&quot;, &quot;^GSPC&quot;, &quot;BTC-USD&quot;, &quot;EURUSD=X&quot;], &quot;maxItems&quot;: 100}&#x27;
 </code></pre><p>Ready-to-run example scripts: <a href="https://github.com/voidd0/yahoo-finance-scraper">example repository on GitHub</a>.</p>
 <h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
@@ -270,7 +270,7 @@ run_input = {&#x27;tickers&#x27;: [&#x27;AAPL&#x27;,
              &#x27;^GSPC&#x27;,
              &#x27;BTC-USD&#x27;,
              &#x27;EURUSD=X&#x27;],
- &#x27;maxItems&#x27;: 20}
+ &#x27;maxItems&#x27;: 100}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)

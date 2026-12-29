@@ -217,10 +217,10 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/sikayetvar-scraper&quot;)
 <p>$1.92 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.344 per 1,000. See the <a href="https://apify.com/v0iddo/sikayetvar-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
+<li>With onlyNew on, a run returns only the complaints no earlier run with the same input, or the same Feed name, returned: each with isNew true and firstSeenAt, the time this run first returned it....</li>
 <li>One row per complaint, read from the brand&#x27;s public complaint list on sikayetvar.com, newest filed first. Several brands in one run take turns page by page, so each gets its fair share of Maximum...</li>
 <li>text is the complaint&#x27;s full text as the site shows it (textIsFull true); with Full text and details off it is the list&#x27;s excerpt of about 250 characters (textIsFull false) and the fields only the...</li>
 <li>Never returned: the consumer&#x27;s name, picture or profile, and the text of the brand&#x27;s replies and the consumer&#x27;s follow ups (they greet and sign with names). E-mail addresses, phone, ID and order...</li>
-<li>status is Resolved, Answered or Not answered. rating is the consumer&#x27;s 1 to 5 stars once they rated the outcome; thanked and resolution (the outcome the consumer picked, such as a voucher given...</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Sikayetvar Scraper return?</h3>

@@ -11,7 +11,7 @@
 <meta property="og:description" content="WHOIS lookup for any domain: registrar, creation and expiry dates, domain age, days to expiry, name servers... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/whois-domain-lookup/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the WHOIS Domain Lookup return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include index, query, ldhName, registrar, events, age_days, days_to_expiry, status, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the WHOIS Domain Lookup from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/whois-domain-lookup with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$2.29 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.603 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the WHOIS Domain Lookup return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include index, query, ldhName, registrar, events, age_days, days_to_expiry, status, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the WHOIS Domain Lookup from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/whois-domain-lookup with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.87 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.309 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
@@ -36,15 +36,15 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/whois-domain-lookup<
 <tr><td><code>ldhName</code></td><td>Domain</td><td>text</td><td>github.com</td></tr>
 <tr><td><code>registrar</code></td><td>Registrar</td><td>object</td><td>{&quot;name&quot;: &quot;MarkMonitor Inc.&quot;, &quot;iana_id&quot;: 292}</td></tr>
 <tr><td><code>events</code></td><td>Dates</td><td>object</td><td>{&quot;registration&quot;: &quot;2007-10-09T18:20:50Z&quot;, &quot;expiration&quot;: &quot;2028-10-09T...</td></tr>
-<tr><td><code>age_days</code></td><td>Age (days)</td><td>number</td><td>6988</td></tr>
-<tr><td><code>days_to_expiry</code></td><td>Days to expiry</td><td>number</td><td>682</td></tr>
+<tr><td><code>age_days</code></td><td>Age (days)</td><td>number</td><td>7016</td></tr>
+<tr><td><code>days_to_expiry</code></td><td>Days to expiry</td><td>number</td><td>654</td></tr>
 <tr><td><code>status</code></td><td>Status</td><td>list</td><td>[&quot;client delete prohibited&quot;, &quot;client transfer prohibited&quot;, &quot;client ...</td></tr>
 <tr><td><code>nameservers</code></td><td>Name servers</td><td>list</td><td>[&quot;dns1.p08.nsone.net&quot;, &quot;dns2.p08.nsone.net&quot;, &quot;dns3.p08.nsone.net&quot;]</td></tr>
 <tr><td><code>dnssec</code></td><td>DNSSEC</td><td>true/false</td><td>false</td></tr>
 <tr><td><code>kind</code></td><td></td><td>text</td><td>domain</td></tr>
 <tr><td><code>rdap_server</code></td><td></td><td>text</td><td>https://rdap.verisign.com/com/v1/</td></tr>
 <tr><td><code>credits</code></td><td></td><td>number</td><td>1</td></tr>
-<tr><td><code>ms</code></td><td></td><td>number</td><td>183</td></tr>
+<tr><td><code>ms</code></td><td></td><td>number</td><td>250</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -78,8 +78,8 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/whois-domain-lookup<
       &quot;expiration&quot;: &quot;2028-10-09T18:20:50Z&quot;,
       &quot;last_changed&quot;: &quot;2026-09-07T09:22:52Z&quot;
     },
-    &quot;age_days&quot;: 6988,
-    &quot;days_to_expiry&quot;: 682,
+    &quot;age_days&quot;: 7016,
+    &quot;days_to_expiry&quot;: 654,
     &quot;nameservers&quot;: [
       &quot;dns1.p08.nsone.net&quot;,
       &quot;dns2.p08.nsone.net&quot;,
@@ -92,7 +92,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/whois-domain-lookup<
     &quot;dnssec&quot;: false,
     &quot;rdap_server&quot;: &quot;https://rdap.verisign.com/com/v1/&quot;,
     &quot;credits&quot;: 1,
-    &quot;ms&quot;: 183
+    &quot;ms&quot;: 250
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -157,7 +157,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/whois-domain-lookup&quot;)
 </code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
 <code>v0iddo/whois-domain-lookup</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
 <h2>Price</h2>
-<p>$2.29 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.603 per 1,000. See the <a href="https://apify.com/v0iddo/whois-domain-lookup/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<p>$1.87 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.309 per 1,000. See the <a href="https://apify.com/v0iddo/whois-domain-lookup/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>FAQ</h2>
 <h3>What data does the WHOIS Domain Lookup return?</h3>
 <p>Each result is one row in an Apify dataset. Fields include index, query, ldhName, registrar, events, age_days, days_to_expiry, status, and more. The table above shows every field with an example value.</p>
@@ -166,7 +166,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/whois-domain-lookup&quot;)
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
 <h3>How much does it cost?</h3>
-<p>$2.29 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.603 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<p>$1.87 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.309 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
 <h3>How do I limit the number of results?</h3>
 <p>Set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
@@ -174,7 +174,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/whois-domain-lookup&quot;)
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/whois-domain-lookup">Open WHOIS Domain Lookup on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/google-play-scraper/">Google Play Scraper</a>: Google Play scraper for app details: title, developer, rating, ratings count, installs, price, genre, conte...</li>
+<li><a href="/google-play-scraper/">Google Play App Details Scraper</a>: Google Play scraper for app details by package name, link, search word or developer: rating, star counts, e...</li>
 <li><a href="/image-to-text-ocr/">Image to Text OCR</a>: Image to text OCR for photos, screenshots, receipts, signs and scanned pages: the text of each image with i...</li>
 <li><a href="/merge-datasets/">Merge and Dedupe Datasets</a>: Merge datasets from Apify, plus JSON and CSV file links, into one and remove duplicates by chosen fields or...</li>
 </ul>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zillow Scraper: Homes for Sale, Rent and Sold as JSON/CSV | vøiddo</title>
+<title>Zillow Scraper: JSON/CSV via API and Python | vøiddo</title>
 <meta name="description" content="Zillow scraper for homes for sale, rentals and recently sold properties from search results: price, address... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/zillow-scraper/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Zillow Scraper: Homes for Sale, Rent and Sold as JSON/CSV | vøiddo">
+<meta property="og:title" content="Zillow Scraper: JSON/CSV via API and Python | vøiddo">
 <meta property="og:description" content="Zillow scraper for homes for sale, rentals and recently sold properties from search results: price, address... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/zillow-scraper/">
 <link rel="stylesheet" href="/style.css">
@@ -17,7 +17,7 @@
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Real estate listings</nav>
-<h1>Zillow Scraper: how to get Homes for Sale, Rent and Sold as JSON/CSV (API, Python, no code)</h1>
+<h1>Zillow Scraper: how to get the data as JSON/CSV (API, Python, no code)</h1>
 <p class="lead">Zillow scraper for homes for sale, rentals and recently sold properties from search results: price, address, beds, baths, living area, lot size, home type, days on Zillow, coordinates and listing brokerage. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/zillow-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/zillow-scraper">Open Zillow Scraper on Apify</a></p>
@@ -26,26 +26,37 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/zillow-scraper</code
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>address</code></td><td>Address</td><td>text</td><td>1900 Woodland Ave, Austin, TX 78741</td></tr>
-<tr><td><code>priceText</code></td><td>Price</td><td>text</td><td>$750,000</td></tr>
-<tr><td><code>price</code></td><td>Price (USD)</td><td>number</td><td>750000</td></tr>
-<tr><td><code>beds</code></td><td>Beds</td><td>number</td><td>4</td></tr>
+<tr><td><code>address</code></td><td>Address</td><td>text</td><td>802 Silcantu Dr, Austin, TX 78748</td></tr>
+<tr><td><code>priceText</code></td><td>Price</td><td>text</td><td>$450,000</td></tr>
+<tr><td><code>price</code></td><td>Price (USD)</td><td>number</td><td>450000</td></tr>
+<tr><td><code>beds</code></td><td>Beds</td><td>number</td><td>3</td></tr>
 <tr><td><code>baths</code></td><td>Baths</td><td>number</td><td>3</td></tr>
-<tr><td><code>livingArea</code></td><td>Living area (sq ft)</td><td>number</td><td>2073</td></tr>
+<tr><td><code>livingArea</code></td><td>Living area (sq ft)</td><td>number</td><td>1468</td></tr>
 <tr><td><code>homeType</code></td><td>Home type</td><td>text</td><td>SINGLE_FAMILY</td></tr>
 <tr><td><code>status</code></td><td>Status</td><td>text</td><td>FOR_SALE</td></tr>
-<tr><td><code>daysOnZillow</code></td><td>Days on Zillow</td><td>number</td><td>19</td></tr>
-<tr><td><code>brokerName</code></td><td>Brokerage</td><td>text</td><td>eXp Realty, LLC</td></tr>
-<tr><td><code>url</code></td><td>Listing</td><td>URL</td><td>https://www.zillow.com/homedetails/1900-Woodland-Ave-Austin-TX-7874...</td></tr>
-<tr><td><code>zpid</code></td><td></td><td>text</td><td>29461521</td></tr>
-<tr><td><code>street</code></td><td></td><td>text</td><td>1900 Woodland Ave</td></tr>
+<tr><td><code>daysOnZillow</code></td><td>Days on Zillow</td><td>number</td><td></td></tr>
+<tr><td><code>brokerName</code></td><td>Brokerage</td><td>text</td><td></td></tr>
+<tr><td><code>url</code></td><td>Listing</td><td>URL</td><td>https://www.zillow.com/homedetails/802-Silcantu-Dr-Austin-TX-78748/...</td></tr>
+<tr><td><code>zestimate</code></td><td>Zestimate (USD)</td><td>number</td><td>379500</td></tr>
+<tr><td><code>pricePerSqft</code></td><td>Price per sq ft</td><td>number</td><td>307</td></tr>
+<tr><td><code>priceChange</code></td><td>Last price change (USD)</td><td>number</td><td></td></tr>
+<tr><td><code>openHouse</code></td><td>Open house</td><td>text</td><td></td></tr>
+<tr><td><code>zpid</code></td><td></td><td>text</td><td>29512921</td></tr>
+<tr><td><code>street</code></td><td></td><td>text</td><td>802 Silcantu Dr</td></tr>
 <tr><td><code>city</code></td><td></td><td>text</td><td>Austin</td></tr>
 <tr><td><code>state</code></td><td></td><td>text</td><td>TX</td></tr>
-<tr><td><code>zipcode</code></td><td></td><td>text</td><td>78741</td></tr>
-<tr><td><code>lotArea</code></td><td></td><td>number</td><td>13094</td></tr>
-<tr><td><code>latitude</code></td><td></td><td>number</td><td>30.23775</td></tr>
-<tr><td><code>longitude</code></td><td></td><td>number</td><td>-97.730865</td></tr>
-<tr><td><code>imgSrc</code></td><td></td><td>text</td><td>https://photos.zillowstatic.com/fp/4d725a95e9caddf8d55180f13ca38f3a...</td></tr>
+<tr><td><code>zipcode</code></td><td></td><td>text</td><td>78748</td></tr>
+<tr><td><code>lotArea</code></td><td></td><td>number</td><td>7056</td></tr>
+<tr><td><code>latitude</code></td><td></td><td>number</td><td>30.1625</td></tr>
+<tr><td><code>longitude</code></td><td></td><td>number</td><td>-97.81533</td></tr>
+<tr><td><code>imgSrc</code></td><td></td><td>text</td><td>https://photos.zillowstatic.com/fp/2d33dc625acb616e9d09c9b2ce35417f...</td></tr>
+<tr><td><code>rentZestimate</code></td><td></td><td>number</td><td>2033</td></tr>
+<tr><td><code>statusText</code></td><td></td><td>text</td><td>House for sale</td></tr>
+<tr><td><code>highlight</code></td><td></td><td>text</td><td>Zillow Preview</td></tr>
+<tr><td><code>has3DTour</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>hasVideo</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>isZillowOwned</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>isNewConstruction</code></td><td></td><td>true/false</td><td>false</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -63,6 +74,12 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/zillow-scraper</code
 <tr><td><code>locations</code></td><td>array</td><td>Cities, ZIP codes or neighborhoods such as Austin, TX or 78701.</td></tr>
 <tr><td><code>listingType</code></td><td>string</td><td>Which Zillow listings to read for the locations above.</td></tr>
 <tr><td><code>searchUrls</code></td><td>array</td><td>Search result pages copied from your browser, for example https://www.zillow.com/austin-tx/ or a filtered search.</td></tr>
+<tr><td><code>minPrice</code></td><td>integer</td><td>Keep only homes at or above this price (monthly rent for rentals).</td></tr>
+<tr><td><code>maxPrice</code></td><td>integer</td><td>Keep only homes at or below this price (monthly rent for rentals).</td></tr>
+<tr><td><code>minBeds</code></td><td>integer</td><td>Keep only homes with at least this many bedrooms.</td></tr>
+<tr><td><code>minBaths</code></td><td>integer</td><td>Keep only homes with at least this many bathrooms.</td></tr>
+<tr><td><code>homeTypes</code></td><td>array</td><td>Keep only these types, one per line: houses, townhomes, condos, multifamily, apartments, manufactured, land.</td></tr>
+<tr><td><code>maxDaysOnZillow</code></td><td>integer</td><td>Keep only homes listed within this many days.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
@@ -75,48 +92,64 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/zillow-scraper</code
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;zpid&quot;: &quot;29461521&quot;,
-    &quot;address&quot;: &quot;1900 Woodland Ave, Austin, TX 78741&quot;,
-    &quot;street&quot;: &quot;1900 Woodland Ave&quot;,
+    &quot;zpid&quot;: &quot;29512921&quot;,
+    &quot;address&quot;: &quot;802 Silcantu Dr, Austin, TX 78748&quot;,
+    &quot;street&quot;: &quot;802 Silcantu Dr&quot;,
     &quot;city&quot;: &quot;Austin&quot;,
     &quot;state&quot;: &quot;TX&quot;,
-    &quot;zipcode&quot;: &quot;78741&quot;,
-    &quot;price&quot;: 750000,
-    &quot;priceText&quot;: &quot;$750,000&quot;,
-    &quot;beds&quot;: 4,
+    &quot;zipcode&quot;: &quot;78748&quot;,
+    &quot;price&quot;: 450000,
+    &quot;priceText&quot;: &quot;$450,000&quot;,
+    &quot;beds&quot;: 3,
     &quot;baths&quot;: 3,
-    &quot;livingArea&quot;: 2073,
-    &quot;lotArea&quot;: 13094,
+    &quot;livingArea&quot;: 1468,
+    &quot;lotArea&quot;: 7056,
     &quot;homeType&quot;: &quot;SINGLE_FAMILY&quot;,
     &quot;status&quot;: &quot;FOR_SALE&quot;,
-    &quot;daysOnZillow&quot;: 19,
-    &quot;latitude&quot;: 30.23775,
-    &quot;longitude&quot;: -97.730865,
-    &quot;brokerName&quot;: &quot;eXp Realty, LLC&quot;,
-    &quot;imgSrc&quot;: &quot;https://photos.zillowstatic.com/fp/4d725a95e9caddf8d55180f13ca38f3a-p_e.jpg&quot;,
-    &quot;url&quot;: &quot;https://www.zillow.com/homedetails/1900-Woodland-Ave-Austin-TX-78741/29461521_zpid/&quot;
+    &quot;latitude&quot;: 30.1625,
+    &quot;longitude&quot;: -97.81533,
+    &quot;imgSrc&quot;: &quot;https://photos.zillowstatic.com/fp/2d33dc625acb616e9d09c9b2ce35417f-p_e.jpg&quot;,
+    &quot;url&quot;: &quot;https://www.zillow.com/homedetails/802-Silcantu-Dr-Austin-TX-78748/29512921_zpid/&quot;,
+    &quot;zestimate&quot;: 379500,
+    &quot;rentZestimate&quot;: 2033,
+    &quot;pricePerSqft&quot;: 307,
+    &quot;statusText&quot;: &quot;House for sale&quot;,
+    &quot;highlight&quot;: &quot;Zillow Preview&quot;,
+    &quot;has3DTour&quot;: true,
+    &quot;hasVideo&quot;: false,
+    &quot;isZillowOwned&quot;: false,
+    &quot;isNewConstruction&quot;: false
   },
   {
-    &quot;zpid&quot;: &quot;29434579&quot;,
-    &quot;address&quot;: &quot;1101 Silverton Ct, Austin, TX 78753&quot;,
-    &quot;street&quot;: &quot;1101 Silverton Ct&quot;,
+    &quot;zpid&quot;: &quot;29425809&quot;,
+    &quot;address&quot;: &quot;9847 Childress Dr, Austin, TX 78753&quot;,
+    &quot;street&quot;: &quot;9847 Childress Dr&quot;,
     &quot;city&quot;: &quot;Austin&quot;,
     &quot;state&quot;: &quot;TX&quot;,
     &quot;zipcode&quot;: &quot;78753&quot;,
-    &quot;price&quot;: 312000,
-    &quot;priceText&quot;: &quot;$312,000&quot;,
-    &quot;beds&quot;: 3,
-    &quot;baths&quot;: 3,
-    &quot;livingArea&quot;: 1328,
-    &quot;lotArea&quot;: 7841,
+    &quot;price&quot;: 374900,
+    &quot;priceText&quot;: &quot;$374,900&quot;,
+    &quot;beds&quot;: 4,
+    &quot;baths&quot;: 2,
+    &quot;livingArea&quot;: 1552,
+    &quot;lotArea&quot;: 7928,
     &quot;homeType&quot;: &quot;SINGLE_FAMILY&quot;,
     &quot;status&quot;: &quot;FOR_SALE&quot;,
-    &quot;daysOnZillow&quot;: 97,
-    &quot;latitude&quot;: 30.384905,
-    &quot;longitude&quot;: -97.66158,
-    &quot;brokerName&quot;: &quot;Sprout Realty&quot;,
-    &quot;imgSrc&quot;: &quot;https://photos.zillowstatic.com/fp/8c39775c61383a44fe29c4878a34efbf-p_e.jpg&quot;,
-    &quot;url&quot;: &quot;https://www.zillow.com/homedetails/1101-Silverton-Ct-Austin-TX-78753/29434579_zpid/&quot;
+    &quot;daysOnZillow&quot;: 59,
+    &quot;latitude&quot;: 30.35906,
+    &quot;longitude&quot;: -97.67552,
+    &quot;brokerName&quot;: &quot;Keller Williams Realty&quot;,
+    &quot;imgSrc&quot;: &quot;https://photos.zillowstatic.com/fp/0225cd2eddd6031d42426aeac5fbaa1d-p_e.jpg&quot;,
+    &quot;url&quot;: &quot;https://www.zillow.com/homedetails/9847-Childress-Dr-Austin-TX-78753/29425809_zpid/&quot;,
+    &quot;pricePerSqft&quot;: 242,
+    &quot;priceChange&quot;: -14100,
+    &quot;priceReduction&quot;: &quot;$14,100 (Dec 18)&quot;,
+    &quot;statusText&quot;: &quot;Active&quot;,
+    &quot;highlight&quot;: &quot;Price cut: $14,100 (12/18)&quot;,
+    &quot;has3DTour&quot;: false,
+    &quot;hasVideo&quot;: false,
+    &quot;isZillowOwned&quot;: false,
+    &quot;isNewConstruction&quot;: false
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -191,8 +224,8 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/zillow-scraper&quot;)
 <ul>
 <li>A home page link (zillow.com/homedetails/{address}/{zpid}_zpid/) is read as one row with the same columns, plus Zestimate, rent Zestimate, last sale price, HOA fee, photo count and description; no...</li>
 <li>Zillow shows at most about 820 listings (20 pages) per search. For a bigger area, run several ZIP codes or neighborhoods instead of one city.</li>
-<li>Rental searches mostly return apartment buildings: those rows have a price range, the building name and a list of unit types in units, and no beds or baths of their own.</li>
-<li>Sold prices are hidden by Zillow in states that do not disclose them (for example Texas); price is empty there.</li>
+<li>The price, bedroom, bathroom, type and age filters pick from the listings Zillow shows for the search (820 at most). For a big city paste a search URL already filtered on Zillow, or run its ZIP codes.</li>
+<li>Zestimate, price cuts and open house times are given where the search page shows them, else empty.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Zillow Scraper return?</h3>

@@ -48,7 +48,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/merge-datasets</code
     &quot;exchange_rate&quot;,
     &quot;record_date&quot;
   ],
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 1000
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
@@ -96,7 +96,7 @@ run_input = {&#x27;fileUrls&#x27;: [&#x27;https://api.fiscaldata.treasury.gov/se
  &#x27;dedupeFields&#x27;: [&#x27;country_currency_desc&#x27;],
  &#x27;keep&#x27;: &#x27;last&#x27;,
  &#x27;selectFields&#x27;: [&#x27;country_currency_desc&#x27;, &#x27;exchange_rate&#x27;, &#x27;record_date&#x27;],
- &#x27;maxItems&#x27;: 20}
+ &#x27;maxItems&#x27;: 1000}
 
 run = client.actor(&quot;v0iddo/merge-datasets&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -121,7 +121,7 @@ const input = {
     &quot;exchange_rate&quot;,
     &quot;record_date&quot;
   ],
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 1000
 };
 
 const run = await client.actor(&#x27;v0iddo/merge-datasets&#x27;).call(input);
@@ -131,7 +131,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~merge-datasets/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;fileUrls&quot;: [&quot;https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?format=csv&amp;filter=record_date:eq:2024-12-31&amp;fields=record_date,country_currency_desc,exchange_rate&amp;sort=country_currency_desc&amp;page[size]=300&quot;, &quot;https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?format=json&amp;filter=record_date:eq:2025-03-31&amp;fields=record_date,country_currency_desc,exchange_rate&amp;sort=country_currency_desc&amp;page[size]=300&quot;], &quot;samplePerSource&quot;: 500, &quot;dedupeFields&quot;: [&quot;country_currency_desc&quot;], &quot;keep&quot;: &quot;last&quot;, &quot;selectFields&quot;: [&quot;country_currency_desc&quot;, &quot;exchange_rate&quot;, &quot;record_date&quot;], &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;fileUrls&quot;: [&quot;https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?format=csv&amp;filter=record_date:eq:2024-12-31&amp;fields=record_date,country_currency_desc,exchange_rate&amp;sort=country_currency_desc&amp;page[size]=300&quot;, &quot;https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?format=json&amp;filter=record_date:eq:2025-03-31&amp;fields=record_date,country_currency_desc,exchange_rate&amp;sort=country_currency_desc&amp;page[size]=300&quot;], &quot;samplePerSource&quot;: 500, &quot;dedupeFields&quot;: [&quot;country_currency_desc&quot;], &quot;keep&quot;: &quot;last&quot;, &quot;selectFields&quot;: [&quot;country_currency_desc&quot;, &quot;exchange_rate&quot;, &quot;record_date&quot;], &quot;maxItems&quot;: 1000}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -157,7 +157,7 @@ run_input = {&#x27;fileUrls&#x27;: [&#x27;https://api.fiscaldata.treasury.gov/se
  &#x27;dedupeFields&#x27;: [&#x27;country_currency_desc&#x27;],
  &#x27;keep&#x27;: &#x27;last&#x27;,
  &#x27;selectFields&#x27;: [&#x27;country_currency_desc&#x27;, &#x27;exchange_rate&#x27;, &#x27;record_date&#x27;],
- &#x27;maxItems&#x27;: 20}
+ &#x27;maxItems&#x27;: 1000}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -195,9 +195,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/merge-datasets&quot;)
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/merge-datasets">Open Merge and Dedupe Datasets on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/google-play-scraper/">Google Play Scraper</a>: Google Play scraper for app details: title, developer, rating, ratings count, installs, price, genre, conte...</li>
+<li><a href="/google-play-scraper/">Google Play App Details Scraper</a>: Google Play scraper for app details by package name, link, search word or developer: rating, star counts, e...</li>
 <li><a href="/image-to-text-ocr/">Image to Text OCR</a>: Image to text OCR for photos, screenshots, receipts, signs and scanned pages: the text of each image with i...</li>
-<li><a href="/domain-availability-checker/">Domain Availability Checker</a>: Domain availability checker for domains in bulk: one row per domain with available or registered, registrar...</li>
+<li><a href="/domain-availability-checker/">Domain Name Checker</a>: Domain availability checker for domains in bulk: one row per domain with available or registered, registrar...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

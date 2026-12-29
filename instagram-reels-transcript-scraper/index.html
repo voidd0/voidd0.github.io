@@ -11,14 +11,14 @@
 <meta property="og:description" content="Instagram reels transcript scraper: speech to text for public reels and video posts by link, or the latest... Python, JavaScript and cURL code, sample output and price per...">
 <meta property="og:url" content="https://voidd0.github.io/instagram-reels-transcript-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Instagram Reels Transcript Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include url, ownerUsername, transcript, language, videoDurationSeconds, likes, views, note, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Instagram Reels Transcript Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/instagram-reels-transcript-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$43.09 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $30.163 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Instagram Reels Transcript Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include url, ownerUsername, transcript, language, videoDurationSeconds, likes, views, note, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Instagram Reels Transcript Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/instagram-reels-transcript-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$14.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $9.80 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Social media and publishing</nav>
 <h1>Instagram Reels Transcript Scraper: how to get Video to Text, SRT as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Instagram reels transcript scraper: speech to text for public reels and video posts by link, or the latest videos of an account, without login. This guide shows the output fields, a working input, and
+<p class="lead">Instagram reels transcript scraper: speech to text for public reels and video posts by link, or the latest videos of an account. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/instagram-reels-transcript-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/instagram-reels-transcript-scraper">Open Instagram Reels Transcript Scraper on Apify</a></p>
 <h2>What data you get</h2>
@@ -64,22 +64,25 @@ Everybody&#x27;s good at something...</td></tr>
 <p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
 <pre><code>{
   &quot;reelUrls&quot;: [
-    &quot;https://www.instagram.com/reel/Dg5XjFpR_aj/&quot;,
-    &quot;https://www.instagram.com/reel/Dg6WScCy448/&quot;
+    &quot;https://www.instagram.com/reel/DhdbYOph0uA/&quot;,
+    &quot;https://www.instagram.com/reel/DheYR6ehart/&quot;
   ],
-  &quot;maxItems&quot;: 2
+  &quot;maxItems&quot;: 100
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><code>reelUrls</code></td><td>array</td><td>Links such as https://www.instagram.com/reel/DgOeKHZN_xd/ or /p/ links.</td></tr>
 <tr><td><code>usernames</code></td><td>array</td><td>Usernames or profile links.</td></tr>
+<tr><td><code>datasetIds</code></td><td>array</td><td>Datasets of your Apify account.</td></tr>
 <tr><td><code>language</code></td><td>string</td><td>Detected from the start of each video when left on Detect automatically.</td></tr>
 <tr><td><code>task</code></td><td>string</td><td>Write the text in the spoken language, or translate it to English.</td></tr>
 <tr><td><code>includeSegments</code></td><td>boolean</td><td>Return the text also as segments with start and end seconds.</td></tr>
 <tr><td><code>includeSubtitles</code></td><td>boolean</td><td>Return the text also as SRT and WebVTT subtitles.</td></tr>
 <tr><td><code>maxMinutesPerVideo</code></td><td>integer</td><td>Only the first this many minutes of a video are transcribed and charged.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same Feed name, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
+<tr><td><code>feedName</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
 </tbody>
 </table>
 <h2>Output sample</h2>
@@ -151,9 +154,9 @@ Everybody&#x27;s good at something...</td></tr>
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;reelUrls&#x27;: [&#x27;https://www.instagram.com/reel/Dg5XjFpR_aj/&#x27;,
-              &#x27;https://www.instagram.com/reel/Dg6WScCy448/&#x27;],
- &#x27;maxItems&#x27;: 2}
+run_input = {&#x27;reelUrls&#x27;: [&#x27;https://www.instagram.com/reel/DhdbYOph0uA/&#x27;,
+              &#x27;https://www.instagram.com/reel/DheYR6ehart/&#x27;],
+ &#x27;maxItems&#x27;: 100}
 
 run = client.actor(&quot;v0iddo/instagram-reels-transcript-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -165,10 +168,10 @@ const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
 
 const input = {
   &quot;reelUrls&quot;: [
-    &quot;https://www.instagram.com/reel/Dg5XjFpR_aj/&quot;,
-    &quot;https://www.instagram.com/reel/Dg6WScCy448/&quot;
+    &quot;https://www.instagram.com/reel/DhdbYOph0uA/&quot;,
+    &quot;https://www.instagram.com/reel/DheYR6ehart/&quot;
   ],
-  &quot;maxItems&quot;: 2
+  &quot;maxItems&quot;: 100
 };
 
 const run = await client.actor(&#x27;v0iddo/instagram-reels-transcript-scraper&#x27;).call(input);
@@ -178,7 +181,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~instagram-reels-transcript-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;reelUrls&quot;: [&quot;https://www.instagram.com/reel/Dg5XjFpR_aj/&quot;, &quot;https://www.instagram.com/reel/Dg6WScCy448/&quot;], &quot;maxItems&quot;: 2}&#x27;
+  -d &#x27;{&quot;reelUrls&quot;: [&quot;https://www.instagram.com/reel/DhdbYOph0uA/&quot;, &quot;https://www.instagram.com/reel/DheYR6ehart/&quot;], &quot;maxItems&quot;: 100}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -198,9 +201,9 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/instagram-reels-transcript-scraper&quot;)
 
-run_input = {&#x27;reelUrls&#x27;: [&#x27;https://www.instagram.com/reel/Dg5XjFpR_aj/&#x27;,
-              &#x27;https://www.instagram.com/reel/Dg6WScCy448/&#x27;],
- &#x27;maxItems&#x27;: 2}
+run_input = {&#x27;reelUrls&#x27;: [&#x27;https://www.instagram.com/reel/DhdbYOph0uA/&#x27;,
+              &#x27;https://www.instagram.com/reel/DheYR6ehart/&#x27;],
+ &#x27;maxItems&#x27;: 100}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -214,13 +217,13 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/instagram-reels-transcript-scrape
 </code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
 <code>v0iddo/instagram-reels-transcript-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
 <h2>Price</h2>
-<p>$43.09 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $30.163 per 1,000. See the <a href="https://apify.com/v0iddo/instagram-reels-transcript-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<p>$14.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $9.80 per 1,000. See the <a href="https://apify.com/v0iddo/instagram-reels-transcript-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>One link gives one row. In our test 30 reels took six minutes; more memory is faster at the same price.</li>
+<li>One link gives one row. More memory is faster at the same price.</li>
+<li>To follow accounts, schedule a daily run with Only new results: a reel that an earlier run returned is skipped and not charged. Each run sees the 6 latest posts of an account.</li>
+<li>Links can also come from the dataset of an earlier run: pick it in Datasets of earlier runs.</li>
 <li>Instagram&#x27;s public page links the video file of about four in five reels. For the others the row says so and costs nothing.</li>
-<li>The text comes from an open speech recognition model (Whisper base). Clear speech in widely spoken languages reads well; names, slang, songs and noisy scenes can have mistakes.</li>
-<li>Only what is said is transcribed, not text shown on the screen.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Instagram Reels Transcript Scraper return?</h3>
@@ -230,7 +233,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/instagram-reels-transcript-scrape
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
 <h3>How much does it cost?</h3>
-<p>$43.09 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $30.163 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<p>$14.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $9.80 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
 <h3>How do I limit the number of results?</h3>
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
@@ -238,9 +241,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/instagram-reels-transcript-scrape
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/instagram-reels-transcript-scraper">Open Instagram Reels Transcript Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/tiktok-transcript-scraper/">TikTok Transcript Scraper</a>: TikTok transcript scraper: the speech of public videos as text, by link or for the latest videos of an acco...</li>
+<li><a href="/instagram-profile-scraper/">Instagram Profile Scraper</a>: Instagram profile scraper for public accounts, no login or cookies: one row for each username with exact fo...</li>
 <li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
-<li><a href="/tiktok-profile-scraper/">TikTok Profile Scraper</a>: TikTok profile scraper for public accounts, no login or cookies: one row for each username with exact follo...</li>
+<li><a href="/tiktok-profile-scraper/">TikTok Profile Details Scraper</a>: TikTok profile scraper for public accounts, no login or cookies: one row for each username with exact follo...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

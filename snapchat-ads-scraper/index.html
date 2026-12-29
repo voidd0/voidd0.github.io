@@ -222,10 +222,10 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/snapchat-ads-scraper&quot;)
 <p>$0.68 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.476 per 1,000. See the <a href="https://apify.com/v0iddo/snapchat-ads-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
+<li>With onlyNew on, a run returns only the ads no earlier run with the same input, or the same Feed name, returned: each with isNew true and firstSeenAt, the time this run first returned it. Without...</li>
 <li>Two libraries. Ads Gallery: Snap&#x27;s public repository of commercial ads shown in the European Union in the last 12 months, read from Snap&#x27;s documented Ads Gallery API, searched by advertiser name....</li>
 <li>One row per ad. advertiser is the paying advertiser as Snap publishes it (the Paid for by name of a political ad); brand the Snapchat profile that shows the ad; adAccount and adName the account...</li>
 <li>impressions is the total Snap reports; impressionsByCountry and countries the EU states a gallery ad reached. A political ad has spend and currency, and its target country in countries.</li>
-<li>targetGender, targetAge, targetLanguages, targetRegions and targetInterests are the main targeting facts; targeting holds every criterion Snap publishes for the ad.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Snapchat Ads Scraper return?</h3>
@@ -243,9 +243,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/snapchat-ads-scraper&quot;)
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/snapchat-ads-scraper">Open Snapchat Ads Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/tiktok-transcript-scraper/">TikTok Transcript Scraper</a>: TikTok transcript scraper: the speech of public videos as text, by link or for the latest videos of an acco...</li>
-<li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
+<li><a href="/instagram-profile-scraper/">Instagram Profile Scraper</a>: Instagram profile scraper for public accounts, no login or cookies: one row for each username with exact fo...</li>
 <li><a href="/instagram-reels-transcript-scraper/">Instagram Reels Transcript Scraper</a>: Instagram reels transcript scraper: speech to text for public reels and video posts by link, or the latest...</li>
+<li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

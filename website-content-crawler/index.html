@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Website content crawler: clean page text as JSON/CSV | vøiddo</title>
-<meta name="description" content="Crawls any public website from a start URL, follows internal links up to a set depth, and extracts title, b... Python, JavaScript and cURL code, sample output and price...">
+<meta name="description" content="Website content crawler for any public website: follows links or sitemaps, each page as Markdown and clean... Python, JavaScript and cURL code, sample output and price per...">
 <link rel="canonical" href="https://voidd0.github.io/website-content-crawler/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Website content crawler: clean page text as JSON/CSV | vøiddo">
-<meta property="og:description" content="Crawls any public website from a start URL, follows internal links up to a set depth, and extracts title, b... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:description" content="Website content crawler for any public website: follows links or sitemaps, each page as Markdown and clean... Python, JavaScript and cURL code, sample output and price per...">
 <meta property="og:url" content="https://voidd0.github.io/website-content-crawler/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Website content crawler return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include url, title, h1, breadcrumbs, description, textContent, wordCount, depth. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Website content crawler from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/website-content-crawler with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$2.29 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.603 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Website content crawler return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include url, title, h1, breadcrumbs, description, textContent, markdown, wordCount, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Website content crawler from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/website-content-crawler with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$2.29 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.603 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Files, media and automation</nav>
 <h1>Website content crawler: how to get clean page text as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Crawls any public website from a start URL, follows internal links up to a set depth, and extracts title, breadcrumbs, clean text body, and word count. This guide shows the output fields, a working input, and
+<p class="lead">Website content crawler for any public website: follows links or sitemaps, each page as Markdown and clean text with title, description, metadata and word count. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/website-content-crawler</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/website-content-crawler">Open Website content crawler on Apify</a></p>
 <h2>More on voiddo.com</h2>
@@ -36,8 +36,14 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/website-content-craw
 <tr><td><code>breadcrumbs</code></td><td>Breadcrumbs</td><td>list</td><td></td></tr>
 <tr><td><code>description</code></td><td>Description</td><td>text</td><td>This library reference manual describes the standard library distri...</td></tr>
 <tr><td><code>textContent</code></td><td>Text content</td><td>text</td><td>The Python standard library  This library reference manual describe...</td></tr>
+<tr><td><code>markdown</code></td><td>Markdown</td><td>text</td><td># The Python standard library
+
+This library reference manual descri...</td></tr>
 <tr><td><code>wordCount</code></td><td>Word count</td><td>number</td><td>1779</td></tr>
 <tr><td><code>depth</code></td><td>Crawl depth</td><td>number</td><td>0</td></tr>
+<tr><td><code>text</code></td><td></td><td>text</td><td>The Python standard library  This library reference manual describe...</td></tr>
+<tr><td><code>metadata</code></td><td></td><td>object</td><td>{&quot;canonicalUrl&quot;: &quot;https://docs.python.org/3/library/index.html&quot;, &quot;t...</td></tr>
+<tr><td><code>crawl</code></td><td></td><td>object</td><td>{&quot;loadedUrl&quot;: &quot;https://docs.python.org/3/library/&quot;, &quot;loadedTime&quot;: &quot;...</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -46,19 +52,25 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/website-content-craw
   &quot;startUrls&quot;: [
     &quot;https://docs.python.org/3/library/&quot;
   ],
-  &quot;maxDepth&quot;: 1,
-  &quot;maxPagesPerUrl&quot;: 15,
   &quot;maxItems&quot;: 20
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>startUrls</code></td><td>array</td><td>One or more page URLs to begin crawling from.</td></tr>
-<tr><td><code>maxDepth</code></td><td>integer</td><td>How many link-hops from the start URL to follow.</td></tr>
-<tr><td><code>maxPagesPerUrl</code></td><td>integer</td><td>Hard cap on pages fetched per start URL, independent of the global maxItems limit.</td></tr>
-<tr><td><code>includeUrlPattern</code></td><td>string</td><td>Optional regex. Only URLs matching this pattern are crawled.</td></tr>
-<tr><td><code>excludeUrlPattern</code></td><td>string</td><td>Optional regex. URLs matching this pattern are skipped.</td></tr>
-<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>startUrls</code></td><td>array</td><td>One or more page URLs to begin crawling from, one per line.</td></tr>
+<tr><td><code>crawlScope</code></td><td>string</td><td>Which links to follow. From https://example.com/docs/ the path scope reads pages under /docs/, the site scope every page of example.com.</td></tr>
+<tr><td><code>includeUrlGlobs</code></td><td>array</td><td>Optional. Only links with one of these in their address are followed, one per line: a path such as /blog/ or a link with two stars for anything, such as https://exampl...</td></tr>
+<tr><td><code>excludeUrlGlobs</code></td><td>array</td><td>Optional. Links with one of these in their address are not read, one per line, such as /changelog/ or /search.</td></tr>
+<tr><td><code>useSitemaps</code></td><td>boolean</td><td>Also take the pages of the site&#x27;s sitemaps (named in robots.txt, else sitemap.xml) that are inside the crawl scope, so pages no link leads to are found.</td></tr>
+<tr><td><code>maxDepth</code></td><td>integer</td><td>How many links away from the start URL to go: 0 reads the start URL only, 1 the pages it links to.</td></tr>
+<tr><td><code>maxPagesPerUrl</code></td><td>integer</td><td>Optional. The most pages to read for each start URL.</td></tr>
+<tr><td><code>includeUrlPattern</code></td><td>string</td><td>Optional regular expression in place of the include patterns.</td></tr>
+<tr><td><code>excludeUrlPattern</code></td><td>string</td><td>Optional regular expression in place of the exclude patterns.</td></tr>
+<tr><td><code>contentFormat</code></td><td>string</td><td>What each row carries: markdown (the page&#x27;s main content as Markdown, with headings, lists, links, code blocks and tables), textContent (the same content as clean text...</td></tr>
+<tr><td><code>saveMarkdown</code></td><td>boolean</td><td>Off gives the clean text only, as Content format text does.</td></tr>
+<tr><td><code>markdownImages</code></td><td>boolean</td><td>Write the page&#x27;s images into the Markdown as ![alt](link).</td></tr>
+<tr><td><code>chunkSize</code></td><td>integer</td><td>Above 0, each row also gets chunks: the page&#x27;s Markdown cut into pieces of up to this many characters, between headings, paragraphs, list items, table rows and code li...</td></tr>
+<tr><td><code>chunkOverlap</code></td><td>integer</td><td>Each chunk after the first starts with up to this many characters from the end of the one before it, from the start of a line or word.</td></tr>
 </tbody>
 </table>
 <h2>Ready-made examples</h2>
@@ -75,8 +87,24 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/website-content-craw
     &quot;h1&quot;: &quot;The Python standard library&quot;,
     &quot;description&quot;: &quot;This library reference manual describes the standard library distributed with Python. It also describes some of the optional components t...&quot;,
     &quot;textContent&quot;: &quot;The Python standard library  This library reference manual describes the standard library\ndistributed with Python. It also describes some...&quot;,
+    &quot;markdown&quot;: &quot;# The Python standard library\n\nThis library reference manual describes the standard library distributed with Python. It also describes so...&quot;,
     &quot;wordCount&quot;: 1779,
-    &quot;depth&quot;: 0
+    &quot;depth&quot;: 0,
+    &quot;text&quot;: &quot;The Python standard library  This library reference manual describes the standard library\ndistributed with Python. It also describes some...&quot;,
+    &quot;metadata&quot;: {
+      &quot;canonicalUrl&quot;: &quot;https://docs.python.org/3/library/index.html&quot;,
+      &quot;title&quot;: &quot;The Python standard library&quot;,
+      &quot;description&quot;: &quot;This library reference manual describes the standard library distributed with Python. It also describes some of the optional components t...&quot;,
+      &quot;keywords&quot;: null,
+      &quot;languageCode&quot;: &quot;en&quot;
+    },
+    &quot;crawl&quot;: {
+      &quot;loadedUrl&quot;: &quot;https://docs.python.org/3/library/&quot;,
+      &quot;loadedTime&quot;: &quot;2026-12-28T11:18:39Z&quot;,
+      &quot;referrerUrl&quot;: null,
+      &quot;depth&quot;: 0,
+      &quot;httpStatusCode&quot;: 200
+    }
   },
   {
     &quot;url&quot;: &quot;https://docs.python.org/3/library/intro.html&quot;,
@@ -88,8 +116,24 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/website-content-craw
     ],
     &quot;description&quot;: &quot;The Python standard library consists of a collection of modules. There are many ways to dissect this collection. Most modules are written...&quot;,
     &quot;textContent&quot;: &quot;Introduction  The Python standard library consists of a collection of modules. There are\nmany ways to dissect this collection.  Most modu...&quot;,
+    &quot;markdown&quot;: &quot;# Introduction\n\nThe Python standard library consists of a collection of modules. There are many ways to dissect this collection. Most mod...&quot;,
     &quot;wordCount&quot;: 1089,
-    &quot;depth&quot;: 1
+    &quot;depth&quot;: 1,
+    &quot;text&quot;: &quot;Introduction  The Python standard library consists of a collection of modules. There are\nmany ways to dissect this collection.  Most modu...&quot;,
+    &quot;metadata&quot;: {
+      &quot;canonicalUrl&quot;: &quot;https://docs.python.org/3/library/intro.html&quot;,
+      &quot;title&quot;: &quot;Introduction&quot;,
+      &quot;description&quot;: &quot;The Python standard library consists of a collection of modules. There are many ways to dissect this collection. Most modules are written...&quot;,
+      &quot;keywords&quot;: null,
+      &quot;languageCode&quot;: &quot;en&quot;
+    },
+    &quot;crawl&quot;: {
+      &quot;loadedUrl&quot;: &quot;https://docs.python.org/3/library/intro.html&quot;,
+      &quot;loadedTime&quot;: &quot;2026-12-28T11:18:40Z&quot;,
+      &quot;referrerUrl&quot;: &quot;https://docs.python.org/3/library/&quot;,
+      &quot;depth&quot;: 1,
+      &quot;httpStatusCode&quot;: 200
+    }
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -99,10 +143,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/website-content-craw
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;startUrls&#x27;: [&#x27;https://docs.python.org/3/library/&#x27;],
- &#x27;maxDepth&#x27;: 1,
- &#x27;maxPagesPerUrl&#x27;: 15,
- &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;startUrls&#x27;: [&#x27;https://docs.python.org/3/library/&#x27;], &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/website-content-crawler&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -116,8 +157,6 @@ const input = {
   &quot;startUrls&quot;: [
     &quot;https://docs.python.org/3/library/&quot;
   ],
-  &quot;maxDepth&quot;: 1,
-  &quot;maxPagesPerUrl&quot;: 15,
   &quot;maxItems&quot;: 20
 };
 
@@ -128,7 +167,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~website-content-crawler/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;startUrls&quot;: [&quot;https://docs.python.org/3/library/&quot;], &quot;maxDepth&quot;: 1, &quot;maxPagesPerUrl&quot;: 15, &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;startUrls&quot;: [&quot;https://docs.python.org/3/library/&quot;], &quot;maxItems&quot;: 20}&#x27;
 </code></pre><p>Ready-to-run example scripts: <a href="https://github.com/voidd0/website-content-crawler">example repository on GitHub</a>.</p>
 <h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
@@ -149,10 +188,7 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/website-content-crawler&quot;)
 
-run_input = {&#x27;startUrls&#x27;: [&#x27;https://docs.python.org/3/library/&#x27;],
- &#x27;maxDepth&#x27;: 1,
- &#x27;maxPagesPerUrl&#x27;: 15,
- &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;startUrls&#x27;: [&#x27;https://docs.python.org/3/library/&#x27;], &#x27;maxItems&#x27;: 20}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -169,14 +205,14 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/website-content-crawler&quot;)
 <p>$2.29 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.603 per 1,000. See the <a href="https://apify.com/v0iddo/website-content-crawler/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>The crawler stays within the same origin and path prefix as each start URL. Use includeUrlPattern or excludeUrlPattern to narrow scope on large sites; combine with maxPagesPerUrl to control cost.</li>
-<li>Set maxDepth=0 to extract only the start page. maxDepth=1 adds all pages linked from the start page. Depths above 3 can produce thousands of pages on large sites.</li>
-<li>The Markdown comes from the same main content as textContent, in the same request: navigation, page header, footer, sidebars, cookie banners, scripts and forms are left out. Code blocks are in the...</li>
-<li>Chunks are cut from the Markdown. A block longer than the chunk size is cut between its lines: a table keeps its header row on every piece and a code block its fence. The row and its price stay...</li>
+<li>Maximum results is the number of pages a run reads and is charged for; the form opens at 20 and the actor reads up to 5,000. The crawl stays under each start URL&#x27;s path unless Crawl scope is the...</li>
+<li>Pages come nearest first: the start URL, the pages it links to, then theirs. Max crawl depth 0 or the scope Only the start URLs reads just the pages you list, one row each.</li>
+<li>Pages are read as the server sends them, without a browser, about 100 a minute: text a page draws with JavaScript only is not in its row. Files such as PDF are not read. robots.txt is obeyed.</li>
+<li>text repeats textContent, and metadata and crawl hold the page&#x27;s canonical link, description, keywords, language, load time, referrer and status, so a flow that maps text, markdown, metadata.title...</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Website content crawler return?</h3>
-<p>Each result is one row in an Apify dataset. Fields include url, title, h1, breadcrumbs, description, textContent, wordCount, depth. The table above shows every field with an example value.</p>
+<p>Each result is one row in an Apify dataset. Fields include url, title, h1, breadcrumbs, description, textContent, markdown, wordCount, and more. The table above shows every field with an example value.</p>
 <h3>How do I use the Website content crawler from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/website-content-crawler</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>

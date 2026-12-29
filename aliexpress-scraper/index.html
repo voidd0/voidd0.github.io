@@ -30,23 +30,29 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/aliexpress-scraper</
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>productId</code></td><td>Product ID</td><td>text</td><td>3256812924699567</td></tr>
-<tr><td><code>image</code></td><td>Image</td><td>image URL</td><td>https://ae-pic-a1.aliexpress-media.com/kf/Sb52dc1abf75e4777a2df3294...</td></tr>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>TWS True Wireless Stereo Headset Touch Contro With Charging Case Wi...</td></tr>
-<tr><td><code>price</code></td><td>Price</td><td>number</td><td>1.09</td></tr>
+<tr><td><code>productId</code></td><td>Product ID</td><td>text</td><td>3256809799847416</td></tr>
+<tr><td><code>image</code></td><td>Image</td><td>image URL</td><td>https://ae-pic-a1.aliexpress-media.com/kf/Sc7e00ad6ceea40ae95b32b72...</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>SK26 Bluetooth 5.4 Wireless Earphones Small Earbuds Sleeping Sport ...</td></tr>
+<tr><td><code>price</code></td><td>Price</td><td>number</td><td>15.89</td></tr>
 <tr><td><code>currency</code></td><td>Currency</td><td>text</td><td>USD</td></tr>
-<tr><td><code>discountPercent</code></td><td>Discount %</td><td>number</td><td>92</td></tr>
+<tr><td><code>discountPercent</code></td><td>Discount %</td><td>number</td><td>52</td></tr>
 <tr><td><code>rating</code></td><td>Stars</td><td>number</td><td>4.9</td></tr>
-<tr><td><code>sold</code></td><td>Sold</td><td>number</td><td>2000</td></tr>
-<tr><td><code>choice</code></td><td>Choice</td><td>true/false</td><td>true</td></tr>
-<tr><td><code>url</code></td><td>Product URL</td><td>URL</td><td>https://www.aliexpress.com/item/3256812924699567.html</td></tr>
+<tr><td><code>sold</code></td><td>Sold</td><td>number</td><td>620</td></tr>
+<tr><td><code>choice</code></td><td>Choice</td><td>true/false</td><td>false</td></tr>
+<tr><td><code>url</code></td><td>Product URL</td><td>URL</td><td>https://www.aliexpress.com/item/3256809799847416.html</td></tr>
+<tr><td><code>soldExact</code></td><td>Sold (exact)</td><td>number</td><td>620</td></tr>
+<tr><td><code>reviewCount</code></td><td>Reviews</td><td>number</td><td>91</td></tr>
+<tr><td><code>shipsFrom</code></td><td>Ships from</td><td>text</td><td>US</td></tr>
+<tr><td><code>listedAt</code></td><td>Listed</td><td>text</td><td>2025-09-18</td></tr>
 <tr><td><code>searchTerm</code></td><td></td><td>text</td><td>wireless earbuds</td></tr>
 <tr><td><code>page</code></td><td></td><td>number</td><td>1</td></tr>
 <tr><td><code>position</code></td><td></td><td>number</td><td>1</td></tr>
-<tr><td><code>soldText</code></td><td></td><td>text</td><td>2K+ sold</td></tr>
+<tr><td><code>originalPrice</code></td><td></td><td>number</td><td>33.66</td></tr>
+<tr><td><code>soldText</code></td><td></td><td>text</td><td>620 sold</td></tr>
 <tr><td><code>freeShipping</code></td><td></td><td>true/false</td><td>true</td></tr>
-<tr><td><code>delivery</code></td><td></td><td>text</td><td>Delivery: Dec. 27 - Jan. 03</td></tr>
+<tr><td><code>delivery</code></td><td></td><td>text</td><td>Fastest delivery in 4 days</td></tr>
 <tr><td><code>ad</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>skuId</code></td><td></td><td>text</td><td>12000055943755652</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -55,8 +61,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/aliexpress-scraper</
   &quot;searchTerms&quot;: [
     &quot;wireless earbuds&quot;
   ],
-  &quot;maxPages&quot;: 1,
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 100
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
@@ -66,6 +71,10 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/aliexpress-scraper</
 <tr><td><code>sort</code></td><td>string</td><td>Sort order for search terms (URLs keep their own).</td></tr>
 <tr><td><code>maxPages</code></td><td>integer</td><td>How many result pages (60 products each) to read per search.</td></tr>
 <tr><td><code>includeAds</code></td><td>boolean</td><td>Keep promoted products (they are marked with ad = true).</td></tr>
+<tr><td><code>country</code></td><td>string</td><td>Optional two-letter code such as US, GB, DE or BR: the products, prices and delivery AliExpress shows to a visitor of that country.</td></tr>
+<tr><td><code>currency</code></td><td>string</td><td>Optional three-letter code for every price, such as USD, EUR or GBP.</td></tr>
+<tr><td><code>language</code></td><td>string</td><td>Optional language of the product titles, such as en, de, fr or es.</td></tr>
+<tr><td><code>shipFrom</code></td><td>string</td><td>Optional two-letter code such as US, CN or DE: keeps the products sent from a warehouse there.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
@@ -83,36 +92,51 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/aliexpress-scraper</
     &quot;searchTerm&quot;: &quot;wireless earbuds&quot;,
     &quot;page&quot;: 1,
     &quot;position&quot;: 1,
-    &quot;productId&quot;: &quot;3256812924699567&quot;,
-    &quot;title&quot;: &quot;TWS True Wireless Stereo Headset Touch Contro With Charging Case Wireless Earphones In-ear Smart Earbuds With Microphone&quot;,
-    &quot;price&quot;: 1.09,
-    &quot;discountPercent&quot;: 92,
+    &quot;productId&quot;: &quot;3256809799847416&quot;,
+    &quot;title&quot;: &quot;SK26 Bluetooth 5.4 Wireless Earphones Small Earbuds Sleeping Sport Invisible Headphones Bass Sound Quality Headset Sliding Cover&quot;,
+    &quot;price&quot;: 15.89,
+    &quot;originalPrice&quot;: 33.66,
+    &quot;discountPercent&quot;: 52,
     &quot;currency&quot;: &quot;USD&quot;,
     &quot;rating&quot;: 4.9,
-    &quot;sold&quot;: 2000,
-    &quot;soldText&quot;: &quot;2K+ sold&quot;,
-    &quot;choice&quot;: true,
+    &quot;sold&quot;: 620,
+    &quot;soldText&quot;: &quot;620 sold&quot;,
+    &quot;choice&quot;: false,
     &quot;freeShipping&quot;: true,
-    &quot;delivery&quot;: &quot;Delivery: Dec. 27 - Jan. 03&quot;,
+    &quot;delivery&quot;: &quot;Fastest delivery in 4 days&quot;,
     &quot;ad&quot;: false,
-    &quot;image&quot;: &quot;https://ae-pic-a1.aliexpress-media.com/kf/Sb52dc1abf75e4777a2df3294034572d2X.jpg&quot;,
-    &quot;url&quot;: &quot;https://www.aliexpress.com/item/3256812924699567.html&quot;
+    &quot;image&quot;: &quot;https://ae-pic-a1.aliexpress-media.com/kf/Sc7e00ad6ceea40ae95b32b724322bea98.jpg&quot;,
+    &quot;url&quot;: &quot;https://www.aliexpress.com/item/3256809799847416.html&quot;,
+    &quot;soldExact&quot;: 620,
+    &quot;reviewCount&quot;: 91,
+    &quot;shipsFrom&quot;: &quot;US&quot;,
+    &quot;listedAt&quot;: &quot;2025-09-18&quot;,
+    &quot;skuId&quot;: &quot;12000055943755652&quot;
   },
   {
     &quot;searchTerm&quot;: &quot;wireless earbuds&quot;,
     &quot;page&quot;: 1,
     &quot;position&quot;: 2,
-    &quot;productId&quot;: &quot;3256813597785822&quot;,
-    &quot;title&quot;: &quot;HTC NE66 Bone Conduction Wireless Bluetooth Headphones Bluetooth 5.4 Open Ear Sport Wireless Headset 26g Lightweight 8H Battery HD Call B...&quot;,
-    &quot;price&quot;: 13.29,
-    &quot;discountPercent&quot;: 83,
+    &quot;productId&quot;: &quot;3256808858949781&quot;,
+    &quot;title&quot;: &quot;Sports Wireless Earphones BT Over Ear Buds with Earhooks Sports Earphones Running In-Ear Headphones VV2&quot;,
+    &quot;price&quot;: 5.59,
+    &quot;originalPrice&quot;: 15.4,
+    &quot;discountPercent&quot;: 63,
     &quot;currency&quot;: &quot;USD&quot;,
-    &quot;choice&quot;: false,
-    &quot;freeShipping&quot;: true,
-    &quot;delivery&quot;: &quot;Fastest delivery in 4 days&quot;,
+    &quot;rating&quot;: 4.9,
+    &quot;sold&quot;: 10000,
+    &quot;soldText&quot;: &quot;10K+ sold&quot;,
+    &quot;choice&quot;: true,
+    &quot;freeShipping&quot;: false,
+    &quot;delivery&quot;: &quot;Est. Delivery: Jan 06 - 13&quot;,
     &quot;ad&quot;: false,
-    &quot;image&quot;: &quot;https://ae-pic-a1.aliexpress-media.com/kf/S7cc1ea34958048599086dc06c976ad2cD.jpg&quot;,
-    &quot;url&quot;: &quot;https://www.aliexpress.com/item/3256813597785822.html&quot;
+    &quot;image&quot;: &quot;https://ae-pic-a1.aliexpress-media.com/kf/S654edb7588b940a1acda6ccab7018cc5n.jpg&quot;,
+    &quot;url&quot;: &quot;https://www.aliexpress.com/item/3256808858949781.html&quot;,
+    &quot;soldExact&quot;: 12511,
+    &quot;reviewCount&quot;: 1000,
+    &quot;shipsFrom&quot;: &quot;CN&quot;,
+    &quot;listedAt&quot;: &quot;2025-06-04&quot;,
+    &quot;skuId&quot;: &quot;12000047698670074&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -122,7 +146,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/aliexpress-scraper</
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;searchTerms&#x27;: [&#x27;wireless earbuds&#x27;], &#x27;maxPages&#x27;: 1, &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;searchTerms&#x27;: [&#x27;wireless earbuds&#x27;], &#x27;maxItems&#x27;: 100}
 
 run = client.actor(&quot;v0iddo/aliexpress-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -136,8 +160,7 @@ const input = {
   &quot;searchTerms&quot;: [
     &quot;wireless earbuds&quot;
   ],
-  &quot;maxPages&quot;: 1,
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 100
 };
 
 const run = await client.actor(&#x27;v0iddo/aliexpress-scraper&#x27;).call(input);
@@ -147,7 +170,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~aliexpress-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;searchTerms&quot;: [&quot;wireless earbuds&quot;], &quot;maxPages&quot;: 1, &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;searchTerms&quot;: [&quot;wireless earbuds&quot;], &quot;maxItems&quot;: 100}&#x27;
 </code></pre><p>Ready-to-run example scripts: <a href="https://github.com/voidd0/aliexpress-scraper">example repository on GitHub</a>.</p>
 <h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
@@ -168,7 +191,7 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/aliexpress-scraper&quot;)
 
-run_input = {&#x27;searchTerms&#x27;: [&#x27;wireless earbuds&#x27;], &#x27;maxPages&#x27;: 1, &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;searchTerms&#x27;: [&#x27;wireless earbuds&#x27;], &#x27;maxItems&#x27;: 100}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -185,10 +208,10 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/aliexpress-scraper&quot;)
 <p>$1.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.05 per 1,000. See the <a href="https://apify.com/v0iddo/aliexpress-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>Prices are in US dollars as shown to a visitor shipping to the United States.</li>
-<li>Units sold is the figure AliExpress shows, such as 1,000+ sold; soldText keeps the original wording.</li>
+<li>Prices are in US dollars as shown to a visitor shipping to the United States, unless Ship to country, Currency or Language is set: {&quot;searchTerms&quot;: [&quot;wireless earbuds&quot;], &quot;country&quot;: &quot;DE&quot;...</li>
+<li>Units sold is the figure AliExpress shows, such as 1,000+ sold; soldText keeps the original wording and soldExact has the exact count behind it, such as 1,165, where the page carries one.</li>
 <li>AliExpress shows at most 60 result pages (about 3,600 products) for one search; give more or narrower search terms to collect more products.</li>
-<li>AliExpress shows the original price and the delivery estimate on some versions of its search page only; when a page has none, originalPrice and delivery are empty and discountPercent keeps the...</li>
+<li>AliExpress shows the original price and the delivery estimate on some versions of its search page only. Where a card shows a discount without the original price, originalPrice comes from the price...</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the AliExpress Scraper return?</h3>
@@ -208,7 +231,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/aliexpress-scraper&quot;)
 <ul>
 <li><a href="/amazon-product-scraper/">Amazon Product Scraper</a>: Scrape product pages of Amazon.com and 4 more Amazon stores (Brazil, Australia, Japan, Singapore) from ASIN...</li>
 <li><a href="/tiktok-shop-product-scraper/">TikTok Shop Scraper</a>: TikTok Shop product scraper for product pages in the United States from product links or IDs: title, price,...</li>
-<li><a href="/amazon-search-scraper/">Amazon Search Scraper</a>: Amazon search scraper for Amazon.com search results as clean product rows: ASIN, title, price, list price,...</li>
+<li><a href="/app-store-reviews-tracker/">App Store Reviews Scraper</a>: Scrape Apple App Store reviews and ratings for any iOS app, storefront by storefront.</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

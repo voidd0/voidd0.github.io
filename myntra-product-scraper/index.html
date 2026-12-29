@@ -49,14 +49,13 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/myntra-product-scrap
   &quot;categoryUrls&quot;: [
     &quot;https://www.myntra.com/men-tshirts&quot;
   ],
-  &quot;maxPages&quot;: 1,
   &quot;maxItems&quot;: 20
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><code>categoryUrls</code></td><td>array</td><td>Myntra category or search listing pages (e.g. https://www.myntra.com/men-tshirts or https://www.myntra.com/shirts?rawQuery=shirts).</td></tr>
-<tr><td><code>maxPages</code></td><td>integer</td><td>How many listing pages (about 30-40 products each) to read per URL.</td></tr>
+<tr><td><code>maxPages</code></td><td>integer</td><td>How many times to load products per URL (about 30 the first time, then up to 50 each).</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
@@ -88,9 +87,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/myntra-product-scrap
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;categoryUrls&#x27;: [&#x27;https://www.myntra.com/men-tshirts&#x27;],
- &#x27;maxPages&#x27;: 1,
- &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;categoryUrls&#x27;: [&#x27;https://www.myntra.com/men-tshirts&#x27;], &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/myntra-product-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -104,7 +101,6 @@ const input = {
   &quot;categoryUrls&quot;: [
     &quot;https://www.myntra.com/men-tshirts&quot;
   ],
-  &quot;maxPages&quot;: 1,
   &quot;maxItems&quot;: 20
 };
 
@@ -115,7 +111,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~myntra-product-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;categoryUrls&quot;: [&quot;https://www.myntra.com/men-tshirts&quot;], &quot;maxPages&quot;: 1, &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;categoryUrls&quot;: [&quot;https://www.myntra.com/men-tshirts&quot;], &quot;maxItems&quot;: 20}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -135,9 +131,7 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/myntra-product-scraper&quot;)
 
-run_input = {&#x27;categoryUrls&#x27;: [&#x27;https://www.myntra.com/men-tshirts&#x27;],
- &#x27;maxPages&#x27;: 1,
- &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;categoryUrls&#x27;: [&#x27;https://www.myntra.com/men-tshirts&#x27;], &#x27;maxItems&#x27;: 20}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -154,7 +148,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/myntra-product-scraper&quot;)
 <p>$1.61 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.127 per 1,000. See the <a href="https://apify.com/v0iddo/myntra-product-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>Covers myntra.com (India) category and search listing pages. Each page yields about 30-40 products; use a narrower category or filter URL to target specific results.</li>
+<li>Covers myntra.com (India) category and search listing pages. A list is read on until Maximum results is reached (up to 50 loads, about 2,400 products per URL); a filter in the URL narrows it.</li>
 <li>Prices are in Indian Rupees (INR) as shown to an unauthenticated visitor.</li>
 <li>Use the URL exactly as it appears in your browser to preserve any filters or sort order you have applied.</li>
 <li>Not affiliated with Myntra.</li>

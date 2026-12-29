@@ -189,10 +189,10 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/linkedin-jobs-scraper&quot;)
 <p>$0.31 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.217 per 1,000. See the <a href="https://apify.com/v0iddo/linkedin-jobs-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
+<li>With onlyNew on, a run returns only the jobs no earlier run with the same input, or the same Feed name, returned: each with isNew true and firstSeenAt, the time this run first returned it. Without...</li>
 <li>One search runs per keyword and place, plus one per pasted search URL. Jobs are unique by ID across the whole run, in the order LinkedIn lists them. LinkedIn shows a visitor who is not signed in...</li>
 <li>A row is what the public job card shows: title, company, company page and logo, place, date posted and how long ago, salary when the card shows one, and LinkedIn&#x27;s short insight (Be an early...</li>
 <li>datePosted is the date LinkedIn gives the posting (YYYY-MM-DD); postedAgo is its own text.</li>
-<li>No login, cookie or LinkedIn account is used. Recruiter, poster and applicant names are never collected.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the LinkedIn Jobs Scraper return?</h3>

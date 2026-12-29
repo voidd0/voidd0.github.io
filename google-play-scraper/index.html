@@ -3,50 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Google Play Scraper: App Details, Ratings, Installs | vøiddo</title>
-<meta name="description" content="Google Play scraper for app details: title, developer, rating, ratings count, installs, price, genre, conte... Python, JavaScript and cURL code, sample output and price...">
+<title>Google Play App Details Scraper: JSON/CSV via API and Python | vøiddo</title>
+<meta name="description" content="Google Play scraper for app details by package name, link, search word or developer: rating, star counts, e... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/google-play-scraper/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Google Play Scraper: App Details, Ratings, Installs | vøiddo">
-<meta property="og:description" content="Google Play scraper for app details: title, developer, rating, ratings count, installs, price, genre, conte... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:title" content="Google Play App Details Scraper: JSON/CSV via API and Python | vøiddo">
+<meta property="og:description" content="Google Play scraper for app details by package name, link, search word or developer: rating, star counts, e... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/google-play-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Google Play Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include appId, title, developer, rating, ratingsCount, installs, price, genre, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Google Play Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/google-play-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.13 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.091 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Google Play App Details Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include appId, title, developer, rating, ratingsCount, installs, installsExact, chartRank, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Google Play App Details Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/google-play-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.50 per 1,000 results. You pay per result row. There is no separate charge per run. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Developer data, packages and registries</nav>
-<h1>Google Play Scraper: how to get App Details, Ratings, Installs as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Google Play scraper for app details: title, developer, rating, ratings count, installs, price, genre, content rating, last update, version and icon for any list of package names or Play Store links. This guide shows the output fields, a working input, and
+<h1>Google Play App Details Scraper: how to get the data as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Google Play scraper for app details by package name, link, search word or developer: rating, star counts, exact installs, price, genre, chart place, last update, full description, screenshots, similar apps and up to 20 reviews of each app. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/google-play-scraper</code> on Apify.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/google-play-scraper">Open Google Play Scraper on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/google-play-scraper">Open Google Play App Details Scraper on Apify</a></p>
 <h2>What data you get</h2>
 <p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>appId</code></td><td>Package</td><td>text</td><td>com.whatsapp</td></tr>
-<tr><td><code>title</code></td><td>App</td><td>text</td><td>WhatsApp</td></tr>
-<tr><td><code>developer</code></td><td>Developer</td><td>text</td><td>WhatsApp LLC</td></tr>
-<tr><td><code>rating</code></td><td>Rating</td><td>number</td><td>4.64</td></tr>
-<tr><td><code>ratingsCount</code></td><td>Ratings</td><td>number</td><td>250618651</td></tr>
-<tr><td><code>installs</code></td><td>Installs</td><td>text</td><td>10,000,000,000+</td></tr>
+<tr><td><code>appId</code></td><td>Package</td><td>text</td><td>com.duolingo</td></tr>
+<tr><td><code>title</code></td><td>App</td><td>text</td><td>Duolingo: Learn Languages</td></tr>
+<tr><td><code>developer</code></td><td>Developer</td><td>text</td><td>Duolingo</td></tr>
+<tr><td><code>rating</code></td><td>Rating</td><td>number</td><td>4.75</td></tr>
+<tr><td><code>ratingsCount</code></td><td>Ratings</td><td>number</td><td>53079717</td></tr>
+<tr><td><code>installs</code></td><td>Installs</td><td>text</td><td>1,000,000,000+</td></tr>
+<tr><td><code>installsExact</code></td><td>Installs, exact</td><td>number</td><td>1013531390</td></tr>
+<tr><td><code>chartRank</code></td><td>Chart place</td><td>number</td><td>1</td></tr>
 <tr><td><code>price</code></td><td>Price</td><td>number</td><td>0</td></tr>
-<tr><td><code>genre</code></td><td>Genre</td><td>text</td><td>Communication</td></tr>
+<tr><td><code>genre</code></td><td>Genre</td><td>text</td><td>Education</td></tr>
 <tr><td><code>contentRating</code></td><td>Content rating</td><td>text</td><td>Everyone</td></tr>
-<tr><td><code>updated</code></td><td>Updated</td><td>date</td><td>2026-12-17T22:21:59Z</td></tr>
+<tr><td><code>updated</code></td><td>Updated</td><td>date</td><td>2026-12-15T14:47:12Z</td></tr>
 <tr><td><code>version</code></td><td>Version</td><td>text</td><td></td></tr>
-<tr><td><code>url</code></td><td>Link</td><td>URL</td><td>https://play.google.com/store/apps/details?id=com.whatsapp</td></tr>
-<tr><td><code>icon</code></td><td>Icon</td><td>image URL</td><td>https://play-lh.googleusercontent.com/Gqxk4T0uZsDwFp07DE-508hkyvcNm...</td></tr>
-<tr><td><code>developerId</code></td><td></td><td>text</td><td>WhatsApp LLC</td></tr>
-<tr><td><code>reviewsCount</code></td><td></td><td>number</td><td>1925515</td></tr>
-<tr><td><code>minInstalls</code></td><td></td><td>number</td><td>10000000000</td></tr>
+<tr><td><code>url</code></td><td>Link</td><td>URL</td><td>https://play.google.com/store/apps/details?id=com.duolingo</td></tr>
+<tr><td><code>icon</code></td><td>Icon</td><td>image URL</td><td>https://play-lh.googleusercontent.com/pqFmHbv3xch90DSVOb5yPXiTSzhRU...</td></tr>
+<tr><td><code>developerId</code></td><td></td><td>text</td><td>6957685454452609502</td></tr>
+<tr><td><code>ratingsByStars</code></td><td></td><td>object</td><td>{&quot;1&quot;: 939230, &quot;2&quot;: 355359, &quot;3&quot;: 1183581, &quot;4&quot;: 5977955, &quot;5&quot;: 44623558}</td></tr>
+<tr><td><code>reviewsCount</code></td><td></td><td>number</td><td>974695</td></tr>
+<tr><td><code>minInstalls</code></td><td></td><td>number</td><td>1000000000</td></tr>
+<tr><td><code>chartName</code></td><td></td><td>text</td><td>top grossing education</td></tr>
 <tr><td><code>currency</code></td><td></td><td>text</td><td>USD</td></tr>
-<tr><td><code>genreId</code></td><td></td><td>text</td><td>COMMUNICATION</td></tr>
-<tr><td><code>released</code></td><td></td><td>text</td><td>2010-10-18</td></tr>
-<tr><td><code>summary</code></td><td></td><td>text</td><td>Simple. Reliable. Private.</td></tr>
-<tr><td><code>developerWebsite</code></td><td></td><td>text</td><td>http://www.whatsapp.com/</td></tr>
+<tr><td><code>containsAds</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>inAppPurchases</code></td><td></td><td>text</td><td>$0.99 - $239.99 per item</td></tr>
+<tr><td><code>genreId</code></td><td></td><td>text</td><td>EDUCATION</td></tr>
+<tr><td><code>released</code></td><td></td><td>text</td><td>2013-05-29</td></tr>
+<tr><td><code>whatsNew</code></td><td></td><td>text</td><td>Our mascot owl, Duo, is trading in his usual diet of mice for bugs ...</td></tr>
+<tr><td><code>summary</code></td><td></td><td>text</td><td>Learn Spanish, French, English &amp; Korean with language learning game...</td></tr>
+<tr><td><code>developerWebsite</code></td><td></td><td>text</td><td>https://www.duolingo.com/help/support-request</td></tr>
+<tr><td><code>privacyPolicy</code></td><td></td><td>text</td><td>https://www.duolingo.com/privacy</td></tr>
+<tr><td><code>headerImage</code></td><td></td><td>text</td><td>https://play-lh.googleusercontent.com/Wwc5wGBb-gKpyD9oBTVwTQq2mhMLt...</td></tr>
+<tr><td><code>screenshots</code></td><td></td><td>list</td><td>[&quot;https://play-lh.googleusercontent.com/twmCellsRXWs4bZsSXRv19x-3BI...</td></tr>
+<tr><td><code>similarApps</code></td><td></td><td>list</td><td>[&quot;com.zhiliaoapp.musically&quot;, &quot;com.amazon.kindle&quot;, &quot;com.audible.appl...</td></tr>
+<tr><td><code>foundBy</code></td><td></td><td>text</td><td>app</td></tr>
+<tr><td><code>source</code></td><td></td><td>text</td><td>com.duolingo</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -59,12 +72,18 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/google-play-scraper<
     &quot;com.budget.tracker_app&quot;,
     &quot;com.google.android.apps.maps&quot;
   ],
-  &quot;maxItems&quot;: 20
+  &quot;reviewsPerApp&quot;: 5,
+  &quot;maxItems&quot;: 1000
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><code>apps</code></td><td>array</td><td>Package names (com.whatsapp) or Play Store links (https://play.google.com/store/apps/details?id=com.whatsapp).</td></tr>
+<tr><td><code>searchTerms</code></td><td>array</td><td>Words to search on Google Play, such as habit tracker.</td></tr>
+<tr><td><code>maxSearchResults</code></td><td>integer</td><td>At most this many apps for each search word.</td></tr>
+<tr><td><code>developers</code></td><td>array</td><td>Developer names as the store shows them (Spotify AB), developer numbers or links of developer pages.</td></tr>
+<tr><td><code>addSimilarApps</code></td><td>boolean</td><td>Also give a row for each app Google Play shows as similar to the apps above (about 6 for each).</td></tr>
+<tr><td><code>reviewsPerApp</code></td><td>integer</td><td>Put up to this many reviews inside each app&#x27;s row, at no extra charge: stars, text, date, helpful votes, app version and the developer&#x27;s reply.</td></tr>
 <tr><td><code>language</code></td><td>string</td><td>Interface language code such as en, de, es, pt-BR.</td></tr>
 <tr><td><code>country</code></td><td>string</td><td>Two-letter Play Store country code such as us, gb, de.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
@@ -74,48 +93,53 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/google-play-scraper<
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;appId&quot;: &quot;com.whatsapp&quot;,
-    &quot;title&quot;: &quot;WhatsApp&quot;,
-    &quot;developer&quot;: &quot;WhatsApp LLC&quot;,
-    &quot;developerId&quot;: &quot;WhatsApp LLC&quot;,
-    &quot;rating&quot;: 4.64,
-    &quot;ratingsCount&quot;: 250618651,
-    &quot;reviewsCount&quot;: 1925515,
-    &quot;installs&quot;: &quot;10,000,000,000+&quot;,
-    &quot;minInstalls&quot;: 10000000000,
-    &quot;price&quot;: 0,
-    &quot;currency&quot;: &quot;USD&quot;,
-    &quot;genre&quot;: &quot;Communication&quot;,
-    &quot;genreId&quot;: &quot;COMMUNICATION&quot;,
-    &quot;contentRating&quot;: &quot;Everyone&quot;,
-    &quot;released&quot;: &quot;2010-10-18&quot;,
-    &quot;updated&quot;: &quot;2026-12-17T22:21:59Z&quot;,
-    &quot;summary&quot;: &quot;Simple. Reliable. Private.&quot;,
-    &quot;developerWebsite&quot;: &quot;http://www.whatsapp.com/&quot;,
-    &quot;icon&quot;: &quot;https://play-lh.googleusercontent.com/Gqxk4T0uZsDwFp07DE-508hkyvcNmgFuRwPiwTEfF7D7OzGv1FdHDzEyMxNsSBZLOJlGpe3ULvVM2RgrRAlBqA&quot;,
-    &quot;url&quot;: &quot;https://play.google.com/store/apps/details?id=com.whatsapp&quot;
-  },
-  {
-    &quot;appId&quot;: &quot;com.spotify.music&quot;,
-    &quot;title&quot;: &quot;Spotify: Music and Podcasts&quot;,
-    &quot;developer&quot;: &quot;Spotify AB&quot;,
-    &quot;developerId&quot;: &quot;Spotify AB&quot;,
-    &quot;rating&quot;: 4.35,
-    &quot;ratingsCount&quot;: 36824774,
-    &quot;reviewsCount&quot;: 1861223,
+    &quot;appId&quot;: &quot;com.duolingo&quot;,
+    &quot;title&quot;: &quot;Duolingo: Learn Languages&quot;,
+    &quot;developer&quot;: &quot;Duolingo&quot;,
+    &quot;developerId&quot;: &quot;6957685454452609502&quot;,
+    &quot;rating&quot;: 4.75,
+    &quot;ratingsCount&quot;: 53079717,
+    &quot;ratingsByStars&quot;: {
+      &quot;1&quot;: 939230,
+      &quot;2&quot;: 355359,
+      &quot;3&quot;: 1183581,
+      &quot;4&quot;: 5977955,
+      &quot;5&quot;: 44623558
+    },
+    &quot;reviewsCount&quot;: 974695,
     &quot;installs&quot;: &quot;1,000,000,000+&quot;,
     &quot;minInstalls&quot;: 1000000000,
+    &quot;installsExact&quot;: 1013531390,
+    &quot;chartName&quot;: &quot;top grossing education&quot;,
+    &quot;chartRank&quot;: 1,
     &quot;price&quot;: 0,
     &quot;currency&quot;: &quot;USD&quot;,
-    &quot;genre&quot;: &quot;Music &amp; Audio&quot;,
-    &quot;genreId&quot;: &quot;MUSIC_AND_AUDIO&quot;,
-    &quot;contentRating&quot;: &quot;Teen&quot;,
-    &quot;released&quot;: &quot;2014-05-27&quot;,
-    &quot;updated&quot;: &quot;2026-12-15T14:07:42Z&quot;,
-    &quot;summary&quot;: &quot;Listen to songs, play podcasts, create playlists and discover music you&#x27;ll love&quot;,
-    &quot;developerWebsite&quot;: &quot;https://www.spotify.com&quot;,
-    &quot;icon&quot;: &quot;https://play-lh.googleusercontent.com/IzQgYCcnCFCD08GR-3bdtcT8xzOvrNkC84avGT5CwTX2VIqmTmKKJcP_Cd4JoBOdmCMlTndlOzV6hrthg2fOWA&quot;,
-    &quot;url&quot;: &quot;https://play.google.com/store/apps/details?id=com.spotify.music&quot;
+    &quot;containsAds&quot;: true,
+    &quot;inAppPurchases&quot;: &quot;$0.99 - $239.99 per item&quot;,
+    &quot;genre&quot;: &quot;Education&quot;,
+    &quot;genreId&quot;: &quot;EDUCATION&quot;,
+    &quot;contentRating&quot;: &quot;Everyone&quot;,
+    &quot;released&quot;: &quot;2013-05-29&quot;,
+    &quot;updated&quot;: &quot;2026-12-15T14:47:12Z&quot;,
+    &quot;whatsNew&quot;: &quot;Our mascot owl, Duo, is trading in his usual diet of mice for bugs this week. Yup, we’re squashing those pesky bugs to make the experienc...&quot;,
+    &quot;summary&quot;: &quot;Learn Spanish, French, English &amp; Korean with language learning games &amp; lessons.&quot;,
+    &quot;developerWebsite&quot;: &quot;https://www.duolingo.com/help/support-request&quot;,
+    &quot;privacyPolicy&quot;: &quot;https://www.duolingo.com/privacy&quot;,
+    &quot;icon&quot;: &quot;https://play-lh.googleusercontent.com/pqFmHbv3xch90DSVOb5yPXiTSzhRUNeKwayFQog3ljIBfvDGyUBAJv7wX1ympc5mE__G6Mult5pd4siYXsp4Bg&quot;,
+    &quot;headerImage&quot;: &quot;https://play-lh.googleusercontent.com/Wwc5wGBb-gKpyD9oBTVwTQq2mhMLt1I5Ljdtv82tdILRMtAVGPINXcbMFZIiXraSfFOTw9_bBVipr--o1Vw0&quot;,
+    &quot;screenshots&quot;: [
+      &quot;https://play-lh.googleusercontent.com/twmCellsRXWs4bZsSXRv19x-3BIp19FzlQPdu_Va-zE10aL468HHFKJBvEOXo0g67Xsvl3nkIKnpjY7L62OOiA&quot;,
+      &quot;https://play-lh.googleusercontent.com/VtdxxfTA0xfkAgAj7iIr2DfvYJUoQctTvFDC_1xrX1NLm4d4av-xqaHMH8zqicW7AoXo56kT55LOQCW7gRFRyg&quot;,
+      &quot;https://play-lh.googleusercontent.com/2Oz7x5RCZOO5ZEpL8BmQDPxW-VoikeAXwOi-fRLWJGvM619evIcWE6QCPsGbW3XTeYeG-3CKcRTbedFtd71vVw&quot;
+    ],
+    &quot;similarApps&quot;: [
+      &quot;com.zhiliaoapp.musically&quot;,
+      &quot;com.amazon.kindle&quot;,
+      &quot;com.audible.application&quot;
+    ],
+    &quot;url&quot;: &quot;https://play.google.com/store/apps/details?id=com.duolingo&quot;,
+    &quot;foundBy&quot;: &quot;app&quot;,
+    &quot;source&quot;: &quot;com.duolingo&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -130,7 +154,8 @@ run_input = {&#x27;apps&#x27;: [&#x27;com.whatsapp&#x27;,
           &#x27;com.duolingo&#x27;,
           &#x27;com.budget.tracker_app&#x27;,
           &#x27;com.google.android.apps.maps&#x27;],
- &#x27;maxItems&#x27;: 20}
+ &#x27;reviewsPerApp&#x27;: 5,
+ &#x27;maxItems&#x27;: 1000}
 
 run = client.actor(&quot;v0iddo/google-play-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -148,7 +173,8 @@ const input = {
     &quot;com.budget.tracker_app&quot;,
     &quot;com.google.android.apps.maps&quot;
   ],
-  &quot;maxItems&quot;: 20
+  &quot;reviewsPerApp&quot;: 5,
+  &quot;maxItems&quot;: 1000
 };
 
 const run = await client.actor(&#x27;v0iddo/google-play-scraper&#x27;).call(input);
@@ -158,7 +184,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~google-play-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;apps&quot;: [&quot;com.whatsapp&quot;, &quot;com.spotify.music&quot;, &quot;com.duolingo&quot;, &quot;com.budget.tracker_app&quot;, &quot;com.google.android.apps.maps&quot;], &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;apps&quot;: [&quot;com.whatsapp&quot;, &quot;com.spotify.music&quot;, &quot;com.duolingo&quot;, &quot;com.budget.tracker_app&quot;, &quot;com.google.android.apps.maps&quot;], &quot;reviewsPerApp&quot;: 5, &quot;maxItems&quot;: 1000}&#x27;
 </code></pre><p>Ready-to-run example scripts: <a href="https://github.com/voidd0/google-play-app-details-scraper">example repository on GitHub</a>.</p>
 <h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
@@ -184,7 +210,8 @@ run_input = {&#x27;apps&#x27;: [&#x27;com.whatsapp&#x27;,
           &#x27;com.duolingo&#x27;,
           &#x27;com.budget.tracker_app&#x27;,
           &#x27;com.google.android.apps.maps&#x27;],
- &#x27;maxItems&#x27;: 20}
+ &#x27;reviewsPerApp&#x27;: 5,
+ &#x27;maxItems&#x27;: 1000}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -198,33 +225,33 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/google-play-scraper&quot;)
 </code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
 <code>v0iddo/google-play-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
 <h2>Price</h2>
-<p>$0.13 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.091 per 1,000. See the <a href="https://apify.com/v0iddo/google-play-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<p>$0.50 per 1,000 results. You pay per result row. There is no separate charge per run. See the <a href="https://apify.com/v0iddo/google-play-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>Each app is one page request. Up to 5,000 apps per run.</li>
-<li>Version is empty for apps whose Play page says Varies with device. Installs is the range Google shows, such as 1,000,000+; minInstalls is the same value as a number.</li>
-<li>Price is in the store currency (currency field), which follows the country setting.</li>
-<li>Developer e-mail, phone number and postal address are not collected.</li>
+<li>Each app is one page request, about 2 seconds. Up to 5,000 apps per run, one row for each.</li>
+<li>A search gives up to 30 apps for each word, as many as the search page shows. A developer gives the apps its page shows at once, which can be fewer than all apps of a big developer.</li>
+<li>Reviews: an app&#x27;s page holds up to 20, the most helpful ones in the chosen language, and they come inside the app&#x27;s row. This actor does not read longer review lists and does not sort or filter...</li>
+<li>Top charts are not listed; the row of an app that stands in a chart names the chart and its place.</li>
 </ul>
 <h2>FAQ</h2>
-<h3>What data does the Google Play Scraper return?</h3>
-<p>Each result is one row in an Apify dataset. Fields include appId, title, developer, rating, ratingsCount, installs, price, genre, and more. The table above shows every field with an example value.</p>
-<h3>How do I use the Google Play Scraper from Python?</h3>
+<h3>What data does the Google Play App Details Scraper return?</h3>
+<p>Each result is one row in an Apify dataset. Fields include appId, title, developer, rating, ratingsCount, installs, installsExact, chartRank, and more. The table above shows every field with an example value.</p>
+<h3>How do I use the Google Play App Details Scraper from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/google-play-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
 <h3>How much does it cost?</h3>
-<p>$0.13 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.091 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<p>$0.50 per 1,000 results. You pay per result row. There is no separate charge per run. A new Apify account gets $5 of platform credit every month.</p>
 <h3>How do I limit the number of results?</h3>
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
 <p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/google-play-scraper">Open Google Play Scraper on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/google-play-scraper">Open Google Play App Details Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
 <li><a href="/image-to-text-ocr/">Image to Text OCR</a>: Image to text OCR for photos, screenshots, receipts, signs and scanned pages: the text of each image with i...</li>
 <li><a href="/merge-datasets/">Merge and Dedupe Datasets</a>: Merge datasets from Apify, plus JSON and CSV file links, into one and remove duplicates by chosen fields or...</li>
-<li><a href="/domain-availability-checker/">Domain Availability Checker</a>: Domain availability checker for domains in bulk: one row per domain with available or registered, registrar...</li>
+<li><a href="/domain-availability-checker/">Domain Name Checker</a>: Domain availability checker for domains in bulk: one row per domain with available or registered, registrar...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

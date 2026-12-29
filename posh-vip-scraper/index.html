@@ -229,10 +229,10 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/posh-vip-scraper&quot;)
 <p>$1.68 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.176 per 1,000. See the <a href="https://apify.com/v0iddo/posh-vip-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
+<li>With onlyNew on, a run returns only the events no earlier run with the same input, or the same Feed name, returned: each with isNew true and firstSeenAt, the time this run first returned it....</li>
 <li>One row per event. City pages are Posh&#x27;s discover pages: each shows up to 24 events of one category in one city for this month, this week or today, and When Any reads all three. Several cities and...</li>
 <li>Posh links: an event or flyer link gives that event as given; an organizer page gives its upcoming (or past) events with the organizer&#x27;s name and verified mark; discover and explore links read...</li>
 <li>With Event pages on (the default) a row adds the local start and end with their UTC offset, the lowest ticket price with fees and its currency, sold out, status (scheduled, cancelled, postponed)...</li>
-<li>Rows never hold a street address: the venue&#x27;s name and city are given, its coordinates rounded to about 1 km. No attendees, performers or contact data: e-mail addresses, links, phone numbers...</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Posh.vip Scraper return?</h3>
@@ -250,9 +250,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/posh-vip-scraper&quot;)
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/posh-vip-scraper">Open Posh.vip Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/airbnb-rooms-scraper/">Airbnb Rooms Scraper</a>: Airbnb rooms scraper: paste listing links or IDs and get one row each with type, guests, beds by room, ever...</li>
+<li><a href="/airbnb-rooms-scraper/">Airbnb Scraper</a>: Airbnb rooms scraper: search a city or area with dates, guests and price limits, or paste listing links.</li>
 <li><a href="/google-maps-scraper/">Google Maps Scraper</a>: Google Maps scraper for business listings by keyword and city, Maps links or Place IDs: category, address,...</li>
-<li><a href="/thefork-restaurant-reviews-scraper/">TheFork Restaurant Reviews Scraper</a>: TheFork restaurant reviews scraper for city listing pages: restaurant rows with name, cuisine, address, The...</li>
+<li><a href="/stubhub/">StubHub Event and Ticket Scraper</a>: Scrape StubHub events by search term (performer, team, venue) or from performer, category and event page li...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

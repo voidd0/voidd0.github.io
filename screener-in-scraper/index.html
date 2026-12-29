@@ -63,7 +63,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/screener-in-scraper<
     &quot;WIPRO&quot;
   ],
   &quot;consolidated&quot;: true,
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 100
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
@@ -129,7 +129,7 @@ run_input = {&#x27;tickers&#x27;: [&#x27;RELIANCE&#x27;,
              &#x27;BAJFINANCE&#x27;,
              &#x27;WIPRO&#x27;],
  &#x27;consolidated&#x27;: True,
- &#x27;maxItems&#x27;: 20}
+ &#x27;maxItems&#x27;: 100}
 
 run = client.actor(&quot;v0iddo/screener-in-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -153,7 +153,7 @@ const input = {
     &quot;WIPRO&quot;
   ],
   &quot;consolidated&quot;: true,
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 100
 };
 
 const run = await client.actor(&#x27;v0iddo/screener-in-scraper&#x27;).call(input);
@@ -163,7 +163,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~screener-in-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;tickers&quot;: [&quot;RELIANCE&quot;, &quot;TCS&quot;, &quot;INFY&quot;, &quot;HDFCBANK&quot;, &quot;ICICIBANK&quot;, &quot;HINDUNILVR&quot;, &quot;ITC&quot;, &quot;SBIN&quot;, &quot;BAJFINANCE&quot;, &quot;WIPRO&quot;], &quot;consolidated&quot;: true, &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;tickers&quot;: [&quot;RELIANCE&quot;, &quot;TCS&quot;, &quot;INFY&quot;, &quot;HDFCBANK&quot;, &quot;ICICIBANK&quot;, &quot;HINDUNILVR&quot;, &quot;ITC&quot;, &quot;SBIN&quot;, &quot;BAJFINANCE&quot;, &quot;WIPRO&quot;], &quot;consolidated&quot;: true, &quot;maxItems&quot;: 100}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -194,7 +194,7 @@ run_input = {&#x27;tickers&#x27;: [&#x27;RELIANCE&#x27;,
              &#x27;BAJFINANCE&#x27;,
              &#x27;WIPRO&#x27;],
  &#x27;consolidated&#x27;: True,
- &#x27;maxItems&#x27;: 20}
+ &#x27;maxItems&#x27;: 100}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -232,7 +232,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/screener-in-scraper&quot;)
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/screener-in-scraper">Open Screener.in Stock Fundamentals Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/website-content-crawler/">Website content crawler</a>: Crawls any public website from a start URL, follows internal links up to a set depth, and extracts title, b...</li>
+<li><a href="/website-content-crawler/">Website content crawler</a>: Website content crawler for any public website: follows links or sitemaps, each page as Markdown and clean...</li>
 <li><a href="/url-screenshot/">Website screenshot API</a>: Capture a public web page as a PNG, JPEG or WEBP image: any viewport size, full page, retina scaling, optio...</li>
 <li><a href="/audio-transcription/">Audio transcription</a>: Audio transcription with Whisper: speech to text from audio and video files and podcast episodes, with time...</li>
 </ul>

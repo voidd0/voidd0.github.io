@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vinted Scraper: JSON/CSV via API and Python | vøiddo</title>
-<meta name="description" content="Vinted scraper for public listings by search word or catalog link: title, brand, size, condition, price wit... Python, JavaScript and cURL code, sample output and price...">
+<title>Vinted Scraper API: New Listings Monitor by Brand and Size | vøiddo</title>
+<meta name="description" content="Vinted scraper for public listings: search words or catalog links, filtered by brand, size, condition, colo... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/vinted-scraper/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Vinted Scraper: JSON/CSV via API and Python | vøiddo">
-<meta property="og:description" content="Vinted scraper for public listings by search word or catalog link: title, brand, size, condition, price wit... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:title" content="Vinted Scraper API: New Listings Monitor by Brand and Size | vøiddo">
+<meta property="og:description" content="Vinted scraper for public listings: search words or catalog links, filtered by brand, size, condition, colo... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/vinted-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Vinted Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, brand, size, condition, price, currency, totalPrice, favourites, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Vinted Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/vinted-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Vinted Scraper API return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, brand, size, condition, price, currency, totalPrice, favourites, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Vinted Scraper API from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/vinted-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / E-commerce, prices and app stores</nav>
-<h1>Vinted Scraper: how to get the data as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Vinted scraper for public listings by search word or catalog link: title, brand, size, condition, price with currency, total with the buyer fee, favourites, photo and link. This guide shows the output fields, a working input, and
+<h1>Vinted Scraper API: how to get New Listings Monitor by Brand and Size as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">Vinted scraper for public listings: search words or catalog links, filtered by brand, size, condition, colour, category and price. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/vinted-scraper</code> on Apify.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/vinted-scraper">Open Vinted Scraper on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/vinted-scraper">Open Vinted Scraper API on Apify</a></p>
 <h2>What data you get</h2>
 <p>One row per result. Every row can be downloaded as JSON, CSV, Excel or HTML, or read through the API.</p>
 <table>
@@ -57,11 +57,17 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/vinted-scraper</code
 <tbody>
 <tr><td><code>searchTerms</code></td><td>array</td><td>Words to search for, for example nike air max or vintage jacket.</td></tr>
 <tr><td><code>catalogUrls</code></td><td>array</td><td>Optional Vinted catalog or search links such as https://www.vinted.co.uk/catalog/10-dresses or https://www.vinted.co.uk/catalog?search_text=nike.</td></tr>
+<tr><td><code>brands</code></td><td>array</td><td>Optional. Brand names as Vinted writes them, such as Nike or Levi&#x27;s: each is searched with each of your search terms (or alone), and only listings of these brands are...</td></tr>
+<tr><td><code>sizes</code></td><td>array</td><td>Optional. Sizes as the listing shows them, such as M, UK 8, 38 or W32.</td></tr>
+<tr><td><code>conditions</code></td><td>array</td><td>Optional. Only listings in these conditions.</td></tr>
 <tr><td><code>domain</code></td><td>string</td><td>Which Vinted site the search terms are run on.</td></tr>
 <tr><td><code>sortBy</code></td><td>string</td><td>Order of the results for the search terms.</td></tr>
 <tr><td><code>priceFrom</code></td><td>string</td><td>Optional lowest item price as a number such as 5 or 12.50, in the currency of the country site.</td></tr>
 <tr><td><code>priceTo</code></td><td>string</td><td>Optional highest item price as a number such as 40 or 99.99, in the currency of the country site.</td></tr>
-<tr><td><code>maxPages</code></td><td>integer</td><td>How many result pages to read for each search or link, 96 items per page.</td></tr>
+<tr><td><code>excludeWords</code></td><td>array</td><td>Optional. Listings whose title contains one of these words are left out, such as kids or replica.</td></tr>
+<tr><td><code>colorIds</code></td><td>array</td><td>Optional. Vinted&#x27;s colour numbers, such as 1 for black and 12 for white: pick a colour on Vinted and copy the color_ids[] value from the address.</td></tr>
+<tr><td><code>catalogIds</code></td><td>array</td><td>Optional. Vinted&#x27;s category numbers: the number in a category address, 10 in https://www.vinted.co.uk/catalog/10-dresses.</td></tr>
+<tr><td><code>maxPages</code></td><td>integer</td><td>Optional cap on the result pages read for each search or link, 96 items per page.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
@@ -181,14 +187,14 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/vinted-scraper&quot;)
 <h2>Good to know</h2>
 <ul>
 <li>A page holds 96 items and Vinted shows about 10 pages (960 items) for one search. Use price ranges, other sort orders or more search terms to reach further.</li>
-<li>Total with buyer fee is the price plus Vinted&#x27;s buyer protection fee, as shown on the listing card. Shipping is not included.</li>
-<li>Sellers are never collected: no names, ids, profiles or ratings. Only the listing itself is read.</li>
-<li>Size is empty for items without a size (bags, books, home goods). vinted.co.uk is the best-tested site; the other country sites use the same page layout.</li>
+<li>The filters work on the searches made from your words. A catalog link keeps the filters it was copied with: set any filter on Vinted, copy the address and paste it.</li>
+<li>Brand names, sizes and words to leave out are compared with each listing card, so a listing outside them is never returned or charged; a narrow filter reads more pages for the same number of rows....</li>
+<li>With Only new results on, searches run newest first and a run returns only listings that no earlier run with the same input, or the same Feed name, returned, with isNew true and firstSeenAt....</li>
 </ul>
 <h2>FAQ</h2>
-<h3>What data does the Vinted Scraper return?</h3>
+<h3>What data does the Vinted Scraper API return?</h3>
 <p>Each result is one row in an Apify dataset. Fields include title, brand, size, condition, price, currency, totalPrice, favourites, and more. The table above shows every field with an example value.</p>
-<h3>How do I use the Vinted Scraper from Python?</h3>
+<h3>How do I use the Vinted Scraper API from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/vinted-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
@@ -198,7 +204,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/vinted-scraper&quot;)
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
 <p>Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel.</p>
-<p class="cta"><a class="btn" href="https://apify.com/v0iddo/vinted-scraper">Open Vinted Scraper on Apify</a></p>
+<p class="cta"><a class="btn" href="https://apify.com/v0iddo/vinted-scraper">Open Vinted Scraper API on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
 <li><a href="/amazon-product-scraper/">Amazon Product Scraper</a>: Scrape product pages of Amazon.com and 4 more Amazon stores (Brazil, Australia, Japan, Singapore) from ASIN...</li>

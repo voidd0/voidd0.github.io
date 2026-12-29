@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Substack Newsletter Scraper: Newsletter Profiles and Paid Tier Status | vøiddo</title>
-<meta name="description" content="Scrape Substack newsletter profiles by creator handle: publication name, URL, description, paid tier status... Python, JavaScript and cURL code, sample output and price...">
+<meta name="description" content="Creator leads scraper for Substack newsletter profiles by creator handle: publication name, URL, descriptio... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/creator-leads-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Substack Newsletter Scraper: Newsletter Profiles and Paid Tier Status | vøiddo">
-<meta property="og:description" content="Scrape Substack newsletter profiles by creator handle: publication name, URL, description, paid tier status... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:description" content="Creator leads scraper for Substack newsletter profiles by creator handle: publication name, URL, descriptio... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/creator-leads-scraper/">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Substack Newsletter Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include handle, publicationName, publicationUrl, subdomain, description, hasPaidTier, paymentsState, homepageType, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Substack Newsletter Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/creator-leads-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$3.40 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $2.38 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
@@ -18,7 +18,7 @@
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Social media and publishing</nav>
 <h1>Substack Newsletter Scraper: how to get Newsletter Profiles and Paid Tier Status as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Scrape Substack newsletter profiles by creator handle: publication name, URL, description, paid tier status, community flag, homepage type, logo, and creation date. This guide shows the output fields, a working input, and
+<p class="lead">Creator leads scraper for Substack newsletter profiles by creator handle: publication name, URL, description, paid tier status, community flag, homepage type, logo, and creation date. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/creator-leads-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/creator-leads-scraper">Open Substack Newsletter Scraper on Apify</a></p>
 <h2>What data you get</h2>
@@ -54,7 +54,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/creator-leads-scrape
     &quot;persuasion&quot;,
     &quot;thedispatch&quot;
   ],
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 100
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
@@ -107,7 +107,7 @@ run_input = {&#x27;handles&#x27;: [&#x27;lenny&#x27;,
              &#x27;slowboring&#x27;,
              &#x27;persuasion&#x27;,
              &#x27;thedispatch&#x27;],
- &#x27;maxItems&#x27;: 20}
+ &#x27;maxItems&#x27;: 100}
 
 run = client.actor(&quot;v0iddo/creator-leads-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -130,7 +130,7 @@ const input = {
     &quot;persuasion&quot;,
     &quot;thedispatch&quot;
   ],
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 100
 };
 
 const run = await client.actor(&#x27;v0iddo/creator-leads-scraper&#x27;).call(input);
@@ -140,7 +140,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~creator-leads-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;handles&quot;: [&quot;lenny&quot;, &quot;noahpinion&quot;, &quot;astralcodexten&quot;, &quot;mattstoller&quot;, &quot;platformer&quot;, &quot;natesilver&quot;, &quot;worksinprogress&quot;, &quot;slowboring&quot;, &quot;persuasion&quot;, &quot;thedispatch&quot;], &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;handles&quot;: [&quot;lenny&quot;, &quot;noahpinion&quot;, &quot;astralcodexten&quot;, &quot;mattstoller&quot;, &quot;platformer&quot;, &quot;natesilver&quot;, &quot;worksinprogress&quot;, &quot;slowboring&quot;, &quot;persuasion&quot;, &quot;thedispatch&quot;], &quot;maxItems&quot;: 100}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -170,7 +170,7 @@ run_input = {&#x27;handles&#x27;: [&#x27;lenny&#x27;,
              &#x27;slowboring&#x27;,
              &#x27;persuasion&#x27;,
              &#x27;thedispatch&#x27;],
- &#x27;maxItems&#x27;: 20}
+ &#x27;maxItems&#x27;: 100}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -208,9 +208,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/creator-leads-scraper&quot;)
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/creator-leads-scraper">Open Substack Newsletter Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/tiktok-transcript-scraper/">TikTok Transcript Scraper</a>: TikTok transcript scraper: the speech of public videos as text, by link or for the latest videos of an acco...</li>
-<li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
+<li><a href="/instagram-profile-scraper/">Instagram Profile Scraper</a>: Instagram profile scraper for public accounts, no login or cookies: one row for each username with exact fo...</li>
 <li><a href="/instagram-reels-transcript-scraper/">Instagram Reels Transcript Scraper</a>: Instagram reels transcript scraper: speech to text for public reels and video posts by link, or the latest...</li>
+<li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

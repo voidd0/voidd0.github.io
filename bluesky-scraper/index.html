@@ -49,7 +49,6 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/bluesky-scraper</cod
   &quot;handles&quot;: [
     &quot;bsky.app&quot;
   ],
-  &quot;postsPerHandle&quot;: 20,
   &quot;maxItems&quot;: 20
 }</code></pre>
 <table>
@@ -105,7 +104,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/bluesky-scraper</cod
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;handles&#x27;: [&#x27;bsky.app&#x27;], &#x27;postsPerHandle&#x27;: 20, &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;handles&#x27;: [&#x27;bsky.app&#x27;], &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/bluesky-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -119,7 +118,6 @@ const input = {
   &quot;handles&quot;: [
     &quot;bsky.app&quot;
   ],
-  &quot;postsPerHandle&quot;: 20,
   &quot;maxItems&quot;: 20
 };
 
@@ -130,7 +128,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~bluesky-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;handles&quot;: [&quot;bsky.app&quot;], &quot;postsPerHandle&quot;: 20, &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;handles&quot;: [&quot;bsky.app&quot;], &quot;maxItems&quot;: 20}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -150,7 +148,7 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/bluesky-scraper&quot;)
 
-run_input = {&#x27;handles&#x27;: [&#x27;bsky.app&#x27;], &#x27;postsPerHandle&#x27;: 20, &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;handles&#x27;: [&#x27;bsky.app&#x27;], &#x27;maxItems&#x27;: 20}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -188,9 +186,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/bluesky-scraper&quot;)
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/bluesky-scraper">Open Bluesky Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/tiktok-transcript-scraper/">TikTok Transcript Scraper</a>: TikTok transcript scraper: the speech of public videos as text, by link or for the latest videos of an acco...</li>
-<li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
+<li><a href="/instagram-profile-scraper/">Instagram Profile Scraper</a>: Instagram profile scraper for public accounts, no login or cookies: one row for each username with exact fo...</li>
 <li><a href="/instagram-reels-transcript-scraper/">Instagram Reels Transcript Scraper</a>: Instagram reels transcript scraper: speech to text for public reels and video posts by link, or the latest...</li>
+<li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

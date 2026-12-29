@@ -45,14 +45,13 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/capcut-trending-temp
   &quot;categories&quot;: [
     &quot;editors-pick&quot;
   ],
-  &quot;maxPages&quot;: 1,
   &quot;maxItems&quot;: 20
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><code>categories</code></td><td>array</td><td>CapCut template category slugs such as editors-pick, birthday, travel, food, fashion, beauty, music, sports, or wedding.</td></tr>
-<tr><td><code>maxPages</code></td><td>integer</td><td>Result pages to read per category (about 20 templates per page, max 10 pages).</td></tr>
+<tr><td><code>maxPages</code></td><td>integer</td><td>Result pages to read per category (about 20 templates per page).</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
@@ -92,7 +91,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/capcut-trending-temp
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;categories&#x27;: [&#x27;editors-pick&#x27;], &#x27;maxPages&#x27;: 1, &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;categories&#x27;: [&#x27;editors-pick&#x27;], &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/capcut-trending-templates-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -106,7 +105,6 @@ const input = {
   &quot;categories&quot;: [
     &quot;editors-pick&quot;
   ],
-  &quot;maxPages&quot;: 1,
   &quot;maxItems&quot;: 20
 };
 
@@ -117,7 +115,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~capcut-trending-templates-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;categories&quot;: [&quot;editors-pick&quot;], &quot;maxPages&quot;: 1, &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;categories&quot;: [&quot;editors-pick&quot;], &quot;maxItems&quot;: 20}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -137,7 +135,7 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/capcut-trending-templates-scraper&quot;)
 
-run_input = {&#x27;categories&#x27;: [&#x27;editors-pick&#x27;], &#x27;maxPages&#x27;: 1, &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;categories&#x27;: [&#x27;editors-pick&#x27;], &#x27;maxItems&#x27;: 20}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -175,7 +173,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/capcut-trending-templates-scraper
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/capcut-trending-templates-scraper">Open CapCut Trending Templates Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/website-content-crawler/">Website content crawler</a>: Crawls any public website from a start URL, follows internal links up to a set depth, and extracts title, b...</li>
+<li><a href="/website-content-crawler/">Website content crawler</a>: Website content crawler for any public website: follows links or sitemaps, each page as Markdown and clean...</li>
 <li><a href="/url-screenshot/">Website screenshot API</a>: Capture a public web page as a PNG, JPEG or WEBP image: any viewport size, full page, retina scaling, optio...</li>
 <li><a href="/audio-transcription/">Audio transcription</a>: Audio transcription with Whisper: speech to text from audio and video files and podcast episodes, with time...</li>
 </ul>

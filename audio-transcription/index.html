@@ -59,7 +59,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/audio-transcription<
     &quot;https://upload.wikimedia.org/wikipedia/commons/5/50/Jfk_rice_university_we_choose_to_go_to_the_moon.ogg&quot;
   ],
   &quot;maxMinutesPerFile&quot;: 8,
-  &quot;maxItems&quot;: 1
+  &quot;maxItems&quot;: 100
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
@@ -126,7 +126,7 @@ client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
 run_input = {&#x27;mediaUrls&#x27;: [&#x27;https://upload.wikimedia.org/wikipedia/commons/5/50/Jfk_rice_university_we_choose_to_go_to_the_moon.ogg&#x27;],
  &#x27;maxMinutesPerFile&#x27;: 8,
- &#x27;maxItems&#x27;: 1}
+ &#x27;maxItems&#x27;: 100}
 
 run = client.actor(&quot;v0iddo/audio-transcription&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -141,7 +141,7 @@ const input = {
     &quot;https://upload.wikimedia.org/wikipedia/commons/5/50/Jfk_rice_university_we_choose_to_go_to_the_moon.ogg&quot;
   ],
   &quot;maxMinutesPerFile&quot;: 8,
-  &quot;maxItems&quot;: 1
+  &quot;maxItems&quot;: 100
 };
 
 const run = await client.actor(&#x27;v0iddo/audio-transcription&#x27;).call(input);
@@ -151,7 +151,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~audio-transcription/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;mediaUrls&quot;: [&quot;https://upload.wikimedia.org/wikipedia/commons/5/50/Jfk_rice_university_we_choose_to_go_to_the_moon.ogg&quot;], &quot;maxMinutesPerFile&quot;: 8, &quot;maxItems&quot;: 1}&#x27;
+  -d &#x27;{&quot;mediaUrls&quot;: [&quot;https://upload.wikimedia.org/wikipedia/commons/5/50/Jfk_rice_university_we_choose_to_go_to_the_moon.ogg&quot;], &quot;maxMinutesPerFile&quot;: 8, &quot;maxItems&quot;: 100}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -173,7 +173,7 @@ tool = ApifyActorsTool(&quot;v0iddo/audio-transcription&quot;)
 
 run_input = {&#x27;mediaUrls&#x27;: [&#x27;https://upload.wikimedia.org/wikipedia/commons/5/50/Jfk_rice_university_we_choose_to_go_to_the_moon.ogg&#x27;],
  &#x27;maxMinutesPerFile&#x27;: 8,
- &#x27;maxItems&#x27;: 1}
+ &#x27;maxItems&#x27;: 100}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -211,7 +211,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/audio-transcription&quot;)
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/audio-transcription">Open Audio transcription on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/website-content-crawler/">Website content crawler</a>: Crawls any public website from a start URL, follows internal links up to a set depth, and extracts title, b...</li>
+<li><a href="/website-content-crawler/">Website content crawler</a>: Website content crawler for any public website: follows links or sitemaps, each page as Markdown and clean...</li>
 <li><a href="/url-screenshot/">Website screenshot API</a>: Capture a public web page as a PNG, JPEG or WEBP image: any viewport size, full page, retina scaling, optio...</li>
 <li><a href="/bulk-file-downloader/">Bulk file and image downloader</a>: Bulk file downloader: saves the files of links, web pages, a CSV or Google Sheet, or another actor&#x27;s datase...</li>
 </ul>

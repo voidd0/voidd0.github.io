@@ -52,12 +52,14 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/instagram-profile-sc
     &quot;@adidas&quot;,
     &quot;@lego&quot;
   ],
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 1000
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><code>usernames</code></td><td>array</td><td>Instagram usernames such as @nasa, or links of profiles.</td></tr>
+<tr><td><code>datasetIds</code></td><td>array</td><td>Datasets of your Apify account.</td></tr>
+<tr><td><code>apifyFieldNames</code></td><td>boolean</td><td>Adds the same values once more under the names many Instagram tools use (followersCount, verified, profilePicUrl; in the latest posts shortCode, likesCount, commentsCo...</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
@@ -140,7 +142,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/instagram-profile-sc
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;usernames&#x27;: [&#x27;@natgeo&#x27;, &#x27;@adidas&#x27;, &#x27;@lego&#x27;], &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;usernames&#x27;: [&#x27;@natgeo&#x27;, &#x27;@adidas&#x27;, &#x27;@lego&#x27;], &#x27;maxItems&#x27;: 1000}
 
 run = client.actor(&quot;v0iddo/instagram-profile-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -156,7 +158,7 @@ const input = {
     &quot;@adidas&quot;,
     &quot;@lego&quot;
   ],
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 1000
 };
 
 const run = await client.actor(&#x27;v0iddo/instagram-profile-scraper&#x27;).call(input);
@@ -166,7 +168,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~instagram-profile-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;usernames&quot;: [&quot;@natgeo&quot;, &quot;@adidas&quot;, &quot;@lego&quot;], &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;usernames&quot;: [&quot;@natgeo&quot;, &quot;@adidas&quot;, &quot;@lego&quot;], &quot;maxItems&quot;: 1000}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -186,7 +188,7 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/instagram-profile-scraper&quot;)
 
-run_input = {&#x27;usernames&#x27;: [&#x27;@natgeo&#x27;, &#x27;@adidas&#x27;, &#x27;@lego&#x27;], &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;usernames&#x27;: [&#x27;@natgeo&#x27;, &#x27;@adidas&#x27;, &#x27;@lego&#x27;], &#x27;maxItems&#x27;: 1000}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -205,8 +207,8 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/instagram-profile-scraper&quot;)
 <ul>
 <li>One username gives one row, about 4 seconds each; a name given twice is read once.</li>
 <li>A row has the 6 newest posts. Older posts, the bio, links in the bio, the accounts it follows, video views, comments and follower lists are not read.</li>
+<li>Accounts can also come from the dataset of an earlier run, for example a hashtag or post scraper: pick it in Datasets of earlier runs.</li>
 <li>The engagement rate is the average of likes and comments of these posts, divided by the followers. Posts with hidden likes are listed and not counted.</li>
-<li>A username that does not exist, a private account, or one that Instagram does not let other sites embed gives no row and costs nothing; the run names it at the end.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Instagram Profile Scraper return?</h3>
@@ -224,9 +226,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/instagram-profile-scraper&quot;)
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/instagram-profile-scraper">Open Instagram Profile Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/tiktok-transcript-scraper/">TikTok Transcript Scraper</a>: TikTok transcript scraper: the speech of public videos as text, by link or for the latest videos of an acco...</li>
-<li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
 <li><a href="/instagram-reels-transcript-scraper/">Instagram Reels Transcript Scraper</a>: Instagram reels transcript scraper: speech to text for public reels and video posts by link, or the latest...</li>
+<li><a href="/instagram-post-details-scraper/">Instagram Post Details Scraper</a>: Instagram post details scraper for links of public posts and reels, no login or cookies: likes, comments co...</li>
+<li><a href="/tiktok-profile-scraper/">TikTok Profile Details Scraper</a>: TikTok profile scraper for public accounts, no login or cookies: one row for each username with exact follo...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
