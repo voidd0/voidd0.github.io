@@ -69,6 +69,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/businessesforsale-sc
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
+<tr><td><code>searchTerms</code></td><td>array</td><td>Words to search on BusinessesForSale, such as cafe, petrol station or laundromat.</td></tr>
 <tr><td><code>countries</code></td><td>array</td><td>BusinessesForSale country sites to search.</td></tr>
 <tr><td><code>sectors</code></td><td>array</td><td>Optional BusinessesForSale sectors.</td></tr>
 <tr><td><code>categories</code></td><td>array</td><td>Optional narrower categories as BusinessesForSale names them, such as Coffee Shops, Pubs, Dental Practices, Car Washes or Amazon Stores, or their slug from a Businesse...</td></tr>
@@ -82,7 +83,6 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/businessesforsale-sc
 <tr><td><code>maxProfit</code></td><td>integer</td><td>Optional. 0 or empty: no limit.</td></tr>
 <tr><td><code>requireAmounts</code></td><td>array</td><td>Optional. Leave out listings whose amount says On request, Undisclosed or Not applicable.</td></tr>
 <tr><td><code>includeFranchises</code></td><td>boolean</td><td>The search lists franchisors&#x27; offers for a place between the businesses (franchise fee, investment).</td></tr>
-<tr><td><code>includeVaultTeasers</code></td><td>boolean</td><td>Anonymised larger deals the site lists among the results, with a revenue band and no asking price.</td></tr>
 </tbody>
 </table>
 <h2>Output sample</h2>
@@ -226,7 +226,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/businessesforsale-scraper&quot;)
 <p>$0.72 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.504 per 1,000. See the <a href="https://apify.com/v0iddo/businessesforsale-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>One search runs per country, sector or category, feature and place, as BusinessesForSale builds its own search pages; pasted search URLs are read from their page 1. Several searches share Maximum...</li>
+<li>One search runs per country, sector or category, feature and place, as BusinessesForSale builds its own search pages, and one per country, place and search word beside them; pasted search URLs are...</li>
 <li>askingPrice, revenue and profit are the amounts as the listing shows them (On request, Undisclosed, ranges such as 100K to 200K, Under 50K, Over 5M); their Min and Max fields hold the numbers...</li>
 <li>currency is the code the listing names, from its symbol or a code such as (CAD): GBP for the pound sign, EUR for the euro sign, ZAR for R, AED, INR. A bare $ on a business listing is the dollar of...</li>
 <li>listingType is business, franchise, opportunity or vault. Franchise and opportunity tiles carry franchiseFee (or a license fee), totalInvestment and minimumInvestment (or liquid capital); vault...</li>

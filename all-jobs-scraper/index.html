@@ -27,22 +27,22 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/all-jobs-scraper</co
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
 <tr><td><code>title</code></td><td>Title</td><td>text</td><td>Data Analyst</td></tr>
-<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Everywhen, part of the Ardonagh Group</td></tr>
-<tr><td><code>location</code></td><td>Location</td><td>text</td><td>London</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>South West Water</td></tr>
+<tr><td><code>location</code></td><td>Location</td><td>text</td><td>Exeter</td></tr>
 <tr><td><code>country</code></td><td>Country</td><td>text</td><td>GB</td></tr>
 <tr><td><code>source</code></td><td>Board</td><td>text</td><td>reed.co.uk</td></tr>
-<tr><td><code>salaryMin</code></td><td>Salary from</td><td>number</td><td></td></tr>
-<tr><td><code>salaryMax</code></td><td>Salary to</td><td>number</td><td></td></tr>
-<tr><td><code>salaryCurrency</code></td><td>Currency</td><td>text</td><td></td></tr>
-<tr><td><code>salaryPeriod</code></td><td>Per</td><td>text</td><td></td></tr>
-<tr><td><code>postedAt</code></td><td>Posted</td><td>date</td><td>2026-11-26T10:09:00Z</td></tr>
-<tr><td><code>url</code></td><td>Job</td><td>URL</td><td>https://www.reed.co.uk/jobs/data-analyst/57614692</td></tr>
-<tr><td><code>feedId</code></td><td></td><td>text</td><td>bef97d6c8ba0c77b</td></tr>
-<tr><td><code>sourceId</code></td><td></td><td>text</td><td>57614692</td></tr>
-<tr><td><code>city</code></td><td></td><td>text</td><td>London</td></tr>
-<tr><td><code>workModes</code></td><td></td><td>list</td><td>[&quot;remote&quot;]</td></tr>
-<tr><td><code>salaryText</code></td><td></td><td>text</td><td>Competitive salary</td></tr>
-<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-11-29T07:31:51Z</td></tr>
+<tr><td><code>salaryMin</code></td><td>Salary from</td><td>number</td><td>28000</td></tr>
+<tr><td><code>salaryMax</code></td><td>Salary to</td><td>number</td><td>32000</td></tr>
+<tr><td><code>salaryCurrency</code></td><td>Currency</td><td>text</td><td>GBP</td></tr>
+<tr><td><code>salaryPeriod</code></td><td>Per</td><td>text</td><td>year</td></tr>
+<tr><td><code>postedAt</code></td><td>Posted</td><td>date</td><td>2026-12-17T13:34:05Z</td></tr>
+<tr><td><code>url</code></td><td>Job</td><td>URL</td><td>https://www.reed.co.uk/jobs/data-analyst/57693939</td></tr>
+<tr><td><code>feedId</code></td><td></td><td>text</td><td>01001264feec4d47</td></tr>
+<tr><td><code>sourceId</code></td><td></td><td>text</td><td>57693939</td></tr>
+<tr><td><code>city</code></td><td></td><td>text</td><td>Exeter</td></tr>
+<tr><td><code>workModes</code></td><td></td><td>list</td><td>[&quot;office&quot;]</td></tr>
+<tr><td><code>salaryText</code></td><td></td><td>text</td><td>£ 28,000 - £ 32,000 per annum</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-29T04:32:25Z</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -71,21 +71,25 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/all-jobs-scraper</co
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;feedId&quot;: &quot;bef97d6c8ba0c77b&quot;,
+    &quot;feedId&quot;: &quot;01001264feec4d47&quot;,
     &quot;source&quot;: &quot;reed.co.uk&quot;,
-    &quot;sourceId&quot;: &quot;57614692&quot;,
+    &quot;sourceId&quot;: &quot;57693939&quot;,
     &quot;country&quot;: &quot;GB&quot;,
     &quot;title&quot;: &quot;Data Analyst&quot;,
-    &quot;company&quot;: &quot;Everywhen, part of the Ardonagh Group&quot;,
-    &quot;location&quot;: &quot;London&quot;,
-    &quot;city&quot;: &quot;London&quot;,
+    &quot;company&quot;: &quot;South West Water&quot;,
+    &quot;location&quot;: &quot;Exeter&quot;,
+    &quot;city&quot;: &quot;Exeter&quot;,
     &quot;workModes&quot;: [
-      &quot;remote&quot;
+      &quot;office&quot;
     ],
-    &quot;salaryText&quot;: &quot;Competitive salary&quot;,
-    &quot;postedAt&quot;: &quot;2026-11-26T10:09:00Z&quot;,
-    &quot;url&quot;: &quot;https://www.reed.co.uk/jobs/data-analyst/57614692&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-29T07:31:51Z&quot;
+    &quot;salaryMin&quot;: 28000,
+    &quot;salaryMax&quot;: 32000,
+    &quot;salaryCurrency&quot;: &quot;GBP&quot;,
+    &quot;salaryPeriod&quot;: &quot;year&quot;,
+    &quot;salaryText&quot;: &quot;£ 28,000 - £ 32,000 per annum&quot;,
+    &quot;postedAt&quot;: &quot;2026-12-17T13:34:05Z&quot;,
+    &quot;url&quot;: &quot;https://www.reed.co.uk/jobs/data-analyst/57693939&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-29T04:32:25Z&quot;
   },
   {
     &quot;feedId&quot;: &quot;2b77908ae9e851a9&quot;,
@@ -106,7 +110,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/all-jobs-scraper</co
     &quot;salaryText&quot;: &quot;£ 40,000 - £ 45,000 per annum&quot;,
     &quot;postedAt&quot;: &quot;2026-11-11T10:51:54Z&quot;,
     &quot;url&quot;: &quot;https://www.reed.co.uk/jobs/data-analyst-transport/57557549&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-11-29T07:31:51Z&quot;
+    &quot;scrapedAt&quot;: &quot;2026-12-29T04:32:25Z&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>

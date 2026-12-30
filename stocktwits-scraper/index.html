@@ -64,13 +64,14 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/stocktwits-scraper</
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>mode</code></td><td>string</td><td>symbol: the newest messages of the symbols below.</td></tr>
+<tr><td><code>mode</code></td><td>string</td><td>symbol: the messages of the symbols below, newest first, going back in time.</td></tr>
 <tr><td><code>symbols</code></td><td>array</td><td>Tickers as Stocktwits spells them: AAPL, TSLA, SPY, crypto with .X (BTC.X, ETH.X), other exchanges with their suffix (BB.TSX).</td></tr>
-<tr><td><code>maxMessagesPerSymbol</code></td><td>integer</td><td>Up to 30: Stocktwits gives the newest 30 messages of a symbol (more is read as 30, 0 as all 30).</td></tr>
+<tr><td><code>maxMessagesPerSymbol</code></td><td>integer</td><td>How many of the newest messages to read for each symbol, going back 30 at a time.</td></tr>
 <tr><td><code>maxTrendingSymbols</code></td><td>integer</td><td>How many symbols from the top of Stocktwits&#x27; trending list (it lists 30).</td></tr>
 <tr><td><code>sentiment</code></td><td>string</td><td>Keep only messages their authors labelled Bullish or Bearish.</td></tr>
 <tr><td><code>onlyPriceTargets</code></td><td>boolean</td><td>Keep only messages with a price target: the author&#x27;s price prediction with a date.</td></tr>
 <tr><td><code>newerThanMessageId</code></td><td>integer</td><td>Optional. Only messages posted after this one (a higher message ID).</td></tr>
+<tr><td><code>oldestMessageDate</code></td><td>string</td><td>Optional. Do not go back further than this: a date such as 2026-12-01 (UTC), or a window such as 24 hours, 7 days or 2 weeks.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 <tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same Feed name, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
 <tr><td><code>feedName</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
@@ -205,10 +206,10 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/stocktwits-scraper&quot;)
 <p>$0.77 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.539 per 1,000. See the <a href="https://apify.com/v0iddo/stocktwits-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>Stocktwits gives the newest 30 messages of a symbol to a reader that obeys its robots.txt: its pages of older messages are links with a query, which robots.txt closes. So a run reads up to 30...</li>
+<li>A run goes back in a symbol&#x27;s messages, newest first, 30 at a time, until Maximum results, Messages per symbol, the Oldest message date (a date or a window such as 7 days) or the end of what...</li>
+<li>For a daily record without gaps use Newer than message ID, or Only new results: the run pages back until it reaches the message you name (or one an earlier run returned) and never goes further...</li>
 <li>Modes: symbol reads the symbols you give; trending reads Stocktwits&#x27; trending stream (messages of all symbols); trending-streams reads the trending list, then the messages of its top symbols...</li>
 <li>sentiment is the Bullish or Bearish label the author gave the message; it is empty when the author gave none. priceAtPost is the price of the row&#x27;s symbol Stocktwits stored with the message....</li>
-<li>Authors are never part of a row: no user names, display names, avatars, follower counts or user IDs. In the texts @mentions read @user, e-mail addresses and phone numbers are removed, and links to...</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Stocktwits Scraper return?</h3>

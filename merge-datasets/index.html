@@ -54,7 +54,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/merge-datasets</code
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><code>datasetIds</code></td><td>array</td><td>Datasets of your Apify account, merged in the order given: pick them, or give their IDs, dataset links or run links through the API (a run link reads the run&#x27;s default...</td></tr>
-<tr><td><code>fileUrls</code></td><td>array</td><td>Public links to JSON, JSON Lines or CSV files (comma, semicolon, tab or pipe separated), up to 40 MB each, read after the datasets.</td></tr>
+<tr><td><code>fileUrls</code></td><td>array</td><td>Public links to JSON, JSON Lines or CSV files (comma, semicolon, tab or pipe separated), or Google Sheets shared with anyone who has the link, up to 40 MB each, read a...</td></tr>
 <tr><td><code>rows</code></td><td>array</td><td>Rows pasted or sent through the API, a list of objects, merged last.</td></tr>
 <tr><td><code>itemsPath</code></td><td>string</td><td>For a JSON file whose list of rows sits inside an object: the key, with dots for deeper levels, for example response.items.</td></tr>
 <tr><td><code>samplePerSource</code></td><td>integer</td><td>Read only the first rows of every dataset, file and pasted list, for a quick preview or to cap a huge source.</td></tr>

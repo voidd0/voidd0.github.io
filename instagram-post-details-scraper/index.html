@@ -50,16 +50,18 @@ Congratulations to ...</td></tr>
 <p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
 <pre><code>{
   &quot;postUrls&quot;: [
-    &quot;https://www.instagram.com/p/Dg3IKoGA0Rs/&quot;,
     &quot;https://www.instagram.com/reel/DgvENhohMuK/&quot;,
-    &quot;https://www.instagram.com/p/Dg28O9NABYH/&quot;
+    &quot;https://www.instagram.com/p/CmUv48DLvxd/&quot;,
+    &quot;https://www.instagram.com/p/BsOGulcndj-/&quot;
   ],
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 1000
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><code>postUrls</code></td><td>array</td><td>Links such as https://www.instagram.com/reel/DgvENhohMuK/ or /p/ links.</td></tr>
+<tr><td><code>datasetIds</code></td><td>array</td><td>Datasets of your Apify account.</td></tr>
+<tr><td><code>apifyFieldNames</code></td><td>boolean</td><td>Adds the same values once more under the names many Instagram tools use (shortCode, likesCount, commentsCount, videoViewCount, videoDuration, displayUrl), so a sheet o...</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
@@ -110,10 +112,10 @@ Congratulations to ...</td></tr>
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;postUrls&#x27;: [&#x27;https://www.instagram.com/p/Dg3IKoGA0Rs/&#x27;,
-              &#x27;https://www.instagram.com/reel/DgvENhohMuK/&#x27;,
-              &#x27;https://www.instagram.com/p/Dg28O9NABYH/&#x27;],
- &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;postUrls&#x27;: [&#x27;https://www.instagram.com/reel/DgvENhohMuK/&#x27;,
+              &#x27;https://www.instagram.com/p/CmUv48DLvxd/&#x27;,
+              &#x27;https://www.instagram.com/p/BsOGulcndj-/&#x27;],
+ &#x27;maxItems&#x27;: 1000}
 
 run = client.actor(&quot;v0iddo/instagram-post-details-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -125,11 +127,11 @@ const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
 
 const input = {
   &quot;postUrls&quot;: [
-    &quot;https://www.instagram.com/p/Dg3IKoGA0Rs/&quot;,
     &quot;https://www.instagram.com/reel/DgvENhohMuK/&quot;,
-    &quot;https://www.instagram.com/p/Dg28O9NABYH/&quot;
+    &quot;https://www.instagram.com/p/CmUv48DLvxd/&quot;,
+    &quot;https://www.instagram.com/p/BsOGulcndj-/&quot;
   ],
-  &quot;maxItems&quot;: 20
+  &quot;maxItems&quot;: 1000
 };
 
 const run = await client.actor(&#x27;v0iddo/instagram-post-details-scraper&#x27;).call(input);
@@ -139,7 +141,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~instagram-post-details-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;postUrls&quot;: [&quot;https://www.instagram.com/p/Dg3IKoGA0Rs/&quot;, &quot;https://www.instagram.com/reel/DgvENhohMuK/&quot;, &quot;https://www.instagram.com/p/Dg28O9NABYH/&quot;], &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;postUrls&quot;: [&quot;https://www.instagram.com/reel/DgvENhohMuK/&quot;, &quot;https://www.instagram.com/p/CmUv48DLvxd/&quot;, &quot;https://www.instagram.com/p/BsOGulcndj-/&quot;], &quot;maxItems&quot;: 1000}&#x27;
 </code></pre><p>Ready-to-run example scripts: <a href="https://github.com/voidd0/instagram-post-details-scraper">example repository on GitHub</a>.</p>
 <h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
@@ -160,10 +162,10 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/instagram-post-details-scraper&quot;)
 
-run_input = {&#x27;postUrls&#x27;: [&#x27;https://www.instagram.com/p/Dg3IKoGA0Rs/&#x27;,
-              &#x27;https://www.instagram.com/reel/DgvENhohMuK/&#x27;,
-              &#x27;https://www.instagram.com/p/Dg28O9NABYH/&#x27;],
- &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;postUrls&#x27;: [&#x27;https://www.instagram.com/reel/DgvENhohMuK/&#x27;,
+              &#x27;https://www.instagram.com/p/CmUv48DLvxd/&#x27;,
+              &#x27;https://www.instagram.com/p/BsOGulcndj-/&#x27;],
+ &#x27;maxItems&#x27;: 1000}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)

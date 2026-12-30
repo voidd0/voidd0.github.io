@@ -79,9 +79,10 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rbauction-scraper</c
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
+<tr><td><code>searchTerms</code></td><td>array</td><td>Words to search on Ritchie Bros, such as cat 320, John Deere 310 or 40 ft container.</td></tr>
 <tr><td><code>industries</code></td><td>array</td><td>Ritchie Bros industries to list, such as Construction or Trucks &amp; Trailers.</td></tr>
 <tr><td><code>categories</code></td><td>array</td><td>Optional categories as Ritchie Bros names them, such as Excavators, Wheel Loaders, Truck Tractors or Agricultural Tractors, or the last part of a Ritchie Bros category...</td></tr>
-<tr><td><code>startUrls</code></td><td>array</td><td>Ritchie Bros category pages copied from your browser, for example https://www.rbauction.com/cp/excavators or https://www.rbauction.com/cp/truck-tractors .</td></tr>
+<tr><td><code>startUrls</code></td><td>array</td><td>Ritchie Bros search or category pages copied from your browser, with the filters you set there, for example https://www.rbauction.com/cp/excavators or https://www.ritc...</td></tr>
 <tr><td><code>makes</code></td><td>array</td><td>Optional. Only lots of these manufacturers, such as Cat, John Deere or Komatsu.</td></tr>
 <tr><td><code>models</code></td><td>array</td><td>Optional. Only lots whose model starts with one of these, such as 320 (320, 320GC, 320D) or D6.</td></tr>
 <tr><td><code>keywords</code></td><td>array</td><td>Optional. Only lots whose title, make, model or features hold one of these words, such as GPS or Enclosed Cab.</td></tr>
@@ -92,7 +93,6 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rbauction-scraper</c
 <tr><td><code>countries</code></td><td>array</td><td>Optional. Only lots located there: a country (United States, Canada, Netherlands, USA, NLD), a region (Europe, Western US, Prairies) or a state code (US-TX, CA-ON).</td></tr>
 <tr><td><code>listingStatuses</code></td><td>array</td><td>Optional. New, Preview (not open for bids yet) or Open.</td></tr>
 <tr><td><code>buyingFormats</code></td><td>array</td><td>Optional. Only lots sold this way, such as Timed Auction or Make Offer.</td></tr>
-<tr><td><code>platforms</code></td><td>array</td><td>Optional. Only lots of these Ritchie Bros marketplaces.</td></tr>
 </tbody>
 </table>
 <h2>Output sample</h2>
@@ -212,10 +212,10 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/rbauction-scraper&quot;)
 <p>$1.80 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.26 per 1,000. See the <a href="https://apify.com/v0iddo/rbauction-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>One list runs per industry, category and pasted category URL, as Ritchie Bros builds its own category pages; with none of them, every industry is listed. Several lists share Maximum results: each...</li>
+<li>One list runs per search, industry, category and pasted URL, as Ritchie Bros builds its own search and category pages; with none of them, every industry is listed. Several lists share Maximum...</li>
+<li>A search gives the lots Ritchie Bros finds for the words, attachments and parts that fit the machine included. When few lots hold all the words the site adds looser matches, and the log says so....</li>
 <li>Every lot for sale is listed: New, Preview and Open. currentBid, startPrice and buyNowPrice are numbers in the lot&#x27;s currency (currency); currentBidUsd is the site&#x27;s own conversion. Sold lots and...</li>
 <li>make, model, year, usageHours, usageMiles and usageKilometers are the site&#x27;s own fields. The filters on make, model, keywords, years, hours, country, status, buying format and platform are applied...</li>
-<li>Times are UTC: auctionStart and auctionEnd are the auction event&#x27;s, biddingEnds the lot&#x27;s own close. city, state and country are where the lot stands; region is the part of the United States or...</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Rbauction Scraper return?</h3>
@@ -235,7 +235,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/rbauction-scraper&quot;)
 <ul>
 <li><a href="/amazon-product-scraper/">Amazon Product Scraper</a>: Scrape product pages of Amazon.com and 4 more Amazon stores (Brazil, Australia, Japan, Singapore) from ASIN...</li>
 <li><a href="/tiktok-shop-product-scraper/">TikTok Shop Scraper</a>: TikTok Shop product scraper for product pages in the United States from product links or IDs: title, price,...</li>
-<li><a href="/aliexpress-scraper/">AliExpress Scraper</a>: AliExpress scraper for search results as product rows: product ID, title, sale price, discount, original pr...</li>
+<li><a href="/app-store-reviews-tracker/">App Store Reviews Scraper</a>: Scrape Apple App Store reviews and ratings for any iOS app, storefront by storefront.</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

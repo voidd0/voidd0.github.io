@@ -197,7 +197,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/image-to-text-ocr&quot;)
 <li>One row per image: the text in reading order (lines, and a blank line between blocks), its mean word confidence from 0 to 100, the languages read, the image&#x27;s width and height in pixels and, when...</li>
 <li>Printed text reads best: screenshots, scans, receipts, signs and posters. Handwriting mostly comes back with no text or a low confidence; an image with no text is not charged.</li>
 <li>Photos are turned upright from their camera data, transparent parts are read on white, and light text on a dark or coloured ground is read too.</li>
-<li>Image links are fetched only from addresses whose robots.txt allows it, and not from hosts that close their content to machine learning agents in robots.txt. Such an image comes back as a row with...</li>
+<li>A share link of a Google Drive or Dropbox image works when anyone with the link may open it. An image whose host refuses it, or that needs a sign-in, comes back as a row with the reason, at no charge.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Image to Text OCR return?</h3>

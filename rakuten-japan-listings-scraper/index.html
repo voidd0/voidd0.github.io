@@ -65,6 +65,9 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rakuten-japan-listin
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><code>keywords</code></td><td>array</td><td>One search term per line (e.g. &#x27;camera&#x27;, &#x27;iPhone&#x27;).</td></tr>
+<tr><td><code>sortOrder</code></td><td>string</td><td>The order Rakuten lists the products in.</td></tr>
+<tr><td><code>minPrice</code></td><td>integer</td><td>Optional, in Japanese yen: only products at this price or above.</td></tr>
+<tr><td><code>maxPrice</code></td><td>integer</td><td>Optional, in Japanese yen: only products at this price or below.</td></tr>
 <tr><td><code>maxPages</code></td><td>integer</td><td>How many result pages (about 45 products each) to read per keyword; 0 or more than 30 reads 30, the most per search.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
@@ -189,8 +192,8 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/rakuten-japan-listings-scraper&qu
 <ul>
 <li>Covers search.rakuten.co.jp (Rakuten Ichiba, Japan). Results and prices are shown as a guest visitor without a Rakuten account.</li>
 <li>Rakuten caps search pagination at about 150 pages (roughly 6,750 items) per query. Paste a pre-filtered URL from the site to narrow results before scraping.</li>
+<li>Sort by, Minimum price and Maximum price are Rakuten&#x27;s own and work for every keyword; a price range also splits a large search into parts that fit under that cap.</li>
 <li>Prices are in Japanese Yen (JPY). Whether the displayed price includes consumption tax depends on each shop&#x27;s display setting.</li>
-<li>Not affiliated with Rakuten, Inc.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Rakuten Ichiba Listings Scraper return?</h3>
@@ -210,7 +213,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/rakuten-japan-listings-scraper&qu
 <ul>
 <li><a href="/amazon-product-scraper/">Amazon Product Scraper</a>: Scrape product pages of Amazon.com and 4 more Amazon stores (Brazil, Australia, Japan, Singapore) from ASIN...</li>
 <li><a href="/tiktok-shop-product-scraper/">TikTok Shop Scraper</a>: TikTok Shop product scraper for product pages in the United States from product links or IDs: title, price,...</li>
-<li><a href="/aliexpress-scraper/">AliExpress Scraper</a>: AliExpress scraper for search results as product rows: product ID, title, sale price, discount, original pr...</li>
+<li><a href="/app-store-reviews-tracker/">App Store Reviews Scraper</a>: Scrape Apple App Store reviews and ratings for any iOS app, storefront by storefront.</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

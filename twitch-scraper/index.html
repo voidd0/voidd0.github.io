@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Twitch Scraper: JSON/CSV via API and Python | vøiddo</title>
-<meta name="description" content="Twitch scraper for public channels, live streams, clips, videos and categories, no login: followers, live v... Python, JavaScript and cURL code, sample output and price...">
+<meta name="description" content="Twitch scraper for public channels of streamers, live streams, clips, videos and categories, no login: foll... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/twitch-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Twitch Scraper: JSON/CSV via API and Python | vøiddo">
-<meta property="og:description" content="Twitch scraper for public channels, live streams, clips, videos and categories, no login: followers, live v... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:description" content="Twitch scraper for public channels of streamers, live streams, clips, videos and categories, no login: foll... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/twitch-scraper/">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Twitch Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include type, channel, title, category, followers, viewers, views, createdAt, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Twitch Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/twitch-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$2.55 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.785 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
@@ -18,7 +18,7 @@
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Social media and publishing</nav>
 <h1>Twitch Scraper: how to get the data as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Twitch scraper for public channels, live streams, clips, videos and categories, no login: followers, live viewers, stream titles, categories, view counts, dates and links. This guide shows the output fields, a working input, and
+<p class="lead">Twitch scraper for public channels of streamers, live streams, clips, videos and categories, no login: followers, live viewers, stream titles, categories, view counts, dates and links. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/twitch-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/twitch-scraper">Open Twitch Scraper on Apify</a></p>
 <h2>What data you get</h2>
@@ -71,7 +71,6 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/twitch-scraper</code
 <tr><td><code>dataType</code></td><td>string</td><td>Channels: one row per channel, with followers, live status and last stream.</td></tr>
 <tr><td><code>platform</code></td><td>string</td><td>Where channel names and categories are looked up.</td></tr>
 <tr><td><code>channels</code></td><td>array</td><td>Channel names or links, such as riotgames or https://www.twitch.tv/riotgames, or https://kick.com/name.</td></tr>
-<tr><td><code>searchTerms</code></td><td>array</td><td>Words to search Twitch channels for, such as speedrun or valorant: each gives the channels Twitch finds (What to get: Channels).</td></tr>
 <tr><td><code>categories</code></td><td>array</td><td>Game or category names, slugs or links, such as Just Chatting, counter-strike or https://www.twitch.tv/directory/category/valorant.</td></tr>
 <tr><td><code>languages</code></td><td>array</td><td>Live streams only: language codes such as en, de or es.</td></tr>
 <tr><td><code>includeVideos</code></td><td>boolean</td><td>Twitch channel rows carry the channel&#x27;s recent videos (title, views, length, date, link) inside the row, at no extra charge.</td></tr>
@@ -82,6 +81,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/twitch-scraper</code
 <tr><td><code>broadcastType</code></td><td>string</td><td>Twitch videos of this type.</td></tr>
 <tr><td><code>videoSort</code></td><td>string</td><td>The order of a channel&#x27;s videos.</td></tr>
 <tr><td><code>minFollowers</code></td><td>integer</td><td>Optional. Channel rows and Twitch live stream rows of channels with at least this many followers.</td></tr>
+<tr><td><code>maxFollowers</code></td><td>integer</td><td>Optional. Channel rows and Twitch live stream rows of channels with at most this many followers: small and mid size channels.</td></tr>
 </tbody>
 </table>
 <h2>Output sample</h2>
@@ -215,7 +215,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/twitch-scraper&quot;)
 <li>Each row is one channel, live stream, clip, video or category, with type and platform saying which. Every row costs the same.</li>
 <li>A channel row has the channel name, display name, bio, followers, partner and affiliate status, the stream title and category, live status with viewers, the last stream, account date and images. A...</li>
 <li>A clip row has title, views, length, date, category, the channel and the video it came from. A video row has title, views, length, date, type and category. A category row has viewers, followers...</li>
-<li>Twitch lists give their first page: 30 live streams per category and language, up to 100 clips or videos per channel, the top 100 categories. Searches give up to 1,000 channels. More languages or...</li>
+<li>Twitch lists give their first page: 30 live streams per category and language, up to 100 clips or videos per channel, the top 100 categories. More languages or categories give more live streams....</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Twitch Scraper return?</h3>

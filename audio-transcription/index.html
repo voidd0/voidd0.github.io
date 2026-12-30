@@ -64,7 +64,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/audio-transcription<
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>mediaUrls</code></td><td>array</td><td>Direct links to media files: MP3, M4A, AAC, WAV, OGG, OPUS, FLAC, MP4, MOV, WEBM and more.</td></tr>
+<tr><td><code>mediaUrls</code></td><td>array</td><td>Direct links to media files: MP3, M4A, AAC, WAV, OGG, OPUS, FLAC, MP4, MOV, WEBM and more, or share links of Google Drive and Dropbox files.</td></tr>
 <tr><td><code>podcastFeeds</code></td><td>array</td><td>RSS feed links of podcasts.</td></tr>
 <tr><td><code>episodesPerFeed</code></td><td>integer</td><td>How many of each feed&#x27;s newest episodes to transcribe.</td></tr>
 <tr><td><code>episodeKeywords</code></td><td>array</td><td>Keep only feed episodes whose title holds one of these words.</td></tr>
@@ -193,7 +193,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/audio-transcription&quot;)
 <li>One row per file: the whole text, its language, the length of the file, the minutes transcribed and, when asked, timestamped segments and SRT / VTT subtitles. Podcast rows add the show, the...</li>
 <li>Speed: about 6 minutes of audio per minute of run time with the base model at the default 4 GB of memory (8 GB is about twice as fast at the same price per minute). Long files fit in one run up to...</li>
 <li>Silence and music are skipped before recognition, so a long intro does not produce made up text; the minutes charged are the minutes of the file that were processed.</li>
-<li>Files are fetched only from addresses whose robots.txt allows it, and not from hosts that close their content to machine learning agents in robots.txt (several large podcast hosts do). Such a file...</li>
+<li>A share link of a Google Drive or Dropbox file works when anyone with the link may open it; Drive files over 100 MB do not. A file whose host refuses it, or that needs a sign-in, comes back as a...</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Audio transcription return?</h3>
@@ -213,7 +213,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/audio-transcription&quot;)
 <ul>
 <li><a href="/website-content-crawler/">Website content crawler</a>: Website content crawler for any public website: follows links or sitemaps, each page as Markdown and clean...</li>
 <li><a href="/url-screenshot/">Website screenshot API</a>: Capture a public web page as a PNG, JPEG or WEBP image: any viewport size, full page, retina scaling, optio...</li>
-<li><a href="/bulk-file-downloader/">Bulk file and image downloader</a>: Bulk file downloader: saves the files of links, web pages, a CSV or Google Sheet, or another actor&#x27;s datase...</li>
+<li><a href="/video-frame-extractor/">Video frame extractor</a>: Video frame extractor: still frames from video files as JPEG, PNG or WebP images with timecodes: one every...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
