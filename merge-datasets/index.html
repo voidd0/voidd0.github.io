@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Merge and Dedupe Datasets: Combine, Deduplicate, Clean Rows | vøiddo</title>
-<meta name="description" content="Merge datasets from Apify, plus JSON and CSV file links, into one and remove duplicates by chosen fields or... Python, JavaScript and cURL code, sample output and price...">
+<meta name="description" content="Merge datasets from Apify, plus JSON, CSV and Excel file links, into one and remove duplicates by chosen fi... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/merge-datasets/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Merge and Dedupe Datasets: Combine, Deduplicate, Clean Rows | vøiddo">
-<meta property="og:description" content="Merge datasets from Apify, plus JSON and CSV file links, into one and remove duplicates by chosen fields or... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:description" content="Merge datasets from Apify, plus JSON, CSV and Excel file links, into one and remove duplicates by chosen fi... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/merge-datasets/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Merge and Dedupe Datasets return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include country_currency_desc, exchange_rate, record_date. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Merge and Dedupe Datasets from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/merge-datasets with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.40 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. Higher Apify plans pay less per result, down to $0.28 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Merge and Dedupe Datasets return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include country_currency_desc, exchange_rate, record_date. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Merge and Dedupe Datasets from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/merge-datasets with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.20 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.14 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Developer data, packages and registries</nav>
 <h1>Merge and Dedupe Datasets: how to get Combine, Deduplicate, Clean Rows as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Merge datasets from Apify, plus JSON and CSV file links, into one and remove duplicates by chosen fields or the whole row. This guide shows the output fields, a working input, and
+<p class="lead">Merge datasets from Apify, plus JSON, CSV and Excel file links, into one and remove duplicates by chosen fields or the whole row. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/merge-datasets</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/merge-datasets">Open Merge and Dedupe Datasets on Apify</a></p>
 <h2>What data you get</h2>
@@ -54,10 +54,12 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/merge-datasets</code
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><code>datasetIds</code></td><td>array</td><td>Datasets of your Apify account, merged in the order given: pick them, or give their IDs, dataset links or run links through the API (a run link reads the run&#x27;s default...</td></tr>
-<tr><td><code>fileUrls</code></td><td>array</td><td>Public links to JSON, JSON Lines or CSV files (comma, semicolon, tab or pipe separated), or Google Sheets shared with anyone who has the link, up to 40 MB each, read a...</td></tr>
+<tr><td><code>fileUrls</code></td><td>array</td><td>Public links to JSON, JSON Lines, CSV (comma, semicolon, tab or pipe separated) or Excel XLSX files, or Google Sheets shared with anyone who has the link, up to 40 MB...</td></tr>
 <tr><td><code>rows</code></td><td>array</td><td>Rows pasted or sent through the API, a list of objects, merged last.</td></tr>
 <tr><td><code>itemsPath</code></td><td>string</td><td>For a JSON file whose list of rows sits inside an object: the key, with dots for deeper levels, for example response.items.</td></tr>
+<tr><td><code>excelSheet</code></td><td>string</td><td>The sheet to read in Excel files, for example Prices.</td></tr>
 <tr><td><code>samplePerSource</code></td><td>integer</td><td>Read only the first rows of every dataset, file and pasted list, for a quick preview or to cap a huge source.</td></tr>
+<tr><td><code>filterRows</code></td><td>array</td><td>One condition per line, field first: price &gt; 10, country = US, title contains phone, email is not empty.</td></tr>
 <tr><td><code>dedupe</code></td><td>boolean</td><td>Remove rows that repeat an earlier or later row.</td></tr>
 <tr><td><code>dedupeFields</code></td><td>array</td><td>Rows with the same values in these fields are duplicates, for example url or id, or email and phone together.</td></tr>
 <tr><td><code>keep</code></td><td>string</td><td>First copy: the earliest row in the merge order stays.</td></tr>
@@ -65,8 +67,6 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/merge-datasets</code
 <tr><td><code>keepEmptyKeys</code></td><td>boolean</td><td>A row whose Fields that make a row unique are all empty cannot be compared.</td></tr>
 <tr><td><code>selectFields</code></td><td>array</td><td>Fields in the result rows, in this order.</td></tr>
 <tr><td><code>dropFields</code></td><td>array</td><td>Fields to take out of the result rows, such as internal ids.</td></tr>
-<tr><td><code>sourceField</code></td><td>string</td><td>Add a field with this name to every row, holding where the row came from: the dataset ID, the file link or rows.</td></tr>
-<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
 <h2>Output sample</h2>
@@ -171,13 +171,13 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/merge-datasets&quot;)
 </code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
 <code>v0iddo/merge-datasets</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
 <h2>Price</h2>
-<p>$0.40 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. Higher Apify plans pay less per result, down to $0.28 per 1,000. See the <a href="https://apify.com/v0iddo/merge-datasets/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<p>$0.20 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.14 per 1,000. See the <a href="https://apify.com/v0iddo/merge-datasets/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>One row in the result for each row that stays: rows removed as duplicates, rows left out for having no key or none of the chosen fields, and sources that cannot be read are not charged. Maximum...</li>
+<li>One row in the result for each row that stays: rows removed as duplicates, rows that do not meet your conditions, rows an earlier run returned (with Only new results), rows left out for having no...</li>
+<li>Only new results, for schedules: a row is known by the fields that make it unique, or by the whole row when none are given. When each run reads another dataset, give a Feed name, so that all of...</li>
+<li>Conditions are checked before duplicates are removed. More than and less than compare numbers (1,200 and $15.50 count as numbers) or ISO dates (year, month, day); a row whose value is neither is...</li>
 <li>Sources are read in this order: datasets, file links, then pasted rows. A source that cannot be read is named in the last message of the run and the others are still merged; the log says how many...</li>
-<li>Values are compared after trimming. Numbers compare by value, so 5, 5.0 and the CSV text 5 are one value, and a missing field, null and empty text are one value. Tick Ignore case and extra spaces...</li>
-<li>Keep the first copy and rows come out as they are read. Keep the last copy and the whole input is read first, one compact copy of each distinct row in memory: give the run more memory for millions...</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Merge and Dedupe Datasets return?</h3>
@@ -187,7 +187,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/merge-datasets&quot;)
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
 <h3>How much does it cost?</h3>
-<p>$0.40 per 1,000 results. You pay per result row. The Actor also charges $0.005 per actor start. Higher Apify plans pay less per result, down to $0.28 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<p>$0.20 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.14 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
 <h3>How do I limit the number of results?</h3>
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>

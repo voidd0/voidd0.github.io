@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Video frame extractor: get frames and thumbnails from a video | vøiddo</title>
-<meta name="description" content="Video frame extractor: still frames from video files as JPEG, PNG or WebP images with timecodes: one every... Python, JavaScript and cURL code, sample output and price per...">
+<meta name="description" content="Video frame extractor: still frames as JPEG, PNG or WebP with timecodes: one every N seconds, evenly spaced... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/video-frame-extractor/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Video frame extractor: get frames and thumbnails from a video | vøiddo">
-<meta property="og:description" content="Video frame extractor: still frames from video files as JPEG, PNG or WebP images with timecodes: one every... Python, JavaScript and cURL code, sample output and price per...">
+<meta property="og:description" content="Video frame extractor: still frames as JPEG, PNG or WebP with timecodes: one every N seconds, evenly spaced... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/video-frame-extractor/">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Video frame extractor return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include imageUrl, timecode, frameNumber, kind, videoFile, imageWidth, imageHeight, videoDurationSeconds, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Video frame extractor from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/video-frame-extractor with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.50 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.05 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
@@ -18,7 +18,7 @@
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Files, media and automation</nav>
 <h1>Video frame extractor: how to get frames and thumbnails from a video (API, Python, no code)</h1>
-<p class="lead">Video frame extractor: still frames from video files as JPEG, PNG or WebP images with timecodes: one every N seconds, a number evenly spaced, exact times, one per scene or every keyframe, plus a contact sheet. This guide shows the output fields, a working input, and
+<p class="lead">Video frame extractor: still frames as JPEG, PNG or WebP with timecodes: one every N seconds, evenly spaced, exact times, one per scene, or the sharpest of each part. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/video-frame-extractor</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/video-frame-extractor">Open Video frame extractor on Apify</a></p>
 <h2>More on voiddo.com</h2>
@@ -68,20 +68,20 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/video-frame-extracto
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>videoUrls</code></td><td>array</td><td>Direct links to video files: MP4, MOV, M4V, WEBM, MKV, AVI, FLV, MPEG TS, OGV, WMV, MXF or animated GIF.</td></tr>
+<tr><td><code>videoUrls</code></td><td>array</td><td>Direct links to video files: MP4, MOV, M4V, WEBM, MKV, AVI, FLV, MPEG TS, OGV, WMV, MXF or animated GIF, or share links of Google Drive and Dropbox files that anyone w...</td></tr>
 <tr><td><code>mode</code></td><td>string</td><td>Every N seconds (Seconds between frames), a number of frames spread evenly over the video (Number of frames), the times you list (Times), the first frame of each scene...</td></tr>
-<tr><td><code>intervalSeconds</code></td><td>number</td><td>For One frame every N seconds, such as 10 or 2.5: the first frame is at Start at second.</td></tr>
+<tr><td><code>intervalSeconds</code></td><td>number</td><td>For One frame every N seconds, such as 10, 2.5 or 0.5 (two a second): the first frame is at Start at second.</td></tr>
 <tr><td><code>frameCount</code></td><td>integer</td><td>For evenly spaced frames: each frame sits in the middle of its equal part of the video, so the first and last are not the black start and end.</td></tr>
 <tr><td><code>timestamps</code></td><td>array</td><td>For Frames at exact times: seconds or hours:minutes:seconds, such as 90, 1:30 or 00:01:30.5.</td></tr>
 <tr><td><code>sceneSensitivity</code></td><td>string</td><td>For One frame per scene: how much the picture must change to count as a new scene.</td></tr>
+<tr><td><code>bestFrame</code></td><td>boolean</td><td>For One frame every N seconds and evenly spaced frames: looks at several frames of each part and takes the sharpest one that is well lit, instead of the frame at the e...</td></tr>
+<tr><td><code>skipBlankFrames</code></td><td>boolean</td><td>A frame of nearly one colour, such as black between scenes, is replaced by the first frame with a picture in the next 2 seconds, or left out and not charged.</td></tr>
+<tr><td><code>removeNearDuplicates</code></td><td>boolean</td><td>Leave out a frame that looks nearly the same as the last one kept, such as a slide that stays on screen.</td></tr>
 <tr><td><code>startSeconds</code></td><td>integer</td><td>Skip the part of each video before this second.</td></tr>
 <tr><td><code>endSeconds</code></td><td>integer</td><td>Stop at this second of each video; 0 reads to the end.</td></tr>
 <tr><td><code>maxFramesPerVideo</code></td><td>integer</td><td>Caps the frames of one video in every mode.</td></tr>
 <tr><td><code>maxWidth</code></td><td>integer</td><td>Wider frames are scaled down to this width, keeping their shape; 0 keeps the size of the video.</td></tr>
 <tr><td><code>imageFormat</code></td><td>string</td><td>File type of the frame images.</td></tr>
-<tr><td><code>imageQuality</code></td><td>integer</td><td>JPEG and WebP quality from 1 to 100; PNG is always lossless.</td></tr>
-<tr><td><code>contactSheet</code></td><td>boolean</td><td>Add one image per video that shows its frames side by side with their times (up to 100 frames).</td></tr>
-<tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
 <h2>Ready-made examples</h2>

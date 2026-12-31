@@ -68,7 +68,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/catho-jobs-scraper</
 <tr><td><code>salaryRange</code></td><td>string</td><td>Optional, the monthly salary ranges of Catho.</td></tr>
 <tr><td><code>salaryOnly</code></td><td>boolean</td><td>Only postings that state an amount (not A Combinar).</td></tr>
 <tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional. 1: published or updated today (Brasilia time), 7: today and the 6 days before.</td></tr>
-<tr><td><code>sortBy</code></td><td>string</td><td>Newest first lets Posted within days and Only new results end a search early.</td></tr>
+<tr><td><code>sortBy</code></td><td>string</td><td>Newest first lets Posted within days end a search early and gives new postings first.</td></tr>
 <tr><td><code>includeDetails</code></td><td>boolean</td><td>Also read each posting&#x27;s page: the full description, contract type, work schedule, benefit list, every city with its state and Catho&#x27;s salary band.</td></tr>
 <tr><td><code>searchUrls</code></td><td>array</td><td>Catho search pages copied from your browser, for example https://www.catho.com.br/vagas/analista-financeiro/sao-paulo-sp/ .</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
@@ -219,7 +219,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/catho-jobs-scraper&quot;)
 <ul>
 <li><a href="/linkedin-jobs-scraper/">LinkedIn Jobs Scraper</a>: LinkedIn jobs scraper for the public job search, no login: title, company, place, date posted, salary as sh...</li>
 <li><a href="/all-jobs-scraper/">All Jobs Scraper</a>: All jobs scraper: one run over the job boards we read for a country, or over company career sites on Greenh...</li>
-<li><a href="/india-jobs-feed/">India Jobs Feed</a>: India jobs feed: one scraper run over Instahyre, Apna.co, Hirist, IIMJobs and Internshala.</li>
+<li><a href="/india-jobs-feed/">India Jobs Feed</a>: India jobs feed: one scraper run over CutShort, Instahyre, Apna.co, Hirist, IIMJobs and Internshala.</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

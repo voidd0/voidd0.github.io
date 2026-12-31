@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>France Travail Scraper: Pole Emploi Jobs and Salaries | vøiddo</title>
-<meta name="description" content="France Travail scraper for francetravail.fr (ex Pole Emploi) jobs (offres emploi) by job title, town, depar... Python, JavaScript and cURL code, sample output and price...">
+<title>France Travail Scraper: Pole Emploi Jobs, Salary, Alternance | vøiddo</title>
+<meta name="description" content="France Travail scraper for francetravail.fr (ex Pole Emploi) jobs (offres emploi, alternance) by keyword, t... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/francetravail/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="France Travail Scraper: Pole Emploi Jobs and Salaries | vøiddo">
-<meta property="og:description" content="France Travail scraper for francetravail.fr (ex Pole Emploi) jobs (offres emploi) by job title, town, depar... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:title" content="France Travail Scraper: Pole Emploi Jobs, Salary, Alternance | vøiddo">
+<meta property="og:description" content="France Travail scraper for francetravail.fr (ex Pole Emploi) jobs (offres emploi, alternance) by keyword, t... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/francetravail/">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the France Travail Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include offerId, title, companyName, location, city, contractType, contractDuration, workingHours, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the France Travail Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/francetravail with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.81 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.567 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
@@ -17,8 +17,8 @@
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
-<h1>France Travail Scraper: how to get Pole Emploi Jobs and Salaries as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">France Travail scraper for francetravail.fr (ex Pole Emploi) jobs (offres emploi) by job title, town, department or all of France: title, company, town, contract and its length, weekly hours, schedule, salary with its period and minimum and maximum in euros, benefits, posting age, and link. This guide shows the output fields, a working input, and
+<h1>France Travail Scraper: how to get Pole Emploi Jobs, Salary, Alternance as JSON/CSV (API, Python, no code)</h1>
+<p class="lead">France Travail scraper for francetravail.fr (ex Pole Emploi) jobs (offres emploi, alternance) by keyword, town, department or all of France: title, company, contract, weekly hours, salary with minimum and maximum in euros, benefits, posting age and link. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/francetravail</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/francetravail">Open France Travail Scraper on Apify</a></p>
 <h2>What data you get</h2>
@@ -64,17 +64,20 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/francetravail</code>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>searchTerms</code></td><td>array</td><td>Optional words of a job title, such as developpeur web or aide soignant.</td></tr>
+<tr><td><code>searchTerms</code></td><td>array</td><td>Optional words to search, such as soudeur or aide soignant, one search per line, as in the search box of France Travail.</td></tr>
 <tr><td><code>locationCodes</code></td><td>array</td><td>INSEE commune codes (5 digits, e.g. 75056 for Paris), department codes ending with D (e.g. 75D for the Paris department, 69D for the Rhone department) or region codes...</td></tr>
+<tr><td><code>radiusKm</code></td><td>integer</td><td>Optional. For commune codes only: 0 is the commune alone; left empty the site takes 10 km.</td></tr>
 <tr><td><code>domainCode</code></td><td>string</td><td>Optional ROME occupational domain code to narrow results (e.g. M18 for IT and telecoms, E for communication, A for agriculture).</td></tr>
-<tr><td><code>contractType</code></td><td>string</td><td>Optional contract type code: CDI (permanent), CDD (fixed-term), MIS (interim/temp), SAI (seasonal), E2 (apprenticeship), FS (professionalisation).</td></tr>
+<tr><td><code>contractType</code></td><td>string</td><td>Optional contract type, or several with commas (CDI,CDD): CDI (permanent), CDD (fixed-term), MIS (interim/temp), SAI (seasonal), E2 (apprenticeship), FS (professionali...</td></tr>
+<tr><td><code>minMonthlySalary</code></td><td>integer</td><td>Optional: only offers that state at least this gross monthly pay.</td></tr>
+<tr><td><code>jobLevel</code></td><td>string</td><td>Offers the employer marks as cadre, or as non cadre.</td></tr>
 <tr><td><code>workingTime</code></td><td>string</td><td>Full time or part time offers only.</td></tr>
 <tr><td><code>publishedWithin</code></td><td>string</td><td>Only offers published in that period.</td></tr>
+<tr><td><code>sortBy</code></td><td>string</td><td>The order the offers are read in, so which ones fill Maximum results.</td></tr>
 <tr><td><code>includePartners</code></td><td>boolean</td><td>Also return offers sourced from France Travail partner job boards in addition to France Travail own listings.</td></tr>
 <tr><td><code>includeSalary</code></td><td>boolean</td><td>Open each offer page for its salary (period, minimum and maximum in euros), weekly hours, schedule, contract length, benefits and exact town.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 <tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same Feed name, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
-<tr><td><code>feedName</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
 </tbody>
 </table>
 <h2>Output sample</h2>
@@ -199,8 +202,8 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/francetravail&quot;)
 <ul>
 <li>With onlyNew on, a run returns only the offers no earlier run with the same input, or the same Feed name, returned: each with isNew true and firstSeenAt, the time this run first returned it....</li>
 <li>Covers candidat.francetravail.fr (France). Location codes are 5-digit INSEE commune codes (e.g. 75056 for Paris), department codes with a D suffix (e.g. 75D, 69D) or region codes with an R suffix...</li>
-<li>Contract type, working time and published within are then checked on each offer card.</li>
-<li>Each page returns 20 listings; the scraper reads up to 50 pages per location (1,000 offers). Use the ROME domain code and contract type inputs to narrow results.</li>
+<li>Keywords are searched as France Travail searches them: in the title and the text of the offer. Several keywords and several locations are separate searches that share Maximum results; an offer...</li>
+<li>One search shows at most 1,150 offers. A larger one in all of France or in a region goes on department by department until Maximum results is met; to read more of one department, split it by...</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the France Travail Scraper return?</h3>
@@ -220,7 +223,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/francetravail&quot;)
 <ul>
 <li><a href="/linkedin-jobs-scraper/">LinkedIn Jobs Scraper</a>: LinkedIn jobs scraper for the public job search, no login: title, company, place, date posted, salary as sh...</li>
 <li><a href="/all-jobs-scraper/">All Jobs Scraper</a>: All jobs scraper: one run over the job boards we read for a country, or over company career sites on Greenh...</li>
-<li><a href="/india-jobs-feed/">India Jobs Feed</a>: India jobs feed: one scraper run over Instahyre, Apna.co, Hirist, IIMJobs and Internshala.</li>
+<li><a href="/india-jobs-feed/">India Jobs Feed</a>: India jobs feed: one scraper run over CutShort, Instahyre, Apna.co, Hirist, IIMJobs and Internshala.</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

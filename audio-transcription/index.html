@@ -31,34 +31,35 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/audio-transcription<
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>fileName</code></td><td>File</td><td>text</td><td>Jfk_rice_university_we_choose_to_go_to_the_moon.ogg</td></tr>
+<tr><td><code>fileName</code></td><td>File</td><td>text</td><td>Ronald_Reagan_speaks_on_the_Challenger_Space_Shuttle_Disaster.ogg</td></tr>
 <tr><td><code>episodeTitle</code></td><td>Episode</td><td>text</td><td></td></tr>
 <tr><td><code>language</code></td><td>Language</td><td>text</td><td>en</td></tr>
-<tr><td><code>durationSeconds</code></td><td>Length (s)</td><td>number</td><td>1060.2</td></tr>
-<tr><td><code>billedMinutes</code></td><td>Minutes charged</td><td>number</td><td>8</td></tr>
-<tr><td><code>wordCount</code></td><td>Words</td><td>number</td><td>954</td></tr>
-<tr><td><code>text</code></td><td>Transcript</td><td>text</td><td>President Tipton, Mr. Vice President, Governor, Congressman Thomas,...</td></tr>
-<tr><td><code>mediaUrl</code></td><td>Media</td><td>URL</td><td>https://upload.wikimedia.org/wikipedia/commons/5/50/Jfk_rice_univer...</td></tr>
+<tr><td><code>durationSeconds</code></td><td>Length (s)</td><td>number</td><td>251.3</td></tr>
+<tr><td><code>billedMinutes</code></td><td>Minutes charged</td><td>number</td><td>5</td></tr>
+<tr><td><code>wordCount</code></td><td>Words</td><td>number</td><td>646</td></tr>
+<tr><td><code>text</code></td><td>Transcript</td><td>text</td><td>Ladies and gentlemen, I&#x27;d plan to speak to you tonight to report on...</td></tr>
+<tr><td><code>mediaUrl</code></td><td>Media</td><td>URL</td><td>https://upload.wikimedia.org/wikipedia/commons/a/a1/Ronald_Reagan_s...</td></tr>
+<tr><td><code>error</code></td><td>Why no text</td><td>text</td><td></td></tr>
+<tr><td><code>message</code></td><td>Message</td><td>text</td><td></td></tr>
 <tr><td><code>source</code></td><td></td><td>text</td><td>url</td></tr>
 <tr><td><code>contentType</code></td><td></td><td>text</td><td>application/ogg</td></tr>
-<tr><td><code>fileBytes</code></td><td></td><td>number</td><td>17193282</td></tr>
-<tr><td><code>transcribedSeconds</code></td><td></td><td>number</td><td>480</td></tr>
-<tr><td><code>truncated</code></td><td></td><td>true/false</td><td>true</td></tr>
-<tr><td><code>languageProbability</code></td><td></td><td>number</td><td>0.954</td></tr>
+<tr><td><code>fileBytes</code></td><td></td><td>number</td><td>2474502</td></tr>
+<tr><td><code>transcribedSeconds</code></td><td></td><td>number</td><td>251.3</td></tr>
+<tr><td><code>truncated</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>languageProbability</code></td><td></td><td>number</td><td>0.99</td></tr>
 <tr><td><code>task</code></td><td></td><td>text</td><td>transcribe</td></tr>
 <tr><td><code>model</code></td><td></td><td>text</td><td>base</td></tr>
-<tr><td><code>segments</code></td><td></td><td>list</td><td>[{&quot;start&quot;: 2.45, &quot;end&quot;: 11.53, &quot;text&quot;: &quot;President Tipton, Mr. Vice ...</td></tr>
-<tr><td><code>processingSeconds</code></td><td></td><td>number</td><td>76.4</td></tr>
-<tr><td><code>transcribedAt</code></td><td></td><td>text</td><td>2026-12-25T04:30:53Z</td></tr>
+<tr><td><code>segments</code></td><td></td><td>list</td><td>[{&quot;start&quot;: 0.24, &quot;end&quot;: 4.68, &quot;text&quot;: &quot;Ladies and gentlemen, I&#x27;d pl...</td></tr>
+<tr><td><code>processingSeconds</code></td><td></td><td>number</td><td>29.8</td></tr>
+<tr><td><code>transcribedAt</code></td><td></td><td>text</td><td>2026-12-30T22:23:02Z</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
 <p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
 <pre><code>{
   &quot;mediaUrls&quot;: [
-    &quot;https://upload.wikimedia.org/wikipedia/commons/5/50/Jfk_rice_university_we_choose_to_go_to_the_moon.ogg&quot;
+    &quot;https://upload.wikimedia.org/wikipedia/commons/a/a1/Ronald_Reagan_speaks_on_the_Challenger_Space_Shuttle_Disaster.ogg&quot;
   ],
-  &quot;maxMinutesPerFile&quot;: 8,
   &quot;maxItems&quot;: 100
 }</code></pre>
 <table>
@@ -73,7 +74,9 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/audio-transcription<
 <tr><td><code>model</code></td><td>string</td><td>Speech recognition model.</td></tr>
 <tr><td><code>maxMinutesPerFile</code></td><td>integer</td><td>Only the first this many minutes of each file are transcribed and charged; the row says when a file was cut.</td></tr>
 <tr><td><code>includeSegments</code></td><td>boolean</td><td>Return the transcript also as segments with start and end seconds.</td></tr>
+<tr><td><code>wordTimestamps</code></td><td>boolean</td><td>Add to every segment its words, each with start and end seconds and a confidence from 0 to 1, for captions, clip cutting and search.</td></tr>
 <tr><td><code>includeSubtitles</code></td><td>boolean</td><td>Return the transcript also as SRT and WebVTT subtitle text.</td></tr>
+<tr><td><code>summaryRow</code></td><td>boolean</td><td>End the run with one more row that says how many files were read, the minutes charged and why a file was not read.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
@@ -82,39 +85,39 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/audio-transcription<
 <pre><code>[
   {
     &quot;source&quot;: &quot;url&quot;,
-    &quot;mediaUrl&quot;: &quot;https://upload.wikimedia.org/wikipedia/commons/5/50/Jfk_rice_university_we_choose_to_go_to_the_moon.ogg&quot;,
-    &quot;fileName&quot;: &quot;Jfk_rice_university_we_choose_to_go_to_the_moon.ogg&quot;,
+    &quot;mediaUrl&quot;: &quot;https://upload.wikimedia.org/wikipedia/commons/a/a1/Ronald_Reagan_speaks_on_the_Challenger_Space_Shuttle_Disaster.ogg&quot;,
+    &quot;fileName&quot;: &quot;Ronald_Reagan_speaks_on_the_Challenger_Space_Shuttle_Disaster.ogg&quot;,
     &quot;contentType&quot;: &quot;application/ogg&quot;,
-    &quot;fileBytes&quot;: 17193282,
-    &quot;durationSeconds&quot;: 1060.2,
-    &quot;transcribedSeconds&quot;: 480,
-    &quot;truncated&quot;: true,
+    &quot;fileBytes&quot;: 2474502,
+    &quot;durationSeconds&quot;: 251.3,
+    &quot;transcribedSeconds&quot;: 251.3,
+    &quot;truncated&quot;: false,
     &quot;language&quot;: &quot;en&quot;,
-    &quot;languageProbability&quot;: 0.954,
+    &quot;languageProbability&quot;: 0.99,
     &quot;task&quot;: &quot;transcribe&quot;,
     &quot;model&quot;: &quot;base&quot;,
-    &quot;text&quot;: &quot;President Tipton, Mr. Vice President, Governor, Congressman Thomas, Senator Wiley and Congressman Miller, Mr. Webb, Mr. Bell, scientists,...&quot;,
-    &quot;wordCount&quot;: 954,
+    &quot;text&quot;: &quot;Ladies and gentlemen, I&#x27;d plan to speak to you tonight to report on the State of the Union for the events of earlier today have led me to...&quot;,
+    &quot;wordCount&quot;: 646,
     &quot;segments&quot;: [
       {
-        &quot;start&quot;: 2.45,
-        &quot;end&quot;: 11.53,
-        &quot;text&quot;: &quot;President Tipton, Mr. Vice President, Governor, Congressman Thomas, Senator Wiley and Congressman&quot;
+        &quot;start&quot;: 0.24,
+        &quot;end&quot;: 4.68,
+        &quot;text&quot;: &quot;Ladies and gentlemen, I&#x27;d plan to speak to you tonight to report on the State of the&quot;
       },
       {
-        &quot;start&quot;: 11.53,
-        &quot;end&quot;: 20.61,
-        &quot;text&quot;: &quot;Miller, Mr. Webb, Mr. Bell, scientists, distinguished guests and ladies and gentlemen. I appreciate&quot;
+        &quot;start&quot;: 4.68,
+        &quot;end&quot;: 10.6,
+        &quot;text&quot;: &quot;Union for the events of earlier today have led me to change those plans.&quot;
       },
       {
-        &quot;start&quot;: 20.61,
-        &quot;end&quot;: 27.21,
-        &quot;text&quot;: &quot;your president having made me an honorary visiting professor, and I will assure you that&quot;
+        &quot;start&quot;: 10.6,
+        &quot;end&quot;: 14.28,
+        &quot;text&quot;: &quot;Today is a day for mourning and remembering.&quot;
       }
     ],
-    &quot;billedMinutes&quot;: 8,
-    &quot;processingSeconds&quot;: 76.4,
-    &quot;transcribedAt&quot;: &quot;2026-12-25T04:30:53Z&quot;
+    &quot;billedMinutes&quot;: 5,
+    &quot;processingSeconds&quot;: 29.8,
+    &quot;transcribedAt&quot;: &quot;2026-12-30T22:23:02Z&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -124,8 +127,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/audio-transcription<
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;mediaUrls&#x27;: [&#x27;https://upload.wikimedia.org/wikipedia/commons/5/50/Jfk_rice_university_we_choose_to_go_to_the_moon.ogg&#x27;],
- &#x27;maxMinutesPerFile&#x27;: 8,
+run_input = {&#x27;mediaUrls&#x27;: [&#x27;https://upload.wikimedia.org/wikipedia/commons/a/a1/Ronald_Reagan_speaks_on_the_Challenger_Space_Shuttle_Disaster.ogg&#x27;],
  &#x27;maxItems&#x27;: 100}
 
 run = client.actor(&quot;v0iddo/audio-transcription&quot;).call(run_input=run_input)
@@ -138,9 +140,8 @@ const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
 
 const input = {
   &quot;mediaUrls&quot;: [
-    &quot;https://upload.wikimedia.org/wikipedia/commons/5/50/Jfk_rice_university_we_choose_to_go_to_the_moon.ogg&quot;
+    &quot;https://upload.wikimedia.org/wikipedia/commons/a/a1/Ronald_Reagan_speaks_on_the_Challenger_Space_Shuttle_Disaster.ogg&quot;
   ],
-  &quot;maxMinutesPerFile&quot;: 8,
   &quot;maxItems&quot;: 100
 };
 
@@ -151,7 +152,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~audio-transcription/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;mediaUrls&quot;: [&quot;https://upload.wikimedia.org/wikipedia/commons/5/50/Jfk_rice_university_we_choose_to_go_to_the_moon.ogg&quot;], &quot;maxMinutesPerFile&quot;: 8, &quot;maxItems&quot;: 100}&#x27;
+  -d &#x27;{&quot;mediaUrls&quot;: [&quot;https://upload.wikimedia.org/wikipedia/commons/a/a1/Ronald_Reagan_speaks_on_the_Challenger_Space_Shuttle_Disaster.ogg&quot;], &quot;maxItems&quot;: 100}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -171,8 +172,7 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/audio-transcription&quot;)
 
-run_input = {&#x27;mediaUrls&#x27;: [&#x27;https://upload.wikimedia.org/wikipedia/commons/5/50/Jfk_rice_university_we_choose_to_go_to_the_moon.ogg&#x27;],
- &#x27;maxMinutesPerFile&#x27;: 8,
+run_input = {&#x27;mediaUrls&#x27;: [&#x27;https://upload.wikimedia.org/wikipedia/commons/a/a1/Ronald_Reagan_speaks_on_the_Challenger_Space_Shuttle_Disaster.ogg&#x27;],
  &#x27;maxItems&#x27;: 100}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
@@ -192,8 +192,8 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/audio-transcription&quot;)
 <ul>
 <li>One row per file: the whole text, its language, the length of the file, the minutes transcribed and, when asked, timestamped segments and SRT / VTT subtitles. Podcast rows add the show, the...</li>
 <li>Speed: about 6 minutes of audio per minute of run time with the base model at the default 4 GB of memory (8 GB is about twice as fast at the same price per minute). Long files fit in one run up to...</li>
-<li>Silence and music are skipped before recognition, so a long intro does not produce made up text; the minutes charged are the minutes of the file that were processed.</li>
-<li>A share link of a Google Drive or Dropbox file works when anyone with the link may open it; Drive files over 100 MB do not. A file whose host refuses it, or that needs a sign-in, comes back as a...</li>
+<li>Silence and music are skipped before recognition, so a long intro does not produce made up text; the minutes charged are the minutes of the file that were processed. A file without any speech is...</li>
+<li>With Include the time of each word, each segment holds words: the word, its start and end in seconds and a confidence from 0 to 1. Speakers are not told apart.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Audio transcription return?</h3>
@@ -213,7 +213,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/audio-transcription&quot;)
 <ul>
 <li><a href="/website-content-crawler/">Website content crawler</a>: Website content crawler for any public website: follows links or sitemaps, each page as Markdown and clean...</li>
 <li><a href="/url-screenshot/">Website screenshot API</a>: Capture a public web page as a PNG, JPEG or WEBP image: any viewport size, full page, retina scaling, optio...</li>
-<li><a href="/video-frame-extractor/">Video frame extractor</a>: Video frame extractor: still frames from video files as JPEG, PNG or WebP images with timecodes: one every...</li>
+<li><a href="/video-frame-extractor/">Video frame extractor</a>: Video frame extractor: still frames as JPEG, PNG or WebP with timecodes: one every N seconds, evenly spaced...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

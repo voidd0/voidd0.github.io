@@ -70,6 +70,10 @@ Compañía multinacional especializada en soluciones de ...</td></tr>
 <tbody>
 <tr><td><code>keywords</code></td><td>array</td><td>Job titles or words such as contador, auxiliar contable or desarrollador.</td></tr>
 <tr><td><code>location</code></td><td>string</td><td>Optional Colombian city such as Bogotá, Medellín, Cali or Barranquilla.</td></tr>
+<tr><td><code>publishDate</code></td><td>string</td><td>Optional. Only postings whose age on the search page is surely inside the period.</td></tr>
+<tr><td><code>workModality</code></td><td>string</td><td>Optional. Only postings of that work mode.</td></tr>
+<tr><td><code>contractType</code></td><td>string</td><td>Optional. Only postings with that contract.</td></tr>
+<tr><td><code>salaryMin</code></td><td>integer</td><td>Optional, such as 2000000.</td></tr>
 <tr><td><code>salaryOnly</code></td><td>boolean</td><td>Only postings that show a salary band (not &quot;Salario confidencial&quot;).</td></tr>
 <tr><td><code>includeDetails</code></td><td>boolean</td><td>Read each posting&#x27;s page for the region, date posted, valid through date, employment type, education, experience, schedule, job level, profession, sectors, openings an...</td></tr>
 <tr><td><code>searchUrls</code></td><td>array</td><td>elempleo search result pages copied from your browser, for example https://www.elempleo.com/co/ofertas-empleo/bogota/trabajo-contador .</td></tr>
@@ -79,6 +83,11 @@ Compañía multinacional especializada en soluciones de ...</td></tr>
 <tr><td><code>feedName</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
 </tbody>
 </table>
+<h2>Ready-made examples</h2>
+<p>Saved inputs on Apify: run one as it is, or copy it and change the values.</p>
+<ul>
+<li><a href="https://apify.com/v0iddo/elempleo-scraper/examples/elempleo-contador-jobs-bogota">Accountant jobs in Bogota from elempleo.com</a></li>
+</ul>
 <h2>Output sample</h2>
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
@@ -234,7 +243,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/elempleo-scraper&quot;)
 <ul>
 <li><a href="/linkedin-jobs-scraper/">LinkedIn Jobs Scraper</a>: LinkedIn jobs scraper for the public job search, no login: title, company, place, date posted, salary as sh...</li>
 <li><a href="/all-jobs-scraper/">All Jobs Scraper</a>: All jobs scraper: one run over the job boards we read for a country, or over company career sites on Greenh...</li>
-<li><a href="/india-jobs-feed/">India Jobs Feed</a>: India jobs feed: one scraper run over Instahyre, Apna.co, Hirist, IIMJobs and Internshala.</li>
+<li><a href="/india-jobs-feed/">India Jobs Feed</a>: India jobs feed: one scraper run over CutShort, Instahyre, Apna.co, Hirist, IIMJobs and Internshala.</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

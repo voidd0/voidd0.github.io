@@ -92,6 +92,13 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/homeless-co-il-scrap
 <tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input already returned, so a scheduled run gives each new row once.</td></tr>
 </tbody>
 </table>
+<h2>Ready-made examples</h2>
+<p>Saved inputs on Apify: run one as it is, or copy it and change the values.</p>
+<ul>
+<li><a href="https://apify.com/v0iddo/homeless-co-il-scraper/examples/homeless-tel-aviv-apartments-for-rent">Tel Aviv apartments for rent from Homeless.co.il</a></li>
+<li><a href="https://apify.com/v0iddo/homeless-co-il-scraper/examples/israel-homes-for-sale-haifa-owners">Haifa homes for sale by private owners</a></li>
+<li><a href="https://apify.com/v0iddo/homeless-co-il-scraper/examples/ad-co-il-price-drops-israel-homes">Israel homes with a price drop from ad.co.il</a></li>
+</ul>
 <h2>Output sample</h2>
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
@@ -255,10 +262,10 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/homeless-co-il-scraper&quot;)
 <p>$3.82 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $2.674 per 1,000. See the <a href="https://apify.com/v0iddo/homeless-co-il-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>With onlyNew on, a run returns only the ads no earlier run with the same input, or the same Feed name, returned: each with isNew true and firstSeenAt, the time this run first returned it. Without...</li>
+<li>With onlyNew on, a run returns only the ads no earlier run with the same input, or the same Feed name, returned: each with isNew true and firstSeenAt, the time this run first returned it. A list...</li>
 <li>One row per ad, read from the public lists of homeless.co.il, newest update first. Several cities take turns page by page, so each gets its fair share of Maximum results; owners&#x27; and agencies&#x27;...</li>
-<li>Cities take English names of about 90 Israeli cities or any Hebrew name as Homeless writes it (the site matches part of the name, so תל אביב also finds תל אביב יפו). Homeless list links keep their...</li>
-<li>price is in shekels (ILS): the asking price, or the monthly rent for rentals. Ads that show 1 shekel have no price on the site and carry null. Rooms, floor, entry (a date, immediate or flexible)...</li>
+<li>Cities take English names of about 100 Israeli cities or any Hebrew name as Homeless writes it (the site matches part of the name, so תל אביב also finds תל אביב יפו; ads of another place whose...</li>
+<li>price is in shekels (ILS): the asking price, or the monthly rent for rentals. Homes that show less than 100 shekels have no real price on the site and carry null. Rooms, floor, entry (a date...</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Homeless Scraper return?</h3>
@@ -276,7 +283,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/homeless-co-il-scraper&quot;)
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/homeless-co-il-scraper">Open Homeless Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/zillow-scraper/">Zillow Scraper</a>: Zillow scraper for homes for sale, rentals and recently sold properties from search results: price, address...</li>
+<li><a href="/zillow-scraper/">Zillow Scraper</a>: Zillow scraper for homes for sale, rentals and recently sold properties: price, address, beds, baths, livin...</li>
 <li><a href="/fotocasa-scraper/">Fotocasa Scraper</a>: Fotocasa scraper for property listings for sale or to rent across Spain: price, price drop, rooms, bathroom...</li>
 <li><a href="/rightmove-scraper/">Rightmove Scraper</a>: Rightmove scraper for UK homes for sale, to rent, new homes and sold house prices.</li>
 </ul>

@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PeoplePerHour Job Scraper: Freelance Jobs, Budgets and Proposals | vøiddo</title>
-<meta name="description" content="PeoplePerHour job scraper for freelance job listings from category pages, or the jobs that hold your search... Python, JavaScript and cURL code, sample output and price...">
+<meta name="description" content="PeoplePerHour job scraper for freelance jobs by keyword or category: title, description, budget, currency,... Python, JavaScript and cURL code, sample output and price per...">
 <link rel="canonical" href="https://voidd0.github.io/peopleperhour-job-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="PeoplePerHour Job Scraper: Freelance Jobs, Budgets and Proposals | vøiddo">
-<meta property="og:description" content="PeoplePerHour job scraper for freelance job listings from category pages, or the jobs that hold your search... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:description" content="PeoplePerHour job scraper for freelance jobs by keyword or category: title, description, budget, currency,... Python, JavaScript and cURL code, sample output and price per...">
 <meta property="og:url" content="https://voidd0.github.io/peopleperhour-job-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the PeoplePerHour Job Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include jobId, title, budget, currency, projectType, category, subCategory, proposalCount, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the PeoplePerHour Job Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/peopleperhour-job-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the PeoplePerHour Job Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include jobId, title, budget, currency, projectType, experienceLevel, remote, clientCountry, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the PeoplePerHour Job Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/peopleperhour-job-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
 <h1>PeoplePerHour Job Scraper: how to get Freelance Jobs, Budgets and Proposals as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">PeoplePerHour job scraper for freelance job listings from category pages, or the jobs that hold your search words: title, description, budget, currency, project type, category, proposal count, posted date, expiry date and job URL. This guide shows the output fields, a working input, and
+<p class="lead">PeoplePerHour job scraper for freelance jobs by keyword or category: title, description, budget, currency, fixed or hourly, level wanted, remote, proposal count, client country, posted and expiry date. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/peopleperhour-job-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/peopleperhour-job-scraper">Open PeoplePerHour Job Scraper on Apify</a></p>
 <h2>More on voiddo.com</h2>
@@ -30,73 +30,114 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/peopleperhour-job-sc
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>jobId</code></td><td>Job ID</td><td>text</td><td>4535989</td></tr>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Design a logo That People Will Remember Forever</td></tr>
-<tr><td><code>budget</code></td><td>Budget</td><td>number</td><td>50</td></tr>
-<tr><td><code>currency</code></td><td>Currency</td><td>text</td><td>USD</td></tr>
+<tr><td><code>jobId</code></td><td>Job ID</td><td>text</td><td>4536042</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Website help</td></tr>
+<tr><td><code>budget</code></td><td>Budget</td><td>number</td><td>200</td></tr>
+<tr><td><code>currency</code></td><td>Currency</td><td>text</td><td>GBP</td></tr>
 <tr><td><code>projectType</code></td><td>Project Type</td><td>text</td><td>fixed_price</td></tr>
-<tr><td><code>category</code></td><td>Category</td><td>text</td><td>Design</td></tr>
-<tr><td><code>subCategory</code></td><td>Sub-Category</td><td>text</td><td>Logo Design</td></tr>
-<tr><td><code>proposalCount</code></td><td>Proposals</td><td>number</td><td>31</td></tr>
-<tr><td><code>postedAt</code></td><td>Posted</td><td>date</td><td>2026-12-28 09:11:01</td></tr>
-<tr><td><code>expiresAt</code></td><td>Expires</td><td>date</td><td>2027-01-27 09:11:01</td></tr>
-<tr><td><code>description</code></td><td>Description</td><td>text</td><td>Every great brand starts with a great logo,and i am looking for a d...</td></tr>
-<tr><td><code>url</code></td><td>Job URL</td><td>URL</td><td>https://www.peopleperhour.com/freelance-jobs/design/logo-design/des...</td></tr>
-<tr><td><code>searchTerm</code></td><td>Search Term</td><td>text</td><td></td></tr>
-<tr><td><code>categorySlug</code></td><td></td><td>text</td><td>technology</td></tr>
+<tr><td><code>experienceLevel</code></td><td>Level</td><td>text</td><td>intermediate</td></tr>
+<tr><td><code>remote</code></td><td>Remote</td><td>true/false</td><td>true</td></tr>
+<tr><td><code>clientCountry</code></td><td>Client country</td><td>text</td><td>United Kingdom</td></tr>
+<tr><td><code>category</code></td><td>Category</td><td>text</td><td>Technology &amp; Programming</td></tr>
+<tr><td><code>subCategory</code></td><td>Sub-Category</td><td>text</td><td>Website Development</td></tr>
+<tr><td><code>proposalCount</code></td><td>Proposals</td><td>number</td><td>109</td></tr>
+<tr><td><code>postedAt</code></td><td>Posted</td><td>date</td><td>2026-12-30 07:10:03</td></tr>
+<tr><td><code>expiresAt</code></td><td>Expires</td><td>date</td><td>2027-01-29 07:10:03</td></tr>
+<tr><td><code>description</code></td><td>Description</td><td>text</td><td>I’m looking for a website expert in wordpress to help with a few we...</td></tr>
+<tr><td><code>url</code></td><td>Job URL</td><td>URL</td><td>https://www.peopleperhour.com/freelance-jobs/technology-programming...</td></tr>
+<tr><td><code>searchTerm</code></td><td>Search Term</td><td>text</td><td>website</td></tr>
+<tr><td><code>categorySlug</code></td><td></td><td>text</td><td>technology-programming</td></tr>
 <tr><td><code>page</code></td><td></td><td>number</td><td>1</td></tr>
+<tr><td><code>budgetGbp</code></td><td></td><td>number</td><td>253.98</td></tr>
+<tr><td><code>urgent</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>preFunded</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>featured</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>highValue</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>nda</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>clientVerified</code></td><td></td><td>true/false</td><td>false</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
 <p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
 <pre><code>{
-  &quot;categorySlugs&quot;: [
-    &quot;technology&quot;
+  &quot;searchQueries&quot;: [
+    &quot;website&quot;
   ],
   &quot;maxItems&quot;: 20
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>categorySlugs</code></td><td>array</td><td>One or more PeoplePerHour category slugs to scrape, e.g. technology, design, writing-translation, digital-marketing.</td></tr>
-<tr><td><code>maxPages</code></td><td>integer</td><td>Number of listing pages to read per category slug (about 20 jobs each).</td></tr>
+<tr><td><code>searchQueries</code></td><td>array</td><td>Words such as wordpress or video editing.</td></tr>
+<tr><td><code>categorySlugs</code></td><td>array</td><td>Optional. Names, links or slugs such as design, technology-programming, writing-translation, digital-marketing.</td></tr>
+<tr><td><code>projectType</code></td><td>string</td><td>How the client pays.</td></tr>
+<tr><td><code>experienceLevels</code></td><td>array</td><td>Optional. Empty: every level.</td></tr>
+<tr><td><code>minBudget</code></td><td>integer</td><td>Optional, in British pounds.</td></tr>
+<tr><td><code>maxProposals</code></td><td>integer</td><td>Optional. Only jobs with at most this many proposals so far.</td></tr>
+<tr><td><code>clientCountries</code></td><td>array</td><td>Optional. Names or codes such as United Kingdom, US.</td></tr>
+<tr><td><code>postedWithinDays</code></td><td>integer</td><td>Optional, for example 1 or 7.</td></tr>
+<tr><td><code>maxPages</code></td><td>integer</td><td>Number of list pages to read, about 20 jobs each.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same Feed name, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
+<tr><td><code>feedName</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
 </tbody>
 </table>
 <h2>Output sample</h2>
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;categorySlug&quot;: &quot;technology&quot;,
+    &quot;categorySlug&quot;: &quot;technology-programming&quot;,
     &quot;page&quot;: 1,
-    &quot;jobId&quot;: &quot;4535989&quot;,
-    &quot;title&quot;: &quot;Design a logo That People Will Remember Forever&quot;,
-    &quot;budget&quot;: 50,
-    &quot;currency&quot;: &quot;USD&quot;,
-    &quot;projectType&quot;: &quot;fixed_price&quot;,
-    &quot;category&quot;: &quot;Design&quot;,
-    &quot;subCategory&quot;: &quot;Logo Design&quot;,
-    &quot;proposalCount&quot;: 31,
-    &quot;postedAt&quot;: &quot;2026-12-28 09:11:01&quot;,
-    &quot;expiresAt&quot;: &quot;2027-01-27 09:11:01&quot;,
-    &quot;description&quot;: &quot;Every great brand starts with a great logo,and i am looking for a designer who can create that for me. I don&#x27;t want a copied or ordinary...&quot;,
-    &quot;url&quot;: &quot;https://www.peopleperhour.com/freelance-jobs/design/logo-design/design-a-logo-that-people-will-remember-forever-4535989&quot;
-  },
-  {
-    &quot;categorySlug&quot;: &quot;technology&quot;,
-    &quot;page&quot;: 1,
-    &quot;jobId&quot;: &quot;4535933&quot;,
-    &quot;title&quot;: &quot;Freelance Lead-generation Specialists for Online Tutoring&quot;,
-    &quot;budget&quot;: 6,
+    &quot;jobId&quot;: &quot;4536042&quot;,
+    &quot;title&quot;: &quot;Website help&quot;,
+    &quot;budget&quot;: 200,
     &quot;currency&quot;: &quot;GBP&quot;,
     &quot;projectType&quot;: &quot;fixed_price&quot;,
-    &quot;category&quot;: &quot;Marketing, Branding &amp; Sales&quot;,
-    &quot;subCategory&quot;: &quot;Sales &amp; Calls&quot;,
-    &quot;proposalCount&quot;: 3,
-    &quot;postedAt&quot;: &quot;2026-12-28 08:39:50&quot;,
-    &quot;expiresAt&quot;: &quot;2027-01-27 08:39:50&quot;,
-    &quot;description&quot;: &quot;We are looking for experienced freelance lead-generation specialists or agencies who can generate genuine enquiries from Indian parents l...&quot;,
-    &quot;url&quot;: &quot;https://www.peopleperhour.com/freelance-jobs/marketing-branding-sales/sales-calls/freelance-lead-generation-specialists-for-online-tutori...&quot;
+    &quot;category&quot;: &quot;Technology &amp; Programming&quot;,
+    &quot;subCategory&quot;: &quot;Website Development&quot;,
+    &quot;proposalCount&quot;: 109,
+    &quot;postedAt&quot;: &quot;2026-12-30 07:10:03&quot;,
+    &quot;expiresAt&quot;: &quot;2027-01-29 07:10:03&quot;,
+    &quot;description&quot;: &quot;I’m looking for a website expert in wordpress to help with a few web issues and possibly building a new website&quot;,
+    &quot;url&quot;: &quot;https://www.peopleperhour.com/freelance-jobs/technology-programming/website-development/website-help-4536042&quot;,
+    &quot;budgetGbp&quot;: 253.98,
+    &quot;experienceLevel&quot;: &quot;intermediate&quot;,
+    &quot;remote&quot;: true,
+    &quot;urgent&quot;: false,
+    &quot;preFunded&quot;: false,
+    &quot;featured&quot;: false,
+    &quot;highValue&quot;: true,
+    &quot;nda&quot;: false,
+    &quot;clientCountry&quot;: &quot;United Kingdom&quot;,
+    &quot;clientVerified&quot;: false,
+    &quot;searchTerm&quot;: &quot;website&quot;
+  },
+  {
+    &quot;categorySlug&quot;: &quot;digital-marketing&quot;,
+    &quot;page&quot;: 1,
+    &quot;jobId&quot;: &quot;4536014&quot;,
+    &quot;title&quot;: &quot;Freelance SEO and Website Conversion Specialist&quot;,
+    &quot;budget&quot;: 495,
+    &quot;currency&quot;: &quot;GBP&quot;,
+    &quot;projectType&quot;: &quot;fixed_price&quot;,
+    &quot;category&quot;: &quot;Digital Marketing&quot;,
+    &quot;subCategory&quot;: &quot;SEO&quot;,
+    &quot;proposalCount&quot;: 53,
+    &quot;postedAt&quot;: &quot;2026-12-30 06:51:55&quot;,
+    &quot;expiresAt&quot;: &quot;2027-01-29 06:51:55&quot;,
+    &quot;description&quot;: &quot;Carelink Academy is a UK-based provider of health and social care and Early Years training, specialising in professional qualifications a...&quot;,
+    &quot;url&quot;: &quot;https://www.peopleperhour.com/freelance-jobs/digital-marketing/seo/freelance-seo-and-website-conversion-specialist-4536014&quot;,
+    &quot;budgetGbp&quot;: 628.6,
+    &quot;experienceLevel&quot;: &quot;expert&quot;,
+    &quot;remote&quot;: true,
+    &quot;urgent&quot;: false,
+    &quot;preFunded&quot;: false,
+    &quot;featured&quot;: false,
+    &quot;highValue&quot;: true,
+    &quot;nda&quot;: false,
+    &quot;clientCountry&quot;: &quot;United Kingdom&quot;,
+    &quot;clientVerified&quot;: false,
+    &quot;searchTerm&quot;: &quot;website&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -106,7 +147,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/peopleperhour-job-sc
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;categorySlugs&#x27;: [&#x27;technology&#x27;], &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;searchQueries&#x27;: [&#x27;website&#x27;], &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/peopleperhour-job-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -117,8 +158,8 @@ for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
 const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
 
 const input = {
-  &quot;categorySlugs&quot;: [
-    &quot;technology&quot;
+  &quot;searchQueries&quot;: [
+    &quot;website&quot;
   ],
   &quot;maxItems&quot;: 20
 };
@@ -130,7 +171,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~peopleperhour-job-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;categorySlugs&quot;: [&quot;technology&quot;], &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;searchQueries&quot;: [&quot;website&quot;], &quot;maxItems&quot;: 20}&#x27;
 </code></pre><p>Ready-to-run example scripts: <a href="https://github.com/voidd0/peopleperhour-job-scraper">example repository on GitHub</a>.</p>
 <h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
@@ -151,7 +192,7 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/peopleperhour-job-scraper&quot;)
 
-run_input = {&#x27;categorySlugs&#x27;: [&#x27;technology&#x27;], &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;searchQueries&#x27;: [&#x27;website&#x27;], &#x27;maxItems&#x27;: 20}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -168,14 +209,14 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/peopleperhour-job-scraper&quot;)
 <p>$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. See the <a href="https://apify.com/v0iddo/peopleperhour-job-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>Each category page returns about 20 jobs, up to 25 pages (about 500 jobs) per category; give more categories for more, or set maxPages to 1 for a quick test. Common slugs: technology, design...</li>
-<li>Budget figures are in the job&#x27;s own currency (GBP, USD or EUR). A budget of 0 or null means no fixed amount was set by the client.</li>
-<li>Job descriptions in listing pages may be truncated; the full text appears on the individual job page.</li>
-<li>Search words: give searchQueries in the JSON input, for example [&quot;wordpress&quot;]. The site&#x27;s search pages are closed to robots, so a job is kept when its title, description, category or sub category...</li>
+<li>PeoplePerHour holds a few hundred open jobs at a time, 20 on a page: one run reads the whole site. An expired job leaves the list. Schedule the run daily with onlyNew to collect every project that...</li>
+<li>Budget figures are in the job&#x27;s own currency (GBP, USD or EUR). budgetGbp is the same budget in British pounds at the site&#x27;s own rate. A budget of 0 or null means no fixed amount was set by the...</li>
+<li>Keywords are checked against the title, description, category and sub category of every open job, whole words, plural or not; the row names the matching entry in searchTerm. Client names and...</li>
+<li>Not affiliated with PeoplePerHour.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the PeoplePerHour Job Scraper return?</h3>
-<p>Each result is one row in an Apify dataset. Fields include jobId, title, budget, currency, projectType, category, subCategory, proposalCount, and more. The table above shows every field with an example value.</p>
+<p>Each result is one row in an Apify dataset. Fields include jobId, title, budget, currency, projectType, experienceLevel, remote, clientCountry, and more. The table above shows every field with an example value.</p>
 <h3>How do I use the PeoplePerHour Job Scraper from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/peopleperhour-job-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>
@@ -191,7 +232,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/peopleperhour-job-scraper&quot;)
 <ul>
 <li><a href="/linkedin-jobs-scraper/">LinkedIn Jobs Scraper</a>: LinkedIn jobs scraper for the public job search, no login: title, company, place, date posted, salary as sh...</li>
 <li><a href="/all-jobs-scraper/">All Jobs Scraper</a>: All jobs scraper: one run over the job boards we read for a country, or over company career sites on Greenh...</li>
-<li><a href="/india-jobs-feed/">India Jobs Feed</a>: India jobs feed: one scraper run over Instahyre, Apna.co, Hirist, IIMJobs and Internshala.</li>
+<li><a href="/india-jobs-feed/">India Jobs Feed</a>: India jobs feed: one scraper run over CutShort, Instahyre, Apna.co, Hirist, IIMJobs and Internshala.</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

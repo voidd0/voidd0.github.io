@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Royal Caribbean Ships Scraper: Cruise Ship Fleet with Descriptions | vøiddo</title>
-<meta name="description" content="Scrape the Royal Caribbean fleet directory: every cruise ship with its class, name, description, image, and... Python, JavaScript and cURL code, sample output and price...">
+<meta name="description" content="Royal Caribbean scraper for cruises and cabin prices: every sailing of Royal Caribbean and Celebrity Cruise... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/royal-caribbean-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Royal Caribbean Ships Scraper: Cruise Ship Fleet with Descriptions | vøiddo">
-<meta property="og:description" content="Scrape the Royal Caribbean fleet directory: every cruise ship with its class, name, description, image, and... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:description" content="Royal Caribbean scraper for cruises and cabin prices: every sailing of Royal Caribbean and Celebrity Cruise... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/royal-caribbean-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Royal Caribbean Ships Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include shipName, shipClass, description, imageUrl, position, url. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Royal Caribbean Ships Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/royal-caribbean-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.16 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.812 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Royal Caribbean Ships Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include cruiseName, cruiseLine, shipName, sailDate, returnDate, nights, departurePort, destination, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Royal Caribbean Ships Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/royal-caribbean-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$1.16 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.812 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
-<nav class="crumbs"><a href="/">Guides</a> / Files, media and automation</nav>
+<nav class="crumbs"><a href="/">Guides</a> / Events and travel</nav>
 <h1>Royal Caribbean Ships Scraper: how to get Cruise Ship Fleet with Descriptions as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">Scrape the Royal Caribbean fleet directory: every cruise ship with its class, name, description, image, and direct link. This guide shows the output fields, a working input, and
+<p class="lead">Royal Caribbean scraper for cruises and cabin prices: every sailing of Royal Caribbean and Celebrity Cruises with ship, dates, nights, ports with times, interior, ocean view, balcony and suite price, price before discount and taxes. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/royal-caribbean-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/royal-caribbean-scraper">Open Royal Caribbean Ships Scraper on Apify</a></p>
 <h2>More on voiddo.com</h2>
@@ -30,43 +30,156 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/royal-caribbean-scra
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>shipName</code></td><td>Ship Name</td><td>text</td><td>Adventures of the Seas®</td></tr>
-<tr><td><code>shipClass</code></td><td>Ship Class</td><td>text</td><td></td></tr>
-<tr><td><code>description</code></td><td>Description</td><td>text</td><td>Level up your vacay game onboard Adventure of the Seas® - a ship pa...</td></tr>
-<tr><td><code>imageUrl</code></td><td>Image</td><td>image URL</td><td>https://assets.dm.rccl.com/is/image/RoyalCaribbeanCruises/adventure...</td></tr>
-<tr><td><code>position</code></td><td>Fleet Position</td><td>number</td><td>1</td></tr>
-<tr><td><code>url</code></td><td>Ship Page</td><td>URL</td><td>https://www.royalcaribbean.com/cruise-ships/adventure-of-the-seas</td></tr>
+<tr><td><code>cruiseName</code></td><td>Cruise</td><td>text</td><td>Western Caribbean Getaway Cruise</td></tr>
+<tr><td><code>cruiseLine</code></td><td>Cruise line</td><td>text</td><td>Royal Caribbean</td></tr>
+<tr><td><code>shipName</code></td><td>Ship</td><td>text</td><td>Rhapsody of the Seas</td></tr>
+<tr><td><code>sailDate</code></td><td>Sails</td><td>text</td><td>2027-04-15</td></tr>
+<tr><td><code>returnDate</code></td><td>Returns</td><td>text</td><td>2027-04-19</td></tr>
+<tr><td><code>nights</code></td><td>Nights</td><td>number</td><td>4</td></tr>
+<tr><td><code>departurePort</code></td><td>From</td><td>text</td><td>Miami, Florida</td></tr>
+<tr><td><code>destination</code></td><td>Destination</td><td>text</td><td>Caribbean</td></tr>
+<tr><td><code>lowestPrice</code></td><td>Lowest price</td><td>number</td><td>381.77</td></tr>
+<tr><td><code>currency</code></td><td>Currency</td><td>text</td><td>USD</td></tr>
+<tr><td><code>interiorPrice</code></td><td>Interior</td><td>number</td><td>381.77</td></tr>
+<tr><td><code>oceanViewPrice</code></td><td>Ocean view</td><td>number</td><td>432.27</td></tr>
+<tr><td><code>balconyPrice</code></td><td>Balcony</td><td>number</td><td>668.77</td></tr>
+<tr><td><code>suitePrice</code></td><td>Suite</td><td>number</td><td>895.27</td></tr>
+<tr><td><code>originalPrice</code></td><td>Before discount</td><td>number</td><td>505.77</td></tr>
+<tr><td><code>discount</code></td><td>Discount</td><td>number</td><td>124</td></tr>
+<tr><td><code>discountPercent</code></td><td>Discount %</td><td>number</td><td>25</td></tr>
+<tr><td><code>taxesAndFees</code></td><td>Taxes and fees</td><td>number</td><td>134.77</td></tr>
+<tr><td><code>portsOfCall</code></td><td>Ports</td><td>list</td><td>[&quot;Cozumel, Mexico&quot;]</td></tr>
+<tr><td><code>url</code></td><td>Cruise page</td><td>URL</td><td>https://www.royalcaribbean.com/cruises/itinerary/4-night-western-ca...</td></tr>
+<tr><td><code>sailingId</code></td><td></td><td>text</td><td>RH04W238_2027-04-15</td></tr>
+<tr><td><code>shipCode</code></td><td></td><td>text</td><td>RH</td></tr>
+<tr><td><code>departurePortCode</code></td><td></td><td>text</td><td>MIA</td></tr>
+<tr><td><code>voyageType</code></td><td></td><td>text</td><td>ocean</td></tr>
+<tr><td><code>lowestPriceCabin</code></td><td></td><td>text</td><td>Interior</td></tr>
+<tr><td><code>taxesIncluded</code></td><td></td><td>true/false</td><td>true</td></tr>
+<tr><td><code>cabinPrices</code></td><td></td><td>list</td><td>[{&quot;cabin&quot;: &quot;Interior&quot;, &quot;price&quot;: 381.77, &quot;originalPrice&quot;: 505.77, &quot;d...</td></tr>
+<tr><td><code>itinerary</code></td><td></td><td>list</td><td>[{&quot;day&quot;: 1, &quot;port&quot;: &quot;Miami, Florida&quot;, &quot;arrival&quot;: null, &quot;departure&quot;:...</td></tr>
+<tr><td><code>offers</code></td><td></td><td>list</td><td>[&quot;Exclusive Loyalty Savings&quot;]</td></tr>
+<tr><td><code>country</code></td><td></td><td>text</td><td>USA</td></tr>
+<tr><td><code>routeId</code></td><td></td><td>text</td><td>RH04MIA-441628623</td></tr>
+<tr><td><code>priceCheckedAt</code></td><td></td><td>text</td><td>2026-12-30T23:02:33.712Z</td></tr>
+<tr><td><code>priceKey</code></td><td></td><td>text</td><td>RH04W238_2027-04-15|USA|balcony=668.77|deluxe=895.27|interio=381.77...</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-30T23:06:19Z</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
 <p>This is the input that is pre-filled on the Actor page. Change the values for your own run.</p>
 <pre><code>{
-  &quot;shipClasses&quot;: [],
+  &quot;cruiseLines&quot;: [
+    &quot;royal_caribbean&quot;
+  ],
+  &quot;destinations&quot;: [
+    &quot;Caribbean&quot;
+  ],
+  &quot;country&quot;: &quot;USA&quot;,
   &quot;maxItems&quot;: 20
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>shipClasses</code></td><td>array</td><td>Optional list of ship class names to include, e.g. Oasis Class, Icon Class, Freedom Class.</td></tr>
+<tr><td><code>cruiseLines</code></td><td>array</td><td>Royal Caribbean, Celebrity Cruises or both.</td></tr>
+<tr><td><code>ships</code></td><td>array</td><td>Optional. Ship names such as Icon of the Seas, Wonder or Celebrity Edge.</td></tr>
+<tr><td><code>destinations</code></td><td>array</td><td>Optional. Caribbean, Bahamas, Alaska, Europe, Mediterranean, Mexico, Asia, or a country or port the ship calls at, such as Cozumel.</td></tr>
+<tr><td><code>departurePorts</code></td><td>array</td><td>Optional. Miami, Port Canaveral, New York, Southampton, Barcelona, or a state such as Florida for all its ports.</td></tr>
+<tr><td><code>sailFrom</code></td><td>string</td><td>Optional first sailing date as YYYY-MM-DD.</td></tr>
+<tr><td><code>sailTo</code></td><td>string</td><td>Optional last sailing date as YYYY-MM-DD.</td></tr>
+<tr><td><code>minNights</code></td><td>integer</td><td>Optional.</td></tr>
+<tr><td><code>maxNights</code></td><td>integer</td><td>Optional.</td></tr>
+<tr><td><code>maxPrice</code></td><td>integer</td><td>Optional. Only sailings whose cheapest cabin costs at most this much per person, in the country&#x27;s currency.</td></tr>
+<tr><td><code>country</code></td><td>string</td><td>The shop whose prices are read.</td></tr>
+<tr><td><code>sortBy</code></td><td>string</td><td>The site orders routes, not single sailings.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same Feed name, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
+<tr><td><code>feedName</code></td><td>string</td><td>Optional, with Only new results: a name for the list of rows already returned.</td></tr>
 </tbody>
 </table>
 <h2>Output sample</h2>
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;shipName&quot;: &quot;Adventures of the Seas®&quot;,
-    &quot;description&quot;: &quot;Level up your vacay game onboard Adventure of the Seas® - a ship packed with ways to play on short getaways.&quot;,
-    &quot;imageUrl&quot;: &quot;https://assets.dm.rccl.com/is/image/RoyalCaribbeanCruises/adventure-exterior-horizon-day-island-ship-900-900&quot;,
-    &quot;position&quot;: 1,
-    &quot;url&quot;: &quot;https://www.royalcaribbean.com/cruise-ships/adventure-of-the-seas&quot;
-  },
-  {
-    &quot;shipName&quot;: &quot;Anthem of the Seas®&quot;,
-    &quot;description&quot;: &quot;North Star® views, skydiving at sea and bumper cars make Anthem a showcase of Quantum Class thrills.&quot;,
-    &quot;imageUrl&quot;: &quot;https://assets.dm.rccl.com/is/image/RoyalCaribbeanCruises/Anthem of the Seas&quot;,
-    &quot;position&quot;: 2,
-    &quot;url&quot;: &quot;https://www.royalcaribbean.com/cruise-ships/anthem-of-the-seas&quot;
+    &quot;sailingId&quot;: &quot;RH04W238_2027-04-15&quot;,
+    &quot;cruiseLine&quot;: &quot;Royal Caribbean&quot;,
+    &quot;cruiseName&quot;: &quot;Western Caribbean Getaway Cruise&quot;,
+    &quot;shipName&quot;: &quot;Rhapsody of the Seas&quot;,
+    &quot;shipCode&quot;: &quot;RH&quot;,
+    &quot;sailDate&quot;: &quot;2027-04-15&quot;,
+    &quot;returnDate&quot;: &quot;2027-04-19&quot;,
+    &quot;nights&quot;: 4,
+    &quot;departurePort&quot;: &quot;Miami, Florida&quot;,
+    &quot;departurePortCode&quot;: &quot;MIA&quot;,
+    &quot;destination&quot;: &quot;Caribbean&quot;,
+    &quot;voyageType&quot;: &quot;ocean&quot;,
+    &quot;portsOfCall&quot;: [
+      &quot;Cozumel, Mexico&quot;
+    ],
+    &quot;lowestPrice&quot;: 381.77,
+    &quot;lowestPriceCabin&quot;: &quot;Interior&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;interiorPrice&quot;: 381.77,
+    &quot;oceanViewPrice&quot;: 432.27,
+    &quot;balconyPrice&quot;: 668.77,
+    &quot;suitePrice&quot;: 895.27,
+    &quot;originalPrice&quot;: 505.77,
+    &quot;discount&quot;: 124,
+    &quot;discountPercent&quot;: 25,
+    &quot;taxesAndFees&quot;: 134.77,
+    &quot;taxesIncluded&quot;: true,
+    &quot;cabinPrices&quot;: [
+      {
+        &quot;cabin&quot;: &quot;Interior&quot;,
+        &quot;price&quot;: 381.77,
+        &quot;originalPrice&quot;: 505.77,
+        &quot;discount&quot;: 124
+      },
+      {
+        &quot;cabin&quot;: &quot;Ocean View&quot;,
+        &quot;price&quot;: 432.27,
+        &quot;originalPrice&quot;: 577.77,
+        &quot;discount&quot;: 145.5
+      },
+      {
+        &quot;cabin&quot;: &quot;Balcony&quot;,
+        &quot;price&quot;: 668.77,
+        &quot;originalPrice&quot;: 933.77,
+        &quot;discount&quot;: 265
+      }
+    ],
+    &quot;itinerary&quot;: [
+      {
+        &quot;day&quot;: 1,
+        &quot;port&quot;: &quot;Miami, Florida&quot;,
+        &quot;arrival&quot;: null,
+        &quot;departure&quot;: &quot;16:00&quot;,
+        &quot;activity&quot;: &quot;embark&quot;
+      },
+      {
+        &quot;day&quot;: 2,
+        &quot;port&quot;: null,
+        &quot;arrival&quot;: null,
+        &quot;departure&quot;: null,
+        &quot;activity&quot;: &quot;cruising&quot;
+      },
+      {
+        &quot;day&quot;: 3,
+        &quot;port&quot;: &quot;Cozumel, Mexico&quot;,
+        &quot;arrival&quot;: &quot;07:00&quot;,
+        &quot;departure&quot;: &quot;17:00&quot;,
+        &quot;activity&quot;: &quot;docked&quot;
+      }
+    ],
+    &quot;offers&quot;: [
+      &quot;Exclusive Loyalty Savings&quot;
+    ],
+    &quot;country&quot;: &quot;USA&quot;,
+    &quot;routeId&quot;: &quot;RH04MIA-441628623&quot;,
+    &quot;priceCheckedAt&quot;: &quot;2026-12-30T23:02:33.712Z&quot;,
+    &quot;priceKey&quot;: &quot;RH04W238_2027-04-15|USA|balcony=668.77|deluxe=895.27|interio=381.77|outside=432.27&quot;,
+    &quot;url&quot;: &quot;https://www.royalcaribbean.com/cruises/itinerary/4-night-western-caribbean-cruise-from-miami-on-rhapsody-RH04W238?sailDate=2027-04-15&amp;pac...&quot;,
+    &quot;scrapedAt&quot;: &quot;2026-12-30T23:06:19Z&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -76,7 +189,10 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/royal-caribbean-scra
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;shipClasses&#x27;: [], &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;cruiseLines&#x27;: [&#x27;royal_caribbean&#x27;],
+ &#x27;destinations&#x27;: [&#x27;Caribbean&#x27;],
+ &#x27;country&#x27;: &#x27;USA&#x27;,
+ &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/royal-caribbean-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -87,7 +203,13 @@ for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
 const client = new ApifyClient({ token: &#x27;YOUR_APIFY_TOKEN&#x27; });
 
 const input = {
-  &quot;shipClasses&quot;: [],
+  &quot;cruiseLines&quot;: [
+    &quot;royal_caribbean&quot;
+  ],
+  &quot;destinations&quot;: [
+    &quot;Caribbean&quot;
+  ],
+  &quot;country&quot;: &quot;USA&quot;,
   &quot;maxItems&quot;: 20
 };
 
@@ -98,7 +220,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~royal-caribbean-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;shipClasses&quot;: [], &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;cruiseLines&quot;: [&quot;royal_caribbean&quot;], &quot;destinations&quot;: [&quot;Caribbean&quot;], &quot;country&quot;: &quot;USA&quot;, &quot;maxItems&quot;: 20}&#x27;
 </code></pre><h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
 client's MCP configuration, then ask for the data in plain words:</p>
@@ -118,7 +240,10 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/royal-caribbean-scraper&quot;)
 
-run_input = {&#x27;shipClasses&#x27;: [], &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;cruiseLines&#x27;: [&#x27;royal_caribbean&#x27;],
+ &#x27;destinations&#x27;: [&#x27;Caribbean&#x27;],
+ &#x27;country&#x27;: &#x27;USA&#x27;,
+ &#x27;maxItems&#x27;: 20}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -135,14 +260,14 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/royal-caribbean-scraper&quot;)
 <p>$1.16 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.812 per 1,000. See the <a href="https://apify.com/v0iddo/royal-caribbean-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>Returns all Royal Caribbean cruise ships (typically 30 to 35) from the public fleet listing page, including ship class, description, and image URL.</li>
-<li>Use the shipClasses input to narrow results to a specific fleet class, e.g. Oasis Class or Icon Class.</li>
-<li>Data is fetched from royalcaribbean.com exactly as shown to any visitor without an account.</li>
-<li>Not affiliated with Royal Caribbean International.</li>
+<li>One row per sailing. Prices are per person with two people in a cabin, as the site shows them. taxesIncluded says whether the price already holds taxesAndFees: true in the United States, United...</li>
+<li>originalPrice, discount and discountPercent belong to the cheapest cabin; cabinPrices gives the same for each cabin type. A cabin type without a price is sold out or not on that ship.</li>
+<li>With onlyNew on, a run returns the sailings no earlier run with the same input, or the same Feed name, returned at this price: new sailings and every sailing whose cabin price changed since. Run...</li>
+<li>Ports and times are those of the route&#x27;s main sailing; a single date can differ by a port or an hour.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Royal Caribbean Ships Scraper return?</h3>
-<p>Each result is one row in an Apify dataset. Fields include shipName, shipClass, description, imageUrl, position, url. The table above shows every field with an example value.</p>
+<p>Each result is one row in an Apify dataset. Fields include cruiseName, cruiseLine, shipName, sailDate, returnDate, nights, departurePort, destination, and more. The table above shows every field with an example value.</p>
 <h3>How do I use the Royal Caribbean Ships Scraper from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/royal-caribbean-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>
@@ -156,9 +281,9 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/royal-caribbean-scraper&quot;)
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/royal-caribbean-scraper">Open Royal Caribbean Ships Scraper on Apify</a></p>
 <h2>Related guides</h2>
 <ul>
-<li><a href="/website-content-crawler/">Website content crawler</a>: Website content crawler for any public website: follows links or sitemaps, each page as Markdown and clean...</li>
-<li><a href="/url-screenshot/">Website screenshot API</a>: Capture a public web page as a PNG, JPEG or WEBP image: any viewport size, full page, retina scaling, optio...</li>
-<li><a href="/audio-transcription/">Audio transcription</a>: Audio transcription with Whisper: speech to text from audio and video files and podcast episodes, with time...</li>
+<li><a href="/google-maps-scraper/">Google Maps Scraper</a>: Google Maps scraper for business listings by keyword and city, Maps links or Place IDs: category, address,...</li>
+<li><a href="/airbnb-rooms-scraper/">Airbnb Scraper</a>: Airbnb rooms scraper: search a city or area with dates, guests and price limits, or paste listing links.</li>
+<li><a href="/stubhub/">StubHub Event and Ticket Scraper</a>: Scrape StubHub events by search term (performer, team, venue) or from performer, category and event page li...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
