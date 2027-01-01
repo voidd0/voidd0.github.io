@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RocketJobs.pl Scraper: Jobs, Salaries, Locations as JSON/CSV | vøiddo</title>
-<meta name="description" content="rocketjobs.pl scraper that collects Polish job offers: title, company, salary range, city, contract type, c... Python, JavaScript and cURL code, sample output and price...">
+<meta name="description" content="rocketjobs.pl scraper for Polish job offers: title, company, salary range gross or net, cities, contract ty... Python, JavaScript and cURL code, sample output and price...">
 <link rel="canonical" href="https://voidd0.github.io/rocketjobs-pl-scraper/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="RocketJobs.pl Scraper: Jobs, Salaries, Locations as JSON/CSV | vøiddo">
-<meta property="og:description" content="rocketjobs.pl scraper that collects Polish job offers: title, company, salary range, city, contract type, c... Python, JavaScript and cURL code, sample output and price...">
+<meta property="og:description" content="rocketjobs.pl scraper for Polish job offers: title, company, salary range gross or net, cities, contract ty... Python, JavaScript and cURL code, sample output and price...">
 <meta property="og:url" content="https://voidd0.github.io/rocketjobs-pl-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the RocketJobs.pl Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, companyName, category, locationCity, workMode, contractTypes, salaryMin, salaryMax, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the RocketJobs.pl Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/rocketjobs-pl-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the RocketJobs.pl Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, companyName, locationCity, workMode, seniority, contractTypes, salaryMin, salaryMax, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the RocketJobs.pl Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/rocketjobs-pl-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.85 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.595 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
 <main>
 <nav class="crumbs"><a href="/">Guides</a> / Jobs and hiring data</nav>
 <h1>RocketJobs.pl Scraper: how to get Jobs, Salaries, Locations as JSON/CSV (API, Python, no code)</h1>
-<p class="lead">rocketjobs.pl scraper that collects Polish job offers: title, company, salary range, city, contract type, category, posting date, expiry date, and a direct link to each offer. This guide shows the output fields, a working input, and
+<p class="lead">rocketjobs.pl scraper for Polish job offers: title, company, salary range gross or net, cities, contract type, work mode, level, skills, full description, dates and link. This guide shows the output fields, a working input, and
 Python, JavaScript and cURL code for the Actor <code>v0iddo/rocketjobs-pl-scraper</code> on Apify.</p>
 <p class="cta"><a class="btn" href="https://apify.com/v0iddo/rocketjobs-pl-scraper">Open RocketJobs.pl Scraper on Apify</a></p>
 <h2>What data you get</h2>
@@ -26,17 +26,31 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rocketjobs-pl-scrape
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td>Job Title</td><td>text</td><td>Przedstawiciel handlowy</td></tr>
-<tr><td><code>companyName</code></td><td>Company</td><td>text</td><td>Manpower</td></tr>
-<tr><td><code>category</code></td><td>Category</td><td>text</td><td>sales</td></tr>
-<tr><td><code>locationCity</code></td><td>City</td><td>text</td><td>Mielec</td></tr>
-<tr><td><code>workMode</code></td><td>Work Mode</td><td>text</td><td></td></tr>
-<tr><td><code>contractTypes</code></td><td>Contract Types</td><td>list</td><td>[&quot;FULL_TIME&quot;]</td></tr>
-<tr><td><code>salaryMin</code></td><td>Salary Min</td><td>number</td><td></td></tr>
-<tr><td><code>salaryMax</code></td><td>Salary Max</td><td>number</td><td></td></tr>
-<tr><td><code>publishedAt</code></td><td>Published</td><td>date</td><td>2026-12-02</td></tr>
-<tr><td><code>expiresAt</code></td><td>Expires</td><td>date</td><td>2027-03-02</td></tr>
-<tr><td><code>url</code></td><td>Offer URL</td><td>URL</td><td>https://rocketjobs.pl/oferta-pracy/manpower-przedstawiciel-handlowy...</td></tr>
+<tr><td><code>title</code></td><td>Job title</td><td>text</td><td>Pierwsza praca w sprzedaży - Lead Generation Specialist</td></tr>
+<tr><td><code>companyName</code></td><td>Company</td><td>text</td><td>GoPOS Sp. z o.o.</td></tr>
+<tr><td><code>locationCity</code></td><td>City</td><td>text</td><td>Kraków</td></tr>
+<tr><td><code>workMode</code></td><td>Work mode</td><td>text</td><td>hybrid</td></tr>
+<tr><td><code>seniority</code></td><td>Level</td><td>text</td><td>junior</td></tr>
+<tr><td><code>contractTypes</code></td><td>Contracts</td><td>list</td><td>[&quot;B2B&quot;, &quot;employment contract&quot;]</td></tr>
+<tr><td><code>salaryMin</code></td><td>Salary from</td><td>number</td><td>7000</td></tr>
+<tr><td><code>salaryMax</code></td><td>Salary to</td><td>number</td><td>8000</td></tr>
+<tr><td><code>salaryType</code></td><td>Gross or net</td><td>text</td><td>net</td></tr>
+<tr><td><code>skills</code></td><td>Skills</td><td>list</td><td>[&quot;sprzedaż telefoniczna&quot;, &quot;sprzedaż B2B&quot;]</td></tr>
+<tr><td><code>publishedAt</code></td><td>Published</td><td>date</td><td>2026-12-31</td></tr>
+<tr><td><code>url</code></td><td>Offer URL</td><td>URL</td><td>https://rocketjobs.pl/oferta-pracy/gopos-sp-z-o-o--pierwsza-praca-w...</td></tr>
+<tr><td><code>offerId</code></td><td></td><td>text</td><td>cbd139de-18e6-4b2e-86be-50b343fed533</td></tr>
+<tr><td><code>category</code></td><td></td><td>text</td><td>sales</td></tr>
+<tr><td><code>locations</code></td><td></td><td>list</td><td>[&quot;Kraków&quot;]</td></tr>
+<tr><td><code>workingTime</code></td><td></td><td>text</td><td>full time</td></tr>
+<tr><td><code>salaryCurrency</code></td><td></td><td>text</td><td>PLN</td></tr>
+<tr><td><code>salaryPeriod</code></td><td></td><td>text</td><td>month</td></tr>
+<tr><td><code>salaries</code></td><td></td><td>list</td><td>[{&quot;contractType&quot;: &quot;B2B&quot;, &quot;from&quot;: 7000, &quot;to&quot;: 8000, &quot;currency&quot;: &quot;PLN...</td></tr>
+<tr><td><code>niceToHaveSkills</code></td><td></td><td>list</td><td>[&quot;SaaS&quot;, &quot;branża HoReCa&quot;, &quot;CRM&quot;]</td></tr>
+<tr><td><code>remoteInterview</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>openToUkrainians</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>refreshedAt</code></td><td></td><td>text</td><td>2026-12-31T19:28:59Z</td></tr>
+<tr><td><code>expiresAt</code></td><td></td><td>text</td><td>2027-03-29</td></tr>
+<tr><td><code>companyLogo</code></td><td></td><td>text</td><td>https://imgproxy.justjoinit.tech/VL_bO6IGb2Ju2WOkO3hlyA9Pgnf0CuSz-W...</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -53,6 +67,12 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rocketjobs-pl-scrape
 <tr><td><code>startUrls</code></td><td>array</td><td>rocketjobs.pl category listing URLs or individual offer URLs.</td></tr>
 <tr><td><code>searchTerms</code></td><td>array</td><td>Optional words such as sprzedawca or ksiegowa, used when no start URL is given.</td></tr>
 <tr><td><code>locations</code></td><td>array</td><td>Optional cities such as Warszawa or Krakow, or remote; empty means all of Poland.</td></tr>
+<tr><td><code>experienceLevels</code></td><td>array</td><td>Optional. Empty: every level.</td></tr>
+<tr><td><code>workModes</code></td><td>array</td><td>Optional. Remote, hybrid, office or mobile work.</td></tr>
+<tr><td><code>contracts</code></td><td>array</td><td>Optional. Empty: every contract.</td></tr>
+<tr><td><code>workingTimes</code></td><td>array</td><td>Optional. Full time, part time or both.</td></tr>
+<tr><td><code>salaryOnly</code></td><td>boolean</td><td>On: offers without a salary are left out by the site&#x27;s own filter.</td></tr>
+<tr><td><code>listOnly</code></td><td>boolean</td><td>On: 50 offers a request with every column but the description, languages and company size, which stand on each offer&#x27;s own page.</td></tr>
 <tr><td><code>maxPages</code></td><td>integer</td><td>The most listing pages (up to 50 offers each) to read per listing URL.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 <tr><td><code>onlyNew</code></td><td>boolean</td><td>Skip rows that an earlier run with the same input, or with the same Feed name, already returned, so a scheduled run gives each new row once, with isNew true and firstS...</td></tr>
@@ -63,33 +83,98 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rocketjobs-pl-scrape
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;title&quot;: &quot;Przedstawiciel handlowy&quot;,
-    &quot;companyName&quot;: &quot;Manpower&quot;,
+    &quot;offerId&quot;: &quot;cbd139de-18e6-4b2e-86be-50b343fed533&quot;,
+    &quot;title&quot;: &quot;Pierwsza praca w sprzedaży - Lead Generation Specialist&quot;,
+    &quot;companyName&quot;: &quot;GoPOS Sp. z o.o.&quot;,
     &quot;category&quot;: &quot;sales&quot;,
-    &quot;locationCity&quot;: &quot;Mielec&quot;,
-    &quot;contractTypes&quot;: [
-      &quot;FULL_TIME&quot;
+    &quot;locationCity&quot;: &quot;Kraków&quot;,
+    &quot;locations&quot;: [
+      &quot;Kraków&quot;
     ],
-    &quot;publishedAt&quot;: &quot;2026-12-02&quot;,
-    &quot;expiresAt&quot;: &quot;2027-03-02&quot;,
-    &quot;url&quot;: &quot;https://rocketjobs.pl/oferta-pracy/manpower-przedstawiciel-handlowy-mielec-sales-inne-c73a048f&quot;
-  },
-  {
-    &quot;title&quot;: &quot;Specjalista / Specjalistka ds. sprzedaży usług HR&quot;,
-    &quot;companyName&quot;: &quot;Level Work&quot;,
-    &quot;category&quot;: &quot;sales&quot;,
-    &quot;locationCity&quot;: &quot;Warszawa&quot;,
+    &quot;workMode&quot;: &quot;hybrid&quot;,
+    &quot;seniority&quot;: &quot;junior&quot;,
+    &quot;workingTime&quot;: &quot;full time&quot;,
     &quot;contractTypes&quot;: [
-      &quot;FULL_TIME&quot;,
-      &quot;CONTRACTOR&quot;
+      &quot;B2B&quot;,
+      &quot;employment contract&quot;
     ],
     &quot;salaryMin&quot;: 7000,
-    &quot;salaryMax&quot;: 10000,
+    &quot;salaryMax&quot;: 8000,
     &quot;salaryCurrency&quot;: &quot;PLN&quot;,
     &quot;salaryPeriod&quot;: &quot;month&quot;,
-    &quot;publishedAt&quot;: &quot;2026-12-10&quot;,
-    &quot;expiresAt&quot;: &quot;2027-03-31&quot;,
-    &quot;url&quot;: &quot;https://rocketjobs.pl/oferta-pracy/level-work-specjalista-specjalistka-ds-sprzedazy-uslug-hr-warszawa-sales-uslugi-profesjonalne-583b187e&quot;
+    &quot;salaryType&quot;: &quot;net&quot;,
+    &quot;salaries&quot;: [
+      {
+        &quot;contractType&quot;: &quot;B2B&quot;,
+        &quot;from&quot;: 7000,
+        &quot;to&quot;: 8000,
+        &quot;currency&quot;: &quot;PLN&quot;,
+        &quot;interval&quot;: &quot;month&quot;,
+        &quot;type&quot;: &quot;net&quot;
+      },
+      {
+        &quot;contractType&quot;: &quot;employment contract&quot;,
+        &quot;from&quot;: 6000,
+        &quot;to&quot;: 7000,
+        &quot;currency&quot;: &quot;PLN&quot;,
+        &quot;interval&quot;: &quot;month&quot;,
+        &quot;type&quot;: &quot;gross&quot;
+      }
+    ],
+    &quot;skills&quot;: [
+      &quot;sprzedaż telefoniczna&quot;,
+      &quot;sprzedaż B2B&quot;
+    ],
+    &quot;niceToHaveSkills&quot;: [
+      &quot;SaaS&quot;,
+      &quot;branża HoReCa&quot;,
+      &quot;CRM&quot;
+    ],
+    &quot;remoteInterview&quot;: false,
+    &quot;openToUkrainians&quot;: false,
+    &quot;publishedAt&quot;: &quot;2026-12-31&quot;,
+    &quot;refreshedAt&quot;: &quot;2026-12-31T19:28:59Z&quot;,
+    &quot;expiresAt&quot;: &quot;2027-03-29&quot;,
+    &quot;companyLogo&quot;: &quot;https://imgproxy.justjoinit.tech/VL_bO6IGb2Ju2WOkO3hlyA9Pgnf0CuSz-Wrl5gz1B-E/h:200/w:200/plain/https://public.rocketjobs.pl/companies/log...&quot;,
+    &quot;url&quot;: &quot;https://rocketjobs.pl/oferta-pracy/gopos-sp-z-o-o--pierwsza-praca-w-sprzedazy---lead-generation-specialist-krakow-sales-uslugi-profesjona...&quot;
+  },
+  {
+    &quot;offerId&quot;: &quot;977f9bb3-6d37-440f-ac46-5b41021abd14&quot;,
+    &quot;title&quot;: &quot;Marketing, Brand &amp; Communication Associate&quot;,
+    &quot;category&quot;: &quot;marketing&quot;,
+    &quot;locationCity&quot;: &quot;Kraków&quot;,
+    &quot;locations&quot;: [
+      &quot;Kraków&quot;,
+      &quot;Warszawa&quot;
+    ],
+    &quot;workMode&quot;: &quot;remote&quot;,
+    &quot;seniority&quot;: &quot;junior&quot;,
+    &quot;workingTime&quot;: &quot;part time&quot;,
+    &quot;salaryMin&quot;: 45,
+    &quot;salaryMax&quot;: 95,
+    &quot;salaryCurrency&quot;: &quot;PLN&quot;,
+    &quot;salaryPeriod&quot;: &quot;hour&quot;,
+    &quot;salaryType&quot;: &quot;gross&quot;,
+    &quot;salaries&quot;: [
+      {
+        &quot;contractType&quot;: null,
+        &quot;from&quot;: 45,
+        &quot;to&quot;: 95,
+        &quot;currency&quot;: &quot;PLN&quot;,
+        &quot;interval&quot;: &quot;hour&quot;,
+        &quot;type&quot;: &quot;gross&quot;
+      }
+    ],
+    &quot;niceToHaveSkills&quot;: [
+      &quot;technologia&quot;,
+      &quot;finanse&quot;
+    ],
+    &quot;remoteInterview&quot;: false,
+    &quot;openToUkrainians&quot;: false,
+    &quot;publishedAt&quot;: &quot;2026-12-29&quot;,
+    &quot;refreshedAt&quot;: &quot;2026-12-29T21:00:26Z&quot;,
+    &quot;expiresAt&quot;: &quot;2027-02-16&quot;,
+    &quot;companyLogo&quot;: &quot;https://imgproxy.justjoinit.tech/_2IyT6QpPuspdyLixOnGZWM1kAdZNVaDRgLHAJ3MPmM/h:200/w:200/plain/https://s3.eu-west-1.amazonaws.com/images....&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -164,12 +249,12 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/rocketjobs-pl-scraper&quot;)
 <ul>
 <li>With onlyNew on, a run returns only the postings no earlier run with the same input, or the same Feed name, returned: each with isNew true and firstSeenAt, the time this run first returned it....</li>
 <li>Covers rocketjobs.pl, a Polish job board. Each listing page exposes up to 50 offers; a run reads as many pages as Max results needs, and several listings, terms or cities take turns.</li>
-<li>Salary values are as posted by the employer in PLN; not all employers disclose salary. Values are typically gross monthly rates.</li>
-<li>Contract types are employer labels: FULL_TIME, CONTRACTOR, etc.</li>
+<li>Salary values are the employer&#x27;s own figures; not all employers state pay. salaryType says gross or net and salaryPeriod month, day or hour; salaries holds the pay of each contract when an offer...</li>
+<li>contractTypes: employment contract (UoP), B2B, mandate contract (UZ), contract for specific work (UoD) or internship; empty when the employer leaves the contract open. workingTime is full time or...</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the RocketJobs.pl Scraper return?</h3>
-<p>Each result is one row in an Apify dataset. Fields include title, companyName, category, locationCity, workMode, contractTypes, salaryMin, salaryMax, and more. The table above shows every field with an example value.</p>
+<p>Each result is one row in an Apify dataset. Fields include title, companyName, locationCity, workMode, seniority, contractTypes, salaryMin, salaryMax, and more. The table above shows every field with an example value.</p>
 <h3>How do I use the RocketJobs.pl Scraper from Python?</h3>
 <p>Install the <code>apify-client</code> package, create a client with your Apify API token, call the Actor <code>v0iddo/rocketjobs-pl-scraper</code> with an input like the one above, and read the rows from the run&#x27;s dataset. The Python snippet above does exactly that.</p>
 <h3>Can I use it without writing code?</h3>

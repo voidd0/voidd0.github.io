@@ -75,13 +75,12 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/alibaba-scraper</cod
   &quot;searchTerms&quot;: [
     &quot;led strip lights&quot;
   ],
-  &quot;maxPages&quot;: 1,
   &quot;maxItems&quot;: 20
 }</code></pre>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>searchTerms</code></td><td>array</td><td>Products as a buyer would type them, one per line, for example led strip lights.</td></tr>
+<tr><td><code>searchTerms</code></td><td>array</td><td>Products in English as a buyer would type them, one per line, for example led strip lights.</td></tr>
 <tr><td><code>searchUrls</code></td><td>array</td><td>Optional alibaba.com keyword pages (https://www.alibaba.com/wholesale/....html) or the link of a search on alibaba.com: its words are searched as a Search Term.</td></tr>
 <tr><td><code>maxPages</code></td><td>integer</td><td>How many result pages to read per keyword.</td></tr>
 <tr><td><code>minPrice</code></td><td>number</td><td>Keep offers whose price range reaches this price or more.</td></tr>
@@ -93,7 +92,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/alibaba-scraper</cod
 <tr><td><code>minSupplierRating</code></td><td>string</td><td>Keep suppliers rated at least this (out of 5).</td></tr>
 <tr><td><code>minSold</code></td><td>integer</td><td>Keep offers that show at least this many units sold on their own page.</td></tr>
 <tr><td><code>certifications</code></td><td>array</td><td>Keep offers with any of these certifications on their own page, for example CE, RoHS, FCC.</td></tr>
-<tr><td><code>offerPages</code></td><td>boolean</td><td>Adds units sold, price tiers, product rating, certifications, the Verified badge, lead time, sample price, category, brand and attributes for the first 48 offers of a...</td></tr>
+<tr><td><code>offerPages</code></td><td>boolean</td><td>Adds units sold, price tiers, product rating, certifications, the Verified badge, lead time, sample price, category, brand and attributes for up to 48 offers of a run,...</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
@@ -186,7 +185,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/alibaba-scraper</cod
 
 client = ApifyClient(&quot;YOUR_APIFY_TOKEN&quot;)
 
-run_input = {&#x27;searchTerms&#x27;: [&#x27;led strip lights&#x27;], &#x27;maxPages&#x27;: 1, &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;searchTerms&#x27;: [&#x27;led strip lights&#x27;], &#x27;maxItems&#x27;: 20}
 
 run = client.actor(&quot;v0iddo/alibaba-scraper&quot;).call(run_input=run_input)
 for item in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
@@ -200,7 +199,6 @@ const input = {
   &quot;searchTerms&quot;: [
     &quot;led strip lights&quot;
   ],
-  &quot;maxPages&quot;: 1,
   &quot;maxItems&quot;: 20
 };
 
@@ -211,7 +209,7 @@ console.log(items);
 <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/v0iddo~alibaba-scraper/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d &#x27;{&quot;searchTerms&quot;: [&quot;led strip lights&quot;], &quot;maxPages&quot;: 1, &quot;maxItems&quot;: 20}&#x27;
+  -d &#x27;{&quot;searchTerms&quot;: [&quot;led strip lights&quot;], &quot;maxItems&quot;: 20}&#x27;
 </code></pre><p>Ready-to-run example scripts: <a href="https://github.com/voidd0/alibaba-scraper">example repository on GitHub</a>.</p>
 <h2>Use it from an agent, LangChain, CrewAI, Make or Zapier</h2>
 <p>Claude, Cursor, VS Code and other MCP clients call the Actor as a tool through the Apify MCP server. Add this to the
@@ -232,7 +230,7 @@ client's MCP configuration, then ask for the data in plain words:</p>
 # pip install langchain-apify, then set APIFY_API_TOKEN=YOUR_APIFY_TOKEN
 tool = ApifyActorsTool(&quot;v0iddo/alibaba-scraper&quot;)
 
-run_input = {&#x27;searchTerms&#x27;: [&#x27;led strip lights&#x27;], &#x27;maxPages&#x27;: 1, &#x27;maxItems&#x27;: 20}
+run_input = {&#x27;searchTerms&#x27;: [&#x27;led strip lights&#x27;], &#x27;maxItems&#x27;: 20}
 
 rows = tool.invoke({&quot;run_input&quot;: run_input})
 print(rows)
@@ -272,7 +270,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/alibaba-scraper&quot;)
 <ul>
 <li><a href="/amazon-product-scraper/">Amazon Product Scraper</a>: Scrape product pages of Amazon.com and 4 more Amazon stores (Brazil, Australia, Japan, Singapore) from ASIN...</li>
 <li><a href="/tiktok-shop-product-scraper/">TikTok Shop Scraper</a>: TikTok Shop product scraper for product pages in the United States from product links or IDs: title, price,...</li>
-<li><a href="/aliexpress-scraper/">AliExpress Scraper</a>: AliExpress scraper for search results as product rows: product ID, title, sale price, discount, original pr...</li>
+<li><a href="/app-store-reviews-tracker/">App Store Reviews Scraper</a>: Scrape Apple App Store reviews and ratings for any iOS app, storefront by storefront.</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.

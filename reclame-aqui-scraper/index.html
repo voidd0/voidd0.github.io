@@ -11,7 +11,7 @@
 <meta property="og:description" content="Reclame Aqui scraper for Brazilian companies: every complaint with its title, full text, status, category,... Python, JavaScript and cURL code, sample output and price per...">
 <meta property="og:url" content="https://voidd0.github.io/reclame-aqui-scraper/">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Reclame Aqui Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, companyName, status, createdAt, category, problem, product, city, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Reclame Aqui Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/reclame-aqui-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$3.89 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $2.723 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data does the Reclame Aqui Scraper return?", "acceptedAnswer": {"@type": "Answer", "text": "Each result is one row in an Apify dataset. Fields include title, companyName, status, createdAt, category, problem, product, city, and more. The table above shows every field with an example value."}}, {"@type": "Question", "name": "How do I use the Reclame Aqui Scraper from Python?", "acceptedAnswer": {"@type": "Answer", "text": "Install the apify-client package, create a client with your Apify API token, call the Actor v0iddo/reclame-aqui-scraper with an input like the one above, and read the rows from the run's dataset. The Python snippet above does exactly that."}}, {"@type": "Question", "name": "Can I use it without writing code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$2.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.40 per 1,000. A new Apify account gets $5 of platform credit every month."}}, {"@type": "Question", "name": "How do I limit the number of results?", "acceptedAnswer": {"@type": "Answer", "text": "Set the maxItems input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached."}}, {"@type": "Question", "name": "Can I send the results to Google Sheets, Make, Zapier or n8n?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify datasets connect to Google Sheets, Slack, Make, Zapier and n8n, and a webhook can call your own service when a run finishes. You can also export the dataset as JSON, CSV or Excel."}}]}</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/">vøiddo guides</a><a href="https://apify.com/v0iddo">All Actors on Apify</a></header>
@@ -26,27 +26,27 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/reclame-aqui-scraper
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td>Complaint</td><td>text</td><td>FATURA PAGA, CONSTA QUE AINDA NÃO FOI PAGA. &quot;FATURA ATUAL&quot; App Nubank.</td></tr>
+<tr><td><code>title</code></td><td>Complaint</td><td>text</td><td>Solicito devolução integral de saldo positivo PicPay</td></tr>
 <tr><td><code>companyName</code></td><td>Company</td><td>text</td><td>Nubank</td></tr>
 <tr><td><code>status</code></td><td>Status</td><td>text</td><td>Not answered</td></tr>
-<tr><td><code>createdAt</code></td><td>Filed</td><td>date</td><td>2026-12-01T19:23:00-03:00</td></tr>
-<tr><td><code>category</code></td><td>Category</td><td>text</td><td></td></tr>
-<tr><td><code>problem</code></td><td>Problem</td><td>text</td><td>Outro problema</td></tr>
-<tr><td><code>product</code></td><td>Product</td><td>text</td><td>Outro Tipo de produto/Serviço</td></tr>
-<tr><td><code>city</code></td><td>City</td><td>text</td><td>Aracaju</td></tr>
-<tr><td><code>state</code></td><td>State</td><td>text</td><td>SE</td></tr>
+<tr><td><code>createdAt</code></td><td>Filed</td><td>date</td><td>2026-12-31T17:22:36-03:00</td></tr>
+<tr><td><code>category</code></td><td>Category</td><td>text</td><td>Meios de pagamentos eletrônicos</td></tr>
+<tr><td><code>problem</code></td><td>Problem</td><td>text</td><td>Estorno do valor pago</td></tr>
+<tr><td><code>product</code></td><td>Product</td><td>text</td><td>Pagamentos eletrônicos</td></tr>
+<tr><td><code>city</code></td><td>City</td><td>text</td><td>Casa Nova</td></tr>
+<tr><td><code>state</code></td><td>State</td><td>text</td><td>BA</td></tr>
 <tr><td><code>score</code></td><td>Consumer score</td><td>number</td><td></td></tr>
-<tr><td><code>text</code></td><td>Complaint text</td><td>text</td><td>Realizei o pagamento da minha fatura de dezembro, no valor de R$ 43...</td></tr>
-<tr><td><code>url</code></td><td>Complaint link</td><td>URL</td><td>https://www.reclameaqui.com.br/nubank/fatura-paga-consta-que-ainda-...</td></tr>
-<tr><td><code>complaintId</code></td><td></td><td>text</td><td>7R4HBvzA5nUwzNW_</td></tr>
+<tr><td><code>text</code></td><td>Complaint text</td><td>text</td><td>Solicito a devolução do valor de R$ 5.700,00 do saldo positivo para...</td></tr>
+<tr><td><code>url</code></td><td>Complaint link</td><td>URL</td><td>https://www.reclameaqui.com.br/nubank/solicito-devolucao-integral-d...</td></tr>
+<tr><td><code>complaintId</code></td><td></td><td>text</td><td>4Bs8ZBO1IKetLTZD</td></tr>
 <tr><td><code>statusCode</code></td><td></td><td>text</td><td>PENDING</td></tr>
 <tr><td><code>solved</code></td><td></td><td>true/false</td><td>false</td></tr>
 <tr><td><code>evaluated</code></td><td></td><td>true/false</td><td>false</td></tr>
 <tr><td><code>companyReplied</code></td><td></td><td>true/false</td><td>false</td></tr>
 <tr><td><code>companySlug</code></td><td></td><td>text</td><td>nubank</td></tr>
 <tr><td><code>companyReputation</code></td><td></td><td>text</td><td>RA1000</td></tr>
-<tr><td><code>companyScore</code></td><td></td><td>number</td><td>8.7</td></tr>
-<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-01T23:23:05Z</td></tr>
+<tr><td><code>companyScore</code></td><td></td><td>number</td><td>8.8</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-31T21:10:53Z</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -73,46 +73,48 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/reclame-aqui-scraper
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;complaintId&quot;: &quot;7R4HBvzA5nUwzNW_&quot;,
-    &quot;title&quot;: &quot;FATURA PAGA, CONSTA QUE AINDA NÃO FOI PAGA. \&quot;FATURA ATUAL\&quot; App Nubank.&quot;,
-    &quot;text&quot;: &quot;Realizei o pagamento da minha fatura de dezembro, no valor de R$ 433,55, utilizando o saldo disponível diretamente na minha conta Nubank....&quot;,
+    &quot;complaintId&quot;: &quot;4Bs8ZBO1IKetLTZD&quot;,
+    &quot;title&quot;: &quot;Solicito devolução integral de saldo positivo PicPay&quot;,
+    &quot;text&quot;: &quot;Solicito a devolução do valor de R$ 5.700,00 do saldo positivo para a seguinte conta bancária:\n\nInstituição: PicPay Serviços S.A.\nCódigo...&quot;,
     &quot;status&quot;: &quot;Not answered&quot;,
     &quot;statusCode&quot;: &quot;PENDING&quot;,
     &quot;solved&quot;: false,
     &quot;evaluated&quot;: false,
     &quot;companyReplied&quot;: false,
-    &quot;problem&quot;: &quot;Outro problema&quot;,
-    &quot;product&quot;: &quot;Outro Tipo de produto/Serviço&quot;,
-    &quot;city&quot;: &quot;Aracaju&quot;,
-    &quot;state&quot;: &quot;SE&quot;,
-    &quot;createdAt&quot;: &quot;2026-12-01T19:23:00-03:00&quot;,
-    &quot;url&quot;: &quot;https://www.reclameaqui.com.br/nubank/fatura-paga-consta-que-ainda-nao-foi-paga-fatura-atual-app-nubank_7R4HBvzA5nUwzNW_/&quot;,
+    &quot;category&quot;: &quot;Meios de pagamentos eletrônicos&quot;,
+    &quot;problem&quot;: &quot;Estorno do valor pago&quot;,
+    &quot;product&quot;: &quot;Pagamentos eletrônicos&quot;,
+    &quot;city&quot;: &quot;Casa Nova&quot;,
+    &quot;state&quot;: &quot;BA&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-31T17:22:36-03:00&quot;,
+    &quot;url&quot;: &quot;https://www.reclameaqui.com.br/nubank/solicito-devolucao-integral-de-saldo-positivo-picpay_4Bs8ZBO1IKetLTZD/&quot;,
     &quot;companyName&quot;: &quot;Nubank&quot;,
     &quot;companySlug&quot;: &quot;nubank&quot;,
     &quot;companyReputation&quot;: &quot;RA1000&quot;,
-    &quot;companyScore&quot;: 8.7,
-    &quot;scrapedAt&quot;: &quot;2026-12-01T23:23:05Z&quot;
+    &quot;companyScore&quot;: 8.8,
+    &quot;scrapedAt&quot;: &quot;2026-12-31T21:10:53Z&quot;
   },
   {
-    &quot;complaintId&quot;: &quot;4IQ3fImEj97AzkmU&quot;,
-    &quot;title&quot;: &quot;negociação&quot;,
-    &quot;text&quot;: &quot;Quero fazer uma negociação para quitação da minha dívida.&quot;,
+    &quot;complaintId&quot;: &quot;M0p38hiF5deWfXZI&quot;,
+    &quot;title&quot;: &quot;Estou sem sinal de rede desde sábado e não consigo resolver&quot;,
+    &quot;text&quot;: &quot;Estou sem sinal de rede desde sábado passado. Já tentei reiniciar o telefone e ativar o modo avião, mas não funcionou.&quot;,
     &quot;status&quot;: &quot;Not answered&quot;,
     &quot;statusCode&quot;: &quot;PENDING&quot;,
     &quot;solved&quot;: false,
     &quot;evaluated&quot;: false,
     &quot;companyReplied&quot;: false,
-    &quot;problem&quot;: &quot;Outro problema&quot;,
-    &quot;product&quot;: &quot;Outro Tipo de produto/Serviço&quot;,
-    &quot;city&quot;: &quot;Indiara&quot;,
-    &quot;state&quot;: &quot;GO&quot;,
-    &quot;createdAt&quot;: &quot;2026-12-01T19:19:54-03:00&quot;,
-    &quot;url&quot;: &quot;https://www.reclameaqui.com.br/nubank/negociacao_4IQ3fImEj97AzkmU/&quot;,
+    &quot;category&quot;: &quot;Telefonia celular&quot;,
+    &quot;problem&quot;: &quot;Problema de acesso ao Internet Banking&quot;,
+    &quot;product&quot;: &quot;Celular&quot;,
+    &quot;city&quot;: &quot;Novo Hamburgo&quot;,
+    &quot;state&quot;: &quot;RS&quot;,
+    &quot;createdAt&quot;: &quot;2026-12-31T17:19:54-03:00&quot;,
+    &quot;url&quot;: &quot;https://www.reclameaqui.com.br/nubank/estou-sem-sinal-de-rede-desde-sabado-e-nao-consigo-resolver_M0p38hiF5deWfXZI/&quot;,
     &quot;companyName&quot;: &quot;Nubank&quot;,
     &quot;companySlug&quot;: &quot;nubank&quot;,
     &quot;companyReputation&quot;: &quot;RA1000&quot;,
-    &quot;companyScore&quot;: 8.7,
-    &quot;scrapedAt&quot;: &quot;2026-12-01T23:23:05Z&quot;
+    &quot;companyScore&quot;: 8.8,
+    &quot;scrapedAt&quot;: &quot;2026-12-31T21:10:53Z&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -180,7 +182,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/reclame-aqui-scraper&quot;)
 </code></pre><p>Make and Zapier: add the Apify app, choose the action that runs an Actor and pick
 <code>v0iddo/reclame-aqui-scraper</code>; the rows of its dataset go to the next step, for example Google Sheets.</p>
 <h2>Price</h2>
-<p>$3.89 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $2.723 per 1,000. See the <a href="https://apify.com/v0iddo/reclame-aqui-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
+<p>$2.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.40 per 1,000. See the <a href="https://apify.com/v0iddo/reclame-aqui-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
 <li>With onlyNew on, a run returns only the complaints no earlier run with the same input, or the same Feed name, returned: each with isNew true and firstSeenAt, the time this run first returned it....</li>
@@ -196,7 +198,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/reclame-aqui-scraper&quot;)
 <h3>Can I use it without writing code?</h3>
 <p>Yes. Open the Actor page on Apify, fill in the input form (an example is already filled in), press Start, and download the results as JSON, CSV, Excel or HTML. You can also schedule runs there.</p>
 <h3>How much does it cost?</h3>
-<p>$3.89 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $2.723 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
+<p>$2.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $1.40 per 1,000. A new Apify account gets $5 of platform credit every month.</p>
 <h3>How do I limit the number of results?</h3>
 <p>Set the <code>maxItems</code> input field to the number of results you need; the run stops there, so it also caps the cost of one run. You can also set a maximum cost for a run in the run options on Apify, and the run stops when it is reached.</p>
 <h3>Can I send the results to Google Sheets, Make, Zapier or n8n?</h3>
