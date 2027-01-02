@@ -242,10 +242,10 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/ats-jobs-scraper&quot;)
 <p>$1.00 per 1,000 results. You pay per result row. There is no separate charge per run. Higher Apify plans pay less per result, down to $0.70 per 1,000. See the <a href="https://apify.com/v0iddo/ats-jobs-scraper/pricing">pricing tab</a> for your plan. A new Apify account gets $5 of platform credit every month.</p>
 <h2>Good to know</h2>
 <ul>
-<li>Without companies, a run searches 10,688 public job boards on Greenhouse, Lever and Ashby, Workable&#x27;s job search and the careers sites of about 90 large employers on Workday, such as NVIDIA and...</li>
+<li>Without companies, a run searches 10,803 public job boards on Greenhouse, Lever and Ashby, Workable&#x27;s job search and the careers sites of about 90 large employers on Workday, such as NVIDIA and...</li>
 <li>Give up to 200 companies to read only those: careers page links, company domains (ramp.com), company names (Hugging Face) or board names (greenhouse:stripe). A domain is read through its careers...</li>
-<li>Rows come in the order the boards answer, not by date. For a daily feed set Posted within days to 1 or turn on Only new results.</li>
-<li>Supported: Greenhouse, Lever (also the EU instance), Workday, Workable, Ashby, Oracle Recruiting Cloud, Taleo, SAP SuccessFactors, Rippling, SmartRecruiters, Teamtailor, Pinpoint, Recruitee...</li>
+<li>countryCode is the two-letter country code in one form for every system (US for US, USA and United States), read from the place text where a board has no country field; it is empty when the text...</li>
+<li>A search with a date of up to 200 rows comes newest first; a larger one in the order the boards answer. For a daily feed set Posted within days to 3 and turn on Only new results.</li>
 </ul>
 <h2>FAQ</h2>
 <h3>What data does the Greenhouse, Lever, Workday and Ashby jobs scraper return?</h3>
@@ -264,7 +264,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/ats-jobs-scraper&quot;)
 <h2>Related guides</h2>
 <ul>
 <li><a href="/linkedin-jobs-scraper/">LinkedIn Jobs Scraper</a>: LinkedIn jobs scraper for the public job search, no login: title, company, place, date posted, salary as sh...</li>
-<li><a href="/all-jobs-scraper/">All Jobs Scraper</a>: All jobs scraper: one run over the job boards we read for a country, or over company career sites on Greenh...</li>
+<li><a href="/all-jobs-scraper/">All Jobs Scraper</a>: All jobs scraper: search a country&#x27;s job boards and company career sites (Greenhouse, Lever, Ashby, Workabl...</li>
 <li><a href="/india-jobs-feed/">India Jobs Feed</a>: India jobs feed: one scraper run over CutShort, Instahyre, Apna.co, Hirist, IIMJobs and Internshala.</li>
 </ul>
 </main>

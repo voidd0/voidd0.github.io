@@ -30,27 +30,27 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rakuten-japan-listin
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>SALE! 新製品 vlogカメラ DJI Osmo Pocket 4P ビデオカメラ アクションカメラ ジンバル タッチパネル 高速...</td></tr>
-<tr><td><code>price</code></td><td>Price (JPY)</td><td>number</td><td>99000</td></tr>
-<tr><td><code>shopName</code></td><td>Shop Name</td><td>text</td><td>DJI 楽天市場店</td></tr>
-<tr><td><code>reviewScore</code></td><td>Review Score</td><td>number</td><td>4.65</td></tr>
-<tr><td><code>reviewCount</code></td><td>Review Count</td><td>number</td><td>153</td></tr>
-<tr><td><code>points</code></td><td>Rakuten Points</td><td>number</td><td>900</td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td></td></tr>
+<tr><td><code>price</code></td><td>Price (JPY)</td><td>number</td><td>70020</td></tr>
+<tr><td><code>shopName</code></td><td>Shop Name</td><td>text</td><td>OM SYSTEM 公式ストア</td></tr>
+<tr><td><code>reviewScore</code></td><td>Review Score</td><td>number</td><td></td></tr>
+<tr><td><code>reviewCount</code></td><td>Review Count</td><td>number</td><td></td></tr>
+<tr><td><code>points</code></td><td>Rakuten Points</td><td>number</td><td>636</td></tr>
 <tr><td><code>freeShipping</code></td><td>Shipping Included</td><td>true/false</td><td>true</td></tr>
 <tr><td><code>isSoldOut</code></td><td>Sold Out</td><td>true/false</td><td>false</td></tr>
-<tr><td><code>image</code></td><td>Thumbnail</td><td>image URL</td><td>https://thumbnail.image.rakuten.co.jp/@0_mall/dji-shop/cabinet/thum...</td></tr>
-<tr><td><code>url</code></td><td>Item URL</td><td>URL</td><td>https://item.rakuten.co.jp/dji-shop/6937224148321v/</td></tr>
+<tr><td><code>image</code></td><td>Thumbnail</td><td>image URL</td><td>https://thumbnail.image.rakuten.co.jp/@0_mall/omsystem-official/cab...</td></tr>
+<tr><td><code>url</code></td><td>Item URL</td><td>URL</td><td>https://item.rakuten.co.jp/omsystem-official/tg-7outlet/</td></tr>
 <tr><td><code>keyword</code></td><td></td><td>text</td><td>カメラ</td></tr>
 <tr><td><code>page</code></td><td></td><td>number</td><td>1</td></tr>
 <tr><td><code>position</code></td><td></td><td>number</td><td>1</td></tr>
-<tr><td><code>itemCode</code></td><td></td><td>text</td><td>10002694</td></tr>
+<tr><td><code>itemCode</code></td><td></td><td>text</td><td>10000623</td></tr>
 <tr><td><code>currency</code></td><td></td><td>text</td><td>JPY</td></tr>
-<tr><td><code>shopCode</code></td><td></td><td>text</td><td>dji-shop</td></tr>
-<tr><td><code>shopUrl</code></td><td></td><td>text</td><td>https://www.rakuten.co.jp/dji-shop/</td></tr>
+<tr><td><code>shopCode</code></td><td></td><td>text</td><td>omsystem-official</td></tr>
+<tr><td><code>shopUrl</code></td><td></td><td>text</td><td>https://www.rakuten.co.jp/omsystem-official/</td></tr>
 <tr><td><code>pointMultiplier</code></td><td></td><td>number</td><td>1</td></tr>
 <tr><td><code>isUsed</code></td><td></td><td>true/false</td><td>false</td></tr>
 <tr><td><code>isPreOrder</code></td><td></td><td>true/false</td><td>false</td></tr>
-<tr><td><code>genreIdList</code></td><td></td><td>text</td><td>/0/211742/100212/565060</td></tr>
+<tr><td><code>genreIdList</code></td><td></td><td>text</td><td>/0/211742/100212/100083/110110</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -86,47 +86,44 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/rakuten-japan-listin
     &quot;keyword&quot;: &quot;カメラ&quot;,
     &quot;page&quot;: 1,
     &quot;position&quot;: 1,
-    &quot;itemCode&quot;: &quot;10002694&quot;,
-    &quot;title&quot;: &quot;SALE! 新製品 vlogカメラ DJI Osmo Pocket 4P ビデオカメラ アクションカメラ ジンバル タッチパネル 高速充電 長時間 Vlog 動画撮影 Pocket4P&quot;,
-    &quot;price&quot;: 99000,
+    &quot;itemCode&quot;: &quot;10000623&quot;,
+    &quot;price&quot;: 70020,
     &quot;currency&quot;: &quot;JPY&quot;,
-    &quot;shopName&quot;: &quot;DJI 楽天市場店&quot;,
-    &quot;shopCode&quot;: &quot;dji-shop&quot;,
-    &quot;shopUrl&quot;: &quot;https://www.rakuten.co.jp/dji-shop/&quot;,
-    &quot;reviewScore&quot;: 4.65,
-    &quot;reviewCount&quot;: 153,
-    &quot;points&quot;: 900,
+    &quot;shopName&quot;: &quot;OM SYSTEM 公式ストア&quot;,
+    &quot;shopCode&quot;: &quot;omsystem-official&quot;,
+    &quot;shopUrl&quot;: &quot;https://www.rakuten.co.jp/omsystem-official/&quot;,
+    &quot;points&quot;: 636,
     &quot;pointMultiplier&quot;: 1,
     &quot;freeShipping&quot;: true,
     &quot;isSoldOut&quot;: false,
     &quot;isUsed&quot;: false,
     &quot;isPreOrder&quot;: false,
-    &quot;genreIdList&quot;: &quot;/0/211742/100212/565060&quot;,
-    &quot;image&quot;: &quot;https://thumbnail.image.rakuten.co.jp/@0_mall/dji-shop/cabinet/thum/6937224148321_t26112.jpg&quot;,
-    &quot;url&quot;: &quot;https://item.rakuten.co.jp/dji-shop/6937224148321v/&quot;
+    &quot;genreIdList&quot;: &quot;/0/211742/100212/100083/110110&quot;,
+    &quot;image&quot;: &quot;https://thumbnail.image.rakuten.co.jp/@0_mall/omsystem-official/cabinet/10683711/images/14337264/imgrc0125267305.jpg&quot;,
+    &quot;url&quot;: &quot;https://item.rakuten.co.jp/omsystem-official/tg-7outlet/&quot;
   },
   {
     &quot;keyword&quot;: &quot;カメラ&quot;,
     &quot;page&quot;: 1,
     &quot;position&quot;: 2,
-    &quot;itemCode&quot;: &quot;10002016&quot;,
-    &quot;title&quot;: &quot;SALE! アクションカメラ ビデオカメラ DJI Osmo Pocket 3 Creator Combo クリエイターコンボ OP3 Pocket3 ジンバルカメラ 4K 120fps ズーム 3軸 手ぶれ補正 タッチパネル カメラ 三脚 小型 360° 60fps オズ...&quot;,
-    &quot;price&quot;: 62810,
+    &quot;itemCode&quot;: &quot;10002009&quot;,
+    &quot;title&quot;: &quot;SALE! SALE! ビデオカメラ アクションカメラ DJI Osmo Pocket 3 OP3 Pocket3 ジンバルカメラ VLOGカメラ 4K カメラ 三脚 小型 360° 60fps 手ぶれ補正 タッチパネル 120fps ズーム 3軸 手ぶれ補正 タッチパネル...&quot;,
+    &quot;price&quot;: 49940,
     &quot;currency&quot;: &quot;JPY&quot;,
     &quot;shopName&quot;: &quot;DJI 楽天市場店&quot;,
     &quot;shopCode&quot;: &quot;dji-shop&quot;,
     &quot;shopUrl&quot;: &quot;https://www.rakuten.co.jp/dji-shop/&quot;,
-    &quot;reviewScore&quot;: 4.52,
-    &quot;reviewCount&quot;: 132,
-    &quot;points&quot;: 571,
+    &quot;reviewScore&quot;: 4.4,
+    &quot;reviewCount&quot;: 62,
+    &quot;points&quot;: 454,
     &quot;pointMultiplier&quot;: 1,
     &quot;freeShipping&quot;: true,
     &quot;isSoldOut&quot;: false,
     &quot;isUsed&quot;: false,
     &quot;isPreOrder&quot;: false,
-    &quot;genreIdList&quot;: &quot;/0/211742/100212/565060&quot;,
-    &quot;image&quot;: &quot;https://thumbnail.image.rakuten.co.jp/@0_mall/dji-shop/cabinet/thum/6941565969903_t2611.jpg&quot;,
-    &quot;url&quot;: &quot;https://item.rakuten.co.jp/dji-shop/6941565969903c/&quot;
+    &quot;genreIdList&quot;: &quot;/0/211742/100212/110238&quot;,
+    &quot;image&quot;: &quot;https://thumbnail.image.rakuten.co.jp/@0_mall/dji-shop/cabinet/thum/6941565969873_t2506.jpg&quot;,
+    &quot;url&quot;: &quot;https://item.rakuten.co.jp/dji-shop/6941565969873/&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -220,7 +217,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/rakuten-japan-listings-scraper&qu
 <h2>Related guides</h2>
 <ul>
 <li><a href="/amazon-product-scraper/">Amazon Product Scraper</a>: Scrape product pages of Amazon.com and 4 more Amazon stores (Brazil, Australia, Japan, Singapore) from ASIN...</li>
-<li><a href="/tiktok-shop-product-scraper/">TikTok Shop Scraper</a>: TikTok Shop product scraper for product pages in the United States from product links or IDs: title, price,...</li>
+<li><a href="/tiktok-shop-product-scraper/">TikTok Shop Scraper</a>: TikTok Shop product scraper for product pages in the United States: title, price, discount, units sold, rat...</li>
 <li><a href="/app-store-reviews-tracker/">App Store Reviews Scraper</a>: Scrape Apple App Store reviews and ratings for any iOS app, storefront by storefront.</li>
 </ul>
 </main>

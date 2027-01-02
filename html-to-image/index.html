@@ -56,12 +56,12 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/html-to-image</code>
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>html</code> (required)</td><td>string</td><td>The HTML document or fragment (UTF-8, up to 2 MB).</td></tr>
+<tr><td><code>html</code></td><td>string</td><td>The HTML document or fragment (UTF-8, up to 2 MB).</td></tr>
 <tr><td><code>width</code></td><td>integer</td><td>Viewport width in CSS px</td></tr>
 <tr><td><code>height</code></td><td>integer</td><td>Viewport height in CSS px; omit for a full-page image that fits the content</td></tr>
 <tr><td><code>format</code></td><td>string</td><td>File format of the result.</td></tr>
 <tr><td><code>quality</code></td><td>integer</td><td>jpeg / webp quality</td></tr>
-<tr><td><code>device_scale_factor</code></td><td>string</td><td>Pixel density (2 = retina) (a number)</td></tr>
+<tr><td><code>device_scale_factor</code></td><td>[&#x27;string&#x27;, &#x27;number&#x27;]</td><td>Pixel density (2 = retina).</td></tr>
 <tr><td><code>transparent</code></td><td>boolean</td><td>Transparent page background (png / webp only)</td></tr>
 <tr><td><code>items</code></td><td>array</td><td>Optional. A list of input objects with the same fields as above; every object is processed in its own right and the top-level fields act as shared defaults.</td></tr>
 </tbody>

@@ -26,29 +26,31 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/freework-scraper</co
 <table>
 <thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Un développeur Python Angular sur Paris</td></tr>
-<tr><td><code>company</code></td><td>Company</td><td>text</td><td>Almatek</td></tr>
-<tr><td><code>location</code></td><td>Place</td><td>text</td><td>Paris, Île-de-France</td></tr>
-<tr><td><code>contracts</code></td><td>Contracts</td><td>list</td><td>[&quot;contractor&quot;, &quot;permanent&quot;]</td></tr>
-<tr><td><code>remoteMode</code></td><td>Remote</td><td>text</td><td>partial</td></tr>
-<tr><td><code>dailyRateMin</code></td><td>Day rate from</td><td>number</td><td></td></tr>
-<tr><td><code>dailyRateMax</code></td><td>Day rate to</td><td>number</td><td></td></tr>
+<tr><td><code>title</code></td><td>Title</td><td>text</td><td>Devops - Expert Python</td></tr>
+<tr><td><code>company</code></td><td>Company</td><td>text</td><td>KUBE Partners S.L. - Pixie Services</td></tr>
+<tr><td><code>location</code></td><td>Place</td><td>text</td><td>Alpes-Maritimes, France</td></tr>
+<tr><td><code>contracts</code></td><td>Contracts</td><td>list</td><td>[&quot;contractor&quot;]</td></tr>
+<tr><td><code>remoteMode</code></td><td>Remote</td><td>text</td><td>full</td></tr>
+<tr><td><code>dailyRateMin</code></td><td>Day rate from</td><td>number</td><td>450</td></tr>
+<tr><td><code>dailyRateMax</code></td><td>Day rate to</td><td>number</td><td>530</td></tr>
 <tr><td><code>salaryMin</code></td><td>Salary from</td><td>number</td><td></td></tr>
 <tr><td><code>salaryMax</code></td><td>Salary to</td><td>number</td><td></td></tr>
-<tr><td><code>durationText</code></td><td>Length</td><td>text</td><td>6 months</td></tr>
-<tr><td><code>postedDate</code></td><td>Posted</td><td>date</td><td>2026-11-27</td></tr>
+<tr><td><code>durationText</code></td><td>Length</td><td>text</td><td>1 year</td></tr>
+<tr><td><code>postedDate</code></td><td>Posted</td><td>date</td><td>2026-12-25</td></tr>
 <tr><td><code>url</code></td><td>Posting</td><td>URL</td><td></td></tr>
-<tr><td><code>jobId</code></td><td></td><td>text</td><td>699402</td></tr>
-<tr><td><code>postingType</code></td><td></td><td>text</td><td>worker</td></tr>
-<tr><td><code>durationValue</code></td><td></td><td>number</td><td>6</td></tr>
-<tr><td><code>durationUnit</code></td><td></td><td>text</td><td>month</td></tr>
-<tr><td><code>skills</code></td><td></td><td>list</td><td>[&quot;Angular&quot;, &quot;Python&quot;]</td></tr>
-<tr><td><code>description</code></td><td></td><td>text</td><td>Almatek recherche pour l&#x27;un de ses clients Un développeur Python An...</td></tr>
-<tr><td><code>postedAt</code></td><td></td><td>text</td><td>2026-11-27T17:29:54+01:00</td></tr>
+<tr><td><code>jobId</code></td><td></td><td>text</td><td>707395</td></tr>
+<tr><td><code>postingType</code></td><td></td><td>text</td><td>contractor</td></tr>
+<tr><td><code>dailyRateText</code></td><td></td><td>text</td><td>450-530 €</td></tr>
+<tr><td><code>currency</code></td><td></td><td>text</td><td>EUR</td></tr>
+<tr><td><code>durationValue</code></td><td></td><td>number</td><td>1</td></tr>
+<tr><td><code>durationUnit</code></td><td></td><td>text</td><td>year</td></tr>
+<tr><td><code>skills</code></td><td></td><td>list</td><td>[&quot;DevOps&quot;, &quot;Python&quot;]</td></tr>
+<tr><td><code>description</code></td><td></td><td>text</td><td>Notre client recherche un ingénieur DevOps expert Python pour autom...</td></tr>
+<tr><td><code>postedAt</code></td><td></td><td>text</td><td>2026-12-25T00:45:53+01:00</td></tr>
 <tr><td><code>external</code></td><td></td><td>true/false</td><td>false</td></tr>
 <tr><td><code>promoted</code></td><td></td><td>true/false</td><td>false</td></tr>
-<tr><td><code>searchKeyword</code></td><td></td><td>text</td><td>Python</td></tr>
-<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2026-12-02T05:21:10Z</td></tr>
+<tr><td><code>searchKeyword</code></td><td></td><td>text</td><td>python</td></tr>
+<tr><td><code>scrapedAt</code></td><td></td><td>text</td><td>2027-01-02T01:45:00Z</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -90,61 +92,68 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/freework-scraper</co
 <p>Real rows from a run of the Actor. Fields that name people are left out of the sample.</p>
 <pre><code>[
   {
-    &quot;jobId&quot;: &quot;699402&quot;,
-    &quot;title&quot;: &quot;Un développeur Python Angular sur Paris&quot;,
-    &quot;company&quot;: &quot;Almatek&quot;,
-    &quot;location&quot;: &quot;Paris, Île-de-France&quot;,
+    &quot;jobId&quot;: &quot;707395&quot;,
+    &quot;title&quot;: &quot;Devops - Expert Python&quot;,
+    &quot;company&quot;: &quot;KUBE Partners S.L. - Pixie Services&quot;,
+    &quot;location&quot;: &quot;Alpes-Maritimes, France&quot;,
     &quot;contracts&quot;: [
-      &quot;contractor&quot;,
-      &quot;permanent&quot;
-    ],
-    &quot;postingType&quot;: &quot;worker&quot;,
-    &quot;remoteMode&quot;: &quot;partial&quot;,
-    &quot;durationValue&quot;: 6,
-    &quot;durationUnit&quot;: &quot;month&quot;,
-    &quot;durationText&quot;: &quot;6 months&quot;,
-    &quot;skills&quot;: [
-      &quot;Angular&quot;,
-      &quot;Python&quot;
-    ],
-    &quot;description&quot;: &quot;Almatek recherche pour l&#x27;un de ses clients Un développeur Python Angular sur Paris.\n\nVous développerez une application comportant un back...&quot;,
-    &quot;postedAt&quot;: &quot;2026-11-27T17:29:54+01:00&quot;,
-    &quot;postedDate&quot;: &quot;2026-11-27&quot;,
-    &quot;external&quot;: false,
-    &quot;promoted&quot;: false,
-    &quot;searchKeyword&quot;: &quot;Python&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-12-02T05:21:10Z&quot;
-  },
-  {
-    &quot;jobId&quot;: &quot;699064&quot;,
-    &quot;title&quot;: &quot;Commando Python /FX Option&quot;,
-    &quot;company&quot;: &quot;Digistrat consulting&quot;,
-    &quot;location&quot;: &quot;Paris, France&quot;,
-    &quot;contracts&quot;: [
-      &quot;permanent&quot;,
       &quot;contractor&quot;
     ],
-    &quot;postingType&quot;: &quot;worker&quot;,
-    &quot;dailyRateText&quot;: &quot;400-520 €&quot;,
-    &quot;dailyRateMin&quot;: 400,
-    &quot;dailyRateMax&quot;: 520,
-    &quot;salaryText&quot;: &quot;40k-55k €&quot;,
-    &quot;salaryMin&quot;: 40000,
-    &quot;salaryMax&quot;: 55000,
+    &quot;postingType&quot;: &quot;contractor&quot;,
+    &quot;remoteMode&quot;: &quot;full&quot;,
+    &quot;dailyRateText&quot;: &quot;450-530 €&quot;,
+    &quot;dailyRateMin&quot;: 450,
+    &quot;dailyRateMax&quot;: 530,
     &quot;currency&quot;: &quot;EUR&quot;,
-    &quot;durationValue&quot;: 3,
+    &quot;durationValue&quot;: 1,
     &quot;durationUnit&quot;: &quot;year&quot;,
-    &quot;durationText&quot;: &quot;3 years&quot;,
+    &quot;durationText&quot;: &quot;1 year&quot;,
     &quot;skills&quot;: [
-      &quot;Finance&quot;,
+      &quot;DevOps&quot;,
       &quot;Python&quot;
     ],
-    &quot;postedAt&quot;: &quot;2026-11-27T11:25:26+01:00&quot;,
-    &quot;postedDate&quot;: &quot;2026-11-27&quot;,
+    &quot;description&quot;: &quot;Notre client recherche un ingénieur DevOps expert Python pour automatiser, industrialiser et fiabiliser ses plateformes et ses déploiemen...&quot;,
+    &quot;postedAt&quot;: &quot;2026-12-25T00:45:53+01:00&quot;,
+    &quot;postedDate&quot;: &quot;2026-12-25&quot;,
     &quot;external&quot;: false,
     &quot;promoted&quot;: false,
-    &quot;searchKeyword&quot;: &quot;Python&quot;,
-    &quot;scrapedAt&quot;: &quot;2026-12-02T05:21:10Z&quot;
+    &quot;searchKeyword&quot;: &quot;python&quot;,
+    &quot;scrapedAt&quot;: &quot;2027-01-02T01:45:00Z&quot;
+  },
+  {
+    &quot;jobId&quot;: &quot;708696&quot;,
+    &quot;title&quot;: &quot;Développeur full-stack data web (React / Python / Databricks) - Full remote&quot;,
+    &quot;company&quot;: &quot;Gamme solutions&quot;,
+    &quot;location&quot;: &quot;Strasbourg, Grand Est&quot;,
+    &quot;contracts&quot;: [
+      &quot;contractor&quot;,
+      &quot;permanent&quot;,
+      &quot;fixed-term&quot;
+    ],
+    &quot;postingType&quot;: &quot;worker&quot;,
+    &quot;remoteMode&quot;: &quot;full&quot;,
+    &quot;dailyRateText&quot;: &quot;300-370 €&quot;,
+    &quot;dailyRateMin&quot;: 300,
+    &quot;dailyRateMax&quot;: 370,
+    &quot;salaryText&quot;: &quot;40k-45k €&quot;,
+    &quot;salaryMin&quot;: 40000,
+    &quot;salaryMax&quot;: 45000,
+    &quot;currency&quot;: &quot;EUR&quot;,
+    &quot;durationValue&quot;: 24,
+    &quot;durationUnit&quot;: &quot;month&quot;,
+    &quot;durationText&quot;: &quot;24 months&quot;,
+    &quot;skills&quot;: [
+      &quot;Azure&quot;,
+      &quot;Claude Code&quot;,
+      &quot;Databricks&quot;
+    ],
+    &quot;description&quot;: &quot;Concevoir, développer et maintenir des applications web de données prêtes pour la production. Mission de 24 mois à démarrer le 01/02/2027...&quot;,
+    &quot;postedAt&quot;: &quot;2026-12-29T00:45:44+01:00&quot;,
+    &quot;postedDate&quot;: &quot;2026-12-29&quot;,
+    &quot;external&quot;: false,
+    &quot;promoted&quot;: false,
+    &quot;searchKeyword&quot;: &quot;python&quot;,
+    &quot;scrapedAt&quot;: &quot;2027-01-02T01:45:00Z&quot;
   }
 ]</code></pre>
 <h2>Code: Python, JavaScript and cURL</h2>
@@ -242,7 +251,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/freework-scraper&quot;)
 <h2>Related guides</h2>
 <ul>
 <li><a href="/linkedin-jobs-scraper/">LinkedIn Jobs Scraper</a>: LinkedIn jobs scraper for the public job search, no login: title, company, place, date posted, salary as sh...</li>
-<li><a href="/all-jobs-scraper/">All Jobs Scraper</a>: All jobs scraper: one run over the job boards we read for a country, or over company career sites on Greenh...</li>
+<li><a href="/all-jobs-scraper/">All Jobs Scraper</a>: All jobs scraper: search a country&#x27;s job boards and company career sites (Greenhouse, Lever, Ashby, Workabl...</li>
 <li><a href="/india-jobs-feed/">India Jobs Feed</a>: India jobs feed: one scraper run over CutShort, Instahyre, Apna.co, Hirist, IIMJobs and Internshala.</li>
 </ul>
 </main>

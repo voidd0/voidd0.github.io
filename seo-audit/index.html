@@ -39,17 +39,18 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/seo-audit</code> on 
 <tr><td><code>titleLength</code></td><td>Title length</td><td>number</td><td>21</td></tr>
 <tr><td><code>metaDescriptionLength</code></td><td>Description length</td><td>number</td><td>52</td></tr>
 <tr><td><code>h1Count</code></td><td>H1 headings</td><td>number</td><td>5</td></tr>
-<tr><td><code>wordCount</code></td><td>Words</td><td>number</td><td>996</td></tr>
+<tr><td><code>wordCount</code></td><td>Words</td><td>number</td><td>920</td></tr>
 <tr><td><code>imagesMissingAlt</code></td><td>Images without alt</td><td>number</td><td>0</td></tr>
 <tr><td><code>internalLinks</code></td><td>Internal links</td><td>number</td><td>64</td></tr>
 <tr><td><code>externalLinks</code></td><td>External links</td><td>number</td><td>63</td></tr>
 <tr><td><code>canonicalIsSelf</code></td><td>Canonical is this page</td><td>true/false</td><td></td></tr>
+<tr><td><code>brokenLinks</code></td><td>Broken links</td><td>list</td><td></td></tr>
 <tr><td><code>issues</code></td><td>Issues</td><td>list</td><td>[{&quot;code&quot;: &quot;canonical_missing&quot;, &quot;severity&quot;: &quot;warning&quot;, &quot;message&quot;: &quot;T...</td></tr>
 <tr><td><code>finalUrl</code></td><td></td><td>text</td><td>https://www.python.org/</td></tr>
 <tr><td><code>redirected</code></td><td></td><td>true/false</td><td>false</td></tr>
 <tr><td><code>https</code></td><td></td><td>true/false</td><td>true</td></tr>
 <tr><td><code>contentType</code></td><td></td><td>text</td><td>text/html</td></tr>
-<tr><td><code>pageSizeBytes</code></td><td></td><td>number</td><td>52404</td></tr>
+<tr><td><code>pageSizeBytes</code></td><td></td><td>number</td><td>51902</td></tr>
 <tr><td><code>metaDescription</code></td><td></td><td>text</td><td>The official home of the Python Programming Language</td></tr>
 <tr><td><code>h1</code></td><td></td><td>text</td><td>Functions Defined</td></tr>
 <tr><td><code>h2Count</code></td><td></td><td>number</td><td>9</td></tr>
@@ -62,6 +63,8 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/seo-audit</code> on 
 <tr><td><code>hasViewport</code></td><td></td><td>true/false</td><td>true</td></tr>
 <tr><td><code>robotsTxtFound</code></td><td></td><td>true/false</td><td>true</td></tr>
 <tr><td><code>sitemapListed</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>llmsTxtFound</code></td><td></td><td>true/false</td><td>false</td></tr>
+<tr><td><code>linksChecked</code></td><td></td><td>number</td><td>50</td></tr>
 </tbody>
 </table>
 <h2>Input example</h2>
@@ -80,6 +83,10 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/seo-audit</code> on 
 <tbody>
 <tr><td><code>startUrls</code></td><td>array</td><td>Web pages to audit, one address per line, for example https://example.com/pricing.</td></tr>
 <tr><td><code>maxPagesPerSite</code></td><td>integer</td><td>1 audits only the pages you list.</td></tr>
+<tr><td><code>checkLinks</code></td><td>boolean</td><td>Also asks the link targets of each audited page for their status, up to 50 a page, and lists the broken ones with their status.</td></tr>
+<tr><td><code>checkLlmsTxt</code></td><td>boolean</td><td>Also reads /llms.txt of each site and says whether the site has one.</td></tr>
+<tr><td><code>includeUrlPatterns</code></td><td>array</td><td>Optional, with Pages per site above 1.</td></tr>
+<tr><td><code>excludeUrlPatterns</code></td><td>array</td><td>Optional, with Pages per site above 1.</td></tr>
 <tr><td><code>maxItems</code></td><td>integer</td><td>The run stops after this many result rows.</td></tr>
 </tbody>
 </table>
@@ -98,7 +105,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/seo-audit</code> on 
     &quot;redirected&quot;: false,
     &quot;https&quot;: true,
     &quot;contentType&quot;: &quot;text/html&quot;,
-    &quot;pageSizeBytes&quot;: 52404,
+    &quot;pageSizeBytes&quot;: 51902,
     &quot;score&quot;: 86,
     &quot;indexable&quot;: true,
     &quot;title&quot;: &quot;Welcome to Python.org&quot;,
@@ -108,7 +115,7 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/seo-audit</code> on 
     &quot;h1&quot;: &quot;Functions Defined&quot;,
     &quot;h1Count&quot;: 5,
     &quot;h2Count&quot;: 9,
-    &quot;wordCount&quot;: 996,
+    &quot;wordCount&quot;: 920,
     &quot;lang&quot;: &quot;en&quot;,
     &quot;hreflangCount&quot;: 0,
     &quot;imagesCount&quot;: 1,
@@ -127,6 +134,8 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/seo-audit</code> on 
     &quot;hasViewport&quot;: true,
     &quot;robotsTxtFound&quot;: true,
     &quot;sitemapListed&quot;: false,
+    &quot;llmsTxtFound&quot;: false,
+    &quot;linksChecked&quot;: 50,
     &quot;issues&quot;: [
       {
         &quot;code&quot;: &quot;canonical_missing&quot;,
@@ -181,6 +190,8 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/seo-audit</code> on 
     &quot;hasViewport&quot;: true,
     &quot;robotsTxtFound&quot;: true,
     &quot;sitemapListed&quot;: false,
+    &quot;llmsTxtFound&quot;: false,
+    &quot;linksChecked&quot;: 50,
     &quot;foundOn&quot;: &quot;https://www.python.org/&quot;,
     &quot;issues&quot;: [
       {
@@ -281,7 +292,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/seo-audit&quot;)
 <h2>Good to know</h2>
 <ul>
 <li>One row per audited page. At most 500 listed addresses, at most 200 pages per site and 5000 pages per run. With Pages per site at 1 only the pages you list are read.</li>
-<li>The page is read as a visitor without JavaScript sees it, so a page that builds its title or links in the browser shows what the server sends. The run does not read sitemaps, images or other sites.</li>
+<li>The page is read as a visitor without JavaScript sees it, so a page that builds its title or links in the browser shows what the server sends. The run does not read sitemaps or images, and asks...</li>
 <li>The score starts at 100 and loses 20 points per error, 8 per warning and 2 per notice, down to 0. A page that answers with an HTTP error or an empty page scores 0, and a page that is not HTML (a...</li>
 <li>Duplicate title and duplicate description checks compare a page with the pages of the same site audited earlier in the run, so the later page of a pair carries the finding and names the first.</li>
 </ul>

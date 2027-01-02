@@ -58,14 +58,14 @@ Python, JavaScript and cURL code for the Actor <code>v0iddo/url-screenshot</code
 <table>
 <thead><tr><th>Input field</th><th>Type</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>url</code> (required)</td><td>string</td><td>Public http(s) URL (robots.txt is honoured), or an inline data:text/html URL</td></tr>
+<tr><td><code>url</code></td><td>string</td><td>Public http(s) URL (robots.txt is honoured), or an inline data:text/html URL.</td></tr>
 <tr><td><code>width</code></td><td>integer</td><td>Viewport width in CSS px</td></tr>
 <tr><td><code>height</code></td><td>integer</td><td>Viewport height in CSS px</td></tr>
 <tr><td><code>full_page</code></td><td>boolean</td><td>Capture the whole scrollable page (capped at 16384 CSS px / 50 megapixels)</td></tr>
 <tr><td><code>format</code></td><td>string</td><td>File format of the result.</td></tr>
 <tr><td><code>quality</code></td><td>integer</td><td>jpeg / webp quality</td></tr>
 <tr><td><code>delay_ms</code></td><td>integer</td><td>Extra wait after load, before the shot</td></tr>
-<tr><td><code>device_scale_factor</code></td><td>string</td><td>Pixel density (2 = retina) (a number)</td></tr>
+<tr><td><code>device_scale_factor</code></td><td>[&#x27;string&#x27;, &#x27;number&#x27;]</td><td>Pixel density (2 = retina).</td></tr>
 <tr><td><code>block_cookie_banners</code></td><td>boolean</td><td>Hide common cookie-consent dialogs (best effort)</td></tr>
 <tr><td><code>items</code></td><td>array</td><td>Optional. A list of input objects with the same fields as above; every object is processed in its own right and the top-level fields act as shared defaults.</td></tr>
 </tbody>
@@ -180,7 +180,7 @@ tool = ApifyActorsTool(actor_name=&quot;v0iddo/url-screenshot&quot;)
 <ul>
 <li><a href="/website-content-crawler/">Website content crawler</a>: Website content crawler for any public website: follows links or sitemaps, each page as Markdown and clean...</li>
 <li><a href="/audio-transcription/">Audio transcription</a>: Audio transcription with Whisper: speech to text from audio and video files and podcast episodes, with time...</li>
-<li><a href="/bulk-file-downloader/">Bulk file and image downloader</a>: Bulk file downloader: saves the files of links, web pages, a CSV or Google Sheet, or another actor&#x27;s datase...</li>
+<li><a href="/video-frame-extractor/">Video frame extractor</a>: Video frame extractor: still frames as JPEG, PNG or WebP with timecodes: one every N seconds, evenly spaced...</li>
 </ul>
 </main>
 <footer>Made by <a href="https://voiddo.com/?src=gh-guides">vøiddo</a>. Guides for the Actors we publish on the <a href="https://apify.com/v0iddo">Apify Store</a>.
